@@ -1431,7 +1431,7 @@
     {
       "date": "2026-08-30",
       "day_name": "Sun",
-      "actual_revenue": 690.57,
+      "actual_revenue": 461.71,
       "predicted_revenue": 4200.0,
       "brisket_raw_lbs": 40.0,
       "pork_shoulder_raw_lbs": 24.0,
@@ -1467,8 +1467,8 @@
       "actual_tacos_sold": 8,
       "actual_rosebuds_sold": 3,
       "actual_total_cooked_lbs": 24.6,
-      "estimated_cogs_usd": 321.88,
-      "estimated_food_cost_pct": 46.6
+      "estimated_cogs_usd": 0.0,
+      "estimated_food_cost_pct": null
     },
     {
       "date": "2026-08-31",
@@ -5043,12 +5043,12 @@
     {
       "date": "2026-11-28",
       "day_name": "Sat",
-      "actual_revenue": 3372.76,
+      "actual_revenue": 3598.98,
       "predicted_revenue": 4200.0,
-      "brisket_raw_lbs": 71.4,
+      "brisket_raw_lbs": 73.7,
       "pork_shoulder_raw_lbs": 31.1,
-      "sausage_lbs": 33.7,
-      "tacos_sold": 44,
+      "sausage_lbs": 36.0,
+      "tacos_sold": 48,
       "rosebuds_sold": 21,
       "pork_ribs_racks": 6.8,
       "beef_dino_ribs": 0,
@@ -5067,20 +5067,20 @@
       "predicted_tacos_sold": 75,
       "predicted_rosebuds_sold": 40,
       "predicted_total_cooked_lbs": 110.7,
-      "actual_brisket_raw_lbs": 71.4,
-      "actual_brisket_cooked_lbs": 25.0,
+      "actual_brisket_raw_lbs": 73.7,
+      "actual_brisket_cooked_lbs": 25.8,
       "actual_pork_shoulder_raw_lbs": 31.1,
       "actual_pork_cooked_lbs": 13.7,
-      "actual_sausage_lbs": 33.7,
-      "actual_sausage_links": 101,
+      "actual_sausage_lbs": 36.0,
+      "actual_sausage_links": 108,
       "actual_pork_ribs_racks": 6.8,
       "actual_beef_dino_ribs": 0,
       "actual_turkey_cooked_lbs": 14.19,
-      "actual_tacos_sold": 44,
+      "actual_tacos_sold": 48,
       "actual_rosebuds_sold": 21,
-      "actual_total_cooked_lbs": 38.7,
-      "estimated_cogs_usd": 637.08,
-      "estimated_food_cost_pct": 18.9
+      "actual_total_cooked_lbs": 39.5,
+      "estimated_cogs_usd": 657.39,
+      "estimated_food_cost_pct": 18.3
     }
   ]
 }
