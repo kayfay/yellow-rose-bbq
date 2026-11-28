@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-27T23:56:23.670390-05:00",
+  "generated_at": "2026-11-28T09:05:39.813627-05:00",
   "total_insights_mined": 9,
   "data_sources_analyzed": [
     "data/yellow_rose_bbq_cogs.csv (61 Menu Items)",
@@ -65,14 +65,14 @@
     },
     {
       "id": 106,
-      "title": "Rainy Days Average -2.4% vs Normal Days",
+      "title": "Rainy Days Average -30.0% vs Normal Days",
       "category": "weather_elasticity",
       "category_label": "\ud83c\udf27\ufe0f Weather Sensitivity",
-      "insight": "Comparing operating days by weather, rainy days averaged $4,464 in sales against $4,575 on a normal day. Rain moves volume into multi-pound takeout feasts and family platters.",
+      "insight": "Comparing operating days by weather, rainy days averaged $3,184 in sales against $4,549 on a normal day. Rain moves volume into multi-pound takeout feasts and family platters.",
       "evidence": "weather_payload.json & Open-Meteo API Historical Weather Comparison",
-      "quantitative_proof": "$4,464 rainy-day average vs $4,575 normal-day average (-2.4%)",
+      "quantitative_proof": "$3,184 rainy-day average vs $4,549 normal-day average (-30.0%)",
       "actionable_recommendation": "When rain is in the morning forecast, pre-pack +20% butcher paper takeout bags, 16oz sauce containers, and side cups by 10:30 AM to prevent packing bottlenecks at the counter.",
-      "impact_usd": 111.83,
+      "impact_usd": 1364.68,
       "terms": [
         "Average Ticket",
         "Sales Trend",
