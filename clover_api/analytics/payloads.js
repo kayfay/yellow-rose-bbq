@@ -1,7 +1,7 @@
 window.BBQ_PAYLOADS = {
   "dashboard_payload": {
     "forecast": {
-      "generated_at": "2026-11-29T10:00:45.574516-05:00",
+      "generated_at": "2026-11-29T10:30:42.753219-05:00",
       "days_count": 14,
       "insight_string": "The forecast dictates prepping ~205.4 lbs raw brisket (~71.9 lbs cooked yield) and ~51.8 lbs raw pork shoulder (~22.8 lbs cooked yield) [~257.2 lbs total raw / ~94.7 lbs total cooked meat] for Saturday. Because brisket loses ~65% and pork loses ~56% of their weight during the 14-hour smoke, and composed items like Tacos (70 projected) and Rosebuds (39 projected) pull directly from this yield, prepping these exact amounts mathematically ensures hitting target sell-out right at 9:00 PM closing.",
       "forecast_records": [
@@ -64,8 +64,8 @@ window.BBQ_PAYLOADS = {
           "rosebuds_sold": 23,
           "pork_ribs_racks": 8,
           "beef_dino_ribs": 0,
-          "recommended_staff": 5,
-          "pitmaster_hours": 42.5,
+          "recommended_staff": 4,
+          "pitmaster_hours": 34.0,
           "data_type": "PREDICTED"
         },
         {
@@ -211,8 +211,8 @@ window.BBQ_PAYLOADS = {
           "rosebuds_sold": 23,
           "pork_ribs_racks": 8,
           "beef_dino_ribs": 0,
-          "recommended_staff": 5,
-          "pitmaster_hours": 42.5,
+          "recommended_staff": 4,
+          "pitmaster_hours": 34.0,
           "data_type": "PREDICTED"
         },
         {
@@ -532,8 +532,6 @@ window.BBQ_PAYLOADS = {
           "y": [
             14,
             0,
-            10,
-            7,
             8,
             7,
             9,
@@ -577,7 +575,6 @@ window.BBQ_PAYLOADS = {
             2,
             0,
             0,
-            1,
             0,
             0,
             0,
@@ -585,7 +582,6 @@ window.BBQ_PAYLOADS = {
             4,
             0,
             0,
-            1,
             0,
             0,
             0,
@@ -1786,6 +1782,27 @@ window.BBQ_PAYLOADS = {
       "data": [
         {
           "x": [
+            "2026-08-10 (Mon)",
+            "2026-08-11 (Tue)",
+            "2026-08-12 (Wed)",
+            "2026-08-13 (Thu)",
+            "2026-08-14 (Fri)",
+            "2026-08-15 (Sat)",
+            "2026-08-16 (Sun)",
+            "2026-08-17 (Mon)",
+            "2026-08-18 (Tue)",
+            "2026-08-19 (Wed)",
+            "2026-08-20 (Thu)",
+            "2026-08-21 (Fri)",
+            "2026-08-22 (Sat)",
+            "2026-08-23 (Sun)",
+            "2026-08-24 (Mon)",
+            "2026-08-25 (Tue)",
+            "2026-08-26 (Wed)",
+            "2026-08-27 (Thu)",
+            "2026-08-28 (Fri)",
+            "2026-08-29 (Sat)",
+            "2026-08-30 (Sun)",
             "2026-08-31 (Mon)",
             "2026-09-01 (Tue)",
             "2026-09-02 (Wed)",
@@ -1907,7 +1924,7 @@ window.BBQ_PAYLOADS = {
             2.09,
             1.62,
             -0.02,
-            0.83,
+            0.82,
             0.76,
             0.73,
             1.04,
@@ -1927,13 +1944,9 @@ window.BBQ_PAYLOADS = {
             1.32,
             1.91,
             0.8,
-            1.1,
-            1.6,
-            1.37,
-            1.24,
             0.0,
-            0.84,
-            0.84,
+            1.2,
+            0.79,
             1.09,
             1.59,
             1.36,
@@ -1949,9 +1962,9 @@ window.BBQ_PAYLOADS = {
             0.94,
             0.7,
             0.83,
-            1.19,
-            1.28,
-            1.23,
+            1.18,
+            1.27,
+            1.22,
             0.0,
             0.82,
             0.91,
@@ -1989,9 +2002,7 @@ window.BBQ_PAYLOADS = {
             1.74,
             0.06,
             1.24,
-            1.32,
-            1.58,
-            1.19,
+            1.72,
             0.02,
             0.95,
             1.09
@@ -2174,26 +2185,6 @@ window.BBQ_PAYLOADS = {
             41.7
           ],
           "prep_lead_hrs": 2.0,
-          "draws_from": null
-        },
-        "pulled_pork_lbs": {
-          "forecast": [
-            29.4,
-            0.0,
-            22.8,
-            20.2,
-            19.6,
-            31.7,
-            53.2,
-            28.9,
-            0.0,
-            22.3,
-            19.7,
-            19.3,
-            31.3,
-            52.9
-          ],
-          "prep_lead_hrs": 14.0,
           "draws_from": null
         },
         "rosebuds": {
@@ -2912,7 +2903,7 @@ window.BBQ_PAYLOADS = {
     }
   },
   "predictive_payload": {
-    "generated_at": "2026-11-29T10:00:44.840519-05:00",
+    "generated_at": "2026-11-29T10:30:42.239540-05:00",
     "summary_kpis": {
       "projected_24h_revenue_usd": 3981.27,
       "estimated_24h_cogs_usd": 1145.38,
@@ -2921,7 +2912,7 @@ window.BBQ_PAYLOADS = {
       "recommended_staff": 4,
       "pitmaster_hours": 34.0,
       "peak_rush_window": "12:00 PM EST (Sun)",
-      "current_sales_velocity": "0.0 orders/hr",
+      "current_sales_velocity": "0.1 orders/hr",
       "pacing_status": "Normal Pacing",
       "total_brisket_draw_lbs": 51.7,
       "total_pork_draw_lbs": 22.1
@@ -18198,7 +18189,7 @@ window.BBQ_PAYLOADS = {
   ],
   "hourly_actuals": {
     "timezone": "America/New_York",
-    "generated_at": "2026-11-29T10:00:45.530428-05:00",
+    "generated_at": "2026-11-29T10:30:42.711673-05:00",
     "days": {
       "2026-08-23": {
         "buckets": [
@@ -29663,7 +29654,7 @@ window.BBQ_PAYLOADS = {
       ]
     },
     "2026-11-29": {
-      "captured_at": "2026-11-29T10:00:45.535412-05:00",
+      "captured_at": "2026-11-29T10:30:42.716463-05:00",
       "hourly_forecast": [
         {
           "hour": 10,
@@ -29739,7 +29730,7 @@ window.BBQ_PAYLOADS = {
     }
   },
   "daily_executive_brief": {
-    "generated_at": "2026-11-29T10:00:45-05:00",
+    "generated_at": "2026-11-29T10:30:42-05:00",
     "timezone": "America/New_York",
     "today_date": "2026-11-29",
     "active_service_brief": {
@@ -30088,11 +30079,11 @@ window.BBQ_PAYLOADS = {
         "day_name": "Fri",
         "day_full_name": "Friday",
         "is_closed": false,
-        "status_badge": "Steady Friday Pace (-9.6% vs. Typical Friday)",
+        "status_badge": "Steady Friday Pace (-6.6% vs. Typical Friday)",
         "status_tone": "steady",
-        "z_score": -0.3,
-        "pct_vs_typical": -9.6,
-        "expected_sales_usd": 4943,
+        "z_score": -0.21,
+        "pct_vs_typical": -6.6,
+        "expected_sales_usd": 5108,
         "typical_day_sales_usd": 5470,
         "sales_diff_usd": -362,
         "estimated_meat_cost_usd": 1358,
@@ -30107,7 +30098,7 @@ window.BBQ_PAYLOADS = {
           "typical_day_label": "Typical Friday",
           "typical_day_usd": 5470,
           "rush_hour_delta_label": "Rush Hour Demand",
-          "rush_hour_delta_usd": -327,
+          "rush_hour_delta_usd": -224,
           "weather_event_delta_label": "Weather & Local Crowd",
           "weather_event_delta_usd": -138,
           "expected_sales_usd": 5108,
@@ -30314,11 +30305,11 @@ window.BBQ_PAYLOADS = {
         "day_name": "Fri",
         "day_full_name": "Friday",
         "is_closed": false,
-        "status_badge": "Steady Friday Pace (-9.6% vs. Typical Friday)",
+        "status_badge": "Steady Friday Pace (-6.6% vs. Typical Friday)",
         "status_tone": "steady",
-        "z_score": -0.3,
-        "pct_vs_typical": -9.6,
-        "expected_sales_usd": 4943,
+        "z_score": -0.21,
+        "pct_vs_typical": -6.6,
+        "expected_sales_usd": 5108,
         "typical_day_sales_usd": 5470,
         "sales_diff_usd": -362,
         "estimated_meat_cost_usd": 1358,
@@ -30333,7 +30324,7 @@ window.BBQ_PAYLOADS = {
           "typical_day_label": "Typical Friday",
           "typical_day_usd": 5470,
           "rush_hour_delta_label": "Rush Hour Demand",
-          "rush_hour_delta_usd": -327,
+          "rush_hour_delta_usd": -224,
           "weather_event_delta_label": "Weather & Local Crowd",
           "weather_event_delta_usd": -138,
           "expected_sales_usd": 5108,
@@ -30474,11 +30465,11 @@ window.BBQ_PAYLOADS = {
         "day_name": "Wed",
         "day_full_name": "Wednesday",
         "is_closed": false,
-        "status_badge": "Busy Wednesday Rush (+20.0% vs. Typical Wednesday)",
+        "status_badge": "Busy Wednesday Rush (+22.6% vs. Typical Wednesday)",
         "status_tone": "surge",
-        "z_score": 0.45,
-        "pct_vs_typical": 20.0,
-        "expected_sales_usd": 3872,
+        "z_score": 0.51,
+        "pct_vs_typical": 22.6,
+        "expected_sales_usd": 3954,
         "typical_day_sales_usd": 3226,
         "sales_diff_usd": 728,
         "estimated_meat_cost_usd": 882,
@@ -30493,7 +30484,7 @@ window.BBQ_PAYLOADS = {
           "typical_day_label": "Typical Wednesday",
           "typical_day_usd": 3226,
           "rush_hour_delta_label": "Rush Hour Demand",
-          "rush_hour_delta_usd": 401,
+          "rush_hour_delta_usd": 451,
           "weather_event_delta_label": "Weather & Local Crowd",
           "weather_event_delta_usd": 277,
           "expected_sales_usd": 3954,
@@ -30506,11 +30497,11 @@ window.BBQ_PAYLOADS = {
         "day_name": "Thu",
         "day_full_name": "Thursday",
         "is_closed": false,
-        "status_badge": "Steady Thursday Pace (-9.7% vs. Typical Thursday)",
-        "status_tone": "steady",
-        "z_score": -0.3,
-        "pct_vs_typical": -9.7,
-        "expected_sales_usd": 3584,
+        "status_badge": "Lighter Thursday Pace (-13.9% vs. Typical Thursday)",
+        "status_tone": "lull",
+        "z_score": -0.43,
+        "pct_vs_typical": -13.9,
+        "expected_sales_usd": 3419,
         "typical_day_sales_usd": 3971,
         "sales_diff_usd": -552,
         "estimated_meat_cost_usd": 941,
@@ -30525,7 +30516,7 @@ window.BBQ_PAYLOADS = {
           "typical_day_label": "Typical Thursday",
           "typical_day_usd": 3971,
           "rush_hour_delta_label": "Rush Hour Demand",
-          "rush_hour_delta_usd": -240,
+          "rush_hour_delta_usd": -342,
           "weather_event_delta_label": "Weather & Local Crowd",
           "weather_event_delta_usd": -210,
           "expected_sales_usd": 3419,
@@ -30538,11 +30529,11 @@ window.BBQ_PAYLOADS = {
         "day_name": "Fri",
         "day_full_name": "Friday",
         "is_closed": false,
-        "status_badge": "Steady Friday Pace (-5.9% vs. Typical Friday)",
+        "status_badge": "Steady Friday Pace (-8.1% vs. Typical Friday)",
         "status_tone": "steady",
-        "z_score": -0.19,
-        "pct_vs_typical": -5.9,
-        "expected_sales_usd": 5149,
+        "z_score": -0.26,
+        "pct_vs_typical": -8.1,
+        "expected_sales_usd": 5025,
         "typical_day_sales_usd": 5470,
         "sales_diff_usd": -445,
         "estimated_meat_cost_usd": 1351,
@@ -30557,7 +30548,7 @@ window.BBQ_PAYLOADS = {
           "typical_day_label": "Typical Friday",
           "typical_day_usd": 5470,
           "rush_hour_delta_label": "Rush Hour Demand",
-          "rush_hour_delta_usd": -199,
+          "rush_hour_delta_usd": -276,
           "weather_event_delta_label": "Weather & Local Crowd",
           "weather_event_delta_usd": -169,
           "expected_sales_usd": 5025,
@@ -31528,7 +31519,7 @@ window.BBQ_PAYLOADS = {
     }
   },
   "ml_insights": {
-    "generated_at": "2026-11-29T10:00:44.840519-05:00",
+    "generated_at": "2026-11-29T10:30:42.239540-05:00",
     "total_insights_mined": 11,
     "data_sources_analyzed": [
       "data/yellow_rose_bbq_cogs.csv (61 Menu Items)",
@@ -31544,6 +31535,39 @@ window.BBQ_PAYLOADS = {
       "clover_api/analytics/weather_payload.json (Open-Meteo Weather Model)"
     ],
     "insights": [
+      {
+        "id": 101,
+        "title": "High-Profit Anchor: Catering Delivery Fee (18.0% Food Cost)",
+        "category": "profitability",
+        "category_label": "\u2b50 Profitability Mining",
+        "insight": "Machine learning clustering ranks Catering Delivery Fee in the highest profitability tier ('Super Star'): delivering $68.33 in gross profit on a $83.33 ticket with only 18.0% food cost.",
+        "evidence": "US Foods Contract Pricing (Order #91714857) & Multi-Tier Meat Cost Model",
+        "quantitative_proof": "$68.33 profit (82.0% margin) vs the kitchen average",
+        "actionable_recommendation": "Train counter staff to actively recommend Catering Delivery Fee and feature it on POS modifier quick-keys; every 10 incremental orders generates +$683.30 pure gross profit.",
+        "impact_usd": 1024.95,
+        "terms": [
+          "Est. Meat Cost",
+          "Meat Cost %",
+          "Left After Meat Cost",
+          "Prep Target"
+        ]
+      },
+      {
+        "id": 102,
+        "title": "Clover POS vs Menu Board Pricing Anomaly: Brisket Sandwich Margin Risk",
+        "category": "margin_anomaly",
+        "category_label": "\u26a0\ufe0f Pricing Disparity",
+        "insight": "Cross-referencing physical menu board photo ($13.00) vs modeled price ($17.00) reveals that at $13.00, the 7 oz brisket sandwich food cost spikes to 45.5% ($5.91 meat cost per portion), severely compressing margin.",
+        "evidence": "yellow_rose_menu_picture.jpg vs yellow_rose_bbq_audit_report.csv Section 3",
+        "quantitative_proof": "45.5% live food cost at $13.00 vs 34.8% target at $17.00 (+$4.00 difference from target)",
+        "actionable_recommendation": "Audit Clover POS terminal pricing for Brisket Sandwich; ensure sides ($4.00) and drinks ($2.95) are prompted as add-on bundles to keep more than 68% of each sale after meat cost.",
+        "impact_usd": 480.0,
+        "terms": [
+          "Est. Meat Cost",
+          "Meat Cost %",
+          "Average Ticket"
+        ]
+      },
       {
         "id": 103,
         "title": "Midweek vs Weekend Revenue Gap: $64 Family Feast Playbook",
@@ -31690,7 +31714,7 @@ window.BBQ_PAYLOADS = {
     ]
   },
   "quick_wind_alerts": {
-    "generated_at": "2026-11-29T10:00:45.453009-05:00",
+    "generated_at": "2026-11-29T10:30:42.634905-05:00",
     "total_alerts_detected": 25,
     "active_alert": {
       "alert_id": "qw-aov-2026-11-28-14",
@@ -31931,7 +31955,7 @@ window.BBQ_PAYLOADS = {
     }
   },
   "full_cogs": {
-    "generated_at": "2026-11-29T10:00:45.573406-05:00",
+    "generated_at": "2026-11-29T10:30:42.752162-05:00",
     "bom_version": "1.0.0",
     "target_bands": {
       "green_max_pct": 32.0,

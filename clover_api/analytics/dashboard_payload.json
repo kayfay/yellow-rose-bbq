@@ -63,8 +63,8 @@
         "rosebuds_sold": 23,
         "pork_ribs_racks": 8,
         "beef_dino_ribs": 0,
-        "recommended_staff": 5,
-        "pitmaster_hours": 42.5,
+        "recommended_staff": 4,
+        "pitmaster_hours": 34.0,
         "data_type": "PREDICTED"
       },
       {
@@ -210,8 +210,8 @@
         "rosebuds_sold": 23,
         "pork_ribs_racks": 8,
         "beef_dino_ribs": 0,
-        "recommended_staff": 4,
-        "pitmaster_hours": 34.0,
+        "recommended_staff": 5,
+        "pitmaster_hours": 42.5,
         "data_type": "PREDICTED"
       },
       {
@@ -531,8 +531,6 @@
         "y": [
           14,
           0,
-          10,
-          7,
           8,
           7,
           9,
@@ -576,7 +574,6 @@
           2,
           0,
           0,
-          1,
           0,
           0,
           0,
@@ -584,7 +581,6 @@
           4,
           0,
           0,
-          1,
           0,
           0,
           0,

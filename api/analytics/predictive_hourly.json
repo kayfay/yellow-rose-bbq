@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T10:00:44.840519-05:00",
+  "generated_at": "2026-11-29T10:30:42.239540-05:00",
   "summary_kpis": {
     "projected_24h_revenue_usd": 3981.27,
     "estimated_24h_cogs_usd": 1145.38,
@@ -8,7 +8,7 @@
     "recommended_staff": 4,
     "pitmaster_hours": 34.0,
     "peak_rush_window": "12:00 PM EST (Sun)",
-    "current_sales_velocity": "0.0 orders/hr",
+    "current_sales_velocity": "0.1 orders/hr",
     "pacing_status": "Normal Pacing",
     "total_brisket_draw_lbs": 51.7,
     "total_pork_draw_lbs": 22.1
