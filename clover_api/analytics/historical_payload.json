@@ -5085,7 +5085,7 @@
     {
       "date": "2026-11-29",
       "day_name": "Sun",
-      "actual_revenue": 2842.73,
+      "actual_revenue": 2835.74,
       "predicted_revenue": 4200.0,
       "brisket_raw_lbs": 68.1,
       "pork_shoulder_raw_lbs": 24.0,
@@ -5122,7 +5122,7 @@
       "actual_rosebuds_sold": 26,
       "actual_total_cooked_lbs": 34.4,
       "estimated_cogs_usd": 532.42,
-      "estimated_food_cost_pct": 18.7
+      "estimated_food_cost_pct": 18.8
     }
   ]
 }
