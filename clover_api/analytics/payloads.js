@@ -1,7 +1,7 @@
 window.BBQ_PAYLOADS = {
   "dashboard_payload": {
     "forecast": {
-      "generated_at": "2026-11-29T10:30:42.753219-05:00",
+      "generated_at": "2026-11-29T11:00:44.306374-05:00",
       "days_count": 14,
       "insight_string": "The forecast dictates prepping ~205.4 lbs raw brisket (~71.9 lbs cooked yield) and ~51.8 lbs raw pork shoulder (~22.8 lbs cooked yield) [~257.2 lbs total raw / ~94.7 lbs total cooked meat] for Saturday. Because brisket loses ~65% and pork loses ~56% of their weight during the 14-hour smoke, and composed items like Tacos (70 projected) and Rosebuds (39 projected) pull directly from this yield, prepping these exact amounts mathematically ensures hitting target sell-out right at 9:00 PM closing.",
       "forecast_records": [
@@ -2903,34 +2903,21 @@ window.BBQ_PAYLOADS = {
     }
   },
   "predictive_payload": {
-    "generated_at": "2026-11-29T10:30:42.239540-05:00",
+    "generated_at": "2026-11-29T11:00:43.736329-05:00",
     "summary_kpis": {
-      "projected_24h_revenue_usd": 3981.27,
-      "estimated_24h_cogs_usd": 1145.38,
+      "projected_24h_revenue_usd": 3971.18,
+      "estimated_24h_cogs_usd": 1143.35,
       "estimated_food_cost_pct": 28.8,
       "average_ticket_usd": 48.5,
       "recommended_staff": 4,
       "pitmaster_hours": 34.0,
       "peak_rush_window": "12:00 PM EST (Sun)",
-      "current_sales_velocity": "0.1 orders/hr",
+      "current_sales_velocity": "9.0 orders/hr",
       "pacing_status": "Normal Pacing",
-      "total_brisket_draw_lbs": 51.7,
+      "total_brisket_draw_lbs": 51.6,
       "total_pork_draw_lbs": 22.1
     },
     "hourly_forecast": [
-      {
-        "timestamp": "2026-11-29T10:00:00",
-        "hour_display": "10:00 AM EST",
-        "day_name": "Sun",
-        "hour": 10,
-        "predicted_orders": 0.1,
-        "predicted_revenue": 10.09,
-        "estimated_cogs_usd": 2.03,
-        "brisket_cooked_lbs": 0.1,
-        "pork_cooked_lbs": 0.0,
-        "pacing_status": "Normal Pacing",
-        "is_peak": false
-      },
       {
         "timestamp": "2026-11-29T11:00:00",
         "hour_display": "11:00 AM EST",
@@ -3229,11 +3216,24 @@ window.BBQ_PAYLOADS = {
         "pork_cooked_lbs": 0.0,
         "pacing_status": "Normal Pacing",
         "is_peak": false
+      },
+      {
+        "timestamp": "2026-11-30T10:00:00",
+        "hour_display": "10:00 AM EST",
+        "day_name": "Mon",
+        "hour": 10,
+        "predicted_orders": 0.0,
+        "predicted_revenue": 0.0,
+        "estimated_cogs_usd": 0.0,
+        "brisket_cooked_lbs": 0.0,
+        "pork_cooked_lbs": 0.0,
+        "pacing_status": "Normal Pacing",
+        "is_peak": false
       }
     ],
     "operational_directives": [
       "Peak Window: 12:00 PM EST (Sun) (~17.1 orders/hr).",
-      "24h Meat Draw: ~51.7 lbs cooked brisket & ~22.1 lbs pulled pork.",
+      "24h Meat Draw: ~51.6 lbs cooked brisket & ~22.1 lbs pulled pork.",
       "Rain / Humidity (>85%): Stage +20% takeout packaging as dine-in shifts to family packs.",
       "Smoker Pacing: Pull Batch 2 ribs by 4:00 PM for a 45-min rest before the 5:00 PM rush."
     ],
@@ -18189,7 +18189,7 @@ window.BBQ_PAYLOADS = {
   ],
   "hourly_actuals": {
     "timezone": "America/New_York",
-    "generated_at": "2026-11-29T10:30:42.711673-05:00",
+    "generated_at": "2026-11-29T11:00:44.263733-05:00",
     "days": {
       "2026-08-23": {
         "buckets": [
@@ -29654,13 +29654,8 @@ window.BBQ_PAYLOADS = {
       ]
     },
     "2026-11-29": {
-      "captured_at": "2026-11-29T10:30:42.716463-05:00",
+      "captured_at": "2026-11-29T11:00:44.268896-05:00",
       "hourly_forecast": [
-        {
-          "hour": 10,
-          "predicted_orders": 0.1,
-          "predicted_revenue": 10.09
-        },
         {
           "hour": 11,
           "predicted_orders": 9.0,
@@ -29730,7 +29725,7 @@ window.BBQ_PAYLOADS = {
     }
   },
   "daily_executive_brief": {
-    "generated_at": "2026-11-29T10:30:42-05:00",
+    "generated_at": "2026-11-29T11:00:43-05:00",
     "timezone": "America/New_York",
     "today_date": "2026-11-29",
     "active_service_brief": {
@@ -31519,7 +31514,7 @@ window.BBQ_PAYLOADS = {
     }
   },
   "ml_insights": {
-    "generated_at": "2026-11-29T10:30:42.239540-05:00",
+    "generated_at": "2026-11-29T11:00:43.736329-05:00",
     "total_insights_mined": 11,
     "data_sources_analyzed": [
       "data/yellow_rose_bbq_cogs.csv (61 Menu Items)",
@@ -31714,7 +31709,7 @@ window.BBQ_PAYLOADS = {
     ]
   },
   "quick_wind_alerts": {
-    "generated_at": "2026-11-29T10:30:42.634905-05:00",
+    "generated_at": "2026-11-29T11:00:44.187059-05:00",
     "total_alerts_detected": 25,
     "active_alert": {
       "alert_id": "qw-aov-2026-11-28-14",
@@ -31955,7 +31950,7 @@ window.BBQ_PAYLOADS = {
     }
   },
   "full_cogs": {
-    "generated_at": "2026-11-29T10:30:42.752162-05:00",
+    "generated_at": "2026-11-29T11:00:44.305336-05:00",
     "bom_version": "1.0.0",
     "target_bands": {
       "green_max_pct": 32.0,
