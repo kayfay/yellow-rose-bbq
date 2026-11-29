@@ -211,3 +211,30 @@ class TestCalendarMultipliers(unittest.TestCase):
         self.assertNotIn("multiplier: 3.5", js)
         self.assertNotIn("|| 3.5", js)
         self.assertNotIn("|| 0.7", js)
+
+    def test_holiday_thousandths_quantity_normalization(self):
+        import polars as pl
+        from clover_api.analytics.portion_transformer import normalize_quantity
+
+        df = pl.DataFrame({
+            "item_name": ["Holiday Turkey", "Holiday Brisket", "Brisket", "BBQ Plate"],
+            "quantity": [12800.0, 4000.0, 1000.0, 2.0],
+        })
+        out = normalize_quantity(df)
+        norms = out["normalized_quantity"].to_list()
+        self.assertAlmostEqual(norms[0], 12.8, places=2)
+        self.assertAlmostEqual(norms[1], 4.0, places=2)
+        self.assertAlmostEqual(norms[2], 1.0, places=2)
+        self.assertAlmostEqual(norms[3], 2.0, places=2)
+
+    def test_dashboard_payload_physical_prep_bounds(self):
+        dash = json.loads((ROOT_DIR / "clover_api" / "analytics" / "dashboard_payload.json").read_text())
+        records = dash.get("forecast", {}).get("forecast_records", [])
+        self.assertGreater(len(records), 0)
+        for rec in records:
+            if rec.get("is_closed"):
+                continue
+            self.assertGreater(rec["brisket_raw_lbs"], 0.0)
+            self.assertLessEqual(rec["brisket_raw_lbs"], 450.0, f"Outlier brisket on {rec['date']}")
+            self.assertLessEqual(rec["turkey_cooked_lbs"], 80.0, f"Outlier turkey on {rec['date']}")
+            self.assertLess(rec["estimated_cogs_usd"], rec["predicted_revenue"], f"Negative margin on {rec['date']}")

@@ -139,4 +139,66 @@ test.describe('Projected Day Total and sales pace', () => {
     expect(res.stale.badgeText).toContain('Stale Sync');
     expect(res.hasSyncStateAttr).toBe(true);
   });
+
+  test('opening-hour 11 AM EST live & fallback states keep pace and brisket projections bounded', async ({ page }) => {
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    const res = await page.evaluate(() => {
+      window.ShopTime.clearSimulatedNow();
+      window.ShopTime.setLastSyncedAt('2026-11-29T11:00:00-05:00');
+      const sundayBase = {
+        n: 14,
+        sales_sum: Array.from({ length: 24 }, (_, h) => (h === 10 ? 140 : (h === 11 ? 8120 : (h >= 12 && h <= 19 ? 5600 : 0)))),
+        orders_sum: Array.from({ length: 24 }, (_, h) => (h === 10 ? 2 : (h >= 11 && h <= 19 ? 140 : 0)))
+      };
+      const recs = Array.from({ length: 24 }, (_, h) => ({
+        hour: h,
+        predicted_revenue: (h >= 11 && h <= 19) ? 450 : 0,
+        predicted_orders: (h >= 11 && h <= 19) ? 9 : 0,
+        brisket_cooked_lbs: (h >= 11 && h <= 19) ? 6.2 : 0,
+        pork_cooked_lbs: (h >= 11 && h <= 19) ? 1.5 : 0
+      }));
+      const now11am = new Date('2026-11-29T11:25:00-05:00');
+
+      const fallbackOut = window.ShopTime.computeBlendedDayMetrics(
+        { days: {}, weekday_baseline: { '6': sundayBase } },
+        recs,
+        now11am,
+        '2026-11-29'
+      );
+
+      const liveBuckets = Array.from({ length: 24 }, (_, h) => ({
+        hour: h,
+        sales_usd: h === 11 ? 120 : 0,
+        orders: h === 11 ? 2 : 0
+      }));
+      const liveOut = window.ShopTime.computeBlendedDayMetrics(
+        {
+          days: { '2026-11-29': { buckets: liveBuckets, total_orders: 2, total_sales_usd: 120 } },
+          weekday_baseline: { '6': sundayBase }
+        },
+        recs,
+        now11am,
+        '2026-11-29'
+      );
+
+      window.ShopTime.setLastSyncedAt(null);
+      return {
+        fallbackHasActuals: fallbackOut.hasActuals,
+        fallbackPacingPct: fallbackOut.summary.pacingPct,
+        fallbackPacingRatio: fallbackOut.summary.pacingRatio,
+        fallbackBrisket: fallbackOut.summary.blendedBrisketCooked,
+        liveHasActuals: liveOut.hasActuals,
+        livePacingPct: liveOut.summary.pacingPct,
+        liveBrisket: liveOut.summary.blendedBrisketCooked
+      };
+    });
+    expect(res.fallbackHasActuals).toBe(false);
+    expect(res.fallbackPacingPct).toBe(0);
+    expect(res.fallbackPacingRatio).toBe(1);
+    expect(res.fallbackBrisket).toBeLessThan(100);
+    expect(res.liveHasActuals).toBe(true);
+    expect(Math.abs(res.livePacingPct)).toBeLessThan(200);
+    expect(res.liveBrisket).toBeLessThan(100);
+  });
 });

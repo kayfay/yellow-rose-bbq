@@ -8,6 +8,8 @@ const BRIEF_FILE = path.join(BBQ_ROOT, 'clover_api/analytics/daily_executive_bri
 const SYNC_FILE = path.join(BBQ_ROOT, 'clover_api/analytics/sync_status.json');
 const HOURLY_FILE = path.join(BBQ_ROOT, 'clover_api/analytics/hourly_actuals.json');
 const HISTORICAL_FILE = path.join(BBQ_ROOT, 'clover_api/analytics/historical_payload.json');
+const FULL_COGS_FILE = path.join(BBQ_ROOT, 'clover_api/analytics/full_cogs.json');
+const DASH_FILE = path.join(BBQ_ROOT, 'clover_api/analytics/dashboard_payload.json');
 
 function localDateParts(d: Date, tz = 'America/New_York'): { date: string; minutes: number; hour: number; dayOfWeek: string } {
   const f = new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', weekday: 'short' });
@@ -31,16 +33,193 @@ export function getCloverSyncStatus(syncFile = SYNC_FILE): { online: boolean; me
   }
 }
 
+function formatHour12Est(hour24: number): string {
+  const h = ((Math.floor(hour24) % 24) + 24) % 24;
+  const ampm = h < 12 ? 'AM' : 'PM';
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  return `${h12}:00 ${ampm} EST`;
+}
+
+function getMedian(nums: number[]): number {
+  if (!nums.length) return 0;
+  const sorted = [...nums].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 === 0 ? (sorted[mid - 1] + sorted[mid]) / 2 : sorted[mid];
+}
+
+export interface LiveSmokehouseStats {
+  avgDailySales7d: number;
+  avgDailyOrders7d: number;
+  avgTicket7d: number;
+  busiestDay7d: string;
+  fullFoodCostPct: number | null;
+  meatCostPct: number | null;
+  foodCostStatus: string;
+  text: string;
+}
+
+export function getLiveSmokehouseStats(
+  now = new Date(),
+  hourlyFile = HOURLY_FILE,
+  fullCogsFile = FULL_COGS_FILE,
+  dashFile = DASH_FILE
+): LiveSmokehouseStats {
+  const parts = localDateParts(now);
+  const today = parts.date;
+  const todayDow = parts.dayOfWeek;
+
+  let avgDailySales7d = 0;
+  let avgDailyOrders7d = 0;
+  let avgTicket7d = 0;
+  let busiestDay7d = 'N/A';
+  let paceLine = 'Latest Active Hour Pace: Waiting on live POS buckets.';
+
+  try {
+    if (fs.existsSync(hourlyFile)) {
+      const ha = JSON.parse(fs.readFileSync(hourlyFile, 'utf8'));
+      const daysObj: Record<string, any> = ha.days || {};
+      const sortedDates = Object.keys(daysObj).sort();
+
+      // 7-day rolling open service days
+      const openDays = sortedDates
+        .map(d => ({ date: d, total: Number(daysObj[d]?.total_sales_usd || 0), orders: Number(daysObj[d]?.total_orders || 0) }))
+        .filter(x => x.total > 0 && x.orders > 0);
+      const last7 = openDays.slice(-7);
+      if (last7.length > 0) {
+        const sumRev = last7.reduce((a, b) => a + b.total, 0);
+        const sumOrd = last7.reduce((a, b) => a + b.orders, 0);
+        avgDailySales7d = Math.round(sumRev / last7.length);
+        avgDailyOrders7d = Math.round(sumOrd / last7.length);
+        avgTicket7d = sumOrd > 0 ? Math.round((sumRev / sumOrd) * 100) / 100 : 0;
+        const best = last7.reduce((prev, cur) => (cur.total > prev.total ? cur : prev), last7[0]);
+        busiestDay7d = `${best.date} ($${Math.round(best.total).toLocaleString()}, ${best.orders} orders)`;
+      }
+
+      // Latest active hour vs 4-week same-weekday median
+      const targetDate = daysObj[today] && Number(daysObj[today]?.total_sales_usd || 0) > 0
+        ? today
+        : (openDays.length > 0 ? openDays[openDays.length - 1].date : today);
+      const dayEntry = daysObj[targetDate];
+      if (dayEntry && Array.isArray(dayEntry.buckets)) {
+        const activeBuckets = dayEntry.buckets.filter((b: any) => Number(b.sales_usd || 0) > 0);
+        const latestBucket = activeBuckets.length > 0 ? activeBuckets[activeBuckets.length - 1] : null;
+        if (latestBucket) {
+          const hr = Number(latestBucket.hour);
+          const curSales = Number(latestBucket.sales_usd || 0);
+          const targetWeekday = new Date(`${targetDate}T12:00:00Z`).getUTCDay();
+          const trailingVals: number[] = [];
+          for (const d of sortedDates) {
+            if (d >= targetDate) continue;
+            const wd = new Date(`${d}T12:00:00Z`).getUTCDay();
+            if (wd === targetWeekday) {
+              const hrBucket = (daysObj[d]?.buckets || []).find((b: any) => Number(b.hour) === hr);
+              const val = Number(hrBucket?.sales_usd || 0);
+              if (val > 0) trailingVals.push(val);
+            }
+          }
+          const last4 = trailingVals.slice(-4);
+          const med = Math.round(getMedian(last4) * 100) / 100;
+          const diff = Math.round(curSales - med);
+          const pct = med > 0 ? Math.round((diff / med) * 100) : 0;
+          const sign = diff >= 0 ? '+' : '';
+          paceLine = `Latest Active Hour (${targetDate} ${formatHour12Est(hr)}): $${Math.round(curSales).toLocaleString()} ` +
+            (med > 0 ? `(${sign}$${diff.toLocaleString()} / ${sign}${pct}% vs. 4-week typical same hour $${Math.round(med).toLocaleString()})` : '') +
+            ` | Day-to-Date: $${Math.round(Number(dayEntry.total_sales_usd || 0)).toLocaleString()} across ${Number(dayEntry.total_orders || 0)} locked orders`;
+        }
+      }
+    }
+  } catch {
+    // non-fatal stats fallback
+  }
+
+  let fullFoodCostPct: number | null = null;
+  let meatCostPct: number | null = null;
+  let foodCostStatus = 'Pending Service';
+  let foodCostLine = 'Full Food Cost Pacing: Pending Service';
+
+  try {
+    if (fs.existsSync(fullCogsFile)) {
+      const fc = JSON.parse(fs.readFileSync(fullCogsFile, 'utf8'));
+      const dailyMap: Record<string, any> = fc.daily || {};
+      let rec = dailyMap[today];
+      if (!rec) {
+        rec = Object.values(dailyMap).find((r: any) => r?.day_name === todayDow && r?.status === 'ok');
+      }
+      if (rec?.status === 'closed') {
+        foodCostStatus = '$0 (Closed)';
+        foodCostLine = 'Full Food Cost Pacing: $0 (Closed Monday)';
+      } else if (rec?.status === 'ok' && rec.cogs_pct != null) {
+        fullFoodCostPct = Number(rec.cogs_pct);
+        meatCostPct = Number(rec.meat_cost_pct);
+        const nonMeatPct = Math.round((fullFoodCostPct - meatCostPct) * 10) / 10;
+        foodCostStatus = String(rec.pacing_label || (fullFoodCostPct < 32 ? 'Healthy (<32%)' : fullFoodCostPct <= 36 ? 'Watch (32-36%)' : 'Over Budget (>36%)'));
+        foodCostLine = `Full Food Cost Pacing (${rec.date || todayDow}): ${fullFoodCostPct.toFixed(1)}% [${foodCostStatus}] — ${meatCostPct.toFixed(1)}% Meat + ${nonMeatPct.toFixed(1)}% Sides/Buns/Paper`;
+      }
+    }
+  } catch {
+    // non-fatal
+  }
+
+  let pitStagingLine = 'Physical Pit Staging: Unavailable';
+  try {
+    if (fs.existsSync(dashFile)) {
+      const dash = JSON.parse(fs.readFileSync(dashFile, 'utf8'));
+      const recs: any[] = dash.forecast?.forecast_records || [];
+      const rec = recs.find((r: any) => r.date === today) || recs.find((r: any) => r.day_name === todayDow) || recs[0];
+      if (rec) {
+        if (rec.is_closed || rec.day_name === 'Mon') {
+          pitStagingLine = `Physical Pit Staging (${rec.date} Mon): $0 (Closed — 0 Briskets, 0 Butts, 0 Racks)`;
+        } else {
+          const brRaw = Number(rec.brisket_raw_lbs || 0);
+          const packers = Math.ceil(brRaw / 16.4);
+          const brCases = (brRaw / 82.0).toFixed(1);
+          const pkRaw = Number(rec.pork_shoulder_raw_lbs || 0);
+          const butts = Math.ceil(pkRaw / 8.0);
+          const pkCases = (pkRaw / 32.0).toFixed(1);
+          const racks = Math.round(Number(rec.pork_ribs_racks || 0));
+          const ribCases = (racks / 6.0).toFixed(1);
+          const tkCooked = Number(rec.turkey_cooked_lbs ?? rec.turkey_lbs ?? 0);
+          const breasts = Math.ceil(tkCooked / 3.0);
+          const sausageLinks = Math.round(Number(rec.sausage_lbs || 0) * 3.0);
+          pitStagingLine = `Physical Pit Staging (${rec.date} ${rec.day_name}): ${packers} Brisket Packers (~${brCases} Cases), ${butts} Pork Butts (~${pkCases} Cases), ${racks} Spare Rib Racks (~${ribCases} Cases), ${breasts} Turkey Breasts, ${sausageLinks} Sausage Links`;
+        }
+      }
+    }
+  } catch {
+    // non-fatal
+  }
+
+  const rawText = [
+    `Live Smokehouse Statistics (Grounded Telemetry):`,
+    `• 7-Day Rolling Avg: $${avgDailySales7d.toLocaleString()}/day across ~${avgDailyOrders7d} locked orders/day (Avg Ticket: $${avgTicket7d.toFixed(2)}) | Busiest: ${busiestDay7d}`,
+    `• ${paceLine}`,
+    `• ${foodCostLine}`,
+    `• ${pitStagingLine}`
+  ].join('\n');
+
+  return {
+    avgDailySales7d,
+    avgDailyOrders7d,
+    avgTicket7d,
+    busiestDay7d,
+    fullFoodCostPct,
+    meatCostPct,
+    foodCostStatus,
+    text: purgeJargon(rawText)
+  };
+}
+
 export function getBBQDailyContext(file = BRIEF_FILE, now = new Date(), yieldAuditor?: YieldAuditor): { text: string; fresh: boolean } {
   const ya = yieldAuditor || new YieldAuditor();
   const yieldSummary = ya.formatSummaryForPrompt(4);
   const syncInfo = getCloverSyncStatus();
+  const liveStats = getLiveSmokehouseStats(now);
 
   try {
     if (!fs.existsSync(file)) {
       return {
         fresh: false,
-        text: `No BBQ sales data is available right now.\n${syncInfo.message}\n\nRecent Cooked Meat Yield Audits:\n${yieldSummary}`
+        text: `No BBQ sales data is available right now.\n${syncInfo.message}\n\n${liveStats.text}\n\nRecent Cooked Meat Yield Audits:\n${yieldSummary}`
       };
     }
 
@@ -69,12 +248,12 @@ export function getBBQDailyContext(file = BRIEF_FILE, now = new Date(), yieldAud
 
     return {
       fresh,
-      text: `${numbersText}\n${syncInfo.message}\n\nRecent Cooked Meat Yield Audits:\n${yieldSummary}`
+      text: `${numbersText}\n${liveStats.text}\n\n${syncInfo.message}\n\nRecent Cooked Meat Yield Audits:\n${yieldSummary}`
     };
   } catch {
     return {
       fresh: false,
-      text: `No BBQ sales data is available right now.\n${syncInfo.message}\n\nRecent Cooked Meat Yield Audits:\n${yieldSummary}`
+      text: `No BBQ sales data is available right now.\n${liveStats.text}\n\n${syncInfo.message}\n\nRecent Cooked Meat Yield Audits:\n${yieldSummary}`
     };
   }
 }
@@ -106,10 +285,14 @@ export function getBBQQuickActionNumbers(now = new Date(), file = BRIEF_FILE): s
     const bToday = bData.by_date?.[today] || bData.active_service_brief || {};
     const bYest = bData.by_date?.[yesterday];
 
+    const liveStats = getLiveSmokehouseStats(now);
+    const fcLabel = liveStats.fullFoodCostPct != null ? `${liveStats.fullFoodCostPct.toFixed(1)}% Full Food Cost (${liveStats.foodCostStatus})` : liveStats.foodCostStatus;
+
     const out = `📊 Yellow Rose BBQ Numbers:\n` +
       `• Today (${bToday.day_full_name || today}): Target Sales $${bToday.expected_sales_usd ?? 'N/A'}${bToday.sales_diff_usd ? ` (+${bToday.sales_diff_usd})` : ''}\n` +
       `  Status: ${bToday.status_badge || 'Active Service'}\n` +
-      `  Meat Cost: ~$${bToday.estimated_meat_cost_usd ?? 'N/A'} (Leaves ~$${bToday.left_after_meat_cost_usd ?? 'N/A'} for shop)\n` +
+      `  Meat Cost: ~$${bToday.estimated_meat_cost_usd ?? 'N/A'} (Leaves ~$${bToday.left_after_meat_cost_usd ?? 'N/A'} for shop) | ${fcLabel}\n` +
+      `• 7-Day Rolling Avg: $${liveStats.avgDailySales7d.toLocaleString()}/day (Avg Ticket: $${liveStats.avgTicket7d.toFixed(2)})\n` +
       (bYest ? `• Yesterday (${bYest.day_full_name || yesterday}): Target Sales $${bYest.expected_sales_usd ?? 'N/A'}\n` : '') +
       `• Clover POS Sync: ${sync.online ? 'ONLINE (' + (sync.lastSyncedAt ? sync.lastSyncedAt.slice(11, 16) + ' EST' : 'recent') + ')' : 'PENDING SYNC'}`;
 
@@ -122,6 +305,7 @@ export function getBBQQuickActionNumbers(now = new Date(), file = BRIEF_FILE): s
 export function getBBQDigestSnippet(now = new Date(), file = BRIEF_FILE): string {
   const today = localDateParts(now).date;
   const sync = getCloverSyncStatus();
+  const liveStats = getLiveSmokehouseStats(now);
 
   try {
     if (!fs.existsSync(file)) return `🍖 Yellow Rose BBQ (JD): Daily brief file not found.\n• ${sync.message}`;
@@ -130,9 +314,11 @@ export function getBBQDigestSnippet(now = new Date(), file = BRIEF_FILE): string
     const sales = brief.expected_sales_usd ? `$${brief.expected_sales_usd}` : 'N/A';
     const rush = brief.peak_rush_window || '12:00 PM – 1:30 PM Lunch Counter Rush';
     const action = brief.the_action || 'Check cutting block staging and meat temperature.';
+    const fcInfo = liveStats.fullFoodCostPct != null ? `${liveStats.fullFoodCostPct.toFixed(1)}% Full Food Cost (${liveStats.foodCostStatus})` : liveStats.foodCostStatus;
 
     const raw = `🍖 Yellow Rose BBQ (JD):\n` +
-      `• Target Sales: ${sales} (${brief.status_badge || 'Active Service'})\n` +
+      `• Target Sales: ${sales} (${brief.status_badge || 'Active Service'}) | 7d Avg Ticket: $${liveStats.avgTicket7d.toFixed(2)}\n` +
+      `• Food Cost: ${fcInfo}\n` +
       `• Peak Rush: ${rush}\n` +
       `• Pit Action: ${action}\n` +
       `• ${sync.message}`;

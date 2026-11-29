@@ -569,6 +569,12 @@
       "description": "Compile Master Multi-Tab Excel Workbook (YRBBQ_Gemini_Notebook_Master_Data.xlsx, 26 tabs / 5,453 rows) + Illustrated PDF & Markdown Knowledge Base (YRBBQ_Gemini_Notebook_Knowledge_Base.pdf & .md) unifying all US Foods invoices (157 invoices, 3,060 delivery lines, 176 SKUs), Clover POS sales (9,252 orders, 38,586 line items, 131 items, 116 daily & 82 hourly records), Plate & Recipe Costs subtab (137 menu items, 450 BOM lines, 34 recipes, 151 ingredient lines), 10 sausage formulations, staff roster, SOP manuals, and 15 dashboard screenshots for Gemini Notebooks.",
       "acceptance_criteria": "scripts/compile_gemini_notebook_bundle.py exits 0; outputs 26-tab Excel workbook, Markdown knowledge base, and illustrated PDF under data/reports/ with mode 0600; all mandatory test suites pass.",
       "passes": true
+    },
+    {
+      "id": 96,
+      "description": "Fix Thanksgiving Eve 1,000x Clover scale-weight bug in portion_transformer.py, advanced_analytics.py, arima_baseline.py (weekday winsorization), and dashboard.py (physical sanity caps) eliminating 47-27,000+ brisket / 707-4.6M+ turkey forecasts, and upgrade live JD statistics in agent/context_provider.ts (getLiveSmokehouseStats with 7d rolling averages, 4-week same-hour pace, Full Food Cost %, and physical cut staging).",
+      "acceptance_criteria": "All open forecast days satisfy brisket_raw_lbs <= 450, turkey_cooked_lbs <= 80, and positive left_after_meat_cost_usd; normalize_quantity handles Holiday Turkey (12800 -> 12.8) and Holiday Brisket (4000 -> 4.0); getLiveSmokehouseStats() integrates cleanly into getBBQDailyContext/getBBQDigestSnippet/getBBQQuickActionNumbers; 52/52 Python unittest and 12/12 targeted Playwright E2E pass.",
+      "passes": true
     }
   ]
 }

@@ -299,6 +299,7 @@
     // Fallback baseline for dates or simulations where POS actuals haven't yet been synced/recorded
     let fallbackBuckets = null;
     const hasRealActuals = resolved.hasRealActuals;
+    const liveFrac = (isInProgressDay && hasRealActuals && !isSimulating()) ? resolved.effMinute / 60 : 1;
     // Monday is closed: with no real POS rows for that date, do not invent "actuals" from weekday history.
     if (!hasRealActuals && actuals && actuals.weekday_baseline && weekdayIndexMon0(targetDate) !== 0) {
       const dowIdx = String(weekdayIndexMon0(targetDate));
@@ -364,12 +365,20 @@
       const actSales = actualBucket.sales_usd;
       const actOrders = actualBucket.orders;
 
-      if (status === 'actual' || status === 'live') {
+      if (status === 'actual') {
         actualSalesSoFar += actSales;
         actualOrdersSoFar += actOrders;
         forecastToHour += predRev;
         forecastBrisketToHour += brisketLbs;
         forecastPorkToHour += porkLbs;
+      } else if (status === 'live') {
+        actualSalesSoFar += actSales;
+        actualOrdersSoFar += actOrders;
+        forecastToHour += predRev;
+        forecastBrisketToHour += brisketLbs * liveFrac;
+        forecastPorkToHour += porkLbs * liveFrac;
+        remainingBrisketCooked += brisketLbs * (1 - liveFrac);
+        remainingPorkCooked += porkLbs * (1 - liveFrac);
       } else {
         forecastRemaining += predRev;
         remainingBrisketCooked += brisketLbs;
@@ -416,8 +425,7 @@
       const dayAvg = avgByHour.reduce((a, b) => a + b, 0);
       if (dayAvg > 0) {
         // The live hour counts only for the part that has elapsed (minutes/60) when running on the real clock
-        // or anchored to a mid-day sync timestamp; a simulated clock, a past day and a full hour bucket count it as fully elapsed.
-        const liveFrac = (isInProgressDay && !isSimulating()) ? resolved.effMinute / 60 : 1;
+        // or anchored to a mid-day sync timestamp; a simulated clock, a past day, fallback day, or full hour bucket counts it as 1.
         const elapsedWeight = h => (h < cutoff ? 1 : (h === cutoff ? liveFrac : 0));
         typicalToHour = avgByHour.reduce((a, v, h) => a + v * elapsedWeight(h), 0);
         const remainingAvg = avgByHour.reduce((a, v, h) => a + v * (1 - elapsedWeight(h)), 0);
@@ -430,12 +438,19 @@
       : Math.round((actualSalesSoFar + forecastRemaining) * 100) / 100;
     // Pace is measured against what this weekday has really sold by this hour (POS history),
     // falling back to the hourly forecast only when no history exists.
-    const paceBaseline = (typicalToHour !== null && typicalToHour > 0) ? typicalToHour : forecastToHour;
+    let paceBaseline = (typicalToHour !== null && typicalToHour > 0) ? typicalToHour : forecastToHour;
+    if (isInProgressDay && hasRealActuals && !isSimulating() && dowBase && dowBase.n > 0 && typicalToHour !== null && typicalToHour < 50) {
+      const cutoffAvg = (Number(dowBase.sales_sum[cutoff]) || 0) / dowBase.n;
+      if (cutoffAvg > 0) {
+        paceBaseline = Math.max(paceBaseline, typicalToHour + cutoffAvg * Math.max(0.25 - liveFrac, 0));
+      }
+    }
     const pacingUsd = Math.round((actualSalesSoFar - paceBaseline) * 100) / 100;
     const pacingPct = paceBaseline > 0 ? Math.round(((actualSalesSoFar - paceBaseline) / paceBaseline) * 1000) / 10 : 0;
     const pacingRatio = paceBaseline > 0 ? (actualSalesSoFar / paceBaseline) : 1.0;
-    const actualBrisketCooked = Math.round(forecastBrisketToHour * pacingRatio * 10) / 10;
-    const actualPorkCooked = Math.round(forecastPorkToHour * pacingRatio * 10) / 10;
+    const meatPacingRatio = Math.min(2.5, Math.max(0.25, pacingRatio));
+    const actualBrisketCooked = Math.round(forecastBrisketToHour * meatPacingRatio * 10) / 10;
+    const actualPorkCooked = Math.round(forecastPorkToHour * meatPacingRatio * 10) / 10;
     const blendedBrisketCooked = Math.round((actualBrisketCooked + remainingBrisketCooked) * 10) / 10;
     const blendedPorkCooked = Math.round((actualPorkCooked + remainingPorkCooked) * 10) / 10;
 

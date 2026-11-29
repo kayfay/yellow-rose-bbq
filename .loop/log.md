@@ -735,3 +735,19 @@
   - `clover_api/tests/test_jd_analytics.py`: PASS (`5/5 OK` — exact `$0.00` penny parity against canonical locked `hourly_actuals.json`, `Full Food Cost > 36%` Boss Alert precedence, realistic `ambient_pacing` distribution, Monday closed-day guard, zero banned jargon)
   - Full Python `unittest discover -s clover_api/tests`: PASS (`49/49 OK`)
   - Independent Read-Only Adversarial Critic Re-Audit: **9.3 / 10 (APPROVED)** (Analytical Depth & Grounding `9.2/10`, Persona Authenticity & Voice `9.5/10`; remediated all 7 first-pass findings from `5.5/10` -> `9.3/10`)
+
+## 2026-11-29 · Fix 1,000x Holiday Scale-Weight Forecast Bug & Upgrade Live JD Statistics
+- **What changed & why:** Fixed the root cause behind JD's inflated meat forecasts (47–27,000+ briskets and 707–4.6M+ turkey breasts): Clover POS stores `"Holiday Turkey"` (`12800.0` = 12.8 lbs) and `"Holiday Brisket"` (`4000.0` = 4.0 lbs) in thousandths, which missed the hardcoded 6-item `weight_items` list in `clover_api/analytics/portion_transformer.py` and caused SARIMA to extrapolate 1,000x spikes into future Wednesdays. Added `quantity >= 100.0` scale normalization, weekday winsorization/capping in `arima_baseline.py`, physical sanity guardrails in `dashboard.py`, and upgraded live JD statistics (`getLiveSmokehouseStats()`) in `agent/context_provider.ts`.
+- **Opening-hour 11:00 AM EST blended pace fix (`tz_utils.js`, `app.js`, `index.html`, `tests/e2e/projection.spec.js`):** Fixed `computeBlendedDayMetrics` + `hasBlended` bug caught by `tests/e2e/dashboard.spec.js` at 11:00 AM EST before real POS rows synced (`hasRealActuals === false` used full-hour `weekday_baseline` fallback while `typicalToHour` weighted hour 11 by `effMinute/60 = 0`, producing `+5744.8% Pace` and `1,116 lbs` raw brisket). Split live-hour meat weight consistently with `liveFrac`, floored early opening-minute `paceBaseline` when `typicalToHour < $50`, bounded meat pacing multipliers (`0.25x–2.5x`), gated `hasBlended` on `hasActuals` (unless simulating), bumped cache-busters (`tz_utils.js?v=2.3.4`, `app.js?v=2.3.4`), and added regression test in `tests/e2e/projection.spec.js`.
+- **Files touched:**
+  - `clover_api/analytics/portion_transformer.py`, `clover_api/analytics/advanced_analytics.py`, `clover_api/analytics/arima_baseline.py`, `clover_api/analytics/dashboard.py` (pushed via `5d34085`)
+  - `tz_utils.js`, `app.js`, `index.html`, `tests/e2e/projection.spec.js`, `agent/context_provider.ts`, `clover_api/tests/test_calculations.py`
+  - Regenerated payloads (`category_payload.json`, `dashboard_payload.json`, `predictive_payload.json`, `daily_executive_brief.json`, `full_cogs.json`, `payloads.js`, `sync_status.json`)
+- **Verification results:**
+  - `npm run check`: PASS (0 errors across all 7 JS files)
+  - `.venv/bin/python scripts/verify_turnover_engine.py`: PASS (`18/18` passed)
+  - `.venv/bin/python scripts/verify_timezone_and_actuals.py`: PASS (`26/26` passed)
+  - `.venv/bin/python scripts/secure_data_vault.py audit`: PASS (`COMPLIANT`, 0 critical violations)
+  - `.venv/bin/python -m unittest discover -s clover_api/tests`: PASS (`52/52 OK`, incl. new holiday quantity & physical bounds regression tests)
+  - Full Playwright E2E (`npm test`): **36 passed, 0 failed, 0 flaky** (26.9s)
+  - `node --input-type=module` smoke check on `agent/context_provider.ts`: PASS (live stats grounded, no `NaN` / banned jargon)

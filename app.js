@@ -1343,7 +1343,12 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
       }
     }
 
-    const hasBlended = Boolean(blendedMetrics && (blendedMetrics.isToday || blendedMetrics.isPast || (window.ShopTime && window.ShopTime.isSimulating())) && blendedMetrics.summary.actualSalesSoFar > 0);
+    const isSimMode = Boolean(window.ShopTime && window.ShopTime.isSimulating());
+    const hasBlended = Boolean(
+      blendedMetrics &&
+      ((blendedMetrics.hasActuals && (blendedMetrics.isToday || blendedMetrics.isPast)) || isSimMode) &&
+      blendedMetrics.summary.actualSalesSoFar > 0
+    );
 
     const rosebudsSubElem = document.getElementById('kpi-rosebuds-sub');
     const tacosSubElem = document.getElementById('kpi-tacos-sub');
@@ -1422,7 +1427,8 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
       const remSales = Math.round(bSum.forecastRemaining);
       const blendedTotalRev = Math.round(bSum.blendedTotalRevenue);
       const salesProgress = bSum.forecastFullDay > 0 ? (bSum.forecastToHour / bSum.forecastFullDay) : 0;
-      const pacingRatio = bSum.pacingRatio || (bSum.forecastToHour > 0 ? (bSum.actualSalesSoFar / bSum.forecastToHour) : 1.0);
+      const rawPacingRatio = bSum.pacingRatio || (bSum.forecastToHour > 0 ? (bSum.actualSalesSoFar / bSum.forecastToHour) : 1.0);
+      const pacingRatio = Math.min(2.5, Math.max(0.25, rawPacingRatio));
 
       // 1. Brisket
       const actCookedBrisket = bSum.actualBrisketCooked !== undefined ? bSum.actualBrisketCooked : Math.round(bCooked * salesProgress * pacingRatio * 10) / 10;
