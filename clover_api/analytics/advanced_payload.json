@@ -2,48 +2,48 @@
   "market_basket": [
     {
       "pair": "2 meat plate + Rosebud",
-      "count": 296,
-      "confidence": 23.6
+      "count": 298,
+      "confidence": 23.7
     },
     {
       "pair": "2 meat plate + BBQ plate",
-      "count": 285,
-      "confidence": 19.8
+      "count": 287,
+      "confidence": 19.9
     },
     {
       "pair": "BBQ plate + Rosebud",
-      "count": 230,
-      "confidence": 18.3
+      "count": 232,
+      "confidence": 18.5
     },
     {
       "pair": "Crispy Quesa Taco Brisket + Rosebud",
-      "count": 139,
-      "confidence": 21.1
+      "count": 137,
+      "confidence": 20.8
     },
     {
       "pair": "Rosebud + Taco Plate W/2 Sides",
-      "count": 121,
-      "confidence": 18.7
+      "count": 123,
+      "confidence": 18.9
     },
     {
       "pair": "Pitmaster Platter &3 Sm Sides + Rosebud",
-      "count": 109,
-      "confidence": 22.8
-    },
-    {
-      "pair": "Brisket + Turkey",
-      "count": 105,
-      "confidence": 44.5
+      "count": 108,
+      "confidence": 22.5
     },
     {
       "pair": "2 meat plate + Taco Plate W/2 Sides",
-      "count": 105,
+      "count": 106,
       "confidence": 16.3
     },
     {
+      "pair": "Brisket + Turkey",
+      "count": 104,
+      "confidence": 44.3
+    },
+    {
       "pair": "Quesabirria taco + Rosebud",
-      "count": 100,
-      "confidence": 26.2
+      "count": 99,
+      "confidence": 26.1
     },
     {
       "pair": "Brisket + Mac & Cheese",
@@ -52,17 +52,17 @@
     }
   ],
   "interaction_modeling": {
-    "normal": 4037.22,
-    "game_only": 4997.47,
+    "normal": 4106.13,
+    "game_only": 3785.83,
     "rain_only": 4458.21,
     "game_and_rain": 2308.76
   },
   "order_type_segmentation": [
     {
       "order_type": "Dine In",
-      "order_count": 4866,
-      "total_revenue": 209297.05,
-      "avg_ticket": 43.01213522400329
+      "order_count": 4867,
+      "total_revenue": 209343.07,
+      "avg_ticket": 43.012753236079725
     },
     {
       "order_type": "In-store Pickup",
@@ -72,9 +72,9 @@
     },
     {
       "order_type": "To-Go",
-      "order_count": 2497,
-      "total_revenue": 152841.19,
-      "avg_ticket": 61.209927913496195
+      "order_count": 2502,
+      "total_revenue": 153181.3,
+      "avg_ticket": 61.223541167066344
     }
   ],
   "sell_out_prediction_chart": {
@@ -131,11 +131,11 @@
           72.5,
           162.28,
           218.27,
-          293.69,
-          384.07,
-          487.47,
-          587.13,
-          631.11
+          292.69,
+          383.07,
+          486.47,
+          586.13,
+          630.11
         ],
         "name": "Brisket",
         "type": "scatter",
@@ -321,7 +321,7 @@
           224.0,
           242.0,
           268.0,
-          309.0
+          308.0
         ],
         "name": "Pulled pork sandwich",
         "type": "scatter",
@@ -545,12 +545,12 @@
     }
   },
   "cannibalization": {
-    "pork_ribs_avg_without_dino": 5.0,
-    "pork_ribs_avg_with_dino": 3.9,
-    "impact_pct": -22.3
+    "pork_ribs_avg_without_dino": 5.4,
+    "pork_ribs_avg_with_dino": 3.4,
+    "impact_pct": -37.3
   },
   "payday_effect": {
     "payday_avg_ticket": 43.91,
-    "normal_avg_ticket": 46.21
+    "normal_avg_ticket": 46.23
   }
 }
