@@ -1,7 +1,7 @@
 window.BBQ_PAYLOADS = {
   "dashboard_payload": {
     "forecast": {
-      "generated_at": "2026-11-28T22:30:41.885674-05:00",
+      "generated_at": "2026-11-28T23:00:42.722282-05:00",
       "days_count": 14,
       "insight_string": "The forecast dictates prepping ~757.7 lbs raw brisket (~265.2 lbs cooked yield) and ~53.9 lbs raw pork shoulder (~23.7 lbs cooked yield) [~811.6 lbs total raw / ~288.9 lbs total cooked meat] for Saturday. Because brisket loses ~65% and pork loses ~56% of their weight during the 14-hour smoke, and composed items like Tacos (72 projected) and Rosebuds (40 projected) pull directly from this yield, prepping these exact amounts mathematically ensures hitting target sell-out right at 9:00 PM closing.",
       "forecast_records": [
@@ -94,9 +94,9 @@ window.BBQ_PAYLOADS = {
           "day_name": "Wed",
           "is_closed": false,
           "predicted_revenue": 3872.03,
-          "estimated_cogs_usd": 26030247.85,
-          "estimated_food_cost_pct": 672263.7,
-          "brisket_raw_lbs": 446752.3,
+          "estimated_cogs_usd": 26030250.9,
+          "estimated_food_cost_pct": 672263.8,
+          "brisket_raw_lbs": 446752.9,
           "pork_shoulder_raw_lbs": 21.9,
           "sausage_lbs": 19.2,
           "turkey_lbs": 4645910.3,
@@ -241,9 +241,9 @@ window.BBQ_PAYLOADS = {
           "day_name": "Wed",
           "is_closed": false,
           "predicted_revenue": 3872.03,
-          "estimated_cogs_usd": 26030247.85,
-          "estimated_food_cost_pct": 672263.7,
-          "brisket_raw_lbs": 446752.3,
+          "estimated_cogs_usd": 26030250.9,
+          "estimated_food_cost_pct": 672263.8,
+          "brisket_raw_lbs": 446752.9,
           "pork_shoulder_raw_lbs": 21.9,
           "sausage_lbs": 19.2,
           "turkey_lbs": 4645910.3,
@@ -325,14 +325,14 @@ window.BBQ_PAYLOADS = {
             819.8,
             0.0,
             1255.8,
-            446752.3,
+            446752.9,
             6.8,
             556.4,
             9285.9,
             9293.8,
             0.0,
             16086.6,
-            5624291.1,
+            5624306.1,
             6.8,
             7224.8
           ],
@@ -2111,14 +2111,14 @@ window.BBQ_PAYLOADS = {
             810.2,
             927.0,
             1249.8,
-            446745.4,
+            446746.0,
             0.0,
             546.9,
             9275.9,
             9284.0,
             13640.3,
             16080.6,
-            5624284.2,
+            5624299.2,
             0.0,
             7215.3
           ],
@@ -2901,7 +2901,7 @@ window.BBQ_PAYLOADS = {
     }
   },
   "predictive_payload": {
-    "generated_at": "2026-11-28T22:30:41.374376-05:00",
+    "generated_at": "2026-11-28T23:00:42.222172-05:00",
     "summary_kpis": {
       "projected_24h_revenue_usd": 3987.95,
       "estimated_24h_cogs_usd": 1146.38,
@@ -2910,25 +2910,12 @@ window.BBQ_PAYLOADS = {
       "recommended_staff": 4,
       "pitmaster_hours": 34.0,
       "peak_rush_window": "12:00 PM EST (Sun)",
-      "current_sales_velocity": "0.0 orders/hr",
+      "current_sales_velocity": "0.1 orders/hr",
       "pacing_status": "Normal Pacing",
       "total_brisket_draw_lbs": 51.7,
       "total_pork_draw_lbs": 22.1
     },
     "hourly_forecast": [
-      {
-        "timestamp": "2026-11-28T22:00:00",
-        "hour_display": "10:00 PM EST",
-        "day_name": "Sat",
-        "hour": 22,
-        "predicted_orders": 0.0,
-        "predicted_revenue": 0.0,
-        "estimated_cogs_usd": 0.0,
-        "brisket_cooked_lbs": 0.0,
-        "pork_cooked_lbs": 0.0,
-        "pacing_status": "Normal Pacing",
-        "is_peak": false
-      },
       {
         "timestamp": "2026-11-28T23:00:00",
         "hour_display": "11:00 PM EST",
@@ -3223,6 +3210,19 @@ window.BBQ_PAYLOADS = {
         "predicted_orders": 0.1,
         "predicted_revenue": -5.79,
         "estimated_cogs_usd": 1.02,
+        "brisket_cooked_lbs": 0.0,
+        "pork_cooked_lbs": 0.0,
+        "pacing_status": "Normal Pacing",
+        "is_peak": false
+      },
+      {
+        "timestamp": "2026-11-29T22:00:00",
+        "hour_display": "10:00 PM EST",
+        "day_name": "Sun",
+        "hour": 22,
+        "predicted_orders": 0.0,
+        "predicted_revenue": 0.0,
+        "estimated_cogs_usd": 0.0,
         "brisket_cooked_lbs": 0.0,
         "pork_cooked_lbs": 0.0,
         "pacing_status": "Normal Pacing",
@@ -18187,7 +18187,7 @@ window.BBQ_PAYLOADS = {
   ],
   "hourly_actuals": {
     "timezone": "America/New_York",
-    "generated_at": "2026-11-28T22:30:41.843183-05:00",
+    "generated_at": "2026-11-28T23:00:42.680807-05:00",
     "days": {
       "2026-08-23": {
         "buckets": [
@@ -29642,13 +29642,8 @@ window.BBQ_PAYLOADS = {
       ]
     },
     "2026-11-28": {
-      "captured_at": "2026-11-28T22:30:41.847943-05:00",
+      "captured_at": "2026-11-28T23:00:42.685365-05:00",
       "hourly_forecast": [
-        {
-          "hour": 22,
-          "predicted_orders": 0.0,
-          "predicted_revenue": 0.0
-        },
         {
           "hour": 23,
           "predicted_orders": 0.1,
@@ -29658,7 +29653,7 @@ window.BBQ_PAYLOADS = {
     }
   },
   "daily_executive_brief": {
-    "generated_at": "2026-11-28T22:30:41-05:00",
+    "generated_at": "2026-11-28T23:00:42-05:00",
     "timezone": "America/New_York",
     "today_date": "2026-11-28",
     "active_service_brief": {
@@ -29781,7 +29776,7 @@ window.BBQ_PAYLOADS = {
         15372,
         15587,
         22003,
-        26030248,
+        26030251,
         10014,
         14641,
         988808
@@ -29790,7 +29785,7 @@ window.BBQ_PAYLOADS = {
         -7957,
         -10879,
         -18008,
-        -26026376,
+        -26026379,
         -6513,
         -9533,
         -981805
@@ -29799,7 +29794,7 @@ window.BBQ_PAYLOADS = {
         757.7,
         819.8,
         1255.8,
-        446752.3,
+        446752.9,
         6.8,
         556.4,
         9285.9
@@ -29982,14 +29977,14 @@ window.BBQ_PAYLOADS = {
         "expected_sales_usd": 3872,
         "typical_day_sales_usd": 3226,
         "sales_diff_usd": 646,
-        "estimated_meat_cost_usd": 26030248,
-        "left_after_meat_cost_usd": -26026376,
-        "meat_cost_pct": 672268.8,
-        "leftover_pct": -672168.8,
+        "estimated_meat_cost_usd": 26030251,
+        "left_after_meat_cost_usd": -26026379,
+        "meat_cost_pct": 672268.9,
+        "leftover_pct": -672168.9,
         "primary_driver": "",
         "peak_rush_window": "12:00 PM \u2013 1:30 PM Midweek Lunch Rush",
-        "the_insight": "Wednesday sales ($3,872) are tracking 20.0% ($646) above a typical Wednesday ($3,226). That leaves ~$-26,026,376 for the shop after ~$26,030,248 in estimated meat cost.",
-        "the_action": "Prep 27241 Briskets, 3 Pork Butts, 8 racks of spare ribs, 1548637 Turkey Breasts, and 58 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Midweek Lunch Rush.",
+        "the_insight": "Wednesday sales ($3,872) are tracking 20.0% ($646) above a typical Wednesday ($3,226). That leaves ~$-26,026,379 for the shop after ~$26,030,251 in estimated meat cost.",
+        "the_action": "Prep 27242 Briskets, 3 Pork Butts, 8 racks of spare ribs, 1548637 Turkey Breasts, and 58 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Midweek Lunch Rush.",
         "sales_bridge": {
           "typical_day_label": "Typical Wednesday",
           "typical_day_usd": 3226,
@@ -29998,8 +29993,8 @@ window.BBQ_PAYLOADS = {
           "weather_event_delta_label": "Weather & Local Crowd",
           "weather_event_delta_usd": 245,
           "expected_sales_usd": 3872,
-          "estimated_meat_cost_usd": 26030248,
-          "left_after_meat_cost_usd": -26026376
+          "estimated_meat_cost_usd": 26030251,
+          "left_after_meat_cost_usd": -26026379
         }
       },
       "Thu": {
@@ -30208,14 +30203,14 @@ window.BBQ_PAYLOADS = {
         "expected_sales_usd": 3872,
         "typical_day_sales_usd": 3226,
         "sales_diff_usd": 646,
-        "estimated_meat_cost_usd": 26030248,
-        "left_after_meat_cost_usd": -26026376,
-        "meat_cost_pct": 672268.8,
-        "leftover_pct": -672168.8,
+        "estimated_meat_cost_usd": 26030251,
+        "left_after_meat_cost_usd": -26026379,
+        "meat_cost_pct": 672268.9,
+        "leftover_pct": -672168.9,
         "primary_driver": "",
         "peak_rush_window": "12:00 PM \u2013 1:30 PM Midweek Lunch Rush",
-        "the_insight": "Wednesday sales ($3,872) are tracking 20.0% ($646) above a typical Wednesday ($3,226). That leaves ~$-26,026,376 for the shop after ~$26,030,248 in estimated meat cost.",
-        "the_action": "Prep 27241 Briskets, 3 Pork Butts, 8 racks of spare ribs, 1548637 Turkey Breasts, and 58 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Midweek Lunch Rush.",
+        "the_insight": "Wednesday sales ($3,872) are tracking 20.0% ($646) above a typical Wednesday ($3,226). That leaves ~$-26,026,379 for the shop after ~$26,030,251 in estimated meat cost.",
+        "the_action": "Prep 27242 Briskets, 3 Pork Butts, 8 racks of spare ribs, 1548637 Turkey Breasts, and 58 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Midweek Lunch Rush.",
         "sales_bridge": {
           "typical_day_label": "Typical Wednesday",
           "typical_day_usd": 3226,
@@ -30224,8 +30219,8 @@ window.BBQ_PAYLOADS = {
           "weather_event_delta_label": "Weather & Local Crowd",
           "weather_event_delta_usd": 245,
           "expected_sales_usd": 3872,
-          "estimated_meat_cost_usd": 26030248,
-          "left_after_meat_cost_usd": -26026376
+          "estimated_meat_cost_usd": 26030251,
+          "left_after_meat_cost_usd": -26026379
         }
       },
       "2026-12-03": {
@@ -30432,14 +30427,14 @@ window.BBQ_PAYLOADS = {
         "expected_sales_usd": 3954,
         "typical_day_sales_usd": 3226,
         "sales_diff_usd": 728,
-        "estimated_meat_cost_usd": 2044845414,
-        "left_after_meat_cost_usd": -2044841460,
-        "meat_cost_pct": 51715867.8,
-        "leftover_pct": -51715767.8,
+        "estimated_meat_cost_usd": 2044845490,
+        "left_after_meat_cost_usd": -2044841536,
+        "meat_cost_pct": 51715869.8,
+        "leftover_pct": -51715769.8,
         "primary_driver": "",
         "peak_rush_window": "12:00 PM \u2013 1:30 PM Midweek Lunch Rush",
-        "the_insight": "Wednesday sales ($3,954) are tracking 22.6% ($728) above a typical Wednesday ($3,226). That leaves ~$-2,044,841,460 for the shop after ~$2,044,845,414 in estimated meat cost.",
-        "the_action": "Prep 342945 Briskets, 3 Pork Butts, 8 racks of spare ribs, 131414493 Turkey Breasts, and 57 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Midweek Lunch Rush.",
+        "the_insight": "Wednesday sales ($3,954) are tracking 22.6% ($728) above a typical Wednesday ($3,226). That leaves ~$-2,044,841,536 for the shop after ~$2,044,845,490 in estimated meat cost.",
+        "the_action": "Prep 342946 Briskets, 3 Pork Butts, 8 racks of spare ribs, 131414493 Turkey Breasts, and 57 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Midweek Lunch Rush.",
         "sales_bridge": {
           "typical_day_label": "Typical Wednesday",
           "typical_day_usd": 3226,
@@ -30448,8 +30443,8 @@ window.BBQ_PAYLOADS = {
           "weather_event_delta_label": "Weather & Local Crowd",
           "weather_event_delta_usd": 277,
           "expected_sales_usd": 3954,
-          "estimated_meat_cost_usd": 2044845414,
-          "left_after_meat_cost_usd": -2044841460
+          "estimated_meat_cost_usd": 2044845490,
+          "left_after_meat_cost_usd": -2044841536
         }
       },
       "2026-12-10": {
@@ -31415,7 +31410,7 @@ window.BBQ_PAYLOADS = {
     }
   },
   "ml_insights": {
-    "generated_at": "2026-11-28T22:30:41.374376-05:00",
+    "generated_at": "2026-11-28T23:00:42.222172-05:00",
     "total_insights_mined": 11,
     "data_sources_analyzed": [
       "data/yellow_rose_bbq_cogs.csv (61 Menu Items)",
@@ -31610,7 +31605,7 @@ window.BBQ_PAYLOADS = {
     ]
   },
   "quick_wind_alerts": {
-    "generated_at": "2026-11-28T22:30:41.767701-05:00",
+    "generated_at": "2026-11-28T23:00:42.606368-05:00",
     "total_alerts_detected": 25,
     "active_alert": {
       "alert_id": "qw-aov-2026-11-28-14",
@@ -31851,7 +31846,7 @@ window.BBQ_PAYLOADS = {
     }
   },
   "full_cogs": {
-    "generated_at": "2026-11-28T22:30:41.884633-05:00",
+    "generated_at": "2026-11-28T23:00:42.721227-05:00",
     "bom_version": "1.0.0",
     "target_bands": {
       "green_max_pct": 32.0,
@@ -31932,14 +31927,14 @@ window.BBQ_PAYLOADS = {
         "day_name": "Wed",
         "status": "ok",
         "gross_revenue": 3872.03,
-        "meat_cost": 26030227.93,
+        "meat_cost": 26030230.98,
         "bakery_cost": 57.48,
         "sides_cost": 118.16,
         "packaging_cost": 83.83,
         "non_meat_cost": 259.47,
-        "total_cogs": 26030487.4,
-        "meat_cost_pct": 672263.1,
-        "cogs_pct": 672269.8,
+        "total_cogs": 26030490.45,
+        "meat_cost_pct": 672263.2,
+        "cogs_pct": 672269.9,
         "pacing_band": "red",
         "pacing_label": "Over Budget (>36%)"
       },
@@ -32044,14 +32039,14 @@ window.BBQ_PAYLOADS = {
         "day_name": "Wed",
         "status": "ok",
         "gross_revenue": 3954.41,
-        "meat_cost": 2044845396.81,
+        "meat_cost": 2044845473.01,
         "bakery_cost": 58.7,
         "sides_cost": 120.67,
         "packaging_cost": 85.61,
         "non_meat_cost": 264.98,
-        "total_cogs": 2044845661.79,
-        "meat_cost_pct": 51710505.4,
-        "cogs_pct": 51710512.1,
+        "total_cogs": 2044845737.99,
+        "meat_cost_pct": 51710507.3,
+        "cogs_pct": 51710514.0,
         "pacing_band": "red",
         "pacing_label": "Over Budget (>36%)"
       },
