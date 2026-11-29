@@ -14,6 +14,36 @@ sys.path.append(str(Path(__file__).parent.parent.parent))
 from clover_api.secure_config import DB_PATH, ANALYTICS_DIR
 from clover_api.analytics.portion_transformer import get_daily_category_aggregates, resolve_db_path
 
+
+def _winsorize_series_by_dow(series: pd.Series) -> tuple[pd.Series, dict[int, float]]:
+    """
+    Compute the median of positive historical values per weekday (0=Mon .. 6=Sun)
+    and clip single-day holiday spikes (> 2.5x dow_median) down to 2.0x dow_median
+    so SARIMA does not extrapolate Thanksgiving/holiday spikes into future weeks.
+    """
+    clean = series.copy().astype(float)
+    dow_medians: dict[int, float] = {}
+    idx_dow = clean.index.dayofweek
+    for dow in range(7):
+        pos_vals = clean[(idx_dow == dow) & (clean > 0)]
+        med = float(pos_vals.median()) if len(pos_vals) > 0 else 0.0
+        dow_medians[dow] = med
+        if med > 0:
+            mask = (idx_dow == dow) & (clean > 2.5 * med)
+            clean.loc[mask] = round(2.0 * med, 2)
+    return clean, dow_medians
+
+
+def _cap_forecast_by_dow(pred_series: pd.Series, dow_medians: dict[int, float]) -> pd.Series:
+    """Cap SARIMA predicted future values per weekday to <= 2.2x typical positive median."""
+    capped = pred_series.copy().astype(float)
+    for ts in capped.index:
+        med = dow_medians.get(ts.dayofweek, 0.0)
+        if med > 0 and capped.loc[ts] > 2.2 * med:
+            capped.loc[ts] = round(2.2 * med, 2)
+    return capped
+
+
 def build_arima_forecast(forecast_days: int = 14):
     """
     Loads POS data, aggregates it via Polars per category, and fits a Univariate SARIMA model 
@@ -69,14 +99,16 @@ def build_arima_forecast(forecast_days: int = 14):
     gap_rev_days = max(0, int((today - pd.Timedelta(days=1) - last_rev_date).days))
     target_future_index = pd.date_range(start=today, periods=forecast_days, freq='D')
     
-    # Fit SARIMA on overall revenue to get future demand index
+    # Fit SARIMA on overall revenue (winsorized for holiday outliers) to get future demand index
+    rev_clean, rev_dow_medians = _winsorize_series_by_dow(df_daily_rev['total_usd'])
     try:
-        rev_model = SARIMAX(df_daily_rev['total_usd'], order=(1, 0, 1), seasonal_order=(1, 1, 1, 7),
+        rev_model = SARIMAX(rev_clean, order=(1, 0, 1), seasonal_order=(1, 1, 1, 7),
                             enforce_stationarity=False, enforce_invertibility=False)
         rev_results = rev_model.fit(disp=False)
         raw_pred_rev = rev_results.get_forecast(steps=gap_rev_days + forecast_days).predicted_mean
         raw_pred_rev = np.maximum(raw_pred_rev, 0)
         pred_future_rev = pd.Series(raw_pred_rev.iloc[gap_rev_days:].values, index=target_future_index)
+        pred_future_rev = _cap_forecast_by_dow(pred_future_rev, rev_dow_medians)
     except Exception:
         pred_future_rev = pd.Series(np.random.uniform(2000, 3000, forecast_days), index=target_future_index)
         
@@ -103,6 +135,7 @@ def build_arima_forecast(forecast_days: int = 14):
         cat_df.set_index('date', inplace=True)
         # Reindex the qty_sold series to full date range and fill missing days with 0
         qty_series = cat_df['qty_sold'].reindex(all_dates, fill_value=0)
+        qty_clean, cat_dow_medians = _winsorize_series_by_dow(qty_series)
         
         # Dynamic SARIMA parameters based on variance
         try:
@@ -113,7 +146,7 @@ def build_arima_forecast(forecast_days: int = 14):
             best_model = None
             for p, d, q in [(1, 0, 1), (1, 1, 1), (0, 1, 1)]:
                 try:
-                    model = SARIMAX(qty_series, 
+                    model = SARIMAX(qty_clean, 
                                     order=(p, d, q), 
                                     seasonal_order=(1, 1, 1, 7),
                                     enforce_stationarity=False,
@@ -131,8 +164,10 @@ def build_arima_forecast(forecast_days: int = 14):
             gap_cat_days = max(0, int((today - pd.Timedelta(days=1) - all_dates[-1]).days))
             pred_future = best_model.get_forecast(steps=gap_cat_days + forecast_days).predicted_mean
             pred_future = np.maximum(pred_future, 0)
+            pred_slice = pd.Series(pred_future.iloc[gap_cat_days:].values, index=target_future_index)
+            pred_slice = _cap_forecast_by_dow(pred_slice, cat_dow_medians)
             
-            forecast_list = [round(v, 1) for v in pred_future.iloc[gap_cat_days:]]
+            forecast_list = [round(v, 1) for v in pred_slice.values]
         except Exception as e:
             print(f"[ERROR] SARIMA fit failed for {cat}: {e}")
             forecast_list = [0.0] * forecast_days

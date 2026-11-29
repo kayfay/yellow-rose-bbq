@@ -125,7 +125,7 @@ def run_all():
             running = 0
             for h in hours:
                 val = item_df[item_df['hour'] == h]['qty'].sum()
-                if item in ['Brisket', 'Pulled Pork']:
+                if item in ['Brisket', 'Pulled Pork', 'Turkey', 'Holiday Brisket', 'Holiday Turkey'] or val >= 100.0:
                     val = val / 1000.0
                 running += float(val)
                 cumsum.append(running)

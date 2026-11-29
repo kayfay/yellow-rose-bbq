@@ -172,6 +172,19 @@ def generate_forecast_data_polars(days: int = 14) -> Dict[str, Any]:
                 rev_mult = min(1.10, max(0.90, base_revenue / bench_rev)) if base_revenue > 0 else 1.0
                 turkey_cooked_demand = round(dow_turkey * rev_mult, 1)
             turkey_target_cooked = round(turkey_cooked_demand * 1.10, 1)
+            # Physical sanity guardrails for open service days
+            if brisket_raw_lbs > 450.0:
+                print(f"[WARN] Capping outlier brisket_raw_lbs {brisket_raw_lbs} -> 450.0 on {date_str}")
+                brisket_raw_lbs = 450.0
+            if pork_lbs > 250.0:
+                print(f"[WARN] Capping outlier pork_shoulder_raw_lbs {pork_lbs} -> 250.0 on {date_str}")
+                pork_lbs = 250.0
+            if turkey_target_cooked > 80.0:
+                print(f"[WARN] Capping outlier turkey_cooked_lbs {turkey_target_cooked} -> 80.0 on {date_str}")
+                turkey_target_cooked = 80.0
+            if pork_ribs_racks > 45:
+                print(f"[WARN] Capping outlier pork_ribs_racks {pork_ribs_racks} -> 45 on {date_str}")
+                pork_ribs_racks = 45
             turkey_target_raw = round(turkey_target_cooked / 0.70, 1)
             staff_count = min(5, max(2, int(base_revenue // 1000) + 1))
             pit_hours = round(staff_count * 8.5, 1)

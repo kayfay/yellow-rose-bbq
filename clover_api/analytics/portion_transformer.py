@@ -178,7 +178,10 @@ def normalize_quantity(df: pl.DataFrame) -> pl.DataFrame:
     
     df = df.with_columns(pl.col("quantity").cast(pl.Float64, strict=False).fill_null(0.0))
     return df.with_columns(
-        pl.when(pl.col("item_name").str.to_lowercase().is_in(weight_items))
+        pl.when(
+            (pl.col("item_name").str.to_lowercase().is_in(weight_items))
+            | (pl.col("quantity") >= 100.0)
+        )
         .then(pl.col("quantity") / 1000.0)
         .otherwise(pl.col("quantity"))
         .alias("normalized_quantity")
