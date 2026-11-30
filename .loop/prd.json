@@ -575,6 +575,12 @@
       "description": "Fix Thanksgiving Eve 1,000x Clover scale-weight bug in portion_transformer.py, advanced_analytics.py, arima_baseline.py (weekday winsorization), and dashboard.py (physical sanity caps) eliminating 47-27,000+ brisket / 707-4.6M+ turkey forecasts, and upgrade live JD statistics in agent/context_provider.ts (getLiveSmokehouseStats with 7d rolling averages, 4-week same-hour pace, Full Food Cost %, and physical cut staging).",
       "acceptance_criteria": "All open forecast days satisfy brisket_raw_lbs <= 450, turkey_cooked_lbs <= 80, and positive left_after_meat_cost_usd; normalize_quantity handles Holiday Turkey (12800 -> 12.8) and Holiday Brisket (4000 -> 4.0); getLiveSmokehouseStats() integrates cleanly into getBBQDailyContext/getBBQDigestSnippet/getBBQQuickActionNumbers; 52/52 Python unittest and 12/12 targeted Playwright E2E pass.",
       "passes": true
+    },
+    {
+      "id": 97,
+      "description": "Local Staging Sandbox (staging/recommendations-sandbox + docker-compose.staging.yml + scripts/nginx_staging.conf on 127.0.0.1:8080) & Pork Butt Demand/Yield Recalibration: eliminate compound 1.10x buffer stacking in scripts/meat_forecast.py, calibrate weekday pork butt baselines to 3-4 butts using 3.52 lbs cooked/butt (8.0 lb raw * 44% yield, 4 butts/32 lb case) with max +1 butt single cushion, add scripts/diagnose_pork_butt_variance.py, scripts/verify_pork_butt_backtest.py, and scripts/test_staging_suite.sh.",
+      "acceptance_criteria": "Active branch is staging/recommendations-sandbox; backup archive verified in backups/; weekday pork butt forecasts output 3-4 butts (Tue=3, Wed-Fri=4, Mon=0) with zero statistical jargon; npm run check, 52/52 Python unittest, 36/36 Playwright E2E, and verify_pork_butt_backtest.py exit 0; Adversarial Critic rates >= 9/10.",
+      "passes": true
     }
   ]
 }

@@ -20,6 +20,7 @@ Implements:
 """
 
 import datetime
+import math
 from pathlib import Path
 from typing import Dict, Any, List, Optional, Tuple
 
@@ -46,12 +47,12 @@ YIELDS = {
 # DAY-OF-WEEK COOKED BASELINES
 DOW_BASELINES: Dict[str, Dict[str, float]] = {
     "Mon": {"turkey_cooked": 0.0, "brisket_cooked": 0.0, "pork_cooked": 0.0, "sausage_links": 0.0, "ribs_racks": 0.0, "dino_ribs": 0.0, "tacos": 0.0, "rosebuds": 0.0},
-    "Tue": {"turkey_cooked": 6.2, "brisket_cooked": 28.0, "pork_cooked": 12.0, "sausage_links": 45.0, "ribs_racks": 3.0, "dino_ribs": 0.0, "tacos": 25.0, "rosebuds": 15.0},
-    "Wed": {"turkey_cooked": 7.2, "brisket_cooked": 35.0, "pork_cooked": 16.0, "sausage_links": 55.0, "ribs_racks": 4.0, "dino_ribs": 0.0, "tacos": 35.0, "rosebuds": 20.0},
-    "Thu": {"turkey_cooked": 7.0, "brisket_cooked": 38.0, "pork_cooked": 16.0, "sausage_links": 60.0, "ribs_racks": 4.0, "dino_ribs": 0.0, "tacos": 35.0, "rosebuds": 20.0},
-    "Fri": {"turkey_cooked": 11.5, "brisket_cooked": 55.0, "pork_cooked": 24.0, "sausage_links": 90.0, "ribs_racks": 8.0, "dino_ribs": 4.0, "tacos": 55.0, "rosebuds": 30.0},
-    "Sat": {"turkey_cooked": 12.9, "brisket_cooked": 63.25, "pork_cooked": 38.0, "sausage_links": 130.0, "ribs_racks": 12.0, "dino_ribs": 8.0, "tacos": 75.0, "rosebuds": 40.0},
-    "Sun": {"turkey_cooked": 8.9, "brisket_cooked": 45.0, "pork_cooked": 20.0, "sausage_links": 75.0, "ribs_racks": 6.0, "dino_ribs": 4.0, "tacos": 45.0, "rosebuds": 25.0}
+    "Tue": {"turkey_cooked": 6.2, "brisket_cooked": 28.0, "pork_cooked": 7.0, "sausage_links": 45.0, "ribs_racks": 3.0, "dino_ribs": 0.0, "tacos": 25.0, "rosebuds": 15.0},
+    "Wed": {"turkey_cooked": 7.2, "brisket_cooked": 35.0, "pork_cooked": 9.0, "sausage_links": 55.0, "ribs_racks": 4.0, "dino_ribs": 0.0, "tacos": 35.0, "rosebuds": 20.0},
+    "Thu": {"turkey_cooked": 7.0, "brisket_cooked": 38.0, "pork_cooked": 9.5, "sausage_links": 60.0, "ribs_racks": 4.0, "dino_ribs": 0.0, "tacos": 35.0, "rosebuds": 20.0},
+    "Fri": {"turkey_cooked": 11.5, "brisket_cooked": 55.0, "pork_cooked": 10.5, "sausage_links": 90.0, "ribs_racks": 8.0, "dino_ribs": 4.0, "tacos": 55.0, "rosebuds": 30.0},
+    "Sat": {"turkey_cooked": 12.9, "brisket_cooked": 63.25, "pork_cooked": 17.6, "sausage_links": 130.0, "ribs_racks": 12.0, "dino_ribs": 8.0, "tacos": 75.0, "rosebuds": 40.0},
+    "Sun": {"turkey_cooked": 8.9, "brisket_cooked": 45.0, "pork_cooked": 10.5, "sausage_links": 75.0, "ribs_racks": 6.0, "dino_ribs": 4.0, "tacos": 45.0, "rosebuds": 25.0}
 }
 
 # PAIRED DRIFT THRESHOLDS & DEADBANDS
@@ -106,7 +107,7 @@ class MultiMeatForecaster:
                 "predicted_revenue": 0.0,
                 "turkey": {"cooked_usable_lbs": 0.0, "raw_prep_lbs": 0.0, "cases_required": 0.0, "portions": 0},
                 "brisket": {"cooked_usable_lbs": 0.0, "raw_prep_lbs": 0.0, "cases_required": 0.0, "packers": 0, "portions": 0},
-                "pork": {"cooked_usable_lbs": 0.0, "raw_prep_lbs": 0.0, "cases_required": 0.0, "butts": 0, "portions": 0},
+                "pork": {"cooked_usable_lbs": 0.0, "raw_prep_lbs": 0.0, "cases_required": 0.0, "butts": 0, "expected_butts": 0, "cushion_butts": 0, "kitchen_directive": "0 Butts (Closed)", "portions": 0},
                 "sausage": {"links": 0, "batches": 0, "lbs": 0.0},
                 "pork_ribs": {"racks": 0, "cases": 0.0},
                 "beef_dino_ribs": {"ribs": 0, "cases": 0.0},
@@ -148,12 +149,15 @@ class MultiMeatForecaster:
         b_cases = round(b_raw_prep / YIELDS["brisket"]["pack_lbs"], 1)
         b_portions = int(round(b_cooked_target * YIELDS["brisket"]["portion_per_lb"]))
 
-        # 3. Pork (Net yield 44%)
+        # 3. Pork (Single-cushion cap: +1 butt max over expected, 3.52 lbs cooked / 8.0 lb raw @ 44% yield)
         p_cooked_demand = calc_item(baselines["pork_cooked"], "pork", max_damp=3.0)
-        p_cooked_target = round(p_cooked_demand * (1.0 + buf), 2)
-        p_raw_prep = round(p_cooked_target / YIELDS["pork"]["net_yield"], 1)
-        p_cases = round(p_raw_prep / YIELDS["pork"]["pack_lbs"], 1)
-        p_butts = int(round(p_raw_prep / 8.0))
+        p_cooked_per_butt = UNIT_CONVERSIONS["pork_butt"]["lbs_per_unit"]  # 3.52 lbs
+        p_expected_butts = int(math.ceil(p_cooked_demand / p_cooked_per_butt)) if p_cooked_demand > 0 and p_cooked_per_butt > 0 else 0
+        p_cushion_butts = 1 if p_cooked_demand > 0 else 0
+        p_butts = p_expected_butts + p_cushion_butts
+        p_raw_prep = round(p_butts * UNIT_CONVERSIONS["pork_butt"]["raw_lbs_per_unit"], 1)
+        p_cooked_target = round(p_raw_prep * YIELDS["pork"]["net_yield"], 2)
+        p_cases = round(p_raw_prep / YIELDS["pork"]["pack_lbs"], 2)
         p_portions = int(round(p_cooked_target * YIELDS["pork"]["portion_per_lb"]))
 
         # 4. Sausage
@@ -203,6 +207,9 @@ class MultiMeatForecaster:
                 "raw_prep_lbs": p_raw_prep,
                 "cases_required": p_cases,
                 "butts": p_butts,
+                "expected_butts": p_expected_butts,
+                "cushion_butts": p_cushion_butts,
+                "kitchen_directive": f"{p_butts} Butts to prep: {p_expected_butts} Expected + {p_cushion_butts} Cushion",
                 "portions": p_portions
             },
             "sausage": {
