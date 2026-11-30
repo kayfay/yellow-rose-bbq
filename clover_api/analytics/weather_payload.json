@@ -566,8 +566,8 @@
           "xref": "paper",
           "x0": 0,
           "x1": 1,
-          "y0": 4609.954310344827,
-          "y1": 4609.954310344827,
+          "y0": 4637.163275862068,
+          "y1": 4637.163275862068,
           "line": {
             "color": "#94a3b8",
             "width": 2,
@@ -579,8 +579,8 @@
         {
           "xref": "paper",
           "x": 0.02,
-          "y": 4909.954310344827,
-          "text": "Baseline Target ($4,610)",
+          "y": 4937.163275862068,
+          "text": "Baseline Target ($4,637)",
           "showarrow": false,
           "font": {
             "color": "#94a3b8",
@@ -592,12 +592,12 @@
     }
   },
   "weather_stats": {
-    "normal_avg_usd": 4609.95,
+    "normal_avg_usd": 4637.16,
     "rain_avg_usd": 4463.59,
-    "rain_drop_pct": -3.2,
+    "rain_drop_pct": -3.7,
     "heat_avg_usd": 4894.46,
-    "heat_drop_pct": 7.6,
-    "rain_coef": -1.79,
-    "temp_coef": 10.37
+    "heat_drop_pct": 7.1,
+    "rain_coef": -2.25,
+    "temp_coef": 7.36
   }
 }
