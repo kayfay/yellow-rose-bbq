@@ -43,7 +43,7 @@ class TestCostEngine(unittest.TestCase):
         self.assertEqual(rec["status"], "ok")
         self.assertAlmostEqual(
             rec["non_meat_cost"],
-            round(rec["bakery_cost"] + rec["sides_cost"] + rec["packaging_cost"], 2),
+            round(rec["spices_rubs_cost"] + rec["bakery_cost"] + rec["sides_cost"] + rec["packaging_cost"], 2),
             places=2,
         )
         self.assertAlmostEqual(

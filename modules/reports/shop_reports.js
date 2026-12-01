@@ -183,8 +183,12 @@
         : 'Expected Sales Today';
     }
     if (expValEl) expValEl.textContent = `$${Number(sb.expected_sales_usd || 0).toLocaleString()}`;
-    if (costValEl) costValEl.textContent = `$${Number(sb.estimated_meat_cost_usd || 0).toLocaleString()}`;
-    if (leftValEl) leftValEl.textContent = `$${Number(sb.left_after_meat_cost_usd || 0).toLocaleString()}`;
+    const fullDaily = global.BBQ_PAYLOADS?.full_cogs?.daily?.[brief.date];
+    const fullMenuCost = (fullDaily && fullDaily.total_cogs > 0) ? Math.round(fullDaily.total_cogs) : Math.round(Number(sb.estimated_meat_cost_usd || 0));
+    const expectedSales = Math.round(Number(sb.expected_sales_usd || 0));
+    const leftAfterFull = Math.max(0, expectedSales - fullMenuCost);
+    if (costValEl) costValEl.textContent = `$${fullMenuCost.toLocaleString()}`;
+    if (leftValEl) leftValEl.textContent = `$${leftAfterFull.toLocaleString()}`;
 
     updateDailyPitIntelligence(matchedRecord, brief, isNextServicePreview);
   }

@@ -60,7 +60,8 @@ def main() -> int:
         meat_pct = float(rec["meat_cost_pct"])
         full_pct = float(rec["cogs_pct"])
 
-        assert abs((bakery + sides + packaging) - non_meat) <= 0.01, f"{d_key}: non_meat mismatch"
+        spices_rubs = float(rec.get("spices_rubs_cost", 0.0))
+        assert abs((spices_rubs + bakery + sides + packaging) - non_meat) <= 0.01, f"{d_key}: non_meat mismatch"
         assert abs((meat + non_meat) - total) <= 0.01, f"{d_key}: total_cogs mismatch"
         assert full_pct >= meat_pct, f"{d_key}: full_cogs_pct ({full_pct}) < meat_cost_pct ({meat_pct})"
 

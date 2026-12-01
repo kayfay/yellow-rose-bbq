@@ -98,6 +98,7 @@ def calculate_line_item_bom_cost(item_key: str, qty: float, bom: dict, protein_c
     if not recipe or qty <= 0:
         return {
             "meat_cost": 0.0,
+            "spices_rubs_cost": 0.0,
             "bakery_cost": 0.0,
             "sides_cost": 0.0,
             "packaging_cost": 0.0,
@@ -165,6 +166,7 @@ def build_daily_full_cogs_record(
             "status": "closed",
             "gross_revenue": 0.0,
             "meat_cost": 0.0,
+            "spices_rubs_cost": 0.0,
             "bakery_cost": 0.0,
             "sides_cost": 0.0,
             "packaging_cost": 0.0,
@@ -184,6 +186,7 @@ def build_daily_full_cogs_record(
             "status": "pending",
             "gross_revenue": 0.0,
             "meat_cost": 0.0,
+            "spices_rubs_cost": 0.0,
             "bakery_cost": 0.0,
             "sides_cost": 0.0,
             "packaging_cost": 0.0,
@@ -197,12 +200,13 @@ def build_daily_full_cogs_record(
 
     orders = max(1.0, float(est_orders or 0.0))
     ratios = bom.get("non_meat_ratios_by_category", {})
+    spices_rubs_cost = round(orders * float(ratios.get("spices_rubs_per_order", 0.48)), 2)
     bakery_cost = round(orders * float(ratios.get("bakery_per_order", 0.72)), 2)
     sides_cost = round(orders * float(ratios.get("sides_per_order", 1.48)), 2)
     packaging_cost = round(orders * float(ratios.get("packaging_per_order", 1.05)), 2)
 
     meat_cost_clean = round(max(0.0, float(meat_cost or 0.0)), 2)
-    non_meat_cost = round(bakery_cost + sides_cost + packaging_cost, 2)
+    non_meat_cost = round(spices_rubs_cost + bakery_cost + sides_cost + packaging_cost, 2)
     total_cogs = round(meat_cost_clean + non_meat_cost, 2)
 
     meat_cost_pct = round((meat_cost_clean / gross_rev) * 100.0, 1)
@@ -218,6 +222,7 @@ def build_daily_full_cogs_record(
         "status": "ok",
         "gross_revenue": gross_rev,
         "meat_cost": meat_cost_clean,
+        "spices_rubs_cost": spices_rubs_cost,
         "bakery_cost": bakery_cost,
         "sides_cost": sides_cost,
         "packaging_cost": packaging_cost,
