@@ -259,24 +259,8 @@ test.describe('Dashboard Verification', () => {
       await expect(termDrawer).not.toBeVisible();
     }
 
-    // 5. Real-Time Immediate Present Quick-Wind Scan Banner
-    const qwBanner = page.locator('#daily-quick-wind-banner');
-    await expect(qwBanner).toBeVisible();
-    await expect(page.locator('#qw-severity-badge')).toBeVisible();
-    await expect(page.locator('#qw-headline')).toBeVisible();
-
-    const presentStatus = await page.locator('#qw-present-text').textContent();
-    expect(presentStatus.trim().length).toBeGreaterThan(15);
-
-    const causeText = await page.locator('#qw-cause-text').textContent();
-    expect(causeText.trim().length).toBeGreaterThan(15);
-
-    const actionText = await page.locator('#qw-action-text').textContent();
-    expect(actionText.trim().length).toBeGreaterThan(15);
-
-    // Verify velocity metrics bar has pills
-    const metricPills = page.locator('#qw-metrics-bar .qw-metric-pill');
-    expect(await metricPills.count()).toBeGreaterThanOrEqual(2);
+    // 5. Quick-Wind Scan Banner removed (intraday pacing handled by OpenJarvis Dr. Cox)
+    await expect(page.locator('#daily-quick-wind-banner')).toHaveCount(0);
 
     // Toggle recent alerts drawer
     const recentAlertsToggle = page.locator('#btn-toggle-recent-alerts');

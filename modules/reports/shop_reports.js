@@ -155,7 +155,7 @@
     }
 
     if (isNextServicePreview) {
-      insightEl.innerHTML = `<strong>Today is Monday (Shop Closed).</strong> Previewing opening service for <strong>${brief.day_full_name} (${brief.date})</strong>: Projected sales ($${Number(brief.expected_sales_usd || 0).toLocaleString()}) are tracking ${Math.abs(brief.pct_vs_typical || 0)}% ($${Math.abs(brief.sales_diff_usd || 0).toLocaleString()}) ${brief.sales_diff_usd >= 0 ? 'above' : 'below'} a typical ${brief.day_full_name} ($${Number(brief.typical_day_sales_usd || 0).toLocaleString()}), leaving ~$${Number(brief.left_after_meat_cost_usd || 0).toLocaleString()} for the shop after ~$${Number(brief.estimated_meat_cost_usd || 0).toLocaleString()} in estimated meat cost.`;
+      insightEl.innerHTML = `<strong>Today is Monday (Shop Closed).</strong> Previewing opening service for <strong>${brief.day_full_name} (${brief.date})</strong>: Projected sales ($${Number(brief.expected_sales_usd || 0).toLocaleString()}) are tracking ${Math.abs(brief.pct_vs_typical || 0)}% ($${Math.abs(brief.sales_diff_usd || 0).toLocaleString()}) ${brief.sales_diff_usd >= 0 ? 'above' : 'below'} a typical ${brief.day_full_name} ($${Number(brief.typical_day_sales_usd || 0).toLocaleString()}), leaving ~$${Number(brief.left_after_meat_cost_usd || 0).toLocaleString()} after ~$${Number(brief.estimated_meat_cost_usd || 0).toLocaleString()} in full menu item costs (see Master Sheet / Plate &amp; Recipe Costs).`;
       actionEl.innerHTML = `<strong>Monday Pit Maintenance:</strong> Keep main offset smokers cold and fireboxes clean today. For ${brief.day_full_name}'s opening smoke: ${brief.the_action}`;
     } else {
       insightEl.textContent = brief.the_insight || '';
@@ -320,7 +320,7 @@
         importance: 'Carving & Expo Flow',
         title: 'Carving Block Slicer Pacing & Expo Lead Flow',
         desc: 'Slice lean flat strictly to order to avoid rapid moisture evaporation. Expo leads coordinate kitchen and hot sides prep while slicing and grill stations rotate to keep ticket times tight.',
-        pit_check: 'Pit Check: Never pre-slice lean flat meat ahead of active tickets; keep untrimmed fat cap downward against the carving board.'
+        pit_check: 'Pit Check: Keep cooked meats whole and shrink-wrapped in the warmer until ordered; keep untrimmed fat cap downward against the carving board.'
       },
       {
         id: 6,
@@ -355,8 +355,8 @@
         cat_label: 'Inventory Guard',
         importance: 'Composite Allocation',
         title: 'Composed Item Draw (Tacos & Rosebuds vs. Sliced Meats)',
-        desc: 'Tacos and Rosebuds pull from leftover cooked brisket chop and trim that cannot be served as slices—not straight from whole slicing briskets. Extra cooked brisket is shrink-wrapped and held in the warmer alongside the rest instead of pre-slicing or letting it sit and dry.',
-        pit_check: 'Pit Check: Keep chop pans stocked from end-cuts and trim, and hold spare whole briskets shrink-wrapped in the warmer rather than pre-slicing.'
+        desc: 'Tacos and Rosebuds pull from leftover cooked brisket chop and trim that cannot be served as slices—not straight from whole slicing briskets. Cooked meats are kept whole and shrink-wrapped in the warmer alongside the rest until ordered.',
+        pit_check: 'Pit Check: Keep chop pans stocked from end-cuts and trim, and hold cooked whole briskets shrink-wrapped in the warmer until ordered.'
       },
       {
         id: 10,
@@ -942,7 +942,7 @@
         pctOfTypical: leftAfterMeatPct,
         barColor: '#009E73',
         sparkSeries: sparks.left_after_meat_usd || [3006, 2247, 2915, 3917, 4505, 3398, 3006],
-        label: leftAfterMeatPct > 0 ? `${leftAfterMeatPct}% Left After Meat Cost` : 'Left After Meat Cost'
+        label: leftAfterMeatPct > 0 ? `${leftAfterMeatPct}% Left After Full Menu Cost` : 'Left After Full Menu Cost'
       }
     ];
 
