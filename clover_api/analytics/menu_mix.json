@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-01T13:17:06.400802+00:00",
+  "status": "limited_data",
+  "note": "Line items table missing.",
+  "ticket_count": 0,
+  "addon_rate_pct": 0.0,
+  "drink_attach_rate_pct": 0.0,
+  "platter_mix": {
+    "one_meat": 0,
+    "two_meat": 0,
+    "three_meat": 0
+  },
+  "top_sides": [
+    "Mac & Cheese",
+    "Smoked Baked Beans",
+    "Potato Salad",
+    "Coleslaw",
+    "Collard Greens"
+  ],
+  "slow_sellers": []
+}

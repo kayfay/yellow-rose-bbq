@@ -7,7 +7,7 @@
 - **Beef Dino Ribs**: `3 bones/plate`; `4 lbs/rack`; `12 ribs/case` (`3 cryovac bags`).
 - **Smoked Turkey (No-Trim)**: `1 cooked breast = 3.0 lbs cooked` (`~4.29 lbs raw`, `Y_cook = 0.70`; `20 lbs/case raw`).
 - **Sausage**: `50 lb` meat block (`~60 lb` stuffed w/ spices, milk & water; `1-3` casing blowouts; dried overnight 2-high in flat lugs), `3.0 links/lb` (`85%` smoke yield).
-- **Prep Margin & Counts**: `Target Cooked = F_t * 1.10` (never in UI). Piece counts first, lbs in `()`. Mon = `$0 (Closed)`.
+- **Prep Margin & Counts**: `expected + 1 extra` unit per meat (no `1.10x` buffer stacking). Piece counts first, lbs in `()`. Mon = `$0 (Closed)`.
 - **Floor v3 & 56% Audit**: `56.0%` (`$339.8k/$607.2k`) includes `$140.4k` pre-opening stock-up; Open-3 PM EST = `55.8%` sales. Sides = `8 oz` level cup; Rosebuds = single `$5` bite (`3.5 lb` brisket:`2 lb` cheese -> `45-50` pcs); Dr. Cox recaps at `2:00 PM` & `8:00 PM EST` (`±12m` jitter).
 
 ## 2. Plain-English Smokehouse Copywriting & Zero-Jargon Mandate

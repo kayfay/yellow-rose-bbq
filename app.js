@@ -299,7 +299,7 @@ function initDesignDebugPanel() {
       const styles = getComputedStyle(document.documentElement);
       const activeUnitMode = typeof getUnitDisplayMode === 'function' ? getUnitDisplayMode() : 'case';
       const tokenPayload = {
-        version: '2.3.0',
+        version: '2.4.7',
         activeViewportPreset: activePreviewWidth,
         windowInnerWidth: window.innerWidth,
         mobileTouchSafeCharts: isMobileViewport(),
@@ -327,7 +327,7 @@ function initDesignDebugPanel() {
       const jsonStr = JSON.stringify(tokenPayload, null, 2);
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(jsonStr).then(() => {
-          if (statusEl) statusEl.textContent = 'Copied v2.3.0 JSON tokens to clipboard';
+          if (statusEl) statusEl.textContent = 'Copied v2.4.7 JSON tokens to clipboard';
         }).catch(() => {
           if (statusEl) statusEl.textContent = 'Tokens serialized (clipboard unavailable)';
         });
@@ -2191,189 +2191,323 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
     if (!chartContainer) return;
 
     if (typeof Plotly !== 'undefined') {
-      const dates = slicedRecords.map(r => r.day_name + ', ' + (r.date.length >= 10 ? r.date.substring(5).replace('-', '/') : r.date));
+      // Build a 7-day chart window when a single day is selected so the chart always provides weekly context
+      const selectedDateKey = (slicedRecords[0] && slicedRecords[0].date) ? slicedRecords[0].date : '';
+      let chartRecords = slicedRecords.slice();
+      if (chartRecords.length < 3) {
+        const forecastList = (dashPayload && Array.isArray(dashPayload.forecasts)) ? dashPayload.forecasts : [];
+        const histList = (window.BBQ_PAYLOADS && window.BBQ_PAYLOADS.historical_payload && Array.isArray(window.BBQ_PAYLOADS.historical_payload.historical_records))
+          ? window.BBQ_PAYLOADS.historical_payload.historical_records : [];
+        const byDate = new Map();
+        histList.forEach(r => { if (r && r.date) byDate.set(r.date, Object.assign({ is_historical: true }, r)); });
+        forecastList.forEach(r => { if (r && r.date && !byDate.has(r.date)) byDate.set(r.date, Object.assign({}, r)); });
+        slicedRecords.forEach(r => { if (r && r.date) byDate.set(r.date, Object.assign({}, r)); });
+        const allSorted = Array.from(byDate.values()).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+        const idx = allSorted.findIndex(r => r.date === selectedDateKey);
+        if (idx >= 0) {
+          const endIdx = Math.min(allSorted.length, idx + 7);
+          const startIdx = Math.max(0, endIdx - 7);
+          chartRecords = allSorted.slice(startIdx, endIdx);
+        } else if (allSorted.length > 0) {
+          chartRecords = allSorted.slice(-7);
+        }
+      }
 
-      let maxVal = 0;
-      slicedRecords.forEach(r => {
-        maxVal = Math.max(maxVal, r.brisket_raw_lbs || 0, r.pork_shoulder_raw_lbs || 0, r.sausage_lbs || 0, r.pork_ribs_racks || 0);
+      // Compute same-weekday median revenue from Clover history for apples-to-apples comparison
+      const dowFallback = { Mon: 0, Tue: 4028, Wed: 3305, Thu: 4180, Fri: 5601, Sat: 7109, Sun: 5449 };
+      const dowBuckets = { Tue: [], Wed: [], Thu: [], Fri: [], Sat: [], Sun: [] };
+      const histAll = (window.BBQ_PAYLOADS && window.BBQ_PAYLOADS.historical_payload && Array.isArray(window.BBQ_PAYLOADS.historical_payload.historical_records))
+        ? window.BBQ_PAYLOADS.historical_payload.historical_records : [];
+      histAll.forEach(r => {
+        const rev = Number(r.actual_revenue || r.revenue || 0);
+        if (rev > 100 && r.day_name && dowBuckets[r.day_name]) dowBuckets[r.day_name].push(rev);
       });
-      maxVal = maxVal * 1.15;
+      const dowMedian = { Mon: 0 };
+      Object.keys(dowBuckets).forEach(d => {
+        const arr = dowBuckets[d].sort((a, b) => a - b);
+        dowMedian[d] = arr.length >= 3 ? arr[Math.floor(arr.length / 2)] : dowFallback[d];
+      });
+
+      const dates = chartRecords.map(r => {
+        const shortMd = r.date && r.date.length >= 10 ? r.date.substring(5).replace('-', '/') : (r.date || '');
+        const star = r.date === selectedDateKey ? '★ ' : '';
+        return `${star}${r.day_name || ''} ${shortMd}`.trim();
+      });
+
+      const setChartNote = (msg) => {
+        if (!chartContainer.parentElement) return;
+        let noteEl = chartContainer.parentElement.querySelector('.chart-insight-callout');
+        if (!noteEl) {
+          noteEl = document.createElement('p');
+          noteEl.className = 'chart-insight-callout';
+          chartContainer.parentElement.insertBefore(noteEl, chartContainer);
+        }
+        noteEl.textContent = msg;
+      };
 
       const isMobile = isMobileViewport();
       let traces = [];
       let layout = {
-        height: isMobile ? 300 : 340,
-        title: isMobile ? "Pit Targets: Core Meats" : "Pit Production Targets: Raw vs. Cooked Yield Projections",
+        height: isMobile ? 350 : 410,
+        title: {
+          text: isMobile ? "7-Day Sales vs. Typical Day" : "7-Day Sales vs. Typical Same-Weekday ($)",
+          font: { size: isMobile ? 12 : 14, color: "#f8fafc", family: "Inter, system-ui, sans-serif" }
+        },
         paper_bgcolor: "rgba(0,0,0,0)",
         plot_bgcolor: "rgba(15,23,42,0.45)",
         font: { color: "#f8fafc", family: "Inter, system-ui, sans-serif", size: isMobile ? 10 : 12 },
-        xaxis: { showgrid: false, zeroline: false, tickangle: -45, automargin: true },
-        yaxis: { title: "Target Volume", gridcolor: "rgba(148,163,184,0.12)", zeroline: false, rangemode: "tozero" },
-        margin: isMobile ? { l: 40, r: 20, t: 38, b: 56 } : { l: 56, r: 36, t: 48, b: 64 },
-        legend: { orientation: "h", y: -0.24, x: 0 },
+        xaxis: { showgrid: false, zeroline: false, tickangle: isMobile ? -30 : 0, automargin: true },
+        yaxis: { title: "Target Volume", gridcolor: "rgba(148,163,184,0.12)", zeroline: false, rangemode: "tozero", automargin: true },
+        margin: isMobile ? { l: 48, r: 18, t: 74, b: 68 } : { l: 64, r: 28, t: 82, b: 56 },
+        legend: { orientation: "h", y: 1.13, x: 0, font: { size: isMobile ? 10 : 11 } },
         hovermode: "x unified",
         hoverlabel: { bgcolor: "rgba(15, 23, 42, 0.95)", font: { family: "Inter, system-ui, sans-serif" } }
       };
 
       if (selectedCat === 'brisket_lbs') {
-        layout.title = "Pit Production Targets: Brisket (Raw vs Cooked Yield)";
-        layout.yaxis.title = "Raw Meat Weight (lbs)";
-        let bMax = 0;
-        slicedRecords.forEach(r => bMax = Math.max(bMax, r.brisket_raw_lbs || 0));
-        layout.yaxis.range = [0, Math.max(10, bMax * 1.15)];
+        layout.title.text = "7-Day Brisket Pull: Raw Packers vs. Cooked Yield";
+        layout.yaxis.title = "Weight (lbs)";
+        const rawVals = chartRecords.map(r => (r.is_closed || r.day_name === 'Mon') ? 0 : +(r.brisket_raw_lbs || 0).toFixed(1));
+        const cookedVals = rawVals.map(v => +(v * 0.35).toFixed(1));
+        const bMax = Math.max(10, ...rawVals);
+        layout.yaxis.range = [0, bMax * 1.24];
         traces.push({
-          x: dates, y: slicedRecords.map(r => r.brisket_raw_lbs || 0),
-          type: 'bar', name: 'Raw Brisket', marker: { color: '#e74c3c' },
+          x: dates, y: rawVals,
+          type: 'bar', name: 'Raw Brisket (lbs)', marker: { color: '#D55E00' },
+          text: rawVals.map(v => v > 0 ? `${Math.max(1, Math.round(v / 16.4))} pk` : 'Closed'),
+          textposition: 'outside', cliponaxis: false,
           hovertemplate: "%{y:.1f} lbs Raw<extra></extra>"
         });
         traces.push({
-          x: dates, y: slicedRecords.map(r => (r.brisket_raw_lbs || 0) * 0.35),
-          type: 'scatter', mode: 'lines+markers', name: 'Cooked Yield (35%)', line: { color: '#f1c40f', width: 3 }, marker: { size: 6 },
+          x: dates, y: cookedVals,
+          type: 'scatter', mode: 'lines+markers', name: 'Cooked Yield (35%)', line: { color: '#E5A93C', width: 3 }, marker: { size: 7 },
           hovertemplate: "%{y:.1f} lbs Cooked<extra></extra>"
         });
+        const totRaw = Math.round(rawVals.reduce((a, b) => a + b, 0));
+        setChartNote(`${chartRecords.length}-day Brisket pull: ${totRaw} lbs raw (~${Math.round(totRaw / 16.4)} packers / ${(totRaw / 82).toFixed(1)} cases) yielding ~${Math.round(totRaw * 0.35)} lbs sliced.`);
       } else if (selectedCat === 'pulled_pork_lbs') {
-        layout.title = "Pit Production Targets: Pork Shoulder (Raw vs Cooked Yield)";
-        layout.yaxis.title = "Raw Meat Weight (lbs)";
-        let pMax = 0;
-        slicedRecords.forEach(r => pMax = Math.max(pMax, r.pork_shoulder_raw_lbs || 0));
-        layout.yaxis.range = [0, Math.max(10, pMax * 1.15)];
+        layout.title.text = "7-Day Pork Butt Pull: Raw vs. Cooked Yield";
+        layout.yaxis.title = "Weight (lbs)";
+        const rawVals = chartRecords.map(r => (r.is_closed || r.day_name === 'Mon') ? 0 : +(r.pork_shoulder_raw_lbs || 0).toFixed(1));
+        const cookedVals = rawVals.map(v => +(v * 0.44).toFixed(1));
+        const pMax = Math.max(10, ...rawVals);
+        layout.yaxis.range = [0, pMax * 1.24];
         traces.push({
-          x: dates, y: slicedRecords.map(r => r.pork_shoulder_raw_lbs || 0),
-          type: 'bar', name: 'Raw Pork', marker: { color: '#3498db' },
+          x: dates, y: rawVals,
+          type: 'bar', name: 'Raw Pork Butt (lbs)', marker: { color: '#0072B2' },
+          text: rawVals.map(v => v > 0 ? `${Math.max(1, Math.round(v / 8.0))} butts` : 'Closed'),
+          textposition: 'outside', cliponaxis: false,
           hovertemplate: "%{y:.1f} lbs Raw<extra></extra>"
         });
         traces.push({
-          x: dates, y: slicedRecords.map(r => (r.pork_shoulder_raw_lbs || 0) * 0.44),
-          type: 'scatter', mode: 'lines+markers', name: 'Cooked Yield (44%)', line: { color: '#f1c40f', width: 3 }, marker: { size: 6 },
+          x: dates, y: cookedVals,
+          type: 'scatter', mode: 'lines+markers', name: 'Cooked Yield (44%)', line: { color: '#E5A93C', width: 3 }, marker: { size: 7 },
           hovertemplate: "%{y:.1f} lbs Cooked<extra></extra>"
         });
+        const totRaw = Math.round(rawVals.reduce((a, b) => a + b, 0));
+        setChartNote(`${chartRecords.length}-day Pork Butt pull: ${totRaw} lbs raw (~${Math.round(totRaw / 8.0)} butts / ${(totRaw / 32).toFixed(1)} cases) yielding ~${Math.round(totRaw * 0.44)} lbs pulled.`);
       } else if (selectedCat === 'pork_ribs_racks') {
-        layout.title = "Pit Production Targets: Pork Spare Ribs (Raw vs Cooked)";
-        layout.yaxis.title = "Meat Weight (lbs)";
-        let ribMax = 0;
-        slicedRecords.forEach(r => ribMax = Math.max(ribMax, (r.pork_ribs_racks || 0) * RIB_RACK_LBS));
-        layout.yaxis.range = [0, Math.max(10, ribMax * 1.15)];
+        layout.title.text = "7-Day Pork Spare Ribs: Raw Weight vs. Cooked Yield";
+        layout.yaxis.title = "Weight (lbs)";
+        const rawVals = chartRecords.map(r => (r.is_closed || r.day_name === 'Mon') ? 0 : +((r.pork_ribs_racks || 0) * RIB_RACK_LBS).toFixed(1));
+        const ribMax = Math.max(10, ...rawVals);
+        layout.yaxis.range = [0, ribMax * 1.24];
         traces.push({
-          x: dates, y: slicedRecords.map(r => (r.pork_ribs_racks || 0) * RIB_RACK_LBS),
-          type: 'bar', name: `Raw Weight (${RIB_RACK_LBS} lbs/rack)`, marker: { color: '#9b59b6' },
+          x: dates, y: rawVals,
+          type: 'bar', name: `Raw Weight (${RIB_RACK_LBS} lbs/rack)`, marker: { color: '#009E73' },
+          text: chartRecords.map((r, i) => rawVals[i] > 0 ? `${Math.round(r.pork_ribs_racks || 0)} racks` : 'Closed'),
+          textposition: 'outside', cliponaxis: false,
           hovertemplate: "%{y:.1f} lbs Raw<extra></extra>"
         });
         traces.push({
-          x: dates, y: slicedRecords.map(r => ((r.pork_ribs_racks || 0) * RIB_RACK_LBS) * 0.6),
-          type: 'scatter', mode: 'lines+markers', name: 'Cooked Yield (60%)', line: { color: '#f1c40f', width: 3 }, marker: { size: 6 },
+          x: dates, y: rawVals.map(v => +(v * 0.6).toFixed(1)),
+          type: 'scatter', mode: 'lines+markers', name: 'Cooked Yield (60%)', line: { color: '#E5A93C', width: 3 }, marker: { size: 7 },
           hovertemplate: "%{y:.1f} lbs Cooked<extra></extra>"
         });
+        const totRacks = Math.round(chartRecords.reduce((a, r) => a + ((r.is_closed || r.day_name === 'Mon') ? 0 : (r.pork_ribs_racks || 0)), 0));
+        setChartNote(`${chartRecords.length}-day Pork Spare Ribs: ${totRacks} racks (~${(totRacks / 6).toFixed(1)} cases, ~${Math.round(totRacks * RIB_RACK_LBS)} lbs raw).`);
       } else if (selectedCat === 'beef_dino_ribs') {
-        layout.title = "Pit Production Targets: Beef Dino Ribs (Raw vs Cooked)";
-        layout.yaxis.title = "Meat Weight (lbs)";
-        let dinoMax = 0;
-        slicedRecords.forEach(r => dinoMax = Math.max(dinoMax, (r.beef_dino_ribs || 0) * DINO_RIB_LBS));
-        layout.yaxis.range = [0, Math.max(10, dinoMax * 1.15)];
+        layout.title.text = "7-Day Beef Dino Ribs: Raw vs. Cooked Yield";
+        layout.yaxis.title = "Weight (lbs)";
+        const rawVals = chartRecords.map(r => (r.is_closed || r.day_name === 'Mon') ? 0 : +((r.beef_dino_ribs || 0) * DINO_RIB_LBS).toFixed(1));
+        const dinoMax = Math.max(10, ...rawVals);
+        layout.yaxis.range = [0, dinoMax * 1.24];
         traces.push({
-          x: dates, y: slicedRecords.map(r => (r.beef_dino_ribs || 0) * DINO_RIB_LBS),
-          type: 'bar', name: `Raw Weight (${DINO_RIB_LBS} lbs/rib)`, marker: { color: '#8e44ad' },
+          x: dates, y: rawVals,
+          type: 'bar', name: `Raw Weight (${DINO_RIB_LBS} lbs/rib)`, marker: { color: '#CC79A7' },
+          text: chartRecords.map((r, i) => rawVals[i] > 0 ? `${Math.round(r.beef_dino_ribs || 0)} ribs` : 'Closed'),
+          textposition: 'outside', cliponaxis: false,
           hovertemplate: "%{y:.1f} lbs Raw<extra></extra>"
         });
         traces.push({
-          x: dates, y: slicedRecords.map(r => ((r.beef_dino_ribs || 0) * DINO_RIB_LBS) * 0.5),
-          type: 'scatter', mode: 'lines+markers', name: 'Cooked Yield (50%)', line: { color: '#f1c40f', width: 3 }, marker: { size: 6 },
+          x: dates, y: rawVals.map(v => +(v * 0.5).toFixed(1)),
+          type: 'scatter', mode: 'lines+markers', name: 'Cooked Yield (50%)', line: { color: '#E5A93C', width: 3 }, marker: { size: 7 },
           hovertemplate: "%{y:.1f} lbs Cooked<extra></extra>"
         });
+        const totRibs = Math.round(chartRecords.reduce((a, r) => a + ((r.is_closed || r.day_name === 'Mon') ? 0 : (r.beef_dino_ribs || 0)), 0));
+        setChartNote(`${chartRecords.length}-day Beef Dino Ribs: ${totRibs} ribs (~${(totRibs / 12).toFixed(1)} cases).`);
       } else if (selectedCat === 'turkey_lbs') {
-        layout.title = "Pit Production Targets: Smoked Turkey Breast (Raw vs Cooked)";
-        layout.yaxis.title = "Meat Weight (lbs)";
+        layout.title.text = "7-Day Smoked Turkey Breast: Raw vs. Cooked";
+        layout.yaxis.title = "Weight (lbs)";
         const getTurkeyData = (r) => {
           if (!r || r.is_closed || r.day_name === 'Mon') return { cooked: 0, raw: 0 };
           const baselines = { 'Tue': 6.2, 'Wed': 7.2, 'Thu': 7.0, 'Fri': 11.5, 'Sat': 12.9, 'Sun': 8.9 };
           const baseCooked = baselines[r.day_name] || 6.0;
-          const rev = r.predicted_revenue || 0;
-          const benchmark = ['Fri', 'Sat', 'Sun'].includes(r.day_name) ? 3500 : 2800;
-          const revMultiplier = rev > 0 ? Math.min(1.10, Math.max(0.90, rev / benchmark)) : 1.0;
-          const cookedDemand = baseCooked * revMultiplier;
-          const cookedTarget = Math.round(cookedDemand * 1.10 * 10) / 10;
+          const rev = r.predicted_revenue || r.actual_revenue || 0;
+          const benchmark = ['Fri', 'Sat', 'Sun'].includes(r.day_name) ? 5500 : 3800;
+          const revMultiplier = rev > 0 ? Math.min(1.15, Math.max(0.85, rev / benchmark)) : 1.0;
+          const cookedTarget = Math.round(baseCooked * revMultiplier * 10) / 10;
           const rawTarget = Math.round((cookedTarget / 0.70) * 10) / 10;
           return { cooked: cookedTarget, raw: rawTarget };
         };
-        let turkeyMax = 0;
-        slicedRecords.forEach(r => turkeyMax = Math.max(turkeyMax, getTurkeyData(r).raw));
-        layout.yaxis.range = [0, Math.max(10, turkeyMax * 1.15)];
+        const tData = chartRecords.map(getTurkeyData);
+        const turkeyMax = Math.max(10, ...tData.map(d => d.raw));
+        layout.yaxis.range = [0, turkeyMax * 1.24];
         traces.push({
-          x: dates, y: slicedRecords.map(r => getTurkeyData(r).raw),
-          type: 'bar', name: 'Raw Turkey Breast (Prep)', marker: { color: '#e67e22' },
+          x: dates, y: tData.map(d => d.raw),
+          type: 'bar', name: 'Raw Turkey Breast (lbs)', marker: { color: '#E69F00' },
+          text: tData.map(d => d.raw > 0 ? `${Math.round(d.raw)} lb` : 'Closed'),
+          textposition: 'outside', cliponaxis: false,
           hovertemplate: "%{y:.1f} lbs Raw<extra></extra>"
         });
         traces.push({
-          x: dates, y: slicedRecords.map(r => getTurkeyData(r).cooked),
-          type: 'scatter', mode: 'lines+markers', name: 'Cooked Target Yield (70%)', line: { color: '#f1c40f', width: 3 }, marker: { size: 6 },
+          x: dates, y: tData.map(d => d.cooked),
+          type: 'scatter', mode: 'lines+markers', name: 'Cooked Yield (70%)', line: { color: '#56B4E9', width: 3 }, marker: { size: 7 },
           hovertemplate: "%{y:.1f} lbs Cooked<extra></extra>"
         });
+        const totRaw = Math.round(tData.reduce((a, d) => a + d.raw, 0));
+        setChartNote(`${chartRecords.length}-day Smoked Turkey: ${totRaw} lbs raw (~${(totRaw / 20).toFixed(1)} cases) yielding ~${Math.round(totRaw * 0.7)} lbs cooked.`);
       } else if (selectedCat === 'sausage_links') {
-        layout.title = "Pit Production Targets: Sausage Links";
-        layout.yaxis.title = "Total Links";
-        let sausageMax = 0;
-        slicedRecords.forEach(r => sausageMax = Math.max(sausageMax, (r.sausage_lbs || 0) * 3));
-        layout.yaxis.range = [0, Math.max(10, sausageMax * 1.15)];
+        layout.title.text = "7-Day House Sausage Links Needed";
+        layout.yaxis.title = "Links";
+        const linkVals = chartRecords.map(r => (r.is_closed || r.day_name === 'Mon') ? 0 : Math.round((r.sausage_lbs || 0) * 3));
+        const sausageMax = Math.max(10, ...linkVals);
+        layout.yaxis.range = [0, sausageMax * 1.24];
         traces.push({
-          x: dates, y: slicedRecords.map(r => (r.sausage_lbs || 0) * 3),
-          type: 'bar', name: 'Sausage Links', marker: { color: '#f39c12' },
+          x: dates, y: linkVals,
+          type: 'bar', name: 'Sausage Links', marker: { color: '#E69F00' },
+          text: linkVals.map(v => v > 0 ? `${v}` : 'Closed'),
+          textposition: 'outside', cliponaxis: false,
           hovertemplate: "%{y:.0f} Links<extra></extra>"
         });
+        const totLinks = linkVals.reduce((a, b) => a + b, 0);
+        setChartNote(`${chartRecords.length}-day House Sausage: ${totLinks} links (~${Math.round(totLinks / 3)} lbs, ~${Math.max(1, Math.ceil((totLinks / 3) / 50))} × 50 lb meat blocks).`);
       } else if (selectedCat === 'rosebuds_sold' || selectedCat === 'tacos_sold') {
         const isTaco = selectedCat === 'tacos_sold';
-        layout.title = isTaco ? "Composed Item Demand: Tacos" : "Composed Item Demand: Rosebuds";
-        layout.yaxis.title = "Total Units";
-        let itemMax = 0;
-        slicedRecords.forEach(r => itemMax = Math.max(itemMax, r[selectedCat] || 0));
-        layout.yaxis.range = [0, Math.max(10, itemMax * 1.15)];
+        layout.title.text = isTaco ? "7-Day Taco Demand" : "7-Day Rosebud Demand";
+        layout.yaxis.title = "Units";
+        const uVals = chartRecords.map(r => (r.is_closed || r.day_name === 'Mon') ? 0 : Math.round(r[selectedCat] || 0));
+        const itemMax = Math.max(10, ...uVals);
+        layout.yaxis.range = [0, itemMax * 1.24];
         traces.push({
-          x: dates, y: slicedRecords.map(r => r[selectedCat] || 0),
-          type: 'bar', name: isTaco ? 'Tacos' : 'Rosebuds', marker: { color: '#2ecc71' },
+          x: dates, y: uVals,
+          type: 'bar', name: isTaco ? 'Tacos' : 'Rosebuds', marker: { color: '#009E73' },
+          text: uVals.map(v => v > 0 ? `${v}` : 'Closed'),
+          textposition: 'outside', cliponaxis: false,
           hovertemplate: "%{y:.0f} Units<extra></extra>"
         });
+        setChartNote(`${chartRecords.length}-day total: ${uVals.reduce((a, b) => a + b, 0)} ${isTaco ? 'tacos' : 'rosebuds'} across open service days.`);
+      } else if (selectedCat === 'all_meats_lbs') {
+        layout.title.text = isMobile ? "7-Day Raw Meat Pull (lbs)" : "7-Day Stacked Raw Meat Pull (lbs to Stage)";
+        layout.barmode = 'stack';
+        layout.yaxis.title = "Total Raw Meat (lbs)";
+        const brisketVals = chartRecords.map(r => (r.is_closed || r.day_name === 'Mon') ? 0 : +(r.brisket_raw_lbs || 0).toFixed(1));
+        const porkVals = chartRecords.map(r => (r.is_closed || r.day_name === 'Mon') ? 0 : +(r.pork_shoulder_raw_lbs || 0).toFixed(1));
+        const ribsVals = chartRecords.map(r => (r.is_closed || r.day_name === 'Mon') ? 0 : +((r.pork_ribs_racks || 0) * RIB_RACK_LBS).toFixed(1));
+        const sausageVals = chartRecords.map(r => (r.is_closed || r.day_name === 'Mon') ? 0 : +(r.sausage_lbs || 0).toFixed(1));
+        const totals = chartRecords.map((_, i) => +(brisketVals[i] + porkVals[i] + ribsVals[i] + sausageVals[i]).toFixed(1));
+        const tMax = Math.max(20, ...totals);
+        layout.yaxis.range = [0, tMax * 1.24];
+        traces.push(
+          { x: dates, y: brisketVals, type: 'bar', name: 'Brisket', marker: { color: '#D55E00' }, hovertemplate: 'Brisket: %{y:.0f} lb<extra></extra>' },
+          { x: dates, y: porkVals, type: 'bar', name: 'Pork Butt', marker: { color: '#0072B2' }, hovertemplate: 'Pork Butt: %{y:.0f} lb<extra></extra>' },
+          { x: dates, y: ribsVals, type: 'bar', name: 'Pork Ribs', marker: { color: '#009E73' }, hovertemplate: 'Pork Ribs: %{y:.0f} lb<extra></extra>' },
+          { x: dates, y: sausageVals, type: 'bar', name: 'Sausage', marker: { color: '#E69F00' }, hovertemplate: 'Sausage: %{y:.0f} lb<extra></extra>' },
+          {
+            x: dates, y: totals, type: 'scatter', mode: 'text', showlegend: false, hoverinfo: 'skip',
+            text: totals.map((v, i) => (chartRecords[i].is_closed || chartRecords[i].day_name === 'Mon') ? 'Closed' : `${Math.round(v)} lb`),
+            textposition: 'top center', textfont: { color: '#FDFBF7', size: isMobile ? 10 : 11, family: 'Inter, system-ui, sans-serif' },
+            cliponaxis: false
+          }
+        );
+        const sum = arr => arr.reduce((a, b) => a + b, 0);
+        const bTot = sum(brisketVals), pTot = sum(porkVals), rTot = sum(ribsVals), sTot = sum(sausageVals);
+        setChartNote(`${chartRecords.length}-day total raw pull: ${Math.round(bTot + pTot + rTot + sTot)} lbs — Brisket ${Math.round(bTot)} lb (${Math.round(bTot / 16.4)} pk), Pork ${Math.round(pTot)} lb (${Math.round(pTot / 8)} butts), Ribs ${Math.round(rTot)} lb, Sausage ${Math.round(sTot)} lb.`);
       } else {
-        layout.title = "Pit Production Targets: Total Core Meats (Raw lbs)";
-        layout.yaxis.title = "Raw Meat Weight (lbs)";
-        let tMax = 0;
-        slicedRecords.forEach(r => tMax = Math.max(tMax, r.brisket_raw_lbs || 0, r.pork_shoulder_raw_lbs || 0, r.sausage_lbs || 0, r.pork_ribs_racks || 0));
-        layout.yaxis.range = [0, Math.max(10, tMax * 1.15)];
+        // Default ('baseline'): 7-Day Daily Sales vs. Typical Same-Weekday ($)
+        layout.title.text = isMobile ? "7-Day Sales vs. Typical Day ($)" : "7-Day Sales vs. Typical Same-Weekday ($)";
+        layout.yaxis.title = "Daily Sales ($)";
+        layout.yaxis.tickprefix = "$";
+        const revVals = chartRecords.map(r => {
+          if (r.is_closed || r.day_name === 'Mon') return 0;
+          return Math.round(Number(r.actual_revenue > 0 ? r.actual_revenue : (r.predicted_revenue || 0)));
+        });
+        const typVals = chartRecords.map(r => (r.is_closed || r.day_name === 'Mon') ? 0 : Math.round(dowMedian[r.day_name] || 4500));
+        const barColors = chartRecords.map((r, i) => {
+          if (r.is_closed || r.day_name === 'Mon') return '#334155';
+          if (r.is_historical && r.actual_revenue > 0) return '#009E73';
+          const pct = typVals[i] > 0 ? ((revVals[i] - typVals[i]) / typVals[i]) * 100 : 0;
+          return pct <= -10 ? '#D55E00' : '#56B4E9';
+        });
+        const borderColors = chartRecords.map(r => (r.date === selectedDateKey ? '#E5A93C' : 'rgba(0,0,0,0)'));
+        const borderWidths = chartRecords.map(r => (r.date === selectedDateKey ? 3 : 0));
+        const barLabels = chartRecords.map((r, i) => {
+          if (r.is_closed || r.day_name === 'Mon') return 'Closed';
+          const k = (revVals[i] / 1000).toFixed(1) + 'k';
+          const pct = typVals[i] > 0 ? Math.round(((revVals[i] - typVals[i]) / typVals[i]) * 100) : 0;
+          const sign = pct > 0 ? '+' : '';
+          return isMobile ? `$${k}` : `$${k} (${sign}${pct}%)`;
+        });
+        const maxY = Math.max(2000, ...revVals, ...typVals);
+        layout.yaxis.range = [0, maxY * 1.24];
         traces.push({
-          x: dates, y: slicedRecords.map(r => r.brisket_raw_lbs || 0),
-          type: 'scatter', mode: 'lines+markers', name: 'Brisket', line: { color: '#e74c3c', width: 3 }, marker: { size: 8 },
-          hovertemplate: "%{y:.1f} lbs<extra></extra>"
+          x: dates, y: revVals,
+          type: 'bar', name: 'Actual / Projected Sales',
+          marker: { color: barColors, line: { color: borderColors, width: borderWidths } },
+          text: barLabels, textposition: 'outside', cliponaxis: false,
+          textfont: { color: '#FDFBF7', size: isMobile ? 10 : 11 },
+          hovertemplate: "Sales: $%{y:,.0f}<extra></extra>"
         });
         traces.push({
-          x: dates, y: slicedRecords.map(r => r.pork_shoulder_raw_lbs || 0),
-          type: 'scatter', mode: 'lines+markers', name: 'Pork Shoulder', line: { color: '#3498db', width: 3 }, marker: { size: 8 },
-          hovertemplate: "%{y:.1f} lbs<extra></extra>"
+          x: dates, y: typVals,
+          type: 'scatter', mode: 'lines+markers', name: 'Typical Same-Weekday',
+          line: { color: '#E5A93C', width: 2.5, dash: 'dot' },
+          marker: { color: '#E5A93C', size: 9, symbol: 'diamond', line: { color: '#1A1A1A', width: 1 } },
+          hovertemplate: "Typical Same-Weekday: $%{y:,.0f}<extra></extra>"
         });
-        traces.push({
-          x: dates, y: slicedRecords.map(r => r.sausage_lbs || 0),
-          type: 'scatter', mode: 'lines+markers', name: 'Sausage', line: { color: '#f1c40f', width: 3 }, marker: { size: 8 },
-          hovertemplate: "%{y:.1f} lbs<extra></extra>"
-        });
-        traces.push({
-          x: dates, y: slicedRecords.map(r => r.pork_ribs_racks || 0),
-          type: 'scatter', mode: 'lines+markers', name: 'Pork Ribs (racks)', line: { color: '#9b59b6', width: 3, dash: 'dot' }, marker: { size: 8 },
-          hovertemplate: "%{y:.1f} racks<extra></extra>"
-        });
+
+        // Build plain-English 7-day sales takeaway
+        const openPairs = chartRecords.map((r, i) => ({ r, rev: revVals[i], typ: typVals[i] })).filter(p => !p.r.is_closed && p.r.day_name !== 'Mon');
+        const selPair = openPairs.find(p => p.r.date === selectedDateKey) || openPairs[0];
+        const peakPair = openPairs.reduce((a, b) => (b.rev > a.rev ? b : a), openPairs[0]);
+        const weekTotal = openPairs.reduce((a, b) => a + b.rev, 0);
+        if (selPair && peakPair) {
+          const selPct = selPair.typ > 0 ? Math.round(((selPair.rev - selPair.typ) / selPair.typ) * 100) : 0;
+          const selSign = selPct > 0 ? '+' : '';
+          setChartNote(`Selected ★ ${selPair.r.day_name} ($${selPair.rev.toLocaleString()}) is ${selSign}${selPct}% vs. a typical ${selPair.r.day_name} ($${selPair.typ.toLocaleString()}). Peak day in window: ${peakPair.r.day_name} ($${peakPair.rev.toLocaleString()}). Window total: $${weekTotal.toLocaleString()}.`);
+        } else {
+          setChartNote(`Smokehouse is closed Mondays ($0). Select any Tuesday–Sunday to compare against typical same-weekday sales.`);
+        }
       }
 
+      chartContainer.style.minHeight = `${layout.height}px`;
       Plotly.react(chartContainer, traces, layout, getPlotlyConfig());
       if (chartContainer.offsetWidth > 0 && typeof Plotly !== 'undefined') {
         try { Plotly.Plots.resize(chartContainer); } catch (e) {}
       }
       applyChartTouchSafety(chartContainer);
-      if (typeof injectMobileFaceCallouts === 'function' && slicedRecords.length > 0) {
-        const openSlices = slicedRecords.filter(r => !r.is_closed && r.day_name !== 'Mon');
-        const pool = openSlices.length > 0 ? openSlices : slicedRecords;
-        const peakR = pool.reduce((a, b) => ((b.brisket_raw_lbs || 0) > (a.brisket_raw_lbs || 0) ? b : a), pool[0]);
-        const lowR = pool.reduce((a, b) => ((b.brisket_raw_lbs || 0) < (a.brisket_raw_lbs || 0) ? b : a), pool[0]);
-        const nowR = pool[0];
+      if (typeof injectMobileFaceCallouts === 'function' && chartRecords.length > 0) {
+        const openSlices = chartRecords.filter(r => !r.is_closed && r.day_name !== 'Mon');
+        const pool = openSlices.length > 0 ? openSlices : chartRecords;
+        const revOf = r => Math.round(Number(r.actual_revenue > 0 ? r.actual_revenue : (r.predicted_revenue || 0)));
+        const peakR = pool.reduce((a, b) => (revOf(b) > revOf(a) ? b : a), pool[0]);
+        const lowR = pool.reduce((a, b) => (revOf(b) < revOf(a) ? b : a), pool[0]);
+        const nowR = pool.find(r => r.date === selectedDateKey) || pool[0];
         injectMobileFaceCallouts(
           chartContainer,
-          `${peakR.day_name} (${Math.round(peakR.brisket_raw_lbs || 0)} lbs Brisket)`,
-          `${lowR.day_name} (${Math.round(lowR.brisket_raw_lbs || 0)} lbs Brisket)`,
-          `${nowR.day_name} (${Math.round(nowR.brisket_raw_lbs || 0)} lbs Brisket)`
+          `${peakR.day_name} ($${(revOf(peakR) / 1000).toFixed(1)}k)`,
+          `${lowR.day_name} ($${(revOf(lowR) / 1000).toFixed(1)}k)`,
+          `${nowR.day_name} ($${(revOf(nowR) / 1000).toFixed(1)}k)`
         );
       }
     } else if (typeof renderD3ForecastingChart === 'function') {

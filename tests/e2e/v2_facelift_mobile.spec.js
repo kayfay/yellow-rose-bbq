@@ -1,4 +1,5 @@
 const { test, expect } = require('@playwright/test');
+const pkg = require('../../package.json');
 
 test.describe('v2.0.0 & v2.1.0 Facelift: Mobile-First Ergonomics, Touch-Safe Charts, Executive BI & Debug Harness', () => {
 
@@ -6,8 +7,8 @@ test.describe('v2.0.0 & v2.1.0 Facelift: Mobile-First Ergonomics, Touch-Safe Cha
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/');
 
-    // 1. Verify v2.2.4 badge and sticky mobile bottom navigation bar
-    await expect(page.locator('.version-badge')).toContainText('v2.2.4');
+    // 1. Verify version badge matches package.json and sticky mobile bottom navigation bar
+    await expect(page.locator('.version-badge')).toContainText(`v${pkg.version}`);
     const bottomNav = page.locator('.mobile-bottom-nav');
     await expect(bottomNav).toBeVisible();
 
@@ -99,7 +100,7 @@ test.describe('v2.0.0 & v2.1.0 Facelift: Mobile-First Ergonomics, Touch-Safe Cha
     await page.click('#btn-copy-debug-tokens');
     const exportedTokens = await page.evaluate(() => window.__LAST_COPIED_DESIGN_TOKENS__);
     expect(exportedTokens).toBeTruthy();
-    expect(exportedTokens.version).toBe('2.2.4');
+    expect(exportedTokens.version).toBe(pkg.version);
     expect(exportedTokens.colorblindMode).toBe('deuteranopia');
     expect(exportedTokens.okabeItoPalette.orange).toBe('#E69F00');
     expect(exportedTokens.tokens.touchTargetMinPx).toBe(48);

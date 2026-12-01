@@ -241,37 +241,110 @@
           marker: { size: 5 }
         }
       ];
-      const defaultSelloutLayout = {
-        height: mobile ? 300 : 340,
+
+      const rawSellout = (payload.sell_out_prediction_chart && Array.isArray(payload.sell_out_prediction_chart.data))
+        ? payload.sell_out_prediction_chart.data : [];
+
+      let sTraces = defaultSelloutTraces;
+      let sLayout = {
+        height: global.fitChartHeight(mobile ? 320 : 370),
         title: {
-          text: mobile ? 'Sell-Out Depletion Curve' : 'Hourly Smoked Meat Inventory Depletion (11 AM – 9 PM)',
+          text: mobile ? 'Hourly Meat Burn Rate (%)' : 'Share of Daily Meat Volume Sold by Hour (11:00 AM – 9:00 PM EST)',
           font: { size: mobile ? 11 : 13, color: '#f8fafc', family: 'Inter, system-ui, sans-serif' }
         },
         paper_bgcolor: 'rgba(0,0,0,0)',
         plot_bgcolor: 'rgba(15,23,42,0.45)',
-        font: { color: '#f8fafc', family: 'Inter, system-ui, sans-serif', size: 10 },
-        xaxis: { showgrid: false, zeroline: false, tickangle: -35 },
-        yaxis: { title: mobile ? 'Stock Left (%)' : 'Remaining Hot-Hold Inventory (%)', range: [0, 105], gridcolor: 'rgba(148,163,184,0.12)', zeroline: false },
-        legend: { orientation: 'h', y: -0.24, x: 0 },
-        margin: mobile ? { l: 38, r: 20, t: 36, b: 56 } : { l: 52, r: 30, t: 44, b: 64 }
+        font: { color: '#f8fafc', family: 'Inter, system-ui, sans-serif', size: mobile ? 10 : 11 },
+        xaxis: { showgrid: false, zeroline: false, tickangle: mobile ? -35 : 0, automargin: true },
+        yaxis: { title: mobile ? '% Sold' : 'Cumulative Share of Daily Volume Sold (%)', range: [0, 108], ticksuffix: '%', gridcolor: 'rgba(148,163,184,0.12)', zeroline: false, automargin: true },
+        legend: { orientation: 'h', y: 1.14, x: 0, font: { size: mobile ? 10 : 11 } },
+        margin: mobile ? { l: 44, r: 16, t: 68, b: 56 } : { l: 58, r: 28, t: 74, b: 48 },
+        shapes: [{
+          type: 'line', xref: 'paper', yref: 'y', x0: 0, x1: 1, y0: 85, y1: 85,
+          line: { color: '#E5A93C', width: 2, dash: 'dash' }
+        }],
+        annotations: [{
+          xref: 'paper', yref: 'y', x: 0.01, y: 88, xanchor: 'left', yanchor: 'bottom',
+          text: '85% Sold — Stop Bulk Slicing (Carve to Order)',
+          showarrow: false, font: { color: '#E5A93C', size: mobile ? 9 : 11, family: 'Inter, system-ui, sans-serif' }
+        }]
       };
 
-      defaultSelloutLayout.height = global.fitChartHeight(defaultSelloutLayout.height); // landscape phones: fit the short screen
+      let burnNoteText = 'Most core meats pass 50% of daily volume by 2:00 PM EST and 85% by 6:00–7:00 PM EST — switch from bulk slicing to carve-to-order at 85%.';
 
-      const hasPayloadChart = payload.sell_out_prediction_chart && Array.isArray(payload.sell_out_prediction_chart.data) && payload.sell_out_prediction_chart.data.length > 0;
-      const sTraces = hasPayloadChart ? JSON.parse(JSON.stringify(payload.sell_out_prediction_chart.data)) : defaultSelloutTraces;
-      const sLayout = hasPayloadChart ? JSON.parse(JSON.stringify(payload.sell_out_prediction_chart.layout || defaultSelloutLayout)) : defaultSelloutLayout;
-      sLayout.height = mobile ? 300 : 340;
-      sLayout.paper_bgcolor = 'rgba(0,0,0,0)';
-      sLayout.plot_bgcolor = 'rgba(15,23,42,0.45)';
-      if (sLayout.xaxis) sLayout.xaxis.showgrid = false;
-      if (mobile) {
-        sLayout.title = { text: 'Sell-Out Depletion Curve', font: { size: 11, color: '#f8fafc' } };
-        sLayout.margin = { l: 38, r: 20, t: 36, b: 56 };
-      } else {
-        sLayout.margin = { l: 52, r: 30, t: 44, b: 64 };
+      if (rawSellout.length > 0) {
+        const hours = [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21];
+        const hourLabels = hours.map(h => (h === 12 ? '12:00 PM' : (h > 12 ? `${h - 12}:00 PM` : `${h}:00 AM`)));
+        const groups = [
+          { name: 'Smoked Brisket', color: '#D55E00', match: /brisket/i, exclude: /taco|quesa/i, sums: hours.map(() => 0) },
+          { name: 'Pulled Pork', color: '#0072B2', match: /pork/i, exclude: /rib|taco|quesa/i, sums: hours.map(() => 0) },
+          { name: 'Pork Spare Ribs', color: '#009E73', match: /rib/i, exclude: /dino|beef/i, sums: hours.map(() => 0) },
+          { name: 'Tacos & Quesadillas', color: '#E69F00', match: /taco|quesa/i, exclude: /^$/, sums: hours.map(() => 0) }
+        ];
+        rawSellout.forEach(tr => {
+          const nm = String(tr.name || '');
+          const xs = Array.isArray(tr.x) ? tr.x : [];
+          const ys = Array.isArray(tr.y) ? tr.y : [];
+          const byHr = {};
+          xs.forEach((xh, idx) => {
+            const rawStr = String(xh).trim();
+            let hNum = parseInt(rawStr, 10);
+            if (/pm/i.test(rawStr) && hNum < 12) hNum += 12;
+            if (/am/i.test(rawStr) && hNum === 12) hNum = 0;
+            const val = Number(ys[idx]);
+            if (Number.isFinite(hNum) && Number.isFinite(val)) byHr[hNum] = val;
+          });
+          groups.forEach(g => {
+            if (g.match.test(nm) && !g.exclude.test(nm)) {
+              let lastVal = 0;
+              hours.forEach((hr, i) => {
+                if (byHr[hr] !== undefined) lastVal = byHr[hr];
+                g.sums[i] += lastVal;
+              });
+            }
+          });
+        });
+
+        const builtTraces = [];
+        const cross85 = [];
+        groups.forEach(g => {
+          const maxV = Math.max(...g.sums);
+          if (maxV <= 0) return;
+          const pctY = g.sums.map(v => Math.min(100, Math.round((v / maxV) * 100)));
+          const idx85 = pctY.findIndex(p => p >= 85);
+          if (idx85 >= 0) cross85.push(`${g.name} (~${hourLabels[idx85]} EST)`);
+          builtTraces.push({
+            x: hourLabels,
+            y: pctY,
+            name: g.name,
+            type: 'scatter',
+            mode: 'lines+markers',
+            line: { color: g.color, width: 3 },
+            marker: { size: 6 },
+            hovertemplate: `${g.name}: %{y}% of daily sales sold by %{x} EST<extra></extra>`
+          });
+        });
+
+        if (builtTraces.length > 0) {
+          sTraces = builtTraces;
+          if (cross85.length > 0) {
+            burnNoteText = `When to stop bulk slicing (85% of daily volume sold): ${cross85.join(' · ')}. Switch to carve-to-order after these marks to protect hot-hold yield.`;
+          }
+        }
       }
+
+      if (selloutChartElem.parentElement) {
+        let burnNote = selloutChartElem.parentElement.querySelector('.chart-insight-callout');
+        if (!burnNote) {
+          burnNote = document.createElement('p');
+          burnNote.className = 'chart-insight-callout';
+          selloutChartElem.parentElement.insertBefore(burnNote, selloutChartElem);
+        }
+        burnNote.textContent = burnNoteText;
+      }
+
       if (typeof Plotly !== 'undefined') {
+        selloutChartElem.style.minHeight = `${sLayout.height}px`;
         Plotly.newPlot('plotly-sellout-chart', sTraces, sLayout, global.getPlotlyConfig());
         if (selloutChartElem.offsetWidth > 0) {
           try { Plotly.Plots.resize(selloutChartElem); } catch (_e) {}
@@ -279,7 +352,7 @@
       }
       global.applyChartTouchSafety(selloutChartElem);
       if (typeof global.injectMobileFaceCallouts === 'function') {
-        global.injectMobileFaceCallouts(selloutChartElem, 'Brisket (~7:45 PM)', 'Ribs (~6:30 PM)', 'Sausage (In Stock)');
+        global.injectMobileFaceCallouts(selloutChartElem, '50% Sold (~2:00 PM EST)', '85% Carve-to-Order (~6:30 PM EST)', 'Closing 9:00 PM EST');
       }
     }
   }
@@ -422,86 +495,229 @@
     return { traces, labels: [label(top), label(low), label(entries.find(e => e.name === 'Normal Day') || entries[0])] };
   }
 
+  function calcQuantile(sortedArr, q) {
+    if (!sortedArr.length) return 0;
+    const pos = (sortedArr.length - 1) * q;
+    const base = Math.floor(pos);
+    const rest = pos - base;
+    return sortedArr[base + 1] !== undefined
+      ? sortedArr[base] + rest * (sortedArr[base + 1] - sortedArr[base])
+      : sortedArr[base];
+  }
+
+  function upsertChartCallout(container, text) {
+    if (!container || !container.parentElement) return;
+    let noteEl = container.parentElement.querySelector('.chart-insight-callout');
+    if (!noteEl) {
+      noteEl = document.createElement('p');
+      noteEl.className = 'chart-insight-callout';
+      container.parentElement.insertBefore(noteEl, container);
+    }
+    noteEl.textContent = text;
+  }
+
   async function renderPlotlyEventChart() {
     const container = document.getElementById('plotly-event-impact-chart');
     if (!container) return;
+    const mobile = global.isMobileViewport();
 
-    const defaultEventTraces = [{
-      x: ['Normal Day'],
-      y: [1.0],
-      type: 'bar',
-      marker: { color: ['#7f8c8d'], opacity: 0.9 },
-      text: ['1.0x'],
-      textposition: 'auto'
-    }];
+    // Join historical Clover POS days with Jacksonville calendar events against non-event same-weekday medians
+    const histRecs = (global.BBQ_PAYLOADS && global.BBQ_PAYLOADS.historical_payload && Array.isArray(global.BBQ_PAYLOADS.historical_payload.historical_records))
+      ? global.BBQ_PAYLOADS.historical_payload.historical_records : [];
+    const calEvents = (global.BBQ_PAYLOADS && Array.isArray(global.BBQ_PAYLOADS.calendar_events))
+      ? global.BBQ_PAYLOADS.calendar_events : [];
 
-    const defaultEventLayout = {
-      height: global.fitChartHeight(global.isMobileViewport() ? 300 : 340),
-      title: global.isMobileViewport() ? 'Event Revenue Multipliers' : 'Sales on Event Days vs. Normal Days',
-      paper_bgcolor: 'rgba(0,0,0,0)',
-      plot_bgcolor: 'rgba(20,20,30,0.6)',
-      font: { color: '#f8fafc', family: 'Inter, system-ui, sans-serif', size: 11 },
-      xaxis: { gridcolor: 'rgba(255,255,255,0.1)' },
-      yaxis: { title: global.isMobileViewport() ? 'Multiplier' : 'Demand Multiplier (vs. Normal Day)', gridcolor: 'rgba(255,255,255,0.1)' },
-      margin: global.isMobileViewport() ? { l: 40, r: 20, t: 36, b: 40 } : { l: 60, r: 50, t: 50, b: 50 }
-    };
+    const eventByDate = new Map();
+    calEvents.forEach(ev => {
+      if (ev && ev.date) eventByDate.set(ev.date, ev);
+    });
 
-    try {
+    const dowFallback = { Tue: 4028, Wed: 3305, Thu: 4180, Fri: 5601, Sat: 7109, Sun: 5449 };
+    const nonEventBuckets = { Tue: [], Wed: [], Thu: [], Fri: [], Sat: [], Sun: [] };
+    histRecs.forEach(r => {
+      const rev = Number(r.actual_revenue || r.revenue || 0);
+      if (rev > 100 && r.day_name && nonEventBuckets[r.day_name] && !eventByDate.has(r.date)) {
+        nonEventBuckets[r.day_name].push(rev);
+      }
+    });
+    const dowMedian = {};
+    Object.keys(nonEventBuckets).forEach(d => {
+      const s = nonEventBuckets[d].sort((a, b) => a - b);
+      dowMedian[d] = s.length >= 3 ? calcQuantile(s, 0.5) : dowFallback[d];
+    });
+
+    const catDefs = [
+      { key: 'holiday', label: 'Holidays & Catering', match: (ev, r) => /holiday|thanksgiving|labor day|memorial|july 4|christmas/i.test(`${ev.category || ''} ${ev.title || ''}`) },
+      { key: 'flga', label: 'FL–GA RV City (Thu/Fri)', match: (ev, r) => /fl-ga|florida.?georgia|rv city/i.test(`${ev.category || ''} ${ev.title || ''}`) && r.day_name !== 'Sat' },
+      { key: 'baseball', label: 'Jumbo Shrimp Baseball', match: (ev) => /baseball|jumbo shrimp/i.test(`${ev.category || ''} ${ev.title || ''}`) },
+      { key: 'concert', label: "Daily's Place Concerts", match: (ev) => /concert|daily.?s place/i.test(`${ev.category || ''} ${ev.title || ''}`) },
+      { key: 'jags', label: 'Jaguars Home Games', match: (ev) => /jaguar|nfl|football/i.test(`${ev.category || ''} ${ev.title || ''}`) && !/fl-ga|florida.?georgia/i.test(`${ev.title || ''}`) }
+    ];
+
+    const grouped = catDefs.map(c => ({ key: c.key, label: c.label, points: [] }));
+    histRecs.forEach(r => {
+      const ev = eventByDate.get(r.date);
+      const rev = Number(r.actual_revenue || r.revenue || 0);
+      const typ = dowMedian[r.day_name] || 0;
+      if (!ev || rev <= 100 || typ <= 0) return;
+      const pct = Math.round(((rev - typ) / typ) * 100);
+      const diffUsd = Math.round(rev - typ);
+      for (let i = 0; i < catDefs.length; i++) {
+        if (catDefs[i].match(ev, r)) {
+          grouped[i].points.push({
+            date: r.date, day: r.day_name, title: ev.title || catDefs[i].label,
+            rev: Math.round(rev), typ: Math.round(typ), pct, diffUsd
+          });
+          break;
+        }
+      }
+    });
+
+    const activeGroups = grouped.filter(g => g.points.length > 0);
+    // Fallback if calendar_events or historical_records are unavailable
+    if (activeGroups.length === 0) {
       let payload = global.BBQ_PAYLOADS?.event_payload || null;
       if (!payload && typeof global.fetchJsonSafe === 'function') {
         payload = await global.fetchJsonSafe('clover_api/analytics/event_payload.json?v=' + Date.now(), null, 4000);
       }
-      if (payload && payload.plotly_event_chart) {
-        const layout = JSON.parse(JSON.stringify(payload.plotly_event_chart.layout || defaultEventLayout));
-        const cleaned = sanitizeEventTraces(JSON.parse(JSON.stringify(payload.plotly_event_chart.data || defaultEventTraces)));
-        const traces = cleaned.traces;
-        layout.height = global.isMobileViewport() ? 300 : 340;
-        layout.plot_bgcolor = 'rgba(0,0,0,0)';
-        layout.paper_bgcolor = 'rgba(0,0,0,0)';
-        layout.font = { family: 'Inter, system-ui, sans-serif', color: '#94a3b8', size: 10 };
-        if (global.isMobileViewport()) {
-          layout.title = { text: 'Event Revenue Multipliers', font: { size: 11, color: '#f8fafc' } };
-          layout.margin = { l: 40, r: 20, t: 36, b: 40 };
-        }
-        if (layout.xaxis) {
-          layout.xaxis.showgrid = false;
-          layout.xaxis.zerolinecolor = '#334155';
-          layout.xaxis.color = '#94a3b8';
-          if (global.isMobileViewport()) {
-            layout.xaxis.title = { text: 'Event Type', font: { size: 10, color: '#94a3b8' } };
-          }
-        }
-        if (layout.yaxis) {
-          layout.yaxis.gridcolor = '#334155';
-          layout.yaxis.zerolinecolor = '#334155';
-          layout.yaxis.color = '#94a3b8';
-          if (global.isMobileViewport()) layout.yaxis.title = { text: 'Multiplier vs normal day', font: { size: 10, color: '#94a3b8' } };
-        }
-        if (typeof Plotly !== 'undefined') {
-          Plotly.newPlot('plotly-event-impact-chart', traces, layout, global.getPlotlyConfig());
-          if (container.offsetWidth > 0) {
-            try { Plotly.Plots.resize(container); } catch (_e) {}
-          }
-          global.applyChartTouchSafety(container);
-          if (typeof global.injectMobileFaceCallouts === 'function') {
-            global.injectMobileFaceCallouts(container, cleaned.labels[0], cleaned.labels[1], cleaned.labels[2]);
-          }
-        }
-        refreshEventsCalendar();
-        return;
-      }
-    } catch (_err) {
-      // Fallback to embedded event chart dataset
+      const cleaned = sanitizeEventTraces(JSON.parse(JSON.stringify((payload && payload.plotly_event_chart && payload.plotly_event_chart.data) || [{ x: ['Jaguars Home Games'], y: [0.87] }])));
+      const t0 = cleaned.traces[0] || { x: ['Jaguars Home Games'], y: [0.87] };
+      (t0.x || []).forEach((nm, i) => {
+        if (/normal/i.test(nm)) return;
+        const pct = Math.round(((Number(t0.y[i]) || 1) - 1) * 100);
+        activeGroups.push({ key: 'ev_' + i, label: nm, points: [{ date: '', day: '', title: nm, rev: 0, typ: 0, pct, diffUsd: 0 }] });
+      });
     }
 
+    // Order bottom-to-top by median % so strongest surge sits at the top
+    activeGroups.forEach(g => {
+      const sortedPcts = g.points.map(p => p.pct).sort((a, b) => a - b);
+      g.medianPct = Math.round(calcQuantile(sortedPcts, 0.5));
+      g.q25 = Math.round(calcQuantile(sortedPcts, 0.25));
+      g.q75 = Math.round(calcQuantile(sortedPcts, 0.75));
+      g.avgDiffUsd = Math.round(g.points.reduce((a, p) => a + p.diffUsd, 0) / g.points.length);
+      g.yLabel = `${g.label} (n=${g.points.length})`;
+      g.color = g.medianPct >= 15 ? '#009E73' : (g.medianPct <= -15 ? '#D55E00' : '#56B4E9');
+    });
+    activeGroups.sort((a, b) => a.medianPct - b.medianPct);
+
+    // Build individual event dots trace + IQR span shapes + Median Diamond trace
+    const dotX = [], dotY = [], dotHover = [], dotColors = [];
+    const medX = [], medY = [], medColors = [], medText = [], medPos = [];
+    const shapes = [
+      // Shaded ±15% normal day-to-day noise band
+      {
+        type: 'rect', xref: 'x', yref: 'paper', x0: -15, x1: 15, y0: 0, y1: 1,
+        fillcolor: 'rgba(148, 163, 184, 0.10)', line: { width: 0 }, layer: 'below'
+      },
+      // 0% typical same-weekday reference line
+      {
+        type: 'line', xref: 'x', yref: 'paper', x0: 0, x1: 0, y0: 0, y1: 1,
+        line: { color: '#E5A93C', width: 2, dash: 'dash' }
+      }
+    ];
+
+    activeGroups.forEach(g => {
+      g.points.forEach(p => {
+        dotX.push(p.pct);
+        dotY.push(g.yLabel);
+        dotColors.push(g.color);
+        const sign = p.pct > 0 ? '+' : '';
+        const usdPart = p.rev > 0 ? `<br>Sales: $${p.rev.toLocaleString()} vs. Typical ${p.day} $${p.typ.toLocaleString()}` : '';
+        dotHover.push(`<b>${p.title}</b> (${p.day} ${p.date})<br>${sign}${p.pct}% vs. typical ${p.day}${usdPart}`);
+      });
+      if (g.points.length >= 2) {
+        shapes.push({
+          type: 'line', xref: 'x', yref: 'y', x0: g.q25, x1: g.q75, y0: g.yLabel, y1: g.yLabel,
+          line: { color: g.color, width: 5 }, opacity: 0.55
+        });
+      }
+      medX.push(g.medianPct);
+      medY.push(g.yLabel);
+      medColors.push(g.color);
+      const sign = g.medianPct > 0 ? '+' : '';
+      const usdTag = g.avgDiffUsd !== 0 ? ` (${g.avgDiffUsd > 0 ? '+' : '-'}$${Math.abs(g.avgDiffUsd).toLocaleString()})` : '';
+      medText.push(`${sign}${g.medianPct}%${mobile ? '' : usdTag}`);
+      medPos.push(g.medianPct < 0 ? 'middle left' : 'middle right');
+    });
+
+    const allPcts = dotX.concat(medX);
+    const minX = Math.min(-45, ...allPcts) - (mobile ? 18 : 26);
+    const maxX = Math.max(45, ...allPcts) + (mobile ? 22 : 34);
+
+    const traces = [
+      {
+        type: 'scatter',
+        mode: 'markers',
+        name: 'Individual Event Day',
+        x: dotX,
+        y: dotY,
+        marker: { color: dotColors, size: 9, opacity: 0.45, line: { color: '#0f172a', width: 1 } },
+        text: dotHover,
+        hovertemplate: '%{text}<extra></extra>'
+      },
+      {
+        type: 'scatter',
+        mode: 'markers+text',
+        name: 'Category Median',
+        x: medX,
+        y: medY,
+        marker: { color: medColors, size: 15, symbol: 'diamond', line: { color: '#FDFBF7', width: 2 } },
+        text: medText,
+        textposition: medPos,
+        textfont: { color: '#FDFBF7', size: mobile ? 10 : 12, family: 'Inter, system-ui, sans-serif' },
+        cliponaxis: false,
+        hovertemplate: '<b>%{y}</b><br>Median: %{text} vs. typical same-weekday<extra></extra>'
+      }
+    ];
+
+    const layout = {
+      height: Math.max(290, 120 + activeGroups.length * 52),
+      title: {
+        text: mobile ? 'Event Sales vs. Typical Day (%)' : 'Actual Event-Day Sales vs. Typical Same-Weekday (% Change)',
+        font: { size: mobile ? 11 : 13, color: '#f8fafc', family: 'Inter, system-ui, sans-serif' }
+      },
+      paper_bgcolor: 'rgba(0,0,0,0)',
+      plot_bgcolor: 'rgba(15,23,42,0.45)',
+      font: { family: 'Inter, system-ui, sans-serif', color: '#f8fafc', size: mobile ? 10 : 11 },
+      xaxis: {
+        title: '% Sales Difference vs. Non-Event Same-Weekday (Shaded = ±15% Normal Noise)',
+        range: [minX, maxX],
+        ticksuffix: '%',
+        zeroline: false,
+        gridcolor: 'rgba(148,163,184,0.12)',
+        automargin: true
+      },
+      yaxis: { automargin: true, showgrid: false },
+      legend: { orientation: 'h', y: mobile ? 1.18 : 1.14, x: 0, font: { size: mobile ? 9 : 11 } },
+      shapes,
+      margin: mobile ? { l: 108, r: 16, t: 82, b: 50 } : { l: 175, r: 30, t: 74, b: 54 }
+    };
+
+    const jagsGrp = activeGroups.find(g => g.key === 'jags');
+    const holGrp = activeGroups.find(g => g.key === 'holiday');
+    const calloutParts = [];
+    if (holGrp) calloutParts.push(`Holidays & Catering are the only true prep surge (${holGrp.medianPct > 0 ? '+' : ''}${holGrp.medianPct}% vs. typical day)`);
+    if (jagsGrp) calloutParts.push(`Jaguars Home Games run ${jagsGrp.medianPct}% below a typical Sunday (${jagsGrp.avgDiffUsd < 0 ? '-' : '+'}$${Math.abs(jagsGrp.avgDiffUsd).toLocaleString()}/game) because fans stay at stadium tailgates during peak 12–3 PM lunch — do not over-prep`);
+    calloutParts.push('Concerts & Jumbo Shrimp games fall inside ±15% normal noise.');
+    upsertChartCallout(container, calloutParts.join(' · '));
+
     if (typeof Plotly !== 'undefined') {
-      Plotly.newPlot('plotly-event-impact-chart', defaultEventTraces, defaultEventLayout, global.getPlotlyConfig());
+      container.style.minHeight = `${layout.height}px`;
+      Plotly.newPlot('plotly-event-impact-chart', traces, layout, global.getPlotlyConfig());
       if (container.offsetWidth > 0) {
         try { Plotly.Plots.resize(container); } catch (_e) {}
       }
       global.applyChartTouchSafety(container);
-      if (typeof global.injectMobileFaceCallouts === 'function') {
-        global.injectMobileFaceCallouts(container, 'Normal Day (1.0x)', 'Normal Day (1.0x)', 'Normal Day (1.0x)');
+      if (typeof global.injectMobileFaceCallouts === 'function' && activeGroups.length > 0) {
+        const top = activeGroups[activeGroups.length - 1];
+        const low = activeGroups[0];
+        global.injectMobileFaceCallouts(
+          container,
+          `${top.label} (${top.medianPct > 0 ? '+' : ''}${top.medianPct}%)`,
+          `${low.label} (${low.medianPct > 0 ? '+' : ''}${low.medianPct}%)`,
+          'Normal Noise (±15%)'
+        );
       }
     }
     refreshEventsCalendar();
@@ -510,96 +726,215 @@
   async function renderPlotlyWeatherChart() {
     const container = document.getElementById('plotly-weather-impact-chart');
     if (!container) return;
+    const mobile = global.isMobileViewport();
 
-    const defaultWeatherTraces = [
+    let payload = global.BBQ_PAYLOADS?.weather_payload || null;
+    if (!payload && typeof global.fetchJsonSafe === 'function') {
+      payload = await global.fetchJsonSafe('clover_api/analytics/weather_payload.json?v=' + Date.now(), null, 4000);
+    }
+
+    // Parse real historical POS + Weather observations from weather_payload.plotly_weather_chart.data
+    const rawTraces = (payload && payload.plotly_weather_chart && Array.isArray(payload.plotly_weather_chart.data))
+      ? payload.plotly_weather_chart.data : [];
+    const obs = [];
+    rawTraces.forEach(tr => {
+      const xs = Array.isArray(tr.x) ? tr.x : [];
+      const ys = Array.isArray(tr.y) ? tr.y : [];
+      const texts = Array.isArray(tr.text) ? tr.text : [];
+      xs.forEach((tempVal, idx) => {
+        const tempF = Number(tempVal);
+        const rev = Number(ys[idx]);
+        if (!Number.isFinite(tempF) || !Number.isFinite(rev) || rev <= 100) return;
+        const txt = String(texts[idx] || '');
+        const dayMatch = txt.match(/<b>([A-Za-z]+),\s*([0-9-]+)<\/b>/i);
+        const rainMatch = txt.match(/([0-9.]+)\s*mm\s*rain/i);
+        const weekdayFull = dayMatch ? dayMatch[1] : '';
+        const dateStr = dayMatch ? dayMatch[2] : '';
+        const rainMm = rainMatch ? Number(rainMatch[1]) : 0;
+        obs.push({
+          tempF,
+          rev,
+          weekday: weekdayFull ? weekdayFull.substring(0, 3) : '',
+          date: dateStr,
+          rainMm,
+          rainIn: +(rainMm / 25.4).toFixed(2)
+        });
+      });
+    });
+
+    // Normalize each day against Same-Weekday Median Revenue so Saturday vs. Wednesday doesn't skew weather
+    const dowFallback = { Tue: 4028, Wed: 3305, Thu: 4180, Fri: 5601, Sat: 7109, Sun: 5449 };
+    const dowBuckets = { Tue: [], Wed: [], Thu: [], Fri: [], Sat: [], Sun: [] };
+    obs.forEach(o => {
+      if (o.weekday && dowBuckets[o.weekday]) dowBuckets[o.weekday].push(o.rev);
+    });
+    const dowMedian = {};
+    Object.keys(dowBuckets).forEach(d => {
+      const s = dowBuckets[d].sort((a, b) => a - b);
+      dowMedian[d] = s.length >= 3 ? calcQuantile(s, 0.5) : dowFallback[d];
+    });
+
+    const regimes = [
+      { key: 'cool', label: 'Cool & Dry (<78°F)', points: [] },
+      { key: 'warm', label: 'Warm Patio (78–89°F)', points: [] },
+      { key: 'rain', label: 'Rainy Days (≥0.1 in)', points: [] },
+      { key: 'heat', label: 'Extreme Heat (≥90°F)', points: [] }
+    ];
+
+    obs.forEach(o => {
+      const typ = dowMedian[o.weekday] || 4500;
+      const pct = Math.round(((o.rev - typ) / typ) * 100);
+      const diffUsd = Math.round(o.rev - typ);
+      const pt = Object.assign({ typ: Math.round(typ), pct, diffUsd }, o);
+      if (o.rainMm >= 2.0) regimes[2].points.push(pt);
+      else if (o.tempF >= 90) regimes[3].points.push(pt);
+      else if (o.tempF < 78) regimes[0].points.push(pt);
+      else regimes[1].points.push(pt);
+    });
+
+    // Add Game Day + Heavy Rain interaction from advanced_payload if available
+    const inter = global.BBQ_PAYLOADS && global.BBQ_PAYLOADS.advanced_payload && global.BBQ_PAYLOADS.advanced_payload.interaction_modeling;
+    if (inter && Number(inter.game_and_rain) > 0 && Number(inter.normal_day) > 0) {
+      const pct = Math.round(((Number(inter.game_and_rain) - Number(inter.normal_day)) / Number(inter.normal_day)) * 100);
+      const diffUsd = Math.round(Number(inter.game_and_rain) - Number(inter.normal_day));
+      regimes.push({
+        key: 'game_rain',
+        label: 'Game Day + Heavy Rain',
+        points: [{ tempF: 0, rev: Math.round(Number(inter.game_and_rain)), typ: Math.round(Number(inter.normal_day)), weekday: 'Sun', date: 'Combined', rainIn: 0.5, pct, diffUsd }]
+      });
+    }
+
+    const activeRegimes = regimes.filter(r => r.points.length > 0);
+    activeRegimes.forEach(g => {
+      const sortedPcts = g.points.map(p => p.pct).sort((a, b) => a - b);
+      g.medianPct = Math.round(calcQuantile(sortedPcts, 0.5));
+      g.q25 = Math.round(calcQuantile(sortedPcts, 0.25));
+      g.q75 = Math.round(calcQuantile(sortedPcts, 0.75));
+      g.avgDiffUsd = Math.round(g.points.reduce((a, p) => a + p.diffUsd, 0) / g.points.length);
+      g.yLabel = g.key === 'game_rain' ? g.label : `${g.label} (n=${g.points.length})`;
+      g.color = g.medianPct >= 3 ? '#009E73' : (g.medianPct <= -12 ? '#D55E00' : '#56B4E9');
+    });
+    activeRegimes.sort((a, b) => a.medianPct - b.medianPct);
+
+    const dotX = [], dotY = [], dotHover = [], dotColors = [];
+    const medX = [], medY = [], medColors = [], medText = [], medPos = [];
+    const shapes = [
       {
-        x: ['2026-08-14', '2026-08-15', '2026-08-16', '2026-08-17', '2026-08-18', '2026-08-19', '2026-08-20'],
-        y: [86, 88, 91, 89, 87, 85, 88],
-        name: 'Max Temp (°F)',
-        type: 'scatter',
-        mode: 'lines+markers',
-        line: { color: '#e67e22', width: 3 }
+        type: 'rect', xref: 'x', yref: 'paper', x0: -15, x1: 15, y0: 0, y1: 1,
+        fillcolor: 'rgba(148, 163, 184, 0.10)', line: { width: 0 }, layer: 'below'
       },
       {
-        x: ['2026-08-14', '2026-08-15', '2026-08-16', '2026-08-17', '2026-08-18', '2026-08-19', '2026-08-20'],
-        y: [0, 12.5, 0, 4.2, 0, 0, 8.0],
-        name: 'Precipitation (mm)',
-        type: 'bar',
-        yaxis: 'y2',
-        marker: { color: '#3498db' }
+        type: 'line', xref: 'x', yref: 'paper', x0: 0, x1: 0, y0: 0, y1: 1,
+        line: { color: '#E5A93C', width: 2, dash: 'dash' }
       }
     ];
 
-    const defaultWeatherLayout = {
-      height: global.fitChartHeight(global.isMobileViewport() ? 300 : 340),
-      title: global.isMobileViewport() ? 'Weather vs. Sales Impact' : 'How Weather Affects Daily Sales (Temperature & Rain)',
+    activeRegimes.forEach(g => {
+      g.points.forEach(p => {
+        dotX.push(p.pct);
+        dotY.push(g.yLabel);
+        dotColors.push(g.color);
+        const sign = p.pct > 0 ? '+' : '';
+        const wxInfo = g.key === 'game_rain'
+          ? 'Home Game + Heavy Rain'
+          : `${Math.round(p.tempF)}°F${p.rainIn > 0 ? ` · ${p.rainIn} in rain` : ' · Dry'}`;
+        dotHover.push(`<b>${p.weekday} ${p.date}</b> (${wxInfo})<br>Sales: $${Math.round(p.rev).toLocaleString()} vs. Typical $${p.typ.toLocaleString()} (${sign}${p.pct}%)`);
+      });
+      if (g.points.length >= 2) {
+        shapes.push({
+          type: 'line', xref: 'x', yref: 'y', x0: g.q25, x1: g.q75, y0: g.yLabel, y1: g.yLabel,
+          line: { color: g.color, width: 5 }, opacity: 0.55
+        });
+      }
+      medX.push(g.medianPct);
+      medY.push(g.yLabel);
+      medColors.push(g.color);
+      const sign = g.medianPct > 0 ? '+' : '';
+      medText.push(`${sign}${g.medianPct}%`);
+      medPos.push(g.medianPct < 0 ? 'middle left' : 'middle right');
+    });
+
+    const allPcts = dotX.concat(medX);
+    const minX = Math.min(-50, ...allPcts) - (mobile ? 16 : 22);
+    const maxX = Math.max(40, ...allPcts) + (mobile ? 18 : 26);
+
+    const traces = [
+      {
+        type: 'scatter',
+        mode: 'markers',
+        name: 'Historical Service Day',
+        x: dotX,
+        y: dotY,
+        marker: { color: dotColors, size: 8, opacity: 0.45, line: { color: '#0f172a', width: 1 } },
+        text: dotHover,
+        hovertemplate: '%{text}<extra></extra>'
+      },
+      {
+        type: 'scatter',
+        mode: 'markers+text',
+        name: 'Weather Regime Median',
+        x: medX,
+        y: medY,
+        marker: { color: medColors, size: 15, symbol: 'diamond', line: { color: '#FDFBF7', width: 2 } },
+        text: medText,
+        textposition: medPos,
+        textfont: { color: '#FDFBF7', size: mobile ? 10 : 12, family: 'Inter, system-ui, sans-serif' },
+        cliponaxis: false,
+        hovertemplate: '<b>%{y}</b><br>Median: %{text} vs. typical same-weekday<extra></extra>'
+      }
+    ];
+
+    const layout = {
+      height: Math.max(290, 120 + activeRegimes.length * 52),
+      title: {
+        text: mobile ? 'Weather Sales Impact (%)' : 'Historical Sales by Weather Regime vs. Typical Same-Weekday (%)',
+        font: { size: mobile ? 11 : 13, color: '#f8fafc', family: 'Inter, system-ui, sans-serif' }
+      },
       paper_bgcolor: 'rgba(0,0,0,0)',
-      plot_bgcolor: 'rgba(20,20,30,0.6)',
-      font: { color: '#f8fafc', family: 'Inter, system-ui, sans-serif', size: 11 },
-      xaxis: { showgrid: false, tickangle: 45 },
-      yaxis: { title: global.isMobileViewport() ? 'Temp (°F)' : 'Temperature (°F)', gridcolor: 'rgba(255,255,255,0.1)' },
-      yaxis2: { title: global.isMobileViewport() ? 'Rain (mm)' : 'Precipitation (mm)', overlaying: 'y', side: 'right', showgrid: false, titlefont: { color: '#3498db' }, tickfont: { color: '#3498db' } },
-      legend: { orientation: 'h', y: -0.22, x: 0 },
-      margin: global.isMobileViewport() ? { l: 40, r: 40, t: 36, b: 56 } : { l: 60, r: 60, t: 46, b: 64 }
+      plot_bgcolor: 'rgba(15,23,42,0.45)',
+      font: { family: 'Inter, system-ui, sans-serif', color: '#f8fafc', size: mobile ? 10 : 11 },
+      xaxis: {
+        title: '% Sales Difference vs. Typical Same-Weekday (Shaded = ±15% Normal Noise)',
+        range: [minX, maxX],
+        ticksuffix: '%',
+        zeroline: false,
+        gridcolor: 'rgba(148,163,184,0.12)',
+        automargin: true
+      },
+      yaxis: { automargin: true, showgrid: false },
+      legend: { orientation: 'h', y: mobile ? 1.18 : 1.14, x: 0, font: { size: mobile ? 9 : 11 } },
+      shapes,
+      margin: mobile ? { l: 108, r: 16, t: 82, b: 50 } : { l: 175, r: 30, t: 74, b: 54 }
     };
 
-    try {
-      let payload = global.BBQ_PAYLOADS?.weather_payload || null;
-      if (!payload && typeof global.fetchJsonSafe === 'function') {
-        payload = await global.fetchJsonSafe('clover_api/analytics/weather_payload.json?v=' + Date.now(), null, 4000);
-      }
-      if (payload && payload.plotly_weather_chart) {
-        const layout = JSON.parse(JSON.stringify(payload.plotly_weather_chart.layout || defaultWeatherLayout));
-        const traces = JSON.parse(JSON.stringify(payload.plotly_weather_chart.data || defaultWeatherTraces));
-        layout.height = global.isMobileViewport() ? 300 : 340;
-        layout.plot_bgcolor = 'rgba(0,0,0,0)';
-        layout.paper_bgcolor = 'rgba(0,0,0,0)';
-        layout.font = { family: 'Inter, system-ui, sans-serif', color: '#94a3b8', size: 10 };
-        if (global.isMobileViewport()) {
-          layout.title = { text: 'Weather vs. Sales Impact', font: { size: 11, color: '#f8fafc' } };
-          layout.margin = { l: 40, r: 40, t: 36, b: 60 };
-        }
-        if (layout.xaxis) {
-          layout.xaxis.showgrid = false;
-          layout.xaxis.zerolinecolor = '#334155';
-          layout.xaxis.color = '#94a3b8';
-          if (global.isMobileViewport()) {
-            layout.xaxis.title = { text: 'High Temp (°F)', font: { size: 10, color: '#94a3b8' } };
-          }
-        }
-        if (layout.yaxis) {
-          layout.yaxis.gridcolor = '#334155';
-          layout.yaxis.zerolinecolor = '#334155';
-          layout.yaxis.color = '#94a3b8';
-        }
-
-        if (typeof Plotly !== 'undefined') {
-          Plotly.newPlot('plotly-weather-impact-chart', traces, layout, global.getPlotlyConfig());
-          if (container.offsetWidth > 0) {
-            try { Plotly.Plots.resize(container); } catch (_e) {}
-          }
-          global.applyChartTouchSafety(container);
-          if (typeof global.injectMobileFaceCallouts === 'function') {
-            global.injectMobileFaceCallouts(container, 'Clear 82°F (+Patio Sales)', 'Heavy Rain >10mm (-15% Dine-In)', 'Takeout Shift Active');
-          }
-        } else if (typeof d3 !== 'undefined' && typeof global.renderD3GenericChart === 'function') {
-          global.renderD3GenericChart('plotly-weather-impact-chart', traces, layout.title);
-          global.applyChartTouchSafety(container);
-        }
-        return;
-      }
-    } catch (_err) {
-      // Fallback to embedded weather chart dataset
-    }
+    const coolR = activeRegimes.find(r => r.key === 'cool');
+    const rainR = activeRegimes.find(r => r.key === 'rain');
+    const heatR = activeRegimes.find(r => r.key === 'heat');
+    const grR = activeRegimes.find(r => r.key === 'game_rain');
+    const wxSummary = [
+      coolR ? `Cool dry patio (<78°F) lifts sales ${coolR.medianPct > 0 ? '+' : ''}${coolR.medianPct}%` : '',
+      rainR ? `Rain alone only trims sales ${rainR.medianPct}% (dine-in shifts to To-Go — stage To-Go bags)` : '',
+      heatR ? `90°F+ heat slows patio walk-ins (${heatR.medianPct}%)` : '',
+      grR ? `Watch out for Game Day + Heavy Rain (${grR.medianPct}%)` : ''
+    ].filter(Boolean).join(' · ');
+    upsertChartCallout(container, wxSummary || 'Weather impact is normalized against same-weekday median sales.');
 
     if (typeof Plotly !== 'undefined') {
-      Plotly.newPlot('plotly-weather-impact-chart', defaultWeatherTraces, defaultWeatherLayout, global.getPlotlyConfig());
+      container.style.minHeight = `${layout.height}px`;
+      Plotly.newPlot('plotly-weather-impact-chart', traces, layout, global.getPlotlyConfig());
       if (container.offsetWidth > 0) {
         try { Plotly.Plots.resize(container); } catch (_e) {}
       }
       global.applyChartTouchSafety(container);
-      if (typeof global.injectMobileFaceCallouts === 'function') {
-        global.injectMobileFaceCallouts(container, 'Clear 82°F (+Patio Sales)', 'Heavy Rain >10mm (-15% Dine-In)', 'Takeout Shift Active');
+      if (typeof global.injectMobileFaceCallouts === 'function' && activeRegimes.length > 0) {
+        const top = activeRegimes[activeRegimes.length - 1];
+        const low = activeRegimes[0];
+        global.injectMobileFaceCallouts(
+          container,
+          `${top.label} (${top.medianPct > 0 ? '+' : ''}${top.medianPct}%)`,
+          `${low.label} (${low.medianPct > 0 ? '+' : ''}${low.medianPct}%)`,
+          rainR ? `Rain (${rainR.medianPct}% — To-Go Shift)` : 'Normal Noise (±15%)'
+        );
       }
     }
   }

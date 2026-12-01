@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-01T14:25:14.430786+00:00",
+  "pre_opening_cutoff": "2026-07-21",
+  "window_days": 8,
+  "weekdays": {
+    "Mon": {
+      "qualifying_days": 0,
+      "limited_history": false,
+      "median_revenue": 0.0,
+      "baselines": {
+        "turkey_cooked": 0.0,
+        "brisket_cooked": 0.0,
+        "pork_cooked": 0.0,
+        "sausage_links": 0.0,
+        "ribs_racks": 0.0,
+        "dino_ribs": 0.0,
+        "tacos": 0.0,
+        "rosebuds": 0.0
+      }
+    },
+    "Tue": {
+      "qualifying_days": 0,
+      "limited_history": true,
+      "basis": "Limited history (fallback table)",
+      "median_revenue": 2800.0,
+      "baselines": {
+        "turkey_cooked": 6.2,
+        "brisket_cooked": 28.0,
+        "pork_cooked": 7.0,
+        "sausage_links": 45.0,
+        "ribs_racks": 3.0,
+        "dino_ribs": 0.0,
+        "tacos": 25.0,
+        "rosebuds": 15.0
+      }
+    },
+    "Wed": {
+      "qualifying_days": 0,
+      "limited_history": true,
+      "basis": "Limited history (fallback table)",
+      "median_revenue": 2800.0,
+      "baselines": {
+        "turkey_cooked": 7.2,
+        "brisket_cooked": 35.0,
+        "pork_cooked": 9.0,
+        "sausage_links": 55.0,
+        "ribs_racks": 4.0,
+        "dino_ribs": 0.0,
+        "tacos": 35.0,
+        "rosebuds": 20.0
+      }
+    },
+    "Thu": {
+      "qualifying_days": 0,
+      "limited_history": true,
+      "basis": "Limited history (fallback table)",
+      "median_revenue": 2800.0,
+      "baselines": {
+        "turkey_cooked": 7.0,
+        "brisket_cooked": 38.0,
+        "pork_cooked": 9.5,
+        "sausage_links": 60.0,
+        "ribs_racks": 4.0,
+        "dino_ribs": 0.0,
+        "tacos": 35.0,
+        "rosebuds": 20.0
+      }
+    },
+    "Fri": {
+      "qualifying_days": 0,
+      "limited_history": true,
+      "basis": "Limited history (fallback table)",
+      "median_revenue": 3500.0,
+      "baselines": {
+        "turkey_cooked": 11.5,
+        "brisket_cooked": 55.0,
+        "pork_cooked": 10.5,
+        "sausage_links": 90.0,
+        "ribs_racks": 8.0,
+        "dino_ribs": 4.0,
+        "tacos": 55.0,
+        "rosebuds": 30.0
+      }
+    },
+    "Sat": {
+      "qualifying_days": 0,
+      "limited_history": true,
+      "basis": "Limited history (fallback table)",
+      "median_revenue": 3500.0,
+      "baselines": {
+        "turkey_cooked": 12.9,
+        "brisket_cooked": 63.25,
+        "pork_cooked": 17.6,
+        "sausage_links": 130.0,
+        "ribs_racks": 12.0,
+        "dino_ribs": 8.0,
+        "tacos": 75.0,
+        "rosebuds": 40.0
+      }
+    },
+    "Sun": {
+      "qualifying_days": 0,
+      "limited_history": true,
+      "basis": "Limited history (fallback table)",
+      "median_revenue": 3500.0,
+      "baselines": {
+        "turkey_cooked": 8.9,
+        "brisket_cooked": 45.0,
+        "pork_cooked": 10.5,
+        "sausage_links": 75.0,
+        "ribs_racks": 6.0,
+        "dino_ribs": 4.0,
+        "tacos": 45.0,
+        "rosebuds": 25.0
+      }
+    }
+  }
+}

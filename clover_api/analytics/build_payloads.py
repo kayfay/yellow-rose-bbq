@@ -26,7 +26,8 @@ def build_payloads():
         print(f"[WARN] full_cogs not refreshed: {e}")
     
     payloads = {}
-    for filename in ["dashboard_payload", "weather_payload", "event_payload", "shift_payload", "category_payload", "advanced_payload", "predictive_payload", "historical_payload", "calendar_events", "hourly_actuals", "forecast_snapshots", "daily_executive_brief", "ml_insights", "quick_wind_alerts", "full_cogs", "plate_cost_vault.enc"]:
+    warn_count = 0
+    for filename in ["dashboard_payload", "weather_payload", "event_payload", "shift_payload", "category_payload", "advanced_payload", "predictive_payload", "historical_payload", "calendar_events", "hourly_actuals", "forecast_snapshots", "daily_executive_brief", "ml_insights", "quick_wind_alerts", "full_cogs", "menu_mix", "plate_cost_vault.enc"]:
         filepath = analytics_dir / (filename + ".json")
         if filepath.exists():
             with open(filepath, 'r') as f:
@@ -73,10 +74,16 @@ def build_payloads():
                     key_name = "plate_cost_vault_enc" if filename == "plate_cost_vault.enc" else filename
                     payloads[key_name] = data
                 except json.JSONDecodeError:
-                    print(f"Error parsing {filename}")
+                    warn_count += 1
+                    print(f"[WARN] Error parsing {filename}")
         else:
-            print(f"Missing {filename}.json")
+            warn_count += 1
+            print(f"[WARN] Missing {filename}.json")
             
+    now_ny = datetime.now(ZoneInfo("America/New_York"))
+    payloads["generated_at"] = now_ny.isoformat()
+    payloads["schema_version"] = "2.4"
+
     js_content = (
         f"window.BBQ_PAYLOADS = {json.dumps(payloads, indent=2)};\n"
         f"window.FULL_COGS_PAYLOAD = window.BBQ_PAYLOADS.full_cogs || {{}};\n"
@@ -86,10 +93,9 @@ def build_payloads():
     with open(outpath, 'w') as f:
         f.write(js_content)
         
-    print(f"Successfully generated {outpath}")
+    print(f"[PAYLOADS] Built {len(payloads)} sections ({warn_count} warnings) -> {outpath}")
 
     # Generate sync_status.json so payload and sync status are always in sync
-    now_ny = datetime.now(ZoneInfo("America/New_York"))
     p_data = payloads.get("predictive_payload", {})
     sk = p_data.get("summary_kpis", {})
     cogs = sk.get("estimated_24h_cogs_usd", 0)

@@ -1,0 +1,16 @@
+{
+  "name": "Yellow Rose BBQ — Prep Command",
+  "short_name": "YR BBQ Prep",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#1A1A1A",
+  "theme_color": "#1A1A1A",
+  "icons": [
+    {
+      "src": "assets/yr-monogram.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -7,11 +7,11 @@ test.describe('Forecasting layout & Shop Reports subtab', () => {
     await page.click('#tab-btn-forecasting');
 
     const top = async (sel) => (await page.locator(sel).boundingBox()).y;
+    const subtabY = await top('#btn-subtab-predictive');
     const dateY = await top('#forecast-start-date');
     const kpiY = await top('#kpi-card-revenue-container');
-    const subtabY = await top('#btn-subtab-predictive');
+    expect(subtabY).toBeLessThan(dateY);
     expect(dateY).toBeLessThan(kpiY);
-    expect(kpiY).toBeLessThan(subtabY);
 
     await expect(page.locator('#subtab-view-predictive')).toBeVisible();
     await expect(page.locator('#daily-executive-brief-banner')).toBeHidden();

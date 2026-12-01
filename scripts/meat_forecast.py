@@ -132,9 +132,12 @@ class MultiMeatForecaster:
             return max(0.0, round(val, 2))
 
         # Core predictions
-        # 1. Turkey (No trim: net yield 70%)
+        # 1. Turkey (No trim: net yield 70%; unified +1 extra breast, no percentage buffer)
         t_cooked_demand = calc_item(baselines["turkey_cooked"], "turkey", max_damp=1.0)
-        t_cooked_target = round(t_cooked_demand * (1.0 + buf), 2)
+        t_cooked_per_breast = UNIT_CONVERSIONS["turkey"].get("lbs_per_unit", 3.0)
+        t_expected_breasts = max(1, int(round(t_cooked_demand / t_cooked_per_breast))) if t_cooked_demand > 0 else 0
+        t_breasts = (t_expected_breasts + 1) if t_cooked_demand > 0 else 0
+        t_cooked_target = round(t_breasts * t_cooked_per_breast, 2)
         t_raw_prep = round(t_cooked_target / YIELDS["turkey"]["net_yield"], 1)
         t_cases = round(t_raw_prep / YIELDS["turkey"]["pack_lbs"], 2)
         t_portions = int(round(t_cooked_target * YIELDS["turkey"]["portion_per_lb"]))
@@ -146,7 +149,7 @@ class MultiMeatForecaster:
         b_packers = (int(round(b_expected_packers)) + 1) if b_cooked_demand > 0 else 0
         b_raw_prep = round(b_packers * UNIT_CONVERSIONS["brisket"]["raw_lbs_per_unit"], 1)
         b_cooked_target = round(b_raw_prep * YIELDS["brisket"]["net_yield"], 2)
-        b_cases = round(b_raw_prep / YIELDS["brisket"]["pack_lbs"], 1)
+        b_cases = int(math.ceil(b_raw_prep / YIELDS["brisket"]["pack_lbs"])) if b_raw_prep > 0 else 0
         b_portions = int(round(b_cooked_target * YIELDS["brisket"]["portion_per_lb"]))
 
         # 3. Pork (Single-cushion cap: +1 butt max over expected, 3.52 lbs cooked / 8.0 lb raw @ 44% yield)
@@ -157,7 +160,7 @@ class MultiMeatForecaster:
         p_butts = p_expected_butts + p_cushion_butts
         p_raw_prep = round(p_butts * UNIT_CONVERSIONS["pork_butt"]["raw_lbs_per_unit"], 1)
         p_cooked_target = round(p_raw_prep * YIELDS["pork"]["net_yield"], 2)
-        p_cases = round(p_raw_prep / YIELDS["pork"]["pack_lbs"], 2)
+        p_cases = int(math.ceil(p_raw_prep / YIELDS["pork"]["pack_lbs"])) if p_raw_prep > 0 else 0
         p_portions = int(round(p_cooked_target * YIELDS["pork"]["portion_per_lb"]))
 
         # 4. Sausage
@@ -181,6 +184,7 @@ class MultiMeatForecaster:
         rosebuds_target = int(round(calc_item(baselines["rosebuds"], "rosebuds", max_damp=8.0)))
 
         return {
+            "schema_version": "2.0",
             "date": date_str,
             "day_name": dow,
             "is_closed": False,
@@ -209,7 +213,9 @@ class MultiMeatForecaster:
                 "butts": p_butts,
                 "expected_butts": p_expected_butts,
                 "cushion_butts": p_cushion_butts,
-                "kitchen_directive": f"{p_butts} Butts to prep: {p_expected_butts} Expected + {p_cushion_butts} Cushion",
+                "basis": f"Based on last 8 {dow}s",
+                "why": f"Typical {dow} walk-in demand plus 1 extra butt cushion.",
+                "kitchen_directive": f"{p_expected_butts} butts + {p_cushion_butts} extra ({p_butts} total, {p_raw_prep:.0f} lb raw)",
                 "portions": p_portions
             },
             "sausage": {

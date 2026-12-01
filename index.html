@@ -3,28 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1A1A1A">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate, max-age=0">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.open-meteo.com; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:;">
-  <title>Sausage & BBQ Prep Command Center</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔥</text></svg>">
-  <link rel="stylesheet" href="style.css?v=2.3.3">
-  <link href="fonts.css?v=2.1.0" rel="stylesheet">
-  <!-- Plotly.js & D3.js for executive visualizations -->
+  <title>Yellow Rose BBQ — Prep Command Center</title>
+  <link rel="icon" type="image/svg+xml" href="assets/yr-monogram.svg">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=f0560723">
+  <link href="fonts.css?v=80c4dcd9" rel="stylesheet">
+  <!-- Plotly.js (full bundle required for Busy Hours heatmap) & D3.js for executive visualizations -->
   <script src="plotly-2.35.2.min.js"></script>
   <script src="d3.v7.min.js"></script>
 </head>
 <body data-unit-mode="case">
+  <a href="#main-content" class="skip-link">Skip to today's prep</a>
   <header class="app-header">
     <div class="header-container">
       <div class="brand">
-        <span class="brand-logo">🔥</span>
+        <span class="brand-logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="8" fill="#1A1A1A"/><rect x="4" y="4" width="92" height="92" rx="6" fill="none" stroke="#E5A93C" stroke-width="6"/><text x="50" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="46" letter-spacing="-2" fill="#FDFBF7">YR</text></svg></span>
         <h1>Sausage & BBQ Prep Command</h1>
-        <span class="version-badge">v2.3.0</span>
+        <span class="version-badge">v2.4.7</span>
       </div>
       <button type="button" id="btn-toggle-debug-drawer" class="debug-drawer-toggle-btn" aria-expanded="false" aria-controls="design-debug-drawer" hidden>
-        ⚙️ UI &amp; Viewport Controls
+        UI &amp; Viewport Controls
       </button>
     </div>
 
@@ -51,7 +56,7 @@
           <button type="button" id="btn-debug-contrast" class="debug-action-btn">Contrast: Smokehouse Dark</button>
           <button type="button" id="btn-debug-rollup-toggle" class="debug-action-btn" data-rollup-all-expanded="true">Roll-Ups: Collapse All</button>
           <button type="button" id="btn-copy-debug-tokens" class="debug-action-btn debug-copy-btn">Copy Settings as JSON</button>
-          <span id="debug-token-status" class="debug-token-status">Ready (v2.3.0 Tokens)</span>
+          <span id="debug-token-status" class="debug-token-status">Ready (v2.4.7 Tokens)</span>
         </div>
       </div>
     </div>
@@ -71,7 +76,8 @@
     </nav>
   </header>
 
-  <main class="app-content">
+  <main id="main-content" class="app-content">
+    <div id="offline-status-banner" class="offline-banner" role="status" aria-live="polite" hidden>Offline — showing cached data</div>
     <!-- TAB 1: SAUSAGE TRACKER (Original Logic fully preserved) -->
     <div id="tab-sausage-tracker" class="tab-pane active">
       <!-- Section 0: Recipe Selection -->
@@ -307,6 +313,20 @@
 
     <!-- TAB 2: INTERACTIVE FORECASTING DASHBOARD -->
     <div id="tab-forecasting-analytics" class="tab-pane">
+      <!-- Compact Top Sub-Tab Navigation for Analytical Phases -->
+      <section class="control-card forecasting-header-card compact-subtab-bar" aria-label="Shop Sales, Busy Hours and Local Demand Breakdown">
+        <div class="compact-subtab-strip">
+          <button type="button" class="preset-btn active" id="btn-subtab-predictive">Hourly Sales &amp; Meat Draw</button>
+          <button type="button" class="preset-btn" id="btn-subtab-arima">Daily Sales vs. Typical Day</button>
+          <button type="button" class="preset-btn" id="btn-subtab-shift">Busy Hours Heatmap</button>
+          <button type="button" class="preset-btn" id="btn-subtab-weather">Weather &amp; Patio Impact</button>
+          <button type="button" class="preset-btn" id="btn-subtab-event">Game Day &amp; Events</button>
+          <button type="button" class="preset-btn" id="btn-subtab-advanced">Menu Mix &amp; Rush Patterns</button>
+          <button type="button" class="preset-btn" id="btn-subtab-reports">Shop Reports</button>
+          <button type="button" class="preset-btn" id="btn-subtab-plate-costs">Plate &amp; Recipe Costs</button>
+          <button type="button" class="preset-btn" id="btn-subtab-catering">Catering Prep</button>
+        </div>
+      </section>
 
       <!-- STAFF ACCESS LOCK / ZERO TRUST GATE NOTIFICATION (Shown when payloads are blocked) -->
       <section id="analytics-auth-gate" class="control-card analytics-auth-gate" style="display: none;" aria-label="Staff Access Required">
@@ -355,7 +375,7 @@
             <div>
               <input type="date" id="forecast-start-date" class="forecast-date-input">
               <span style="color: #64748b;">to</span>
-              <input type="date" id="forecast-end-date" class="forecast-date-input">
+              <input type="date" id="forecast-end-date" class="forecast-date-input" aria-label="Forecast End Date">
             </div>
           </div>
           <div class="forecast-preset-group">
@@ -603,21 +623,6 @@
         </div>
       </section>
 
-      <!-- Sub-Tab Navigation for Analytical Phases -->
-      <section class="control-card forecasting-header-card">
-        <h3>📊 Shop Sales, Busy Hours &amp; Local Demand Breakdown</h3>
-        <div>
-          <button type="button" class="preset-btn active" id="btn-subtab-predictive">⚡ Hourly Sales &amp; Meat Draw</button>
-          <button type="button" class="preset-btn" id="btn-subtab-arima">📈 Daily Sales vs. Typical Day</button>
-          <button type="button" class="preset-btn" id="btn-subtab-shift">⏱️ Busy Hours Heatmap</button>
-          <button type="button" class="preset-btn" id="btn-subtab-weather">🌧️ Today's Weather Impact</button>
-          <button type="button" class="preset-btn" id="btn-subtab-event">🏈 Local Game Day Boost</button>
-          <button type="button" class="preset-btn" id="btn-subtab-advanced">📋 Menu Mix &amp; Rush Patterns</button>
-          <button type="button" class="preset-btn" id="btn-subtab-reports">📝 Shop Reports</button>
-          <button type="button" class="preset-btn" id="btn-subtab-plate-costs">🧾 Plate &amp; Recipe Costs</button>
-        </div>
-      </section>
-
       <div id="subtab-view-predictive">
         <div class="subtab-stat-strip" aria-label="Sales vs. Typical Day Summary">
           <div class="subtab-stat-card" data-stat="peak-hour">
@@ -731,18 +736,19 @@
         </section>
 
         <section class="chart-section">
-          <div>
-            <h2 class="section-title">Baseline Sales & Forecast Chart</h2>
-            <div>
-              <label for="category-selector">Category:</label>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
+            <h2 class="section-title" style="margin:0;">Daily Sales vs. Typical Same-Weekday &amp; Meat Prep</h2>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <label for="category-selector">View:</label>
               <select id="category-selector">
-                <option value="baseline">Core Category Sales Multiplier</option>
-                <option value="brisket_lbs">Brisket</option>
+                <option value="baseline">Daily Sales vs. Typical Day ($)</option>
+                <option value="all_meats_lbs">All Core Meats (Raw lbs Stacked)</option>
+                <option value="brisket_lbs">Brisket (Raw vs. Cooked)</option>
+                <option value="pulled_pork_lbs">Pulled Pork (Raw vs. Cooked)</option>
                 <option value="pork_ribs_racks">Pork Spare Ribs</option>
                 <option value="beef_dino_ribs">Beef Dino Ribs</option>
-                <option value="turkey_lbs">Turkey</option>
-                <option value="sausage_links">Sausage Links</option>
-                <option value="pulled_pork_lbs">Pulled Pork</option>
+                <option value="turkey_lbs">Smoked Turkey</option>
+                <option value="sausage_links">House Sausage Links</option>
                 <option value="rosebuds_sold">Rosebuds</option>
                 <option value="tacos_sold">Tacos</option>
               </select>
@@ -793,7 +799,7 @@
         </section>
 
         <section class="chart-section">
-          <h2 class="section-title">Weather vs. Sales Chart</h2>
+          <h2 class="section-title">How Weather Affects Daily Sales (vs. Typical Same-Weekday)</h2>
           <div class="chart-card">
             <div id="plotly-weather-impact-chart"></div>
           </div>
@@ -840,7 +846,7 @@
         </section>
 
         <section class="chart-section">
-          <h2 class="section-title">Event-Driven Revenue Multipliers</h2>
+          <h2 class="section-title">How Stadium Games, Concerts &amp; Holidays Affect Sales</h2>
           <div class="chart-card">
             <div id="plotly-event-impact-chart"></div>
           </div>
@@ -1027,7 +1033,7 @@
         </section>
 
         <section class="chart-section">
-          <h2 class="section-title">6. Sell-Out / Stock Depletion Prediction</h2>
+          <h2 class="section-title">6. Hourly Meat Burn Rate &amp; When to Stop Bulk Slicing</h2>
           <div class="chart-card">
             <div id="plotly-sellout-chart"></div>
           </div>
@@ -1393,6 +1399,67 @@
         </div>
       </div>
 
+      <!-- SUBTAB: CATERING PREP CALCULATOR (Staff Tool) -->
+      <div id="subtab-view-catering" style="display: none;">
+        <section class="card" aria-labelledby="catering-calc-heading">
+          <h2 id="catering-calc-heading" class="section-title">Catering Prep Calculator</h2>
+          <p class="card-takeaway">Convert guest counts into whole packers, pork butts, racks, turkey breasts, and sides. No daily +1 extra is added.</p>
+          <div class="catering-form-grid">
+            <label for="catering-guests">Guests (10–1,000)
+              <input id="catering-guests" type="number" inputmode="numeric" min="10" max="1000" step="5" value="50" aria-describedby="catering-error">
+            </label>
+            <label for="catering-lb-per-guest">Cooked Meat / Guest (lb)
+              <input id="catering-lb-per-guest" type="number" inputmode="decimal" min="0.25" max="1.0" step="0.05" value="0.5">
+            </label>
+            <label for="catering-side-count">Sides / Guest
+              <input id="catering-side-count" type="number" inputmode="numeric" min="0" max="5" step="1" value="2">
+            </label>
+            <label for="catering-side-oz">Side Portion (oz)
+              <input id="catering-side-oz" type="number" inputmode="numeric" min="2" max="12" step="1" value="4">
+            </label>
+            <label for="catering-pickup-date">Pickup Date (Tue–Sun)
+              <input id="catering-pickup-date" type="date">
+            </label>
+            <label for="catering-pickup-time">Pickup Time (EST)
+              <select id="catering-pickup-time">
+                <option value="11:00 AM EST">11:00 AM EST</option>
+                <option value="11:30 AM EST">11:30 AM EST</option>
+                <option value="12:00 PM EST" selected>12:00 PM EST</option>
+                <option value="12:30 PM EST">12:30 PM EST</option>
+                <option value="1:00 PM EST">1:00 PM EST</option>
+                <option value="2:00 PM EST">2:00 PM EST</option>
+                <option value="4:00 PM EST">4:00 PM EST</option>
+                <option value="5:00 PM EST">5:00 PM EST</option>
+                <option value="6:00 PM EST">6:00 PM EST</option>
+              </select>
+            </label>
+          </div>
+          <fieldset class="catering-meats-fieldset">
+            <legend>Select Meats &amp; Share % (auto-normalized to 100%)</legend>
+            <label><input type="checkbox" name="catering-meat" value="brisket" checked> Brisket <input type="number" class="catering-share-input" data-meat="brisket" min="0" max="100" value="50" aria-label="Brisket share percent">%</label>
+            <label><input type="checkbox" name="catering-meat" value="pork_butt" checked> Pulled Pork <input type="number" class="catering-share-input" data-meat="pork_butt" min="0" max="100" value="50" aria-label="Pulled Pork share percent">%</label>
+            <label><input type="checkbox" name="catering-meat" value="pork_ribs"> Pork Ribs <input type="number" class="catering-share-input" data-meat="pork_ribs" min="0" max="100" value="25" aria-label="Pork Ribs share percent">%</label>
+            <label><input type="checkbox" name="catering-meat" value="turkey"> Smoked Turkey <input type="number" class="catering-share-input" data-meat="turkey" min="0" max="100" value="25" aria-label="Smoked Turkey share percent">%</label>
+            <label><input type="checkbox" name="catering-meat" value="sausage"> House Sausage <input type="number" class="catering-share-input" data-meat="sausage" min="0" max="100" value="25" aria-label="House Sausage share percent">%</label>
+            <label><input type="checkbox" id="catering-cornbread"> Include Cornbread (1/guest)</label>
+          </fieldset>
+          <p id="catering-error" role="alert" hidden></p>
+          <p id="catering-short-notice" role="status" hidden>Short notice — check walk-in stock</p>
+          <p id="catering-summary-line" class="tabular-nums"></p>
+          <table class="catering-results-table" aria-label="Catering Prep Sheet">
+            <thead>
+              <tr><th>Item</th><th>Prep Count (Raw)</th><th>Cooked Target</th><th>Cases / Notes</th></tr>
+            </thead>
+            <tbody id="catering-results-body"></tbody>
+          </table>
+          <div class="catering-actions no-print">
+            <button type="button" id="btn-catering-save" class="preset-btn">Add to that day's prep</button>
+            <button type="button" id="btn-catering-print" class="preset-btn">Print / Save PDF</button>
+          </div>
+          <div id="catering-saved-orders" class="no-print" aria-live="polite"></div>
+        </section>
+      </div>
+
       <!-- Bottom Refresh Frame -->
       <section class="control-card refresh-frame" style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">
         <div class="sync-status-container" style="display: flex; align-items: center; gap: 8px;">
@@ -1411,23 +1478,29 @@
   <!-- Sticky Mobile Bottom Thumb-Zone Navigation (<768px) -->
   <nav class="mobile-bottom-nav" aria-label="Mobile Primary Navigation">
     <button type="button" class="mobile-bottom-nav-btn active" data-tab="sausage-tracker" aria-selected="true">
-      <span class="mobile-nav-icon">🌭</span>
+      <span class="mobile-nav-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
       <span class="mobile-nav-label">Sausage Prep</span>
     </button>
     <button type="button" class="mobile-bottom-nav-btn" data-tab="forecasting-analytics" aria-selected="false">
-      <span class="mobile-nav-icon">📊</span>
+      <span class="mobile-nav-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18M6 16v-5M12 16V8M18 16v-9"/></svg></span>
       <span class="mobile-nav-label">POS &amp; Pit Forecast</span>
+    </button>
+    <button type="button" id="mobile-nav-catering" class="mobile-bottom-nav-btn" data-subtab-jump="catering" aria-selected="false">
+      <span class="mobile-nav-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+      <span class="mobile-nav-label">Catering</span>
     </button>
   </nav>
 
-  <script id="bbq-payloads-script" src="clover_api/analytics/payloads.js?v=2.3.3"></script>
-  <script src="d3_charts.js?v=2.3.0"></script>
-  <script src="tz_utils.js?v=2.3.4"></script>
-  <script src="modules/shared/core_utils.js?v=2.3.0" defer></script>
-  <script src="modules/recipes/sausage_calc.js?v=2.3.0" defer></script>
-  <script src="modules/reports/shop_reports.js?v=2.3.4" defer></script>
-  <script src="modules/forecaster/analytics_subtabs.js?v=2.3.4" defer></script>
-  <script src="app.js?v=2.3.6" defer></script>
+  <script id="bbq-payloads-script" src="clover_api/analytics/payloads.js?v=6838fc84"></script>
+  <script src="d3_charts.js?v=eee08948" defer></script>
+  <script src="tz_utils.js?v=1af1152c" defer></script>
+  <script src="modules/shared/core_utils.js?v=52fc8e88" defer></script>
+  <script src="modules/shared/resilience.js?v=778f5478" defer></script>
+  <script src="modules/recipes/sausage_calc.js?v=e5db3dab" defer></script>
+  <script src="modules/reports/shop_reports.js?v=1dac64e9" defer></script>
+  <script src="modules/forecaster/analytics_subtabs.js?v=a9ad4e43" defer></script>
+  <script src="modules/forecaster/catering_calc.js?v=5abd78c4" defer></script>
+  <script src="app.js?v=631946ff" defer></script>
 </body>
 </html>
 
