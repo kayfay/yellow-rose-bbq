@@ -7,18 +7,18 @@
     },
     {
       "pair": "2 meat plate + BBQ plate",
-      "count": 288,
-      "confidence": 19.8
+      "count": 290,
+      "confidence": 20.1
     },
     {
       "pair": "BBQ plate + Rosebud",
-      "count": 234,
-      "confidence": 18.4
+      "count": 233,
+      "confidence": 18.3
     },
     {
       "pair": "Crispy Quesa Taco Brisket + Rosebud",
-      "count": 141,
-      "confidence": 21.1
+      "count": 140,
+      "confidence": 20.9
     },
     {
       "pair": "Rosebud + Taco Plate W/2 Sides",
@@ -27,32 +27,32 @@
     },
     {
       "pair": "Pitmaster Platter &3 Sm Sides + Rosebud",
-      "count": 112,
-      "confidence": 23.0
+      "count": 114,
+      "confidence": 23.3
     },
     {
       "pair": "2 meat plate + Taco Plate W/2 Sides",
-      "count": 107,
-      "confidence": 16.1
+      "count": 106,
+      "confidence": 15.9
     },
     {
       "pair": "Brisket + Turkey",
-      "count": 105,
-      "confidence": 44.3
+      "count": 104,
+      "confidence": 43.9
     },
     {
       "pair": "Quesabirria taco + Rosebud",
       "count": 100,
-      "confidence": 25.9
+      "confidence": 25.8
     },
     {
       "pair": "Brisket + Mac & Cheese",
       "count": 100,
-      "confidence": 22.2
+      "confidence": 22.4
     }
   ],
   "interaction_modeling": {
-    "normal": 4102.91,
+    "normal": 4040.84,
     "game_only": 4846.27,
     "rain_only": 4458.21,
     "game_and_rain": 2308.76
@@ -60,21 +60,21 @@
   "order_type_segmentation": [
     {
       "order_type": "Dine In",
-      "order_count": 4918,
-      "total_revenue": 211482.76,
-      "avg_ticket": 43.00178121187475
+      "order_count": 4912,
+      "total_revenue": 212547.59,
+      "avg_ticket": 43.271089169381106
     },
     {
       "order_type": "In-store Pickup",
-      "order_count": 345,
-      "total_revenue": 19698.44,
-      "avg_ticket": 57.09692753623188
+      "order_count": 348,
+      "total_revenue": 19876.62,
+      "avg_ticket": 57.11672413793103
     },
     {
       "order_type": "To-Go",
-      "order_count": 2537,
-      "total_revenue": 155083.86,
-      "avg_ticket": 61.12883720930232
+      "order_count": 2531,
+      "total_revenue": 157960.78,
+      "avg_ticket": 62.41042275780324
     }
   ],
   "sell_out_prediction_chart": {
@@ -100,11 +100,11 @@
           4.0,
           33.0,
           69.0,
-          114.0,
-          145.0,
-          169.0,
-          199.0,
-          224.0
+          113.0,
+          144.0,
+          168.0,
+          197.0,
+          222.0
         ],
         "name": "1/2 Rack Pork Spare Ribs",
         "type": "scatter",
@@ -128,14 +128,14 @@
           0.0,
           8.0,
           29.5,
-          72.5,
-          162.28,
-          220.27,
-          295.19,
-          386.57,
-          490.47,
-          590.38,
-          635.86
+          79.0,
+          167.57999999999998,
+          225.07,
+          300.74,
+          392.12,
+          511.02,
+          611.93,
+          657.41
         ],
         "name": "Brisket",
         "type": "scatter",
@@ -162,11 +162,11 @@
           3.0,
           21.0,
           58.0,
-          96.0,
-          114.0,
-          118.0,
-          129.0,
-          148.0
+          99.0,
+          117.0,
+          121.0,
+          132.0,
+          151.0
         ],
         "name": "Crispy Quesa Brisket Taco",
         "type": "scatter",
@@ -192,12 +192,12 @@
           0.0,
           13.0,
           13.114,
-          13.357000000000001,
-          13.548000000000002,
-          13.690000000000001,
-          13.81,
-          100.81,
-          100.919
+          13.354000000000001,
+          13.543000000000001,
+          13.686000000000002,
+          13.806000000000001,
+          102.806,
+          102.91499999999999
         ],
         "name": "Crispy Quesa Taco Brisket",
         "type": "scatter",
@@ -223,12 +223,12 @@
           0.0,
           0.0,
           9.0,
-          29.0,
-          47.0,
-          60.0,
-          66.0,
-          75.0,
-          92.0
+          30.0,
+          48.0,
+          62.0,
+          68.0,
+          77.0,
+          94.0
         ],
         "name": "Crispy Quesa Taco Pork",
         "type": "scatter",
@@ -252,14 +252,14 @@
           0.0,
           0.0,
           3.0,
-          3.0,
-          34.0,
-          51.0,
-          69.0,
-          101.0,
-          128.0,
-          154.0,
-          170.0
+          7.0,
+          38.0,
+          55.0,
+          73.0,
+          105.0,
+          132.0,
+          158.0,
+          174.0
         ],
         "name": "Full Rack Pork Spare Ribs",
         "type": "scatter",
@@ -283,14 +283,14 @@
           0.0,
           6.0,
           24.5,
-          46.0,
-          143.75,
-          173.07999999999998,
-          202.07999999999998,
-          270.15999999999997,
-          390.48999999999995,
-          422.23999999999995,
-          483.06999999999994
+          52.5,
+          150.25,
+          179.57999999999998,
+          208.57999999999998,
+          274.65999999999997,
+          409.99,
+          441.74,
+          502.57
         ],
         "name": "Pulled Pork",
         "type": "scatter",
@@ -315,13 +315,13 @@
           0.0,
           0.0,
           0.0,
-          40.0,
-          124.0,
-          198.0,
-          229.0,
-          247.0,
-          273.0,
-          313.0
+          39.0,
+          122.0,
+          199.0,
+          230.0,
+          248.0,
+          274.0,
+          314.0
         ],
         "name": "Pulled pork sandwich",
         "type": "scatter",
@@ -347,12 +347,12 @@
           0.0,
           2.0,
           22.0,
-          40.0,
-          59.0,
-          77.0,
-          90.0,
-          110.0,
-          128.0
+          41.0,
+          63.0,
+          81.0,
+          94.0,
+          114.0,
+          132.0
         ],
         "name": "Quesadilla Brisket",
         "type": "scatter",
@@ -379,11 +379,11 @@
           0.0,
           20.0,
           48.0,
-          83.0,
-          114.0,
-          131.0,
-          154.0,
-          192.0
+          82.0,
+          113.0,
+          130.0,
+          153.0,
+          191.0
         ],
         "name": "Single Bone Pork Rib",
         "type": "scatter",
@@ -545,12 +545,12 @@
     }
   },
   "cannibalization": {
-    "pork_ribs_avg_without_dino": 5.1,
-    "pork_ribs_avg_with_dino": 4.1,
-    "impact_pct": -19.9
+    "pork_ribs_avg_without_dino": 5.5,
+    "pork_ribs_avg_with_dino": 3.0,
+    "impact_pct": -44.3
   },
   "payday_effect": {
-    "payday_avg_ticket": 43.91,
-    "normal_avg_ticket": 46.25
+    "payday_avg_ticket": 43.41,
+    "normal_avg_ticket": 46.45
   }
 }

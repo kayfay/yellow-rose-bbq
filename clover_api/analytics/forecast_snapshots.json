@@ -240,42 +240,37 @@
     ]
   },
   "2026-12-01": {
-    "captured_at": "2026-12-01T14:01:53.377776-05:00",
+    "captured_at": "2026-12-01T15:51:43.163617-05:00",
     "hourly_forecast": [
       {
-        "hour": 14,
-        "predicted_orders": 6.4,
-        "predicted_revenue": 262.55
-      },
-      {
         "hour": 15,
-        "predicted_orders": 4.7,
-        "predicted_revenue": 180.44
+        "predicted_orders": 4.4,
+        "predicted_revenue": 167.55
       },
       {
         "hour": 16,
-        "predicted_orders": 4.0,
-        "predicted_revenue": 171.53
+        "predicted_orders": 3.7,
+        "predicted_revenue": 159.28
       },
       {
         "hour": 17,
-        "predicted_orders": 7.8,
-        "predicted_revenue": 310.21
+        "predicted_orders": 7.3,
+        "predicted_revenue": 288.05
       },
       {
         "hour": 18,
-        "predicted_orders": 10.2,
-        "predicted_revenue": 403.14
+        "predicted_orders": 9.5,
+        "predicted_revenue": 374.34
       },
       {
         "hour": 19,
-        "predicted_orders": 5.8,
-        "predicted_revenue": 275.2
+        "predicted_orders": 5.4,
+        "predicted_revenue": 255.55
       },
       {
         "hour": 20,
-        "predicted_orders": 1.9,
-        "predicted_revenue": 63.85
+        "predicted_orders": 1.8,
+        "predicted_revenue": 59.29
       },
       {
         "hour": 21,
