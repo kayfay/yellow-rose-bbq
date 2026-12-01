@@ -1,6 +1,6 @@
 {
-  "last_synced_at": "2026-11-30T07:13:30.663564-05:00",
+  "last_synced_at": "2026-11-30T22:04:10.078603-05:00",
   "status": "success",
-  "message": "Live POS & Analytics Data Synchronized",
+  "message": "Est. Meat Cost: $681.22 (18.6% of sales)",
   "next_scheduled_sync": "Every 30 minutes via GitHub Actions"
 }
