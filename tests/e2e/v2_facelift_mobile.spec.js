@@ -70,7 +70,7 @@ test.describe('v2.0.0 & v2.1.0 Facelift: Mobile-First Ergonomics, Touch-Safe Cha
 
   test('Design Token & Viewport Debug Drawer: Simulates 375px/1440px, Colorblind modes, and exports JSON tokens', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto('/');
+    await page.goto('/?debug=1');
 
     const toggleBtn = page.locator('#btn-toggle-debug-drawer');
     const drawer = page.locator('#design-debug-drawer');

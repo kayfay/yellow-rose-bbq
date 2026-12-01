@@ -1,0 +1,105 @@
+# DESIGN.md — 6-Month Deep Research Swarm Architecture, Schemas & Contracts
+
+## 1. Multi-Agent Star Coordination Topology
+```text
+                      +---------------------------------------+
+                      |   Coordinator / Executive Compiler    |
+                      |     (analysis/executive_compiler.py)  |
+                      +-------------------+-------------------+
+                                          |
+        +---------------------+-----------+-----------+---------------------+
+        |                     |                       |                     |
+        v                     v                       v                     v
++---------------+     +---------------+       +---------------+     +---------------+
+|  Agent Alpha  |     |  Agent Beta   |       |  Agent Gamma  |     |  Agent Delta  |
+|  pos_analyst  |     |supply_auditor |       |yield_reconcil.|     |  adv_critic   |
+| (pos_miner.py)|     |(invoice_aud.) |       |(reconcil_eng.)|     | (Read-Only)   |
++-------+-------+     +-------+-------+       +-------+-------+     +-------+-------+
+        |                     |                       |                     |
+        v                     v                       v                     v
+ pos_aggregate.json   vendor_procurement_     reconciliation_       verify_deep_analysis
+ (mode 0600)          summary.json &          matrix.json &         _math.py + >=9/10
+                      physical_inventory_     cogs_breakdown.json   Audit Gate
+                      pars.json (0600)        (mode 0600)
+```
+
+---
+
+## 2. Decoupled Modular Directory Structure
+
+```text
+analysis/
+  __init__.py
+  schemas.py                # Typed Python dataclasses for cross-agent JSON handoffs
+  pos_miner.py              # Workstream 1 (Agent Alpha): 6-month Clover POS velocity & mix
+  invoice_auditor.py        # Workstream 2 (Agent Beta): 157 invoices, 3,060 lines, 176 SKUs, price creep & pars
+  reconciliation_engine.py  # Workstream 3 (Agent Gamma): Raw-to-cooked meat bridge (6%/8% shrink) & non-meat burn
+  executive_compiler.py     # Workstream 4: Compiles 6_MONTH_OPERATIONAL_ANALYSIS.md & six_month_synthesis.md
+data/reports/               # Mode 0600 private analytical outputs (gitignored)
+  pos_aggregate.json
+  vendor_procurement_summary.json
+  physical_inventory_pars.json
+  reconciliation_matrix.json
+  cogs_breakdown.json
+  six_month_synthesis.md
+  6_MONTH_OPERATIONAL_ANALYSIS.md
+scripts/
+  verify_deep_analysis_math.py  # Deterministic Tier 1 & Tier 2 PAL verification gate
+```
+
+---
+
+## 3. Typed Data Contracts (`analysis/schemas.py`)
+
+```python
+from dataclasses import dataclass, field
+from typing import Dict, List
+
+
+@dataclass
+class POSAggregate:
+    window_start: str
+    window_end: str
+    operational_weeks: float
+    total_orders: int
+    total_line_items: int
+    gross_revenue_usd: float
+    category_rings_sum_usd: float
+    avg_ticket_usd: float
+    weekday_medians_usd: Dict[str, float]
+    hourly_pace: Dict[str, Dict[str, float]]  # Lunch (11:30-13:30) vs Dinner (17:00-19:30)
+    monthly_revenue: Dict[str, float]
+    estimated_cooked_meat_sold_lbs: Dict[str, float]
+    repurposed_meat_draw_lbs: Dict[str, float]
+
+
+@dataclass
+class InvoiceSummary:
+    invoice_count: int
+    delivery_line_count: int
+    unique_sku_count: int
+    unmapped_sku_count: int
+    total_spend_usd: float
+    weekly_avg_spend_usd: float
+    bucket_breakdown: Dict[str, Dict[str, float]]
+    sku_price_creep: List[Dict[str, object]]
+    protein_purchased_raw_lbs: Dict[str, float]
+
+
+@dataclass
+class YieldReconciliationReport:
+    repurpose_shrink_policy: Dict[str, float]  # {"brisket_pork": 0.06, "ribs_turkey_sausage": 0.08}
+    meat_reconciliation: Dict[str, Dict[str, object]]
+    monthly_yield_drift_flags: List[Dict[str, object]]
+    top_non_meat_burns: List[Dict[str, object]]
+    top_profit_opportunities: List[Dict[str, object]]
+```
+
+---
+
+## 4. Physical Smokehouse Conversion Anchors
+- **Brisket:** `82 lb case` (`5 packers/case`, `~16.4 lbs raw/packer`, `35%–40%` cooked yield = `~5.75–6.56 lbs cooked/packer`, `6%` net unrecovered shrink after chili/taco/Frito pie repurposing).
+- **Pork Butt:** `32 lb case` (`4 bone-in butts/case`, `~8.0 lbs raw/butt`, `44%` cooked yield = `~3.52 lbs cooked/butt`, `6%` net unrecovered shrink).
+- **Pork Spare Ribs:** `33.6 lb case` (`6 racks/case`, `~5.6 lbs raw/rack`, `60%` cooked yield = `~3.36 lbs cooked/rack`, `8%` net unrecovered shrink).
+- **Smoked Turkey Breast:** `20 lb case` (`~4.29 lbs raw/breast`, `70%` cooked yield = `3.0 lbs cooked/breast`, `8%` net unrecovered shrink).
+- **House Sausage:** `50 lb base block` (`~60 lb nominal batch`, `85%` smoke yield, `3.0 links/lb`, `8%` net unrecovered shrink).

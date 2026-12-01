@@ -9,7 +9,7 @@ test.describe('Smokehouse UX Overhaul (v2.2.0) — Plain English, Case/Cut Units
     page.on('pageerror', err => errors.push(err.message));
 
     await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto('/');
+    await page.goto('/?debug=1');
 
     // Switch to POS Analytics & Forecasting tab
     await page.locator('#tab-btn-forecasting').click();

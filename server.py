@@ -8,14 +8,20 @@ import json
 PORT = 8000
 ROKU_IP = "192.168.1.100"
 VALID_KEY_RE = re.compile(r"^[A-Za-z0-9_]{1,32}$")
-BLOCKED_EXTENSIONS = (".env", ".db", ".sqlite", ".py", ".sh", ".csv", ".xlsx", ".tar.gz")
+BLOCKED_EXTENSIONS = (".env", ".db", ".sqlite", ".py", ".sh", ".csv", ".xlsx", ".tar.gz", ".enc", ".log", ".bak", ".orig")
+BLOCKED_DIRS = {"data", "backups", "backup_db", "archive", "agent", "analysis", "services", ".loop"}
+BLOCKED_FILES = {"plate_cost_explorer.json", "telegram_state.json"}
 
 
 class ECPHandler(http.server.SimpleHTTPRequestHandler):
     def _is_forbidden_path(self) -> bool:
         parsed = urllib.parse.urlparse(self.path).path
         parts = [p for p in parsed.split("/") if p]
-        if any(p.startswith(".") for p in parts):
+        if any(p.startswith(".") or p in BLOCKED_DIRS for p in parts):
+            return True
+        if parts and parts[-1] in BLOCKED_FILES:
+            return True
+        if parsed.startswith("/clover_api/data/"):
             return True
         if parsed.lower().endswith(BLOCKED_EXTENSIONS):
             return True

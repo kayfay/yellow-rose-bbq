@@ -4,31 +4,47 @@ import os
 from collections import defaultdict
 from datetime import datetime
 from clover_api.analytics.food_cost_engine import record_batch_cost, meat_cost_pct
+from clover_api.tz_utils import utc_to_et_date_str
 
-conn = sqlite3.connect('clover_api/data/clover_sales.db')
+DB_PATH = 'data/clover_sales_master.db' if os.path.exists('data/clover_sales_master.db') else 'clover_api/data/clover_sales.db'
+conn = sqlite3.connect(DB_PATH)
 cursor = conn.cursor()
 
-# Get all unique dates in the db
-cursor.execute("SELECT DISTINCT date(created_time) FROM orders ORDER BY date(created_time)")
-dates = [r[0] for r in cursor.fetchall()]
+# Bucket all orders strictly by America/New_York date
+cursor.execute("SELECT created_time, total_usd FROM orders WHERE created_time IS NOT NULL")
+daily_revenue = defaultdict(float)
+for ts, total_usd in cursor.fetchall():
+    try:
+        daily_revenue[utc_to_et_date_str(ts)] += float(total_usd or 0.0)
+    except Exception:
+        continue
+
+# Bucket all line items strictly by America/New_York date using normalized SUM(quantity)
+cursor.execute("""
+    SELECT created_time, item_name, quantity, price_usd
+    FROM order_line_items
+    WHERE created_time IS NOT NULL AND item_name IS NOT NULL
+""")
+daily_items = defaultdict(lambda: defaultdict(lambda: [0.0, 0.0]))
+for ts, item_name, raw_qty, price_usd in cursor.fetchall():
+    try:
+        d_et = utc_to_et_date_str(ts)
+    except Exception:
+        continue
+    q = float(raw_qty) if raw_qty is not None else 1.0
+    if q >= 100.0:
+        q = q / 1000.0
+    daily_items[d_et][item_name][0] += q
+    daily_items[d_et][item_name][1] += float(price_usd or 0.0)
+
+dates = sorted(daily_revenue.keys())
 
 historical_records = []
 
 for d in dates:
     day_name = datetime.strptime(d, '%Y-%m-%d').strftime('%a')
-    
-    # Get total revenue
-    cursor.execute("SELECT sum(total_usd) FROM orders WHERE date(created_time) = ?", (d,))
-    revenue = cursor.fetchone()[0] or 0
-    
-    # Get all items sold that day
-    cursor.execute("""
-        SELECT item_name, count(*) as qty, sum(price_usd)
-        FROM order_line_items
-        WHERE date(created_time) = ?
-        GROUP BY item_name
-    """, (d,))
-    items = cursor.fetchall()
+    revenue = daily_revenue[d]
+    items = [(name, vals[0], vals[1]) for name, vals in daily_items[d].items()]
     
     tacos_sold = 0
     rosebuds_sold = 0
@@ -170,7 +186,7 @@ else:
             r['actual_sausage_links'] = int(round(act_s_lbs * 3))
             r['actual_pork_ribs_racks'] = r.get('pork_ribs_racks', 0.0)
             r['actual_beef_dino_ribs'] = r.get('beef_dino_ribs', 0.0)
-            r['actual_turkey_cooked_lbs'] = pred['turkey']['cooked_usable_lbs'] if r.get('day_name') != 'Mon' else 0.0
+            r['actual_turkey_cooked_lbs'] = round(r.get('turkey_cooked_lbs', 0.0), 1) if r.get('day_name') != 'Mon' else 0.0
             r['actual_tacos_sold'] = r.get('tacos_sold', 0)
             r['actual_rosebuds_sold'] = r.get('rosebuds_sold', 0)
             r['actual_total_cooked_lbs'] = round(r['actual_brisket_cooked_lbs'] + r['actual_pork_cooked_lbs'], 1)

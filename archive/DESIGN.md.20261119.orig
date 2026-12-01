@@ -1,0 +1,59 @@
+# YRBBQ Supply Chain, Walk-the-Shop Inventory & 4-Bucket COGS Architecture (`DESIGN.md`)
+
+## 1. 2D System & Data Flow Architecture
+
+```
++-----------------------------------------------------------------------------+
+| UNTRUSTED INPUTS (Mode 0600)                                                |
+|  1. data/vendor_invoices/YRBBQ_Product_Usage_2026-11-15.csv (176 SKUs)      |
+|  2. data/vendor_invoices/YRBBQ_Detail_Data_2026-11-15.csv (157 Inv / 3,060) |
+|  3. data/clover_sales_master.db (7,928 Orders / 33,070 POS Line Items)      |
++-----------------------------------------------------------------------------+
+                                      |
+                                      v
++-----------------------------------------------------------------------------+
+| scripts/moxe_inventory_cogs_engine.py                                       |
+|  - Schema Validator & Completeness Sensor (176 SKUs, 157 Inv, 3,060 Lines)  |
+|  - Pack-Size Parser (e.g. 2/250 EA -> 500 EA/cs, 12/60 EA -> 720 EA/cs)     |
+|  - 4-Zone Physical Walk Classifier + 4-Bucket COGS Classifier               |
+|  - POS-to-Supply Theoretical Depletion Mapper (55% Dine-In / 45% To-Go)     |
++-----------------------------------------------------------------------------+
+                   |                                        |
+                   v                                        v
++--------------------------------------+  +-----------------------------------+
+| PRIVATE LOCAL REPORTS (chmod 0600)   |  | PUBLIC-SAFE SUMMARY (No $ Leaks)  |
+| data/vendor_invoices/reports/        |  | clover_api/tests/test_moxe_*.py   |
+|  - walk_the_shop_inventory.csv       |  |  - Asserts 176 SKUs, 157 invoices |
+|  - walk_the_shop_inventory.html      |  |  - Asserts pack-size anchors      |
+|  - pos_vs_delivered_depletion.csv    |  |  - Asserts 0600 permissions &     |
+|  - four_bucket_cogs_report.json      |  |    zero wholesale $ in public SPA |
++--------------------------------------+  +-----------------------------------+
+```
+
+## 2. Mathematical & Classification Contracts
+
+### 2.1 Pack-Size String Parser (`parse_pack_units(pack_str)`)
+Given a US Foods `Pack` string $s$:
+- **Multi-Sleeve Count (`A/B EA` or `A/B RL`):** $\text{Units/Case} = A \times B$
+  - `#6805857` (`2/250 EA` 3-Lb Checkered Tray) $\implies 2 \times 250 = 500\text{ EA/cs}$
+  - `#4577810` (`4/250 EA` XL Black Nitrile Gloves) $\implies 4 \times 250 = 1000\text{ EA/cs}$
+  - `#8438826` (`12/60 EA` 24-Oz PET Cup) $\implies 12 \times 60 = 720\text{ EA/cs}$
+  - `#9823631` / `#9275051` (`10/50 EA` 8-Oz Deli Cup / Lid) $\implies 10 \times 50 = 500\text{ EA/cs}$
+  - `#8869828` (`24/250 EA` Interfold Napkin) $\implies 24 \times 250 = 6000\text{ EA/cs}$
+- **Single Count (`N EA` or `N RL`):** $\text{Units/Case} = N$
+  - `#1136410` (`150 EA` 3-Cmpt Foam Hinged Container) $\implies 150\text{ EA/cs}$
+  - `#697134` (`420 EA` 12–14 Oz PET Cup) $\implies 420\text{ EA/cs}$
+  - `#9189087` (`1000 EA` Thank-You T-Shirt Bag) $\implies 1000\text{ EA/cs}$
+- **Weight Pack (`A/B LB` or `N LB`):** $\text{Lbs/Case} = A \times B$ or $N$ (with `Net Weight Shipped` taking precedence when `Catch Weight Ind == 'Y'`).
+
+### 2.2 Walk-the-Shop Physical Zone Mapping (All 176 SKUs)
+1. **Zone 1 — `Walk-In Cooler (Refrigerated)`:** `Storage Location == 'Refrigerated'` (48 SKUs: fresh proteins, cheeses, dairy, fresh green beans, coleslaw blends, corn pico).
+2. **Zone 2 — `Freezer (Frozen)`:** `Storage Location == 'Frozen'` (22 SKUs: turkey breast roasts, IQF cavatappi pasta, crinkle-cut fries, frozen pork/sausage items).
+3. **Zone 3 — `Dry Storage & Spice Rack (Dry — Grocery & Food)`:** `Storage Location in ('Dry', 'Other')` and `Class` not in (`Disposables (24)`, `Equipment & Supplies (23)`, `Chemicals & Cleaning Agents (19)`) (60 SKUs: spices, bulk pepper, sugar, fountain syrups, frying oil, canned goods).
+4. **Zone 4 — `Paper/Disposables & Pit Rack (Dry — Disposables & Supplies)`:** `Class` in (`Disposables (24)`, `Equipment & Supplies (23)`, `Chemicals & Cleaning Agents (19)`) (46 SKUs: trays, clamshells, cups, lids, cutlery, gloves, foil, steamtable pans, film, charcoal, can liners).
+
+### 2.3 Par Level & Order Trigger Formulas
+Across the invoice window $W = (2026\text{-}11\text{-}14 - 2026\text{-}05\text{-}14) / 7 = 26.29\text{ weeks}$:
+$$\text{Weekly Burn Rate (cs/wk)} = \frac{\text{Total Cases Shipped}}{26.29}$$
+$$\text{Recommended Par Level (cs)} = \text{round}(1.25 \times \text{Weekly Burn Rate}, 2)$$
+$$\text{Order Trigger (cs)} = \text{round}(0.50 \times \text{Weekly Burn Rate}, 2)$$

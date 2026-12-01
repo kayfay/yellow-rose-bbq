@@ -581,6 +581,36 @@
       "description": "Local Staging Sandbox (staging/recommendations-sandbox + docker-compose.staging.yml + scripts/nginx_staging.conf on 127.0.0.1:8080) & Pork Butt Demand/Yield Recalibration: eliminate compound 1.10x buffer stacking in scripts/meat_forecast.py, calibrate weekday pork butt baselines to 3-4 butts using 3.52 lbs cooked/butt (8.0 lb raw * 44% yield, 4 butts/32 lb case) with max +1 butt single cushion, add scripts/diagnose_pork_butt_variance.py, scripts/verify_pork_butt_backtest.py, and scripts/test_staging_suite.sh.",
       "acceptance_criteria": "Active branch is staging/recommendations-sandbox; backup archive verified in backups/; weekday pork butt forecasts output 3-4 butts (Tue=3, Wed-Fri=4, Mon=0) with zero statistical jargon; npm run check, 52/52 Python unittest, 36/36 Playwright E2E, and verify_pork_butt_backtest.py exit 0; Adversarial Critic rates >= 9/10.",
       "passes": true
+    },
+    {
+      "id": 98,
+      "description": "Implement P0 Critical batch from RECOMMENDATIONS_ROADMAP.md on staging/recommendations-sandbox: P0-SEC-1 (constant-time X-Telegram-Bot-Api-Secret-Token verification in access_agent/src/index.js), P0-SEC-2 (hardened path/extension/file blocking across scripts/nginx_staging.conf, run_tests.sh, server.py, and scripts/preview_server.py bound to 127.0.0.1), P0-FCST-1 (shared clover_api/tz_utils.py + America/New_York bucketing in menu_map.py and generate_historical_payload.py), P0-FCST-2 (SUM normalized quantities, master DB preference, and removal of fake predicted-turkey backfill in generate_historical_payload.py), P0-FCST-3 (remove taco meat double-counting in dashboard.py, UNIT_CONVERSIONS parity in portion_transformer.py, >=100.0 guard in menu_map.py), and P0-UX-1 (async updateSyncStatusTime + payloads-first refresh + full subtab re-hydration in app.js + ?v=2.3.5 cache bust).",
+      "acceptance_criteria": "npm run check, access_agent tests (8/8), Python unittest (52/52), verify_pork_butt_backtest.py (100%), and Playwright E2E (36/36) all exit 0 on staging/recommendations-sandbox.",
+      "passes": true
+    },
+    {
+      "id": 99,
+      "description": "Implement P1 High-Impact batch from RECOMMENDATIONS_ROADMAP.md on staging/recommendations-sandbox: P1-FCST-1 (fix MinTraceReconciler hierarchy keys & redirect runtime drift alerts to logs/drift_alerts.log in scripts/meat_forecast.py), P1-FCST-2 (emit America/New_York current block in weather_impact.py), P1-SEC-1 (eliminate DOM innerHTML XSS sinks in access_agent/src/index.js), P1-UX-2 (fix Plate Cost accordion toggle footer text in modules/forecaster/analytics_subtabs.js + ?v=2.3.4 cache bust), and P1-PIPE-1 (add strict master-only branch guard in scripts/cron_smokehouse_pipeline.sh).",
+      "acceptance_criteria": "npm run check, access_agent tests (8/8), Python unittest (52/52), verify_pork_butt_backtest.py (100%), and Playwright E2E (36/36) exit 0; .loop/log.md is never mutated by runtime drift alerts.",
+      "passes": true
+    },
+    {
+      "id": 100,
+      "description": "Implement P2 Operational & Staging Hardening batch from RECOMMENDATIONS_ROADMAP.md on staging/recommendations-sandbox: P2-PERF-2 (deduplicate KITCHEN_UNIT_SPECS export in modules/shared/core_utils.js) and P2-TEST-1 (add healthcheck to docker-compose.staging.yml, add X-Content-Type-Options/X-Frame-Options/Referrer-Policy headers to scripts/nginx_staging.conf, move run_tests.sh temp server to /tmp/yrb_test_server.py so git-tracked local_server.py is never mutated, and add auto-detected 127.0.0.1:8088 HTTP 200/403 smoke checks to scripts/test_staging_suite.sh).",
+      "acceptance_criteria": "bash scripts/test_staging_suite.sh exits 0 (npm run check, 52/52 Python unittest, 100% pork butt backtest, 36/36 Playwright E2E) without mutating tracked local_server.py.",
+      "passes": true
+    },
+    {
+      "id": 101,
+      "description": "Implement P3 Architecture & Polish batch from RECOMMENDATIONS_ROADMAP.md on staging/recommendations-sandbox: P3-UX-1 (gate #btn-toggle-debug-drawer behind ?debug=1 or localStorage.yrb_debug === '1' in index.html + app.js, update E2E specs to visit /?debug=1, bump app.js?v=2.3.6) and P3-PIPE-1 (add audit_unmapped_items() in clover_api/menu_map.py to flag top-selling unmapped POS items).",
+      "acceptance_criteria": "Default / header hides #btn-toggle-debug-drawer; /?debug=1 preserves debug drawer; bash scripts/test_staging_suite.sh exits 0 (npm run check, 52/52 Python unittest, 100% pork butt backtest, 36/36 Playwright E2E).",
+      "passes": true
+    },
+    {
+      "id": 102,
+      "description": "56% Revenue Marker Root-Cause Drill-Down, Floor Investigation v3 Master Workbook Synthesis & Dr. Cox Jittered 2:00 PM / Close Recaps: synthesize yellow-rose-bbq-floor-investigation-guide-v3.docx + House Sausage Batch addendum (~60 lb stuffed, 1-3 blowouts) into 27-tab YRBBQ_Gemini_Notebook_Master_Data.xlsx and sync to Google Drive; build scripts/drill_down_56_pct.py outputting data/reports/56_pct_metric_breakdown.json (0600); build scripts/dr_cox_pacing_recap.py with randomized time jitter for ~2:00 PM EST slump and ~8:00 PM EST close recaps; verify via clover_api/tests/test_56_pct_audit_and_cox.py.",
+      "acceptance_criteria": "scripts/drill_down_56_pct.py exits 0, isolates 01_Exec_6Mo_Financial_Kpis!H5 (56.0% US Foods procurement / normalized sales) + POS daypart splits, and reconciles orders vs payments; scripts/dr_cox_pacing_recap.py generates jittered 12h EST 2:00 PM and Close payloads matching DESIGN.md schema with zero banned jargon and 100% traceable metrics; npm run check, Python unittest, and Playwright E2E all exit 0; Adversarial Critic >= 9/10.",
+      "passes": true
     }
   ]
 }

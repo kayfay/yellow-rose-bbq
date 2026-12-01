@@ -309,27 +309,27 @@
         cat: 'day',
         cat_label: 'Day Dynamics',
         importance: 'Morning Line Handover',
-        title: 'Morning Prep Handover: Trevor (2:30 AM), Max (8:00 AM) & Jake (8:30 AM Open)',
-        desc: 'Trevor fires the pits at 2:30 AM and trims briskets (<18% loss). Max arrives at 8:00 AM to control dampers and wrapping. Jake opens the kitchen line sharp at 8:30 AM, with Alyssa opening expo and portioning hot fries and mac & cheese. Allen opens the dish pit for prep washdown.',
-        pit_check: 'Pit Check: Max, Trevor, and Jake confirm 145°F holding cabinet temps and hot side pans 30 minutes before 11:00 AM doors open.'
+        title: 'Morning Prep Handover: Pit Fire (2:30 AM), Day Relief (8:00 AM) & Line Open (8:30 AM)',
+        desc: 'Morning Pitmaster fires the pits at 2:30 AM and trims briskets (<18% loss). Day Pitmaster arrives at 8:00 AM to control dampers and wrapping. Kitchen Opener starts the line sharp at 8:30 AM, with Lunch Expo portioning hot fries and mac & cheese and Prep Lead opening the dish pit for washdown.',
+        pit_check: 'Pit Check: Pit and kitchen leads confirm 145°F holding cabinet temps and hot side pans 30 minutes before 11:00 AM doors open.'
       },
       {
         id: 5,
         cat: 'day',
         cat_label: 'Day Dynamics',
         importance: 'Carving & Expo Flow',
-        title: 'Carving Block Slicer Pacing (Freddy & Jake) & Expo Leads (Elly / Alyssa)',
-        desc: 'Slice lean flat strictly to order to avoid rapid moisture evaporation. Elly provides senior leadership across kitchen and expo flow; Alyssa handles lunch expo with hot sides prep; Freddy rotates between slicing board, grill, and expo.',
+        title: 'Carving Block Slicer Pacing & Expo Lead Flow',
+        desc: 'Slice lean flat strictly to order to avoid rapid moisture evaporation. Expo leads coordinate kitchen and hot sides prep while slicing and grill stations rotate to keep ticket times tight.',
         pit_check: 'Pit Check: Never pre-slice lean flat meat ahead of active tickets; keep untrimmed fat cap downward against the carving board.'
       },
       {
         id: 6,
         cat: 'day',
         cat_label: 'Day Dynamics',
-        importance: '7:00 PM Transit Handover',
-        title: '7:00 PM Evening Shift Transition: Nick Bus Departure & Freddy / Elly Close',
-        desc: 'Critical evening bottleneck: Nick departs at 7:00 PM sharp to catch the bus home. The Boss shuts down pit fire coals (~6:00 PM) shifting meat to warm hold. Freddy takes over meat slicing and grill; Elly leads closing expo; Allen returns from mid-shift break to drive dish pit lockup.',
-        pit_check: 'Pit Check: At 6:45 PM, Freddy and Nick conduct station inventory handoff before Nick leaves for the bus; Allen clears prep pans before dinner rush.'
+        importance: '7:00 PM Evening Handover',
+        title: '7:00 PM Evening Shift Transition & Closing Line',
+        desc: 'Evening shift transition at 7:00 PM sharp: pit fire coals shut down (~6:00 PM) shifting meat to warm hold, evening slicer takes over meat slicing and grill, closing expo lead runs ticket flow, and dish pit/prep lockup follows.',
+        pit_check: 'Pit Check: At 6:45 PM, conduct station inventory handoff and clear prep pans before the dinner rush.'
       },
       {
         id: 7,

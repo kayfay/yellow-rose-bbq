@@ -722,6 +722,151 @@ def load_base_61_items() -> List[Dict[str, Any]]:
     return items
 
 
+# Floor Investigation v3 (2026-11-30) + Owner Alignment Overrides
+FLOOR_V3_OVERRIDES: Dict[str, Dict[str, Any]] = {
+    "Brisket Sandwich (Chopped / Moist / Lean)": {
+        "spec": "6.5 oz weighed cooked brisket (lean or moist, floor v3 scale) + brioche bun & pickles",
+        "math": "$5.16 meat (6.5 oz) + $0.35 bun",
+        "cogs": 5.51,
+        "retail": 14.00,
+    },
+    "Moist Brisket Sandwich": {
+        "spec": "6.5 oz weighed fatty point sliced brisket (floor v3 scale) + brioche bun & pickles",
+        "math": "$5.16 meat (6.5 oz) + $0.35 bun",
+        "cogs": 5.51,
+        "retail": 14.00,
+    },
+    "Lean Brisket Sandwich": {
+        "spec": "6.5 oz weighed lean flat sliced brisket (floor v3 scale) + brioche bun & pickles",
+        "math": "$5.16 meat (6.5 oz) + $0.35 bun",
+        "cogs": 5.51,
+        "retail": 14.00,
+    },
+    "Chopped Moist Brisket Sandwich": {
+        "spec": "6.5 oz weighed chopped moist brisket (floor v3 scale) + brioche bun & pickles",
+        "math": "$5.16 meat (6.5 oz) + $0.35 bun",
+        "cogs": 5.51,
+        "retail": 14.00,
+    },
+    "Chopped Lean Brisket Sandwich": {
+        "spec": "6.5 oz weighed chopped lean brisket (floor v3 scale) + brioche bun & pickles",
+        "math": "$5.16 meat (6.5 oz) + $0.35 bun",
+        "cogs": 5.51,
+        "retail": 14.00,
+    },
+    "BBQ Sandwich (Standard POS Ring)": {
+        "spec": "6.5 oz weighed cooked brisket or 7.0 oz pork (floor v3) + brioche bun & pickles",
+        "math": "$5.16 meat (6.5 oz brisket) + $0.35 bun",
+        "cogs": 5.51,
+        "retail": 14.00,
+    },
+    "Pulled Pork Sandwich": {
+        "spec": "7.0 oz owner target (7.5–8.0 oz floor hand-scoop) cooked pork + brioche bun & slaw",
+        "math": "$1.81 meat (7.0 oz @ 60% floor yield) + $0.35 bun",
+        "cogs": 2.16,
+        "retail": 14.00,
+    },
+    "Smoked Turkey Sandwich": {
+        "spec": "6.5–7.0 oz sliced turkey breast (2–3 slices, floor v3 scale) + brioche bun",
+        "math": "$1.94 meat (6.75 oz @ 77.8% floor yield) + $0.35 bun",
+        "cogs": 2.29,
+        "retail": 14.00,
+    },
+    "Two-Step Sandwich (Brisket & Sausage)": {
+        "spec": "6 oz brisket + 2 oz sausage (floor v3 note: 5–6 oz scale check) + brioche bun",
+        "math": "$4.76 brisket + $0.63 half link + $0.35 bun",
+        "cogs": 5.74,
+        "retail": 18.50,
+    },
+    "Crispy Quesa Taco (Brisket)": {
+        "spec": "2 oz brisket + griddled corn tortilla, queso, consommé (Owner v3 price $5.50)",
+        "math": "$1.59 meat (2 oz) + $0.45 taco shell/queso",
+        "cogs": 2.04,
+        "retail": 5.50,
+    },
+    "Sliced Beef Brisket (1 lb)": {
+        "spec": "16 oz net cooked brisket (cellophane-wrapped tared scale; 19 lb packer -> 6.5 lb cooked)",
+        "math": "$5.08 raw / ~0.35–0.40 yield (Owner v3 price $30.00/lb)",
+        "cogs": 12.70,
+        "retail": 30.00,
+    },
+    "Pulled Pork (1 lb)": {
+        "spec": "16 oz net cooked pork (floor v3: 3.0 lb usable / 5.0 lb raw butt = 60% yield)",
+        "math": "$1.82–$2.50 raw / 0.60 floor yield (Owner v3 price $20.00/lb)",
+        "cogs": 3.58,
+        "retail": 20.00,
+    },
+    "Smoked Turkey Breast (1 lb)": {
+        "spec": "16 oz net sliced turkey (floor v3: 3.5 lb cooked / 4.5 lb raw = 77.8% butter-bath yield)",
+        "math": "$3.58 raw / 0.778 floor yield (Owner v3 price $21.00/lb)",
+        "cogs": 4.60,
+        "retail": 21.00,
+    },
+    "Full Rack Pork Spare Ribs": {
+        "spec": "10–12 clean sellable bones (~11 avg per 5 lb slab, floor v3)",
+        "math": "5 lb raw slab at $2.40 / lb wholesale (~$1.09/bone)",
+        "cogs": 12.00,
+        "retail": 38.00,
+    },
+    "Single Bone Pork Rib": {
+        "spec": "1 bone rib add-on (floor v3: 10–12 clean bones/slab, ~11 avg)",
+        "math": "$12.00 full rack cost / 11 clean bones",
+        "cogs": 1.09,
+        "retail": 5.00,
+    },
+    "Beef Dino Short Rib": {
+        "spec": "1 single giant beef rib chuck plate (1 large bone ~0.5 lb, ~1.0–1.5 lb plate wt; NOT 3-bone short ribs)",
+        "math": "1-bone chuck plate cut ($14.50 raw portion cost; cook shrink TBD)",
+        "cogs": 14.50,
+        "retail": 42.00,
+    },
+    "Smoked Brisket Burnt Ends (0.5 lb)": {
+        "guidance_prefix": "[DEACTIVATED PER FLOOR AUDIT v3 — Hide POS Button] ",
+    },
+    "Pork Belly Burnt Ends (1 lb)": {
+        "guidance_prefix": "[DEACTIVATED PER FLOOR AUDIT v3 — Hide POS Button] ",
+    },
+    "BBQ Plate (1 Meat w/ 2 Sides)": {
+        "spec": "7.2 oz cooked brisket/pork (floor v3 scale) + two 8 oz level-filled scratch sides",
+        "math": "$5.72 meat (7.2 oz brisket) + $1.60 two 8-oz level sides",
+        "cogs": 7.32,
+        "retail": 23.00,
+    },
+    "BBQ Plate w/ 2 Sides (POS Combo Button)": {
+        "spec": "7.2 oz smoked meat (floor v3 scale) + two 8 oz level-filled scratch sides",
+        "math": "$4.50 blended meat (7.2 oz) + $1.60 two 8-oz level sides",
+        "cogs": 6.10,
+        "retail": 18.00,
+    },
+    "2 Meat Plate (w/ 2 Sides)": {
+        "spec": "10–11 oz total cooked meat (floor v3: 5 oz Meat 1 + 5 oz Meat 2) + two 8 oz level sides",
+        "math": "$4.37 brisket (5.5 oz) + $1.65 Meat 2 (5 oz) + $1.60 two 8-oz sides (Note: Double Brisket needs +$2.50–$3.00 mod)",
+        "cogs": 7.62,
+        "retail": 23.00,
+    },
+    "Rose Buds (Bacon-Wrapped Bites)": {
+        "spec": "1 Individual Giant Stuffed Jalapeño (sold individually @ $5 POS; batch: 3.5 lb warm chopped brisket [1/6 pan] + 2 lb cream cheese + 2 whole bacon strips/pc -> 45–50 pcs; ~7 oz hand-scoop/bite, 5% smoke loss, up to 4 sauce cups)",
+        "math": "Batch ($44.45 brisket + $4.50 cheese + $28.50 bacon + $6.00 jalapeños) / 47.5 pcs",
+        "cogs": 1.76,
+        "retail": 5.00,
+    },
+    "Elote Street Corn / Pasta Salad": {"spec": "8 oz net level-filled deli cup (floor v3)", "cogs": 1.13},
+    "Charro Beans": {"spec": "8 oz net level-filled deli cup (floor v3)", "cogs": 0.87},
+    "Tex Mex Rice": {"spec": "8 oz net level-filled deli cup (floor v3)", "cogs": 0.67},
+    "Mac & Cheese": {"spec": "8 oz net level-filled deli cup (floor v3)", "cogs": 1.27},
+    "Potato Salad / Coleslaw": {"spec": "8 oz net level-filled deli cup (floor v3)", "cogs": 0.73},
+    "Southern Green Beans": {"spec": "8 oz net level-filled deli cup (floor v3)", "cogs": 0.80},
+    "Cowgirl / Cucumber Salad": {"spec": "8 oz net level-filled deli cup (floor v3)", "cogs": 0.87},
+    "Classic Creamy Coleslaw (Side)": {"spec": "8 oz net level-filled deli cup (floor v3)", "cogs": 0.93},
+    "Elote Pasta Salad (Side)": {"spec": "8 oz net level-filled deli cup (floor v3)", "cogs": 1.27},
+    "Smoked Street Corn (Side)": {"spec": "8 oz net level-filled deli cup (floor v3)", "cogs": 1.07},
+    "Sautéed Garlic Cabbage (Side)": {"spec": "8 oz net level-filled deli cup (floor v3)", "cogs": 1.00},
+    "Southern Cheese Grits (Side)": {"spec": "8 oz net level-filled deli cup (floor v3)", "cogs": 1.07},
+    "Cowgirl Salad (Side)": {"spec": "8 oz net level-filled deli cup (floor v3)", "cogs": 1.07},
+    "Smokehouse Holiday Stuffing (Side)": {"spec": "8 oz net level-filled deli cup (floor v3)", "cogs": 1.20},
+}
+
+
 def build_all_menu_items() -> List[Dict[str, Any]]:
     base_items = load_base_61_items()
     extra_items = [
@@ -735,7 +880,23 @@ def build_all_menu_items() -> List[Dict[str, Any]]:
         )
         for r in ADDITIONAL_MENU_ITEMS
     ]
-    combined = base_items + extra_items
+    combined: List[Dict[str, Any]] = []
+    for it in base_items + extra_items:
+        ov = FLOOR_V3_OVERRIDES.get(it["item_name"])
+        if ov:
+            updated = _compute_row_metrics(
+                it["category"],
+                it["item_name"],
+                ov.get("spec", it["portion_spec"]),
+                ov.get("math", it["component_cost_math"]),
+                float(ov.get("cogs", it["portion_cogs_usd"])),
+                float(ov.get("retail", it["menu_retail_usd"])),
+            )
+            if "guidance_prefix" in ov:
+                updated["operational_guidance"] = ov["guidance_prefix"] + updated["operational_guidance"]
+            combined.append(updated)
+        else:
+            combined.append(it)
     cat_rank = {c: i for i, c in enumerate(CATEGORY_ORDER)}
     combined.sort(key=lambda x: cat_rank.get(x["category"], 99))
     return combined

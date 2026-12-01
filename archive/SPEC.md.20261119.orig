@@ -1,0 +1,43 @@
+# YRBBQ Supply Chain, Walk-the-Shop Inventory & 4-Bucket COGS Engine Specification (`SPEC.md`)
+
+## 1. Overview
+This specification defines the functional requirements (in EARS syntax) for the **YRBBQ Supply Chain, Inventory & 4-Bucket COGS Engine**, built from US Foods MOXE exports (`YRBBQ_Detail_Data_2026-11-15.csv` and `YRBBQ_Product_Usage_2026-11-15.csv`) and Clover POS transaction history (`data/clover_sales_master.db`).
+
+## 2. Functional Requirements (EARS Syntax)
+
+### FR-1: Untrusted CSV Schema Validation & Completeness Sensor
+- **When** the engine ingests `data/vendor_invoices/YRBBQ_Product_Usage_2026-11-15.csv` and `data/vendor_invoices/YRBBQ_Detail_Data_2026-11-15.csv`, **the system shall** validate required column headers, sanitize string/numeric fields, and assert `count(usage_skus) == 176`, `count(invoices) == 157`, and `count(delivery_lines) == 3060` with zero unmapped SKUs.
+
+### FR-2: Pack-Size Parser & Unit Normalization
+- **When** parsing US Foods `Pack` strings (e.g., `2/250 EA`, `4/250 EA`, `12/60 EA`, `10/50 EA`, `150 EA`, `24/250 EA`, `1 RL`, `50 LB`, `4/5 LB`), **the system shall** compute exact units/eaches or pounds per case (`#6805857` -> `500 EA/cs`, `#1136410` -> `150 EA/cs`, `#8438826` -> `720 EA/cs`, `#4577810` -> `1000 EA/cs`) so POS unit depletion converts deterministically into case equivalents.
+- **When** evaluating catch-weight proteins (`Catch Weight Ind == 'Y'`, 20–23 SKUs across Beef, Pork, and Poultry), **the system shall** track and price quantities using `Net Weight Shipped` (`LB`) alongside shipped cases.
+
+### FR-3: Deliverable 1 — Walk-the-Shop Physical Inventory & Par-Level Sheet
+- **When** generating the Walk-the-Shop Physical Inventory Sheet, **the system shall** classify all 176 SKUs into the 4 physical walk zones by combining `Storage Location` and MOXE `Class`:
+  1. `1. Walk-In Cooler (Refrigerated)`
+  2. `2. Freezer (Frozen)`
+  3. `3. Dry Storage & Spice Rack (Dry — Grocery & Food)`
+  4. `4. Paper/Disposables & Pit Rack (Dry/Other — Disposables, Equipment & Chemicals)`
+- **When** computing reorder guidance across the 26.3-week invoice window (`05/14/2026 – 11/14/2026`), **the system shall** calculate:
+  - `Weekly Burn Rate = Total Cases Shipped / 26.29`
+  - `Recommended Par Level = round(Weekly Burn Rate * 1.25, 2)` (~9 days stock)
+  - `Order Trigger = round(Weekly Burn Rate * 0.50, 2)` (~3.5 days stock for twice-weekly US Foods trucks)
+  and export printable/sortable `CSV` and `HTML` sheets with blank `Physical Case Count` and `Loose/Sleeve Count` columns.
+
+### FR-4: Deliverable 2 — POS-to-Supply Theoretical vs. Actual Depletion Engine
+- **When** mapping the 33,070 Clover POS line items in `data/clover_sales_master.db` to supply and side usage, **the system shall** use `order_type` where populated and apply the empirical `55% Dine-In / 45% To-Go` split when `order_type` is null/blank:
+  - **Dine-In Plate/Platter:** Depletes `1x` 3-Lb (`#6805857`) or 1-Lb (`#6805717`) Checkered Tray + Side portions (`Cavatappi`, `Crinkle Fries`, `Green Beans`, `Coleslaw`).
+  - **To-Go Plate/Platter:** Depletes `1x` 3-Cmpt Black Foam Clamshell (`#1136410`) + `1x` Thank-You T-Shirt Bag (`#9189087`) + `2x` 8-Oz Clear Deli Cups (`#9823631`) + `2x` Flat Deli Lids (`#9275051`) + Cutlery (`#8739732` Fork / `#8739955` Knife / `#8743403` Spoon) + Interfold Napkins (`#8869828`) + Side portions.
+  - **Drink Ring (`Coca Cola Products` / Beverages):** Depletes `1x` 24-Oz PET Cup (`#8438826`) or 12–14 Oz PET Cup (`#697134`) + `1x` Slotted Lid (`#2951010`) + `1x` Giant Straw (`#8915050` / `#8915993`) + Fountain Syrup.
+  - **Active Cook-Day Consumables:** Depletes per-service-day allowances of XL Black Nitrile Gloves (`#4577810`), 18"x500' Heavy-Duty Foil (`#1040148`), 1/2 Deep Steamtable Pans (`#9357567`) & Lids (`#7737109`), and 20-Lb Hardwood Charcoal Bags (`#2926070`).
+
+### FR-5: Deliverable 3 — True 4-Bucket COGS Engine & Shrinkage Alerter
+- **When** computing Cost of Goods Sold and supply variance, **the system shall** partition all 176 SKUs (and non-product invoice charges/allowances) into 4 operational buckets:
+  1. `Bucket 1: Smokehouse Proteins` (Beef, Pork, Poultry — 23 SKUs)
+  2. `Bucket 2: Sides, Produce, Dairy, Cheese & Dry Grocery` (109 SKUs)
+  3. `Bucket 3: Paper, Trays & To-Go Packaging` (Boats, Trays, Clamshells, Deli Cups/Lids, Drink Cups/Lids/Straws, Cutlery, Napkins, Carry-Out Bags)
+  4. `Bucket 4: Pit & Kitchen Consumables` (Gloves, Heavy-Duty Foil, Steamtable Pans & Lids, Plastic Film, Charcoal, Can Liners, Register Tape, Scrubbers, Cleaning Agents)
+- **When** delivered case usage exceeds POS-implied theoretical usage beyond tolerance (`> 15%` and `>= 1.0 case`), **the system shall** flag an itemized shrinkage/over-use alert.
+
+### FR-6: Zero-Leak Security Guardrail
+- **When** writing any file containing raw US Foods unit prices, case prices, or invoice dollar totals, **the system shall** write exclusively to gitignored local paths (`data/vendor_invoices/` or `data/inventory_reports/` with `chmod 0600`) and **shall NEVER** embed raw wholesale prices in `clover_api/analytics/*.json`, `analytics/*.json`, `payloads.js`, or any tracked public SPA file.

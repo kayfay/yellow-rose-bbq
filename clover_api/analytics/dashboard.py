@@ -130,14 +130,12 @@ def generate_forecast_data_polars(days: int = 14) -> Dict[str, Any]:
             or categories.get("dino_ribs", {}).get("forecast", [0]*30)[i]
         )
         
-        # Calculate raw meat needed for composed items not already exploded in PORTION_MAP
-        # (PORTION_MAP items in 'tacos' already add 0.2 lb/taco into brisket_lbs / pulled_pork_lbs)
-        brisket_raw_tacos = tacos_brisket * 0.625
+        # PORTION_MAP already explodes taco meat (+0.2 lb cooked/taco) into brisket_lbs, pulled_pork_lbs, and turkey_lbs;
+        # only add rosebuds brisket raw weight here to avoid double-counting taco proteins.
         brisket_raw_rosebuds = rosebuds_sold * 0.25
-        pork_raw_tacos = tacos_pork * 0.625
-        
-        brisket_raw_lbs = brisket_pure_raw_lbs + brisket_raw_tacos + brisket_raw_rosebuds
-        pork_lbs = pork_pure_raw_lbs + pork_raw_tacos
+
+        brisket_raw_lbs = brisket_pure_raw_lbs + brisket_raw_rosebuds
+        pork_lbs = pork_pure_raw_lbs
 
         turkey_pure_cooked_lbs = categories.get("turkey_lbs", {}).get("forecast", [0]*30)[i]
         
@@ -165,7 +163,7 @@ def generate_forecast_data_polars(days: int = 14) -> Dict[str, Any]:
             staff_count = 0
             pit_hours = 0.0
         else:
-            turkey_cooked_demand = turkey_pure_cooked_lbs + (tacos_turkey * 0.25)
+            turkey_cooked_demand = turkey_pure_cooked_lbs
             if turkey_cooked_demand == 0:
                 dow_turkey = {"Tue": 6.2, "Wed": 7.2, "Thu": 7.0, "Fri": 11.5, "Sat": 12.9, "Sun": 8.9}.get(day_name, 6.0)
                 bench_rev = 3500 if day_name in ["Fri", "Sat", "Sun"] else 2800

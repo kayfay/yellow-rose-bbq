@@ -152,10 +152,32 @@ export async function handleWebRequestAccess(request, env) {
 }
 
 /**
+/**
+ * Constant-time string comparison to prevent timing attacks on webhook secrets.
+ */
+function timingSafeEqualStr(a, b) {
+  if (typeof a !== "string" || typeof b !== "string") return false;
+  const maxLen = Math.max(a.length, b.length);
+  let diff = a.length ^ b.length;
+  for (let i = 0; i < maxLen; i++) {
+    diff |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);
+  }
+  return diff === 0;
+}
+
+/**
  * Handles incoming Telegram updates (messages & button callback clicks).
  */
 export async function handleTelegramWebhook(request, env) {
   try {
+    if (env.TELEGRAM_WEBHOOK_SECRET) {
+      const providedSecret = request.headers.get("X-Telegram-Bot-Api-Secret-Token") || "";
+      if (!timingSafeEqualStr(providedSecret, env.TELEGRAM_WEBHOOK_SECRET)) {
+        console.warn("Rejected Telegram webhook with missing or invalid secret token.");
+        return new Response("Unauthorized", { status: 401 });
+      }
+    }
+
     const update = await request.json();
     console.log("Received update:", JSON.stringify(update));
 
@@ -539,11 +561,20 @@ export function serveRequestAccessHtml() {
 
         if (res.ok && data.success) {
           statusDiv.className = 'status-msg success';
-          statusDiv.innerHTML = '<strong>Request Sent!</strong><br>' + data.message;
+          statusDiv.textContent = '';
+          const strong = document.createElement('strong');
+          strong.textContent = 'Request Sent!';
+          statusDiv.appendChild(strong);
+          statusDiv.appendChild(document.createElement('br'));
+          statusDiv.appendChild(document.createTextNode(String(data.message || '')));
           form.reset();
         } else {
           statusDiv.className = 'status-msg error';
-          statusDiv.innerHTML = '<strong>Error:</strong> ' + (data.error || 'Unable to submit request.');
+          statusDiv.textContent = '';
+          const strong = document.createElement('strong');
+          strong.textContent = 'Error: ';
+          statusDiv.appendChild(strong);
+          statusDiv.appendChild(document.createTextNode(String(data.error || 'Unable to submit request.')));
         }
       } catch (err) {
         statusDiv.className = 'status-msg error';

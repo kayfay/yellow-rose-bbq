@@ -6,11 +6,18 @@ class NoCacheHandler(SimpleHTTPRequestHandler):
         ".env", ".db", ".sqlite", ".csv", ".xlsx", ".xls", ".enc",
         ".tar.gz", ".zip", ".7z", ".bak", ".orig", ".py", ".sh", ".log"
     )
-    BLOCKED_DIRS = {"data", "backups", "backup_db", "archive", "agent", ".loop"}
+    BLOCKED_DIRS = {"data", "backups", "backup_db", "archive", "agent", "analysis", "services", ".loop"}
+    BLOCKED_FILES = {"plate_cost_explorer.json", "telegram_state.json"}
 
     def do_GET(self):
-        parts = [seg for seg in self.path.split("?")[0].split("/") if seg]
-        if any(seg in self.BLOCKED_DIRS or seg.startswith(".") for seg in parts) or self.path.split("?")[0].lower().endswith(self.BLOCKED_EXTENSIONS):
+        clean_path = self.path.split("?")[0]
+        parts = [seg for seg in clean_path.split("/") if seg]
+        if (
+            any(seg in self.BLOCKED_DIRS or seg.startswith(".") for seg in parts)
+            or (parts and parts[-1] in self.BLOCKED_FILES)
+            or clean_path.lower().endswith(self.BLOCKED_EXTENSIONS)
+            or clean_path.startswith("/clover_api/data/")
+        ):
             self.send_response(403)
             self.end_headers()
             return

@@ -186,6 +186,11 @@ function initMultiTabNavigation() {
 function initDesignDebugPanel() {
   const toggleBtn = document.getElementById('btn-toggle-debug-drawer');
   const drawer = document.getElementById('design-debug-drawer');
+  const urlParams = new URLSearchParams(window.location.search || '');
+  const debugEnabled = urlParams.get('debug') === '1' || localStorage.getItem('yrb_debug') === '1';
+  if (toggleBtn) {
+    toggleBtn.hidden = !debugEnabled;
+  }
   const vpBtns = document.querySelectorAll('.debug-vp-btn');
   const cbBtns = document.querySelectorAll('.debug-cb-btn');
   const themeBtn = document.getElementById('btn-debug-contrast');
@@ -294,7 +299,7 @@ function initDesignDebugPanel() {
       const styles = getComputedStyle(document.documentElement);
       const activeUnitMode = typeof getUnitDisplayMode === 'function' ? getUnitDisplayMode() : 'case';
       const tokenPayload = {
-        version: '2.2.4',
+        version: '2.3.0',
         activeViewportPreset: activePreviewWidth,
         windowInnerWidth: window.innerWidth,
         mobileTouchSafeCharts: isMobileViewport(),
@@ -322,7 +327,7 @@ function initDesignDebugPanel() {
       const jsonStr = JSON.stringify(tokenPayload, null, 2);
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(jsonStr).then(() => {
-          if (statusEl) statusEl.textContent = 'Copied v2.2.4 JSON tokens to clipboard';
+          if (statusEl) statusEl.textContent = 'Copied v2.3.0 JSON tokens to clipboard';
         }).catch(() => {
           if (statusEl) statusEl.textContent = 'Tokens serialized (clipboard unavailable)';
         });
@@ -573,10 +578,10 @@ function initForecastingControls() {
     setTimeText(null);
 
     if (typeof fetchJsonSafe !== 'function') {
-      return;
+      return Promise.resolve();
     }
 
-    fetchJsonSafe('clover_api/analytics/sync_status.json?v=' + Date.now(), null, 3000)
+    return fetchJsonSafe('clover_api/analytics/sync_status.json?v=' + Date.now(), null, 3000)
       .then(data => data || fetchJsonSafe('analytics/sync_status.json?v=' + Date.now(), null, 3000))
       .then(data => {
         const syncDate = (data && data.last_synced_at) ? new Date(data.last_synced_at) : null;
@@ -604,10 +609,7 @@ function initForecastingControls() {
       btnRefreshAnalytics.disabled = true;
 
       try {
-        // 1. Re-fetch sync status
-        await updateSyncStatusTime();
-
-        // 2. Dynamically reload payloads.js to refresh window.BBQ_PAYLOADS
+        // 1. Dynamically reload payloads.js FIRST to refresh window.BBQ_PAYLOADS
         await new Promise((resolve) => {
           const oldScript = document.getElementById('bbq-payloads-script');
           const script = document.createElement('script');
@@ -621,7 +623,10 @@ function initForecastingControls() {
           document.head.appendChild(script);
         });
 
-        // 3. Re-render active subtabs & charts
+        // 2. Re-fetch sync status after payloads.js reloads
+        await updateSyncStatusTime();
+
+        // 3. Re-render active subtabs, charts, stat strips, and briefs
         if (typeof renderPlotlyForecastingChart === 'function') {
           await renderPlotlyForecastingChart(getActiveDaysCount());
         }
@@ -639,6 +644,18 @@ function initForecastingControls() {
         }
         if (typeof refreshEventsCalendar === 'function') {
           refreshEventsCalendar();
+        }
+        if (typeof hydrateSubtabStatCards === 'function') {
+          hydrateSubtabStatCards();
+        }
+        if (typeof hydrateExplainerLines === 'function') {
+          hydrateExplainerLines();
+        }
+        if (typeof initDailyPitIntelligence === 'function') {
+          initDailyPitIntelligence();
+        }
+        if (typeof renderPlateCostExplorer === 'function') {
+          renderPlateCostExplorer();
         }
 
         btnRefreshAnalytics.innerHTML = '<span class="btn-icon">✓</span><span class="btn-text">Data refreshed</span>';

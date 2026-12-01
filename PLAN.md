@@ -1,28 +1,26 @@
-# PLAN.md — JD Advanced ML Analytics & Proactive Insight Engine Plan
+# PLAN.md — Milestones & Verification Tasks
 
-## Milestones & Deterministic Verification Tasks
+## Pre-Flight (COMPLETED)
+- [x] Re-authenticated Google Drive OAuth (`gdrive` MCP verified live).
+- [x] Retrieved `yellow-rose-bbq-floor-investigation-guide-v3.docx` (`0600`) and archived baseline (`backups/archive_pre_floor_v3_synthesis_20261201.tar.gz`).
+- [x] Synthesized all 4 stations + House Sausage Batch addendum (`~60 lb` stuffed w/ spices, milk & water; `1–3` blowouts; `[not sure]` links) and recompiled 27-tab `data/reports/YRBBQ_Gemini_Notebook_Master_Data.xlsx` (`0600`, 5,315 rows, 0 math errors).
 
-### Task 1: Baseline Workspace Backup & Spec Approval (Completed in Pre-Flight)
-- **Action:** Verified `backups/archive_pre_jd_analytics_20261123.tar.gz` (`19 MB`, mode `0600`) and generated `SPEC.md`, `DESIGN.md`, `PLAN.md`.
-- **Verification:** Archive exists at mode `0600`.
+## Task 1: Workspace Archive Before Audit & Dr. Cox Wiring
+- Create `backups/archive_pre_56pct_audit_20261201.tar.gz` (`0600`) before adding audit/pacing scripts.
+- **Verification:** `tar -tzf` exits 0 and permissions equal `0600`.
 
-### Task 2: Build `services/analytics/` Micro-Engines
-- **Action:**
-  - Create `services/analytics/schemas.py`, `hourly_velocity.py`, `meat_depletion_timer.py`, `margin_drift_detector.py`, and `insight_synthesizer.py`.
-  - Compute trailing 4-week same-day/same-hour medians (`America/New_York`), real-time meat run-out timers in physical cuts (`Packers`, `Butts`, `Racks`), and Full Food Cost % + side attachment drift.
-- **Verification:** `.venv/bin/python services/analytics/insight_synthesizer.py` exits `0` with grounded JSON output.
+## Task 2: Deterministic Audit Script (`scripts/drill_down_56_pct.py`)
+- Scan `data/reports/YRBBQ_Gemini_Notebook_Master_Data.xlsx`, `data/*.csv`, and `data/clover_sales_master.db`.
+- Isolate `01_Exec_6Mo_Financial_Kpis!H5` (`56.0%` US Foods spend / normalized sales) AND compute exact POS daypart splits (Lunch 11:00 AM–2:00 PM EST vs. Afternoon/Dinner 2:00 PM–Close), payment reconciliation, and Floor v3 margin recovery impact.
+- Write `data/reports/56_pct_metric_breakdown.json` (`0600`).
+- **Verification:** `.venv/bin/python scripts/drill_down_56_pct.py` exits 0 and reconciles `orders` vs. `payments` deterministically.
 
-### Task 3: Build JD Voice Contract & Message Formatter (`agents/jd/`)
-- **Action:**
-  - Create `agents/jd/jd_voice_contract.py` and `agents/jd/message_formatter.py`.
-  - Support both **active-hour outlier alerts** (`[Boss Alert: ...]`) and **random ambient check-ins throughout the day** (*"we're pacing at..."* with Full Food Cost % included, no manual query required).
-  - Enforce zero academic jargon and physical smokehouse unit formatting.
-- **Verification:** `.venv/bin/python agents/jd/message_formatter.py` outputs realistic, grounded JD check-in messages.
+## Task 3: Dr. Cox Jittered ~2:00 PM Slump & ~8:00 PM Close Recap Engine
+- Build `scripts/dr_cox_pacing_recap.py` (integrating cleanly with `openjarvis/openjarvis-repo/scripts/dr_cox_agent_comms_bridge.py` / `dr_cox_telegram.py` isolation rules) with configurable randomized time jitter (`--jitter-max-min 12`, `--checkpoint 2pm|close`, `--dry-run`).
+- Enforce 12-hour `EST` formatting, zero banned UI/statistical jargon, and 100% traceable numbers from `56_pct_metric_breakdown.json` + live `clover_sales_master.db`.
+- **Verification:** Dry-run generates valid JSON payloads for both `2pm` and `close` matching `DESIGN.md` schema with zero fabricated numbers.
 
-### Task 4: Deterministic Test Suite & Adversarial Critic Audit
-- **Action:**
-  - Create `clover_api/tests/test_jd_analytics.py` verifying database grounding, run-out timer math, Monday closed-day guard, `[Boss Alert: ...]` rules, and zero banned jargon across 10+ generated messages.
-  - Run `.venv/bin/python -m unittest discover -s clover_api/tests`.
-  - Spawn independent read-only Adversarial Critic subagent (`research`) to audit 10 generated JD messages for zero hallucinations, authentic pitmaster voice, and actionable recommendations (`>= 9/10` required).
-  - Update `.loop/prd.json` (`passes: true`) and `.loop/log.md`.
-- **Verification:** `unittest` exits `0`; Adversarial Critic scores `>= 9/10`.
+## Task 4: Deterministic Test Suite & Adversarial Voice/Math Critic
+- Add unit tests in `clover_api/tests/test_56_pct_audit_and_cox.py` testing formula isolation, Monday `$0 (Closed)` guard, upsell recovery math (`56%` → `85%+` pacing / healthy food cost), jitter bounds, and banned-jargon exclusion.
+- Run mandatory verification suite: `npm run check`, `.venv/bin/python -m unittest discover -s clover_api/tests`, and `npm test` (Playwright E2E).
+- **Verification:** Exit code 0 across all suites; update `.loop/prd.json`, `.loop/patterns.md` (≤ 40 lines), and `.loop/log.md`.

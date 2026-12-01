@@ -297,7 +297,16 @@ def run_weather_impact_analysis():
         ]
     }
 
+    from zoneinfo import ZoneInfo
+    now_et = datetime.now(ZoneInfo("America/New_York")).isoformat()
     payload = {
+        "current": {
+            "timestamp_et": now_et,
+            "temp_f": None,
+            "precip_in": 0.0,
+            "wind_mph": 0.0,
+            "source": "weather_impact_baseline"
+        },
         "plotly_weather_chart": {"data": fig_data, "layout": fig_layout},
         "weather_stats": {
             "normal_avg_usd": round(normal_avg, 2),

@@ -1,0 +1,30 @@
+# YRBBQ Supply Chain, Walk-the-Shop Inventory & 4-Bucket COGS Plan (`PLAN.md`)
+
+## Milestones & Deterministic Verification Tasks
+
+### Task 1: Baseline Archive & `.loop/` Contract Initialization
+- **Action:** Update `.loop/prd.json` with the bounded MOXE Supply Chain & 4-Bucket COGS tasks (`passes: false`) and ensure `data/vendor_invoices/*.csv` permissions are `0600`.
+- **Verification:** `ls -la data/vendor_invoices/` confirms `0600` on all vendor CSVs.
+
+### Task 2: Build Walk-the-Shop Inventory, POS Depletion & 4-Bucket COGS Engine (`scripts/moxe_inventory_cogs_engine.py`)
+- **Action:**
+  1. Implement untrusted CSV schema validation and completeness checks (`176` usage SKUs, `157` invoices, `3,060` delivery lines).
+  2. Implement `parse_pack_units()` handling multi-sleeve count (`2/250 EA` -> `500`), single count (`150 EA` -> `150`), and weight packs (`4/5 LB` -> `20 LB`).
+  3. Map all 176 SKUs into the **4 Walk-the-Shop Physical Zones** (`Walk-In Cooler`, `Freezer`, `Dry Storage & Spice Rack`, `Paper/Disposables & Pit Rack`) with `Weekly Burn Rate`, `Recommended Par Level (1.25x)`, `Order Trigger (0.50x)`, and blank count columns.
+  4. Map all 33,070 Clover POS line items (`55% Dine-In / 45% To-Go` fallback + active cook days) to theoretical unit/case depletion for trays, clamshells, deli cups/lids, drink cups/lids/straws, cutlery, napkins, gloves, foil, steamtable pans/lids, charcoal, and core sides.
+  5. Compute **4-Bucket COGS** (`1: Proteins`, `2: Sides/Grocery/Dairy/Produce`, `3: Paper & To-Go Packaging`, `4: Pit & Kitchen Consumables`) and shrinkage/over-use alerts, writing private outputs to `data/vendor_invoices/reports/` with `chmod 0600`.
+- **Verification:** `.venv/bin/python scripts/moxe_inventory_cogs_engine.py` exits `0` and writes `0600`-permissioned CSV/HTML/JSON reports under `data/vendor_invoices/reports/`.
+
+### Task 3: Deterministic Unit & Security Sensors (`clover_api/tests/test_moxe_inventory_cogs.py`)
+- **Action:** Create `clover_api/tests/test_moxe_inventory_cogs.py` testing:
+  1. **Completeness Sensor:** `176` SKUs, `157` invoices, `3,060` delivery lines, `0` unmapped SKUs across both 4-Zone Walk and 4-Bucket COGS.
+  2. **Conversion Sensor:** Exact pack-size parsing for `#6805857` (`500`), `#1136410` (`150`), `#8438826` (`720`), `#4577810` (`1000`), `#9823631` (`500`), `#8869828` (`6000`).
+  3. **Security & Permission Sensor:** Asserts all files in `data/vendor_invoices/` (and `data/vendor_invoices/reports/`) have `0600` file permissions and zero raw US Foods invoice dollar totals leak into public SPA files.
+- **Verification:** `.venv/bin/python -m unittest clover_api/tests/test_moxe_inventory_cogs.py` exits `0`.
+
+### Task 4: Parallel Subagent Audit & Independent Adversarial Critic Gate
+- **Action:**
+  1. Run full project verification suite (`npm run check`, `.venv/bin/python -m unittest discover -s clover_api/tests`, PAL verifiers, `npm test`).
+  2. Spawn an independent read-only Adversarial Critic subagent to audit the 3 deliverables, pack-size math, depletion variances, and `0600` security boundaries (target score `>= 9/10`).
+  3. Mark tasks `passes: true` in `.loop/prd.json` and log results in `.loop/log.md`.
+- **Verification:** All test suites exit `0` and Adversarial Critic rates the deliverable `>= 9/10`.

@@ -155,31 +155,27 @@ def ingest_operational_docs() -> dict:
         roster_text = roster_path.read_text(encoding="utf-8", errors="ignore")
         docs["roster"] = {
             "smoker_crew": {
-                "members": ["Trevor", "Max", "The Boss"],
-                "trevor": "2:30 AM arrival: pit ignition, oak coal bed, brisket trimming (<18% loss), meat rubs, smoker loading",
-                "max": "8:00 AM–6:00 PM: airflow dampers, spritzing, wraps, internal probes, 140°F holding cabinet",
-                "the_boss": "Pit relief & 6:00 PM pit coal shutdown",
-                "smoker_invariants": "Strictly Trevor, Max, and The Boss. Neither Nick nor Freddy work on the smoker crew."
+                "members": ["Morning Pitmaster", "Day Pitmaster", "Evening Pit Lead"],
+                "focus": "Live fire management, brisket trimming, damper control, 140°F holding, meat pulling",
+                "smoker_invariants": "Dedicated smoker crew only; kitchen line and expo staff do not work the pits."
             },
             "kitchen_line": {
-                "jake": "8:30 AM kitchen line open, morning hot prep, leaves 5–7 PM or doubles",
-                "nick": "2:00 PM–7:00 PM night station prep; leaves sharp at 7:00 PM for the bus",
-                "freddy": "Kitchen closer/lead, meat slicing block, grill, expo, sanitation",
-                "elly": "Kitchen senior lead, leads expo, sides replenishment, closes expo",
-                "alyssa": "Opens expo line, sides portioning (fries, mac & cheese, sauce cups)",
-                "stan": "Alternate expo shifts"
+                "opener": "8:30 AM kitchen line open, morning hot prep",
+                "mid_prep": "2:00 PM–7:00 PM night station prep",
+                "closer": "Kitchen closer/lead, meat slicing block, grill, expo, sanitation",
+                "expo_lead": "Kitchen senior lead, leads expo, sides replenishment, closes expo"
             },
             "utility_and_crafting": {
-                "allen": "50 lb custom sausage formulations (grind and link), fresh Rosebuds, dish pit operations open to close"
+                "prep_lead": "50 lb custom sausage formulations (grind and link), fresh Rosebuds, dish pit operations open to close"
             },
             "critical_handoffs": [
-                "02:30 AM: Trevor fires pit, trims briskets (<18% trim loss), rubs meats",
-                "08:00 AM: Max relieves Trevor; controls dampers, wrapping, 140°F holding",
-                "08:30 AM: Jake opens kitchen line; Alyssa opens expo (fries & mac); Allen crafts sausage & Rosebuds",
-                "02:00 PM: Nick arrives for night prep; Allen mid-shift break",
-                "06:00 PM: The Boss handles pit relief & 6:00 PM coal shutdown; Jake exits (unless doubling)",
-                "07:00 PM: Nick departs for bus; Freddy takes over slicing/grill; Elly leads closing expo",
-                "Close: Freddy, Elly & Allen complete kitchen breakdown, dish pit sanitation, lockup"
+                "02:30 AM: Morning Pitmaster fires pit, trims briskets (<18% trim loss), rubs meats",
+                "08:00 AM: Day Pitmaster relieves morning pit; controls dampers, wrapping, 140°F holding",
+                "08:30 AM: Kitchen opener starts line; lunch expo opens (fries & mac); prep lead crafts sausage & Rosebuds",
+                "02:00 PM: Afternoon prep arrives for night prep; mid-shift break rotation",
+                "06:00 PM: Evening Pit Lead handles pit relief & 6:00 PM coal shutdown",
+                "07:00 PM: Evening shift handover; closing slicer takes over slicing/grill; closing expo leads ticket flow",
+                "Close: Closing line completes kitchen breakdown, dish pit sanitation, and lockup"
             ]
         }
 
@@ -523,19 +519,19 @@ def run_ml_intelligence_engine() -> dict:
     # 10. OPERATIONAL ROSTER & STATION HANDOFF INVARIANTS (STAFF_ROSTER.md)
     insights.append({
         "id": 111,
-        "title": "Station Handoff Synchronization: Nick 7:00 PM Transit Handoff & Smoker Isolation",
+        "title": "Station Handoff Synchronization: 7:00 PM Evening Handover & Smoker Isolation",
         "category": "operational_handoffs",
         "category_label": "👥 Shift Architecture",
         "insight": (
-            "Ground-truth staffing records establish strict station invariants: Smoker Crew is dedicated strictly to Trevor, Max, and The Boss; "
-            "neither Nick nor Freddy work on pits. Critical evening bottleneck occurs at 7:00 PM sharp when Nick departs for the bus, "
-            "requiring Freddy to assume primary meat slicing block and grill lead while Elly commands closing expo."
+            "Station invariants keep the smoker crew dedicated strictly to pit operations; kitchen line and expo staff "
+            "do not work the pits. The key evening transition occurs at 7:00 PM sharp, requiring the evening slicer to "
+            "assume primary meat slicing block and grill lead while the closing expo lead commands ticket flow."
         ),
-        "evidence": "STAFF_ROSTER.md (Operational Staff Roster & Station Handoff Windows)",
-        "quantitative_proof": "7:00 PM transit departure handoff; 2:30 AM Trevor pit fire (<18% trim loss); 8:30 AM Jake kitchen open",
+        "evidence": "STAFF_ROSTER.md (Operational Shift Windows)",
+        "quantitative_proof": "7:00 PM evening shift handover; 2:30 AM pit fire (<18% trim loss); 8:30 AM kitchen open",
         "actionable_recommendation": (
-            "Transition evening kitchen line prep to Freddy by 6:45 PM before Nick's 7:00 PM bus departure; "
-            "ensure Trevor's morning brisket trim remains below 18% to preserve the modeled 35.0% cooked yield."
+            "Transition evening kitchen line prep by 6:45 PM before the 7:00 PM shift handover; "
+            "ensure morning brisket trim remains below 18% to preserve the modeled 35.0% cooked yield."
         ),
         "impact_usd": 450.0,
         "terms": ["Prep Target", "Meat Used Per Hour", "Cooked Yield %"]

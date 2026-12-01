@@ -32,7 +32,7 @@ from clover_api.analytics.unit_conversions import UNIT_CONVERSIONS
 from clover_api.analytics.modules.hierarchical.reconciler import MinTraceReconciler
 from clover_api.analytics.modules.probabilistic.quantile_buffers import compute_quantile_prep_buffer
 from clover_api.analytics.modules.smokehouse_translator import format_quantile_prep_summary
-LOG_FILE = BASE_DIR / ".loop" / "log.md"
+LOG_FILE = BASE_DIR / "logs" / "drift_alerts.log"
 
 # YIELD & CONVERSION CONSTANTS
 YIELDS = {
@@ -230,8 +230,8 @@ class MultiMeatForecaster:
             "ts_intelligence": {
                 "reconciled": MinTraceReconciler().reconcile(
                     b_cooked_demand + p_cooked_demand + t_cooked_demand,
-                    {"Beef": b_cooked_demand, "Pork": p_cooked_demand, "Poultry": t_cooked_demand},
-                    {"Brisket": b_cooked_demand, "Pulled Pork": p_cooked_demand, "Turkey": t_cooked_demand},
+                    {"Brisket": b_cooked_demand, "Pork": p_cooked_demand, "Turkey": t_cooked_demand},
+                    {"Sliced Brisket": b_cooked_demand, "Pulled Pork": p_cooked_demand, "Smoked Turkey Breast": t_cooked_demand},
                 ),
                 "brisket_quantiles": (
                     q := compute_quantile_prep_buffer("brisket", [b_cooked_demand * 0.9, b_cooked_demand, b_cooked_demand * 1.1])
@@ -306,9 +306,9 @@ class MultiMeatForecaster:
             f"(Rel Error: {drift_info['relative_error_pct']}% > 25% | Abs Error: {drift_info['abs_error']} >= {drift_info['deadband']} | "
             f"Tracking Signal: {drift_info['tracking_signal']}). {note}\n"
         )
-        if LOG_FILE.exists():
-            with open(LOG_FILE, "a") as f:
-                f.write(alert_msg)
+        LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
+        with open(LOG_FILE, "a") as f:
+            f.write(alert_msg)
 
 if __name__ == "__main__":
     engine = MultiMeatForecaster()

@@ -1,0 +1,41 @@
+# PLAN.md — 6-Month Deep Research & Advanced Analytics Audit Plan
+
+## Milestones & Deterministic Verification Tasks
+
+### Task 1: Baseline Workspace Backup & Data Integrity Check (Completed in Pre-Flight)
+- **Action:** Verified `backups/archive_pre_deep_analysis_20261121.tar.gz` (`19 MB`, mode `0600`), confirmed `data/clover_sales_master.db` (`8,980` orders, `37,437` line items) and `data/vendor_invoices/` (`157` invoices, `3,060` delivery lines, `176` unique SKUs).
+- **Verification:** `ls -l backups/archive_pre_deep_analysis_20261121.tar.gz` confirms `-rw-------`.
+
+### Task 2: Workstream 1 — Subagent Alpha (`analysis/pos_miner.py`)
+- **Action:**
+  - Create `analysis/schemas.py` and `analysis/pos_miner.py`.
+  - Mine the 6-month Clover POS dataset (`2026-05-15` to `2026-11-15`) for weekday revenue curves, ticket averages, lunch (`11:30 AM–1:30 PM EST`) vs. dinner (`5:00 PM–7:30 PM EST`) rush velocity, dine-in vs. to-go cover ratios, direct protein sales, and repurposed protein draw (chili, Frito pie, tacos, charro beans).
+  - Write `data/reports/pos_aggregate.json` (mode `0600`).
+- **Verification:** `.venv/bin/python analysis/pos_miner.py` exits `0`; revenue reconciliation within `±$1.00`.
+
+### Task 3: Workstream 2 — Subagent Beta (`analysis/invoice_auditor.py`)
+- **Action:**
+  - Create `analysis/invoice_auditor.py` parsing `YRBBQ_Detail_Data_2026-11-15.csv` (`3,060` lines, `157` invoices) and `YRBBQ_Product_Usage_2026-11-15.csv` (`176` SKUs).
+  - Classify all 176 SKUs into the 4 operational buckets (`0` unmapped), compute May-to-November unit price trajectories (highlighting inflation/deflation on brisket, pork, ribs, dairy, packaging), and compute Walk-the-Shop physical par levels in cases/packs.
+  - Write `data/reports/vendor_procurement_summary.json` and `data/reports/physical_inventory_pars.json` (mode `0600`).
+- **Verification:** `.venv/bin/python analysis/invoice_auditor.py` exits `0`; `176/176` SKUs and `3,060/3,060` lines mapped.
+
+### Task 4: Workstream 3 — Subagent Gamma (`analysis/reconciliation_engine.py`)
+- **Action:**
+  - Create `analysis/reconciliation_engine.py` joining `pos_aggregate.json` and `vendor_procurement_summary.json`.
+  - Compute monthly and 6-month empirical meat yields vs. calibrated targets using the aligned **6% Brisket/Pork** and **8% Ribs/Turkey/Sausage** carryover/shrinkage policy, translated into physical cases, packers, butts, and racks.
+  - Quantify the top 5 non-meat supply burns (Foil rolls, Nitrile Gloves, Clamshells, Fries, Deli/Portion Cups) and top 3 dollar-ranked profit opportunities.
+  - Write `data/reports/reconciliation_matrix.json` and `data/reports/cogs_breakdown.json` (mode `0600`).
+- **Verification:** `.venv/bin/python analysis/reconciliation_engine.py` exits `0`.
+
+### Task 5: Workstream 4 — Executive Compiler, PAL Verifier & Adversarial Critic Audit
+- **Action:**
+  - Create `analysis/executive_compiler.py` generating `data/reports/6_MONTH_OPERATIONAL_ANALYSIS.md` and `data/reports/six_month_synthesis.md` (mode `0600`) in plain-English smokehouse language leading with physical cuts/cases.
+  - Create `scripts/verify_deep_analysis_math.py` asserting:
+    1. `|Total Revenue - Sum of Category Rings| <= $1.00`.
+    2. `176` unique SKUs and `3,060` delivery lines reconciled with `0` unmapped lines.
+    3. Zero banned statistical jargon (`heteroskedasticity`, `eigenvalues`, `regression`, `P90`, `variance`, `Z-Score`, `Sigma`) in compiled Markdown reports.
+    4. All files in `data/reports/` enforce `0600` permissions and zero raw invoice leaks in public SPA files.
+  - Spawn independent read-only Adversarial Critic subagent (`research`) to audit data grounding, physical unit formatting, and security (`>= 9/10` required).
+  - Update `.loop/prd.json` (`passes: true`) and `.loop/log.md`.
+- **Verification:** `.venv/bin/python scripts/verify_deep_analysis_math.py` and `.venv/bin/python -m unittest discover -s clover_api/tests` exit `0`; Critic score `>= 9/10`.

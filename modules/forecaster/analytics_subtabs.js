@@ -1930,7 +1930,7 @@
               </div>
               <div class="plate-item-foot-row">
                 <span>Left after full cost: <strong>$${Number(m.left_after_cost_usd || 0).toFixed(2)}</strong></span>
-                <span>${isOpen ? 'Hide line items ▲' : `${(m.lines || []).length} line items ▼`}</span>
+                <span class="plate-item-toggle-label" data-line-count="${(m.lines || []).length}">${isOpen ? 'Hide line items ▲' : `${(m.lines || []).length} line items ▼`}</span>
               </div>
             </button>
             <div class="plate-item-body"${isOpen ? '' : ' hidden'}>${linesHtml}</div>
@@ -1954,6 +1954,11 @@
         }
         btn.setAttribute('aria-expanded', openNow ? 'true' : 'false');
         if (body) body.hidden = !openNow;
+        const toggleLabel = btn.querySelector('.plate-item-toggle-label');
+        if (toggleLabel) {
+          const cnt = toggleLabel.getAttribute('data-line-count') || '0';
+          toggleLabel.textContent = openNow ? 'Hide line items ▲' : `${cnt} line items ▼`;
+        }
       });
     });
   }

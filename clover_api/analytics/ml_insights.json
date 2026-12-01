@@ -144,13 +144,13 @@
     },
     {
       "id": 111,
-      "title": "Station Handoff Synchronization: Nick 7:00 PM Transit Handoff & Smoker Isolation",
+      "title": "Station Handoff Synchronization: 7:00 PM Evening Handover & Smoker Isolation",
       "category": "operational_handoffs",
       "category_label": "\ud83d\udc65 Shift Architecture",
-      "insight": "Ground-truth staffing records establish strict station invariants: Smoker Crew is dedicated strictly to Trevor, Max, and The Boss; neither Nick nor Freddy work on pits. Critical evening bottleneck occurs at 7:00 PM sharp when Nick departs for the bus, requiring Freddy to assume primary meat slicing block and grill lead while Elly commands closing expo.",
-      "evidence": "STAFF_ROSTER.md (Operational Staff Roster & Station Handoff Windows)",
-      "quantitative_proof": "7:00 PM transit departure handoff; 2:30 AM Trevor pit fire (<18% trim loss); 8:30 AM Jake kitchen open",
-      "actionable_recommendation": "Transition evening kitchen line prep to Freddy by 6:45 PM before Nick's 7:00 PM bus departure; ensure Trevor's morning brisket trim remains below 18% to preserve the modeled 35.0% cooked yield.",
+      "insight": "Station invariants keep the smoker crew dedicated strictly to pit operations; kitchen line and expo staff do not work the pits. The key evening transition occurs at 7:00 PM sharp, requiring the evening slicer to assume primary meat slicing block and grill lead while the closing expo lead commands ticket flow.",
+      "evidence": "STAFF_ROSTER.md (Operational Shift Windows)",
+      "quantitative_proof": "7:00 PM evening shift handover; 2:30 AM pit fire (<18% trim loss); 8:30 AM kitchen open",
+      "actionable_recommendation": "Transition evening kitchen line prep by 6:45 PM before the 7:00 PM shift handover; ensure morning brisket trim remains below 18% to preserve the modeled 35.0% cooked yield.",
       "impact_usd": 450.0,
       "terms": [
         "Prep Target",

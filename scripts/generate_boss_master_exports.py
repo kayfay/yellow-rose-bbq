@@ -143,12 +143,12 @@ def build_unit_economics(df_usage: pd.DataFrame, cogs_report: Dict[str, Any]) ->
     def ea_cost(pnum: int, fallback: float) -> float:
         return skus[pnum]["cost_per_ea"] if pnum in skus and skus[pnum]["cost_per_ea"] > 0 else fallback
 
-    # 1. Cooked Protein Cost per Cooked Lb (Raw $/lb / Net Cook Yield)
+    # 1. Cooked Protein Cost per Cooked Lb (Raw $/lb / Net Cook Yield — Floor Investigation v3 calibrated)
     brisket_raw_lb = lb_cost(6845606, 5.10)
-    brisket_cooked_lb = brisket_raw_lb / 0.35
+    brisket_cooked_lb = brisket_raw_lb / 0.35  # Floor v3: 19 lb packer -> ~30% trim loss, ~40% post-trim -> 6.5 lb cooked (~34.2%–36.8%)
 
     pork_raw_lb = lb_cost(5396890, 2.50)
-    pork_cooked_lb = pork_raw_lb / 0.44
+    pork_cooked_lb = pork_raw_lb / 0.60  # Floor v3: 5 lb raw butt -> 3.0 lb usable cooked pork (60.0% yield; was 44%)
 
     ribs_raw_lb = lb_cost(6595615, 2.40)
     ribs_per_rack_raw_lb = 5.6
@@ -156,7 +156,7 @@ def build_unit_economics(df_usage: pd.DataFrame, cogs_report: Dict[str, Any]) ->
     ribs_half_rack_cost = ribs_full_rack_cost * 0.50
 
     turkey_raw_lb = lb_cost(7833213, 4.10)
-    turkey_cooked_lb = turkey_raw_lb / 0.70
+    turkey_cooked_lb = turkey_raw_lb / 0.778  # Floor v3: 4.5 lb raw roast -> 3.5 lb cooked in butter bath (77.8% yield; was 70%)
 
     # 2. Side Costs per 8-oz / 6-oz Standard Side Serving (from MOXE Grocery/Produce/Dairy SKUs)
     cavatappi_lb = lb_cost(1085157, 2.50)
@@ -203,27 +203,30 @@ def build_unit_economics(df_usage: pd.DataFrame, cogs_report: Dict[str, Any]) ->
     pit_overhead_per_plate = round(bucket4_weekly / est_weekly_entrees, 2)
 
     components = [
-        {"Component": "Smoked Brisket (per Cooked lb @ 35% yield)", "US_Foods_Anchor": "#6845606 Beef Brisket 120", "Unit_Cost_USD": round(brisket_cooked_lb, 2), "Notes": f"Raw ${brisket_raw_lb:.2f}/lb ÷ 0.35 net yield"},
-        {"Component": "Pulled Pork (per Cooked lb @ 44% yield)", "US_Foods_Anchor": "#5396890 Boston Butt 406", "Unit_Cost_USD": round(pork_cooked_lb, 2), "Notes": f"Raw ${pork_raw_lb:.2f}/lb ÷ 0.44 net yield"},
-        {"Component": "Pork Spare Ribs (per 1/2 Rack = 6 Bones)", "US_Foods_Anchor": "#6595615 Spare Ribs 416", "Unit_Cost_USD": round(ribs_half_rack_cost, 2), "Notes": f"Raw ${ribs_raw_lb:.2f}/lb × 2.8 lb half-rack"},
-        {"Component": "Smoked Turkey Breast (per Cooked lb @ 70% yield)", "US_Foods_Anchor": "#7833213 Turkey Breast", "Unit_Cost_USD": round(turkey_cooked_lb, 2), "Notes": f"Raw ${turkey_raw_lb:.2f}/lb ÷ 0.70 net yield"},
-        {"Component": "2 Standard Sides (Mac & Cheese / Fries / Green Beans avg)", "US_Foods_Anchor": "#1085157 / #1327915 / #5425814", "Unit_Cost_USD": avg_2_sides_cost, "Notes": f"~${avg_1_side_cost:.2f} per 8-oz side portion incl. dairy/oil/seasoning"},
+        {"Component": "Smoked Brisket (per Cooked lb @ ~35% floor v3 yield: 6.5 lb / 19 lb packer)", "US_Foods_Anchor": "#6845606 Beef Brisket 120", "Unit_Cost_USD": round(brisket_cooked_lb, 2), "Notes": f"Raw ${brisket_raw_lb:.2f}/lb ÷ 0.35 yield (~30% trim loss, 6–7 lbs cooked)"},
+        {"Component": "Pulled Pork (per Cooked lb @ 60% floor v3 yield: 3.0 lb / 5.0 lb butt)", "US_Foods_Anchor": "#5396890 Boston Butt 406", "Unit_Cost_USD": round(pork_cooked_lb, 2), "Notes": f"Raw ${pork_raw_lb:.2f}/lb ÷ 0.60 floor v3 yield (was 44% model)"},
+        {"Component": "Pork Spare Ribs (per 1/2 Rack = 5–6 Bones; 10–12 clean bones/slab)", "US_Foods_Anchor": "#6595615 Spare Ribs 416", "Unit_Cost_USD": round(ribs_half_rack_cost, 2), "Notes": f"Raw ${ribs_raw_lb:.2f}/lb × 2.8 lb half-rack (floor v3: 10–12 bones/slab)"},
+        {"Component": "Smoked Turkey Breast (per Cooked lb @ 77.8% floor v3 yield: 3.5 lb / 4.5 lb raw)", "US_Foods_Anchor": "#7833213 Turkey Breast", "Unit_Cost_USD": round(turkey_cooked_lb, 2), "Notes": f"Raw ${turkey_raw_lb:.2f}/lb ÷ 0.778 butter-bath yield (was 70%)"},
+        {"Component": "2 Standard Sides (two 8-oz level-filled deli cups, floor v3 verified)", "US_Foods_Anchor": "#1085157 / #1327915 / #5425814", "Unit_Cost_USD": round(avg_2_sides_cost * (8.0 / 6.0), 2), "Notes": f"~${round(avg_1_side_cost * (8.0 / 6.0), 2):.2f} per 8-oz level-filled side cup (tight lid, zero blowout)"},
         {"Component": "Dine-In Packaging Set (Tray + Fork/Knife + 2 Napkins)", "US_Foods_Anchor": "#6805857 / #8739732 / #8869828", "Unit_Cost_USD": dine_in_pkg_cost, "Notes": "Checkered tray + flatware"},
         {"Component": "To-Go Packaging Set (Clamshell + 2 Deli Cups/Lids + Bag + Flatware)", "US_Foods_Anchor": "#1136410 / #9823631 / #9189087", "Unit_Cost_USD": togo_pkg_cost, "Notes": "Full carry-out bundle"},
         {"Component": "24-Oz Fountain Drink (Cup + Slotted Lid + Straw + Syrup)", "US_Foods_Anchor": "#8438826 / #2951010 / #8915050", "Unit_Cost_USD": drink_cogs, "Notes": "Retails at $2.95 on POS"},
         {"Component": "Pit & Kitchen Consumables Overhead (Gloves/Foil/Pans/Charcoal)", "US_Foods_Anchor": "Bucket 4 (22 SKUs)", "Unit_Cost_USD": pit_overhead_per_plate, "Notes": f"${bucket4_weekly:,.2f}/wk ÷ ~950 entrees/wk"},
     ]
 
-    # Build Menu Plate + Sides + Drink Scenarios
+    sides_2_8oz = round(avg_2_sides_cost * (8.0 / 6.0), 2)
+    sides_1_8oz = round(avg_1_side_cost * (8.0 / 6.0), 2)
+
+    # Build Menu Plate + Sides + Drink Scenarios (Floor v3 portions & Owner v3 prices)
     specs = [
-        ("1-Meat Brisket Plate w/ 2 Sides + Drink (Dine-In)", 18.00, 2.95, 0.50 * brisket_cooked_lb, avg_2_sides_cost, dine_in_pkg_cost, drink_cogs, pit_overhead_per_plate),
-        ("1-Meat Brisket Plate w/ 2 Sides + Drink (To-Go)", 18.00, 2.95, 0.50 * brisket_cooked_lb, avg_2_sides_cost, togo_pkg_cost, drink_cogs, pit_overhead_per_plate),
-        ("2-Meat Plate (Brisket + Ribs) w/ 2 Sides + Drink (Blended 55/45)", 23.00, 2.95, (0.33 * brisket_cooked_lb) + (0.25 * ribs_full_rack_cost), avg_2_sides_cost, blended_pkg_cost, drink_cogs, pit_overhead_per_plate),
-        ("1-Meat Pulled Pork Plate w/ 2 Sides + Drink (Blended 55/45)", 18.00, 2.95, 0.50 * pork_cooked_lb, avg_2_sides_cost, blended_pkg_cost, drink_cogs, pit_overhead_per_plate),
-        ("1-Meat Turkey Plate w/ 2 Sides + Drink (Blended 55/45)", 18.00, 2.95, 0.50 * turkey_cooked_lb, avg_2_sides_cost, blended_pkg_cost, drink_cogs, pit_overhead_per_plate),
-        ("1/2 Rack Pork Spare Ribs (A La Carte) + Drink", 20.00, 2.95, ribs_half_rack_cost, 0.0, blended_pkg_cost, drink_cogs, pit_overhead_per_plate),
-        ("Moist/Lean Brisket Sandwich + 1 Side + Drink", 13.00, 2.95, (0.33 * brisket_cooked_lb) + 0.45, avg_1_side_cost, round(tray_half + fork_ea + (2 * napkin_ea), 2), drink_cogs, pit_overhead_per_plate),
-        ("Pitmaster Platter w/ 3 Small Sides (Group Combo, No Drink)", 54.00, 0.00, (0.75 * brisket_cooked_lb) + (0.50 * pork_cooked_lb) + (0.33 * ribs_full_rack_cost) + 1.25, round(avg_1_side_cost * 3.0, 2), round(togo_pkg_cost * 1.6, 2), 0.00, round(pit_overhead_per_plate * 2.0, 2)),
+        ("1-Meat Brisket Plate (7.2 oz floor v3) w/ Two 8-oz Sides + Drink (Dine-In)", 18.00, 2.95, (7.2 / 16.0) * brisket_cooked_lb, sides_2_8oz, dine_in_pkg_cost, drink_cogs, pit_overhead_per_plate),
+        ("1-Meat Brisket Plate (7.2 oz floor v3) w/ Two 8-oz Sides + Drink (To-Go)", 18.00, 2.95, (7.2 / 16.0) * brisket_cooked_lb, sides_2_8oz, togo_pkg_cost, drink_cogs, pit_overhead_per_plate),
+        ("2-Meat Plate (10.5 oz floor v3: 5.5 oz Brisket + Ribs) w/ Two 8-oz Sides + Drink", 23.00, 2.95, ((5.5 / 16.0) * brisket_cooked_lb) + (0.20 * ribs_full_rack_cost), sides_2_8oz, blended_pkg_cost, drink_cogs, pit_overhead_per_plate),
+        ("1-Meat Pulled Pork Plate (7.2 oz floor v3) w/ Two 8-oz Sides + Drink", 18.00, 2.95, (7.2 / 16.0) * pork_cooked_lb, sides_2_8oz, blended_pkg_cost, drink_cogs, pit_overhead_per_plate),
+        ("1-Meat Turkey Plate (7.2 oz floor v3) w/ Two 8-oz Sides + Drink", 18.00, 2.95, (7.2 / 16.0) * turkey_cooked_lb, sides_2_8oz, blended_pkg_cost, drink_cogs, pit_overhead_per_plate),
+        ("1/2 Rack Pork Spare Ribs (5–6 Bones) + Drink", 20.00, 2.95, ribs_half_rack_cost, 0.0, blended_pkg_cost, drink_cogs, pit_overhead_per_plate),
+        ("Moist/Lean Brisket Sandwich (6.5 oz floor v3 @ $14 Owner Price) + 8-oz Side + Drink", 14.00, 2.95, ((6.5 / 16.0) * brisket_cooked_lb) + 0.35, sides_1_8oz, round(tray_half + fork_ea + (2 * napkin_ea), 2), drink_cogs, pit_overhead_per_plate),
+        ("Pitmaster Platter w/ 3 Sides (Group Combo, No Drink)", 54.00, 0.00, (0.75 * brisket_cooked_lb) + (0.50 * pork_cooked_lb) + (0.33 * ribs_full_rack_cost) + 1.25, round(sides_1_8oz * 3.0, 2), round(togo_pkg_cost * 1.6, 2), 0.00, round(pit_overhead_per_plate * 2.0, 2)),
     ]
 
     plate_rows: List[Dict[str, Any]] = []
@@ -828,15 +831,17 @@ def build_executive_profit_analytics(df_usage: pd.DataFrame, df_detail: pd.DataF
     gems = sorted([x for x in matrix_all if x["Quadrant"].startswith("Hidden Gem")], key=lambda x: -x["Profit_Per_Order_USD"])[:6]
     menu_matrix = stars + workhorses + gems
 
-    # What-If Price Tuning on Squeezed High-Volume Items
+    # What-If / Owner-Aligned Price Tuning on Squeezed High-Volume Items (Floor Audit v3)
     tuning_specs = [
-        ("2 Meat Plate", ["2 meat plate"], 23.00, 9.55, 25.00),
-        ("1-Meat BBQ Plate", ["bbq plate"], 18.00, 7.54, 20.00),
-        ("Brisket (1 lb)", ["brisket"], 28.50, 12.70, 32.00),
-        ("Rosebud (4-Pack)", ["rosebud"], 5.00, 1.85, 6.00),
-        ("Moist & Lean Brisket Sandwiches", ["moist sandwich", "lean sandwich"], 13.00, 5.91, 14.50),
-        ("Crispy Quesa Taco Brisket", ["crispy quesa taco brisket"], 5.00, 2.04, 5.50),
-        ("2 oz Ranch Side Cup", ["ranch side"], 0.50, 0.26, 0.75),
+        ("2 Meat Plate (10–11 oz floor v3; +$2.50 Double Brisket mod needed)", ["2 meat plate"], 23.00, 7.62, 25.00),
+        ("1-Meat BBQ Plate (7.2 oz meat + two 8-oz sides)", ["bbq plate"], 18.00, 7.32, 20.00),
+        ("Brisket (1 lb — Owner Approved $30.00)", ["brisket"], 28.50, 12.70, 30.00),
+        ("Pulled Pork (1 lb — Owner Approved $20.00)", ["pulled pork"], 18.00, 3.58, 20.00),
+        ("Smoked Turkey (1 lb — Owner Approved $21.00)", ["turkey"], 19.00, 4.60, 21.00),
+        ("Rosebud (Individual Giant Bite — 3.5 lb brisket : 2 lb cheese -> 45–50 pcs)", ["rosebud"], 5.00, 1.76, 6.00),
+        ("Moist & Lean Brisket Sandwiches (6.5 oz floor v3 — Owner Approved $14.00)", ["moist sandwich", "lean sandwich"], 13.00, 5.51, 14.00),
+        ("Crispy Quesa Taco Brisket (Owner Approved $5.50)", ["crispy quesa taco brisket"], 5.00, 2.04, 5.50),
+        ("Dipping Consommé (8 oz Cup — 110%+ FC loss at $0.50)", ["consomme", "dipping consomme"], 0.50, 0.55, 2.00),
     ]
     price_tuning: List[Dict[str, Any]] = []
     for label, keys, cur_p, cogs_u, tgt_p in tuning_specs:

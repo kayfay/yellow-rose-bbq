@@ -65,9 +65,9 @@ def aggregate_by_category(df_line_items: pl.DataFrame) -> pl.DataFrame:
     if "modifications" not in df_line_items.columns:
         df_line_items = df_line_items.with_columns(pl.lit("").alias("modifications"))
 
-    # Ensure created_time is a datetime and map categories
+    # Ensure created_time is a datetime (naive UTC -> America/New_York) and map categories
     df = df_line_items.with_columns(
-        pl.col("created_time").str.to_datetime()
+        pl.col("created_time").str.to_datetime().dt.replace_time_zone("UTC").dt.convert_time_zone("America/New_York")
     ).with_columns([
         pl.col("created_time").dt.date().alias("date"),
         pl.col("created_time").dt.hour().alias("hour"),
@@ -79,10 +79,10 @@ def aggregate_by_category(df_line_items: pl.DataFrame) -> pl.DataFrame:
     # Filter out 'other'
     df = df.filter(pl.col("category") != "other")
 
-    # Clover API stores weight in thousandths (e.g. 1000 = 1 lb)
+    # Clover API stores weight in thousandths (e.g. 1000 = 1 lb); guard >= 100.0 so 1-unit orders stay 1
     weight_categories = ["brisket_lbs", "turkey_lbs", "pulled_pork_lbs", "sausage_links"]
     df = df.with_columns(
-        pl.when(pl.col("category").is_in(weight_categories))
+        pl.when(pl.col("category").is_in(weight_categories) & (pl.col("quantity") >= 100.0))
         .then(pl.col("quantity") / 1000.0)
         .otherwise(pl.col("quantity"))
         .alias("quantity")
@@ -94,3 +94,31 @@ def aggregate_by_category(df_line_items: pl.DataFrame) -> pl.DataFrame:
     ]).sort(["date", "hour"])
 
     return agg_df
+
+
+def audit_unmapped_items(df_line_items: pl.DataFrame, top_n: int = 10) -> list:
+    """
+    Identify top-selling POS items classified as 'other' so new specials never
+    silently drop out of meat prep forecasting.
+    """
+    if df_line_items is None or df_line_items.height == 0:
+        return []
+    if "modifications" not in df_line_items.columns:
+        df_line_items = df_line_items.with_columns(pl.lit("").alias("modifications"))
+    classified = df_line_items.with_columns(
+        pl.struct(["item_name", "modifications"]).map_elements(
+            lambda x: classify_item(x["item_name"], x["modifications"]), return_dtype=pl.Utf8
+        ).alias("category")
+    )
+    unmapped = classified.filter(pl.col("category") == "other")
+    if unmapped.height == 0:
+        return []
+    agg_cols = [pl.len().alias("line_count")]
+    if "price_usd" in unmapped.columns:
+        agg_cols.append(pl.col("price_usd").cast(pl.Float64).sum().alias("revenue_usd"))
+    summary = unmapped.group_by("item_name").agg(agg_cols).sort("line_count", descending=True).head(top_n)
+    rows = summary.to_dicts()
+    if rows:
+        top_names = ", ".join(f"{r['item_name']} ({r['line_count']})" for r in rows[:5])
+        print(f"[WARN] Top unmapped POS items ('other'): {top_names}")
+    return rows

@@ -614,7 +614,6 @@
   global.setUnitDisplayMode = setUnitDisplayMode;
   global.formatKitchenQuantity = formatKitchenQuantity;
   global.KitchenQuantityDisplay = KitchenQuantityDisplay;
-  global.KITCHEN_UNIT_SPECS = KITCHEN_UNIT_SPECS;
 
   global.BBQModules.shared = {
     escapeHTML,

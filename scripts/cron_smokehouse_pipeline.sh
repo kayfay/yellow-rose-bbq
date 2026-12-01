@@ -99,24 +99,30 @@ echo "--> [5/7] Bundling Analytics Payloads..."
 ${PYTHON_BIN} clover_api/analytics/build_payloads.py
 
 # 6. Auto-Commit & Push Fresh Analytics Payloads to GitHub Pages (origin/master)
-echo "--> [6/7] Publishing Fresh Payloads to GitHub Pages (origin/master)..."
-git add -u clover_api/analytics/ analytics/ api/analytics/ WEBSITE_MENU.md 2>/dev/null || true
-if ! git diff --staged --quiet; then
-    git commit -m "chore(data): auto-update clover api analytics data (every 30 mins)" || true
-    for attempt in 1 2 3; do
-        if git pull --rebase -X theirs --autostash origin master && git push origin master; then
-            echo "[GIT SYNC] Successfully pushed fresh analytics payloads to origin/master."
-            break
-        fi
-        echo "[GIT SYNC WARN] Push attempt ${attempt}/3 failed; retrying in 2s..."
-        sleep 2
-    done
+ACTIVE_BRANCH=$(git branch --show-current 2>/dev/null || echo "")
+if [ "$ACTIVE_BRANCH" != "master" ]; then
+    echo "[GIT SYNC] Skipping auto-commit/push on non-production branch '${ACTIVE_BRANCH}'."
 else
-    echo "[GIT SYNC] No payload diffs to commit."
+    echo "--> [6/7] Publishing Fresh Payloads to GitHub Pages (origin/master)..."
+    git add -u clover_api/analytics/ analytics/ api/analytics/ WEBSITE_MENU.md 2>/dev/null || true
+    if ! git diff --staged --quiet; then
+        git commit -m "chore(data): auto-update clover api analytics data (every 30 mins)" || true
+        for attempt in 1 2 3; do
+            if git pull --rebase -X theirs --autostash origin master && git push origin master; then
+                echo "[GIT SYNC] Successfully pushed fresh analytics payloads to origin/master."
+                break
+            fi
+            echo "[GIT SYNC WARN] Push attempt ${attempt}/3 failed; retrying in 2s..."
+            sleep 2
+        done
+    else
+        echo "[GIT SYNC] No payload diffs to commit."
+    fi
 fi
 
-# 7. Telegram Autonomous Dispatch & Inbound Interactivity
-echo "--> [7/7] Executing Telegram Dispatcher (${*:-'--auto'})..."
+# 7. Telegram Autonomous Dispatch, Dr. Cox Jittered Recaps & Inbound Interactivity
+echo "--> [7/7] Checking Dr. Cox Jittered 2:00 PM / Close Recap Window & Telegram Dispatcher (${*:-'--auto'})..."
+${PYTHON_BIN} scripts/dr_cox_pacing_recap.py --checkpoint auto --banner || true
 ${PYTHON_BIN} scripts/telegram_dispatcher.py "${@:---auto}" || true
 
 COMPLETION_TIME="$(date '+%Y-%m-%d %H:%M:%S %Z')"
