@@ -355,8 +355,8 @@
         cat_label: 'Inventory Guard',
         importance: 'Composite Allocation',
         title: 'Composed Item Draw (Tacos & Rosebuds vs. Sliced Meats)',
-        desc: 'Smoked Brisket Tacos and Rosebuds draw directly from prime brisket point and lean trim reserves. Heavy taco rushes can unexpectedly hollow out sliced brisket inventory before evening service.',
-        pit_check: "Pit Check: Designate 1 whole point exclusively for composite recipes each morning so counter cutters don't run short of sliced point."
+        desc: 'Tacos and Rosebuds pull from leftover cooked brisket chop and trim that cannot be served as slices—not straight from whole slicing briskets. Extra cooked brisket is shrink-wrapped and held in the warmer alongside the rest instead of pre-slicing or letting it sit and dry.',
+        pit_check: 'Pit Check: Keep chop pans stocked from end-cuts and trim, and hold spare whole briskets shrink-wrapped in the warmer rather than pre-slicing.'
       },
       {
         id: 10,

@@ -378,21 +378,22 @@ def run_ml_intelligence_engine() -> dict:
         "terms": ["Cooked Yield %", "Prep Target", "Tallow Rest"]
     })
 
-    # 4. COMPOSITE MEAT ALLOCATION (Tacos & Rosebuds Draw from Brisket Point)
+    # 4. COMPOSITE MEAT ALLOCATION (Tacos & Rosebuds Draw from Leftover Chop / Trim)
     insights.append({
         "id": 105,
-        "title": "Composite Recipe Draw: Crispy Quesa Tacos Pull 2.0 oz Brisket Point",
+        "title": "Composite Recipe Draw: Tacos & Rosebuds Use Leftover Chop (Not Whole Slicing Brisket)",
         "category": "composite_draw",
         "category_label": "🌮 Inventory Draw",
         "insight": (
-            "Operational specification confirms each Crispy Quesa Taco utilizes exactly 2.0 oz of smoked meat, and each Quesadilla draws 4.0 oz. "
-            "On peak gameday weekends where taco volume exceeds 45 units, composed items draw ~5.6 lbs of prime cooked brisket point."
+            "Operational specification confirms each Crispy Quesa Taco utilizes 2.0 oz of smoked meat and each Quesadilla draws 4.0 oz. "
+            "Tacos and Rosebuds pull from leftover cooked brisket chop and trim that cannot be served as slices—not straight from whole slicing briskets. "
+            "Spare cooked brisket is shrink-wrapped and held in the warmer alongside the rest instead of pre-slicing or letting it dry out."
         ),
-        "evidence": "OPERATIONAL_QUESTIONNAIRE.md Section 5 (Composite Weights) & yellow_rose_bbq_cogs.csv",
-        "quantitative_proof": "2.0 oz meat/taco; 4.0 oz meat/quesadilla; $1.59 raw meat allocation per taco",
+        "evidence": "Floor Kitchen Spec & yellow_rose_bbq_cogs.csv",
+        "quantitative_proof": "2.0 oz meat/taco; 4.0 oz meat/quesadilla; 3.5 lb chopped brisket per Rosebud batch",
         "actionable_recommendation": (
-            "Carve and shred two whole cooked brisket points into the taco steam-well at 11:30 AM before lunch rush; "
-            "never carve into sliced flat reserves to fulfill composite taco orders."
+            "Feed taco steam-wells and Rosebud prep pans from leftover cooked brisket chop and end-cuts; "
+            "keep spare whole briskets shrink-wrapped in the warmer rather than pre-slicing."
         ),
         "impact_usd": 350.0,
         "terms": ["Meat Used Per Hour", "Est. Meat Cost", "Prep Target"]
