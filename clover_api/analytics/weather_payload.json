@@ -1,6 +1,6 @@
 {
   "current": {
-    "timestamp_et": "2026-12-01T15:51:35.867256-05:00",
+    "timestamp_et": "2026-12-02T11:44:18.524624-05:00",
     "temp_f": null,
     "precip_in": 0.0,
     "wind_mph": 0.0,
@@ -10,7 +10,6 @@
     "data": [
       {
         "x": [
-          88.34,
           87.26,
           89.78,
           87.98,
@@ -60,11 +59,11 @@
           59.18,
           58.64,
           58.1,
-          66.56
+          66.56,
+          64.04
         ],
         "y": [
-          1080.04,
-          3950.5099999999998,
+          2756.24,
           8215.279999999999,
           3212.94,
           2972.02,
@@ -113,11 +112,11 @@
           88.8,
           3711.73,
           4285.23,
-          2083.32
+          2953.39,
+          387.84000000000003
         ],
         "text": [
-          "<b>Wednesday, 2026-09-02</b><br>Revenue: $1,080.04<br>Weather: 88.34\u00b0F, 0.0mm rain<br><br><i>Insight: Ideal patio weather.<br>Maximize walk-in capacity and patio service.</i>",
-          "<b>Thursday, 2026-09-03</b><br>Revenue: $3,950.51<br>Weather: 87.26\u00b0F, 0.0mm rain<br><br><i>Insight: Ideal patio weather.<br>Maximize walk-in capacity and patio service.</i>",
+          "<b>Thursday, 2026-09-03</b><br>Revenue: $2,756.24<br>Weather: 87.26\u00b0F, 0.0mm rain<br><br><i>Insight: Ideal patio weather.<br>Maximize walk-in capacity and patio service.</i>",
           "<b>Saturday, 2026-09-05</b><br>Revenue: $8,215.28<br>Weather: 89.78\u00b0F, 0.0mm rain<br><br><i>Insight: Ideal patio weather.<br>Maximize walk-in capacity and patio service.</i>",
           "<b>Tuesday, 2026-09-08</b><br>Revenue: $3,212.94<br>Weather: 87.98\u00b0F, 1.5mm rain<br><br><i>Insight: Ideal patio weather.<br>Maximize walk-in capacity and patio service.</i>",
           "<b>Wednesday, 2026-09-09</b><br>Revenue: $2,972.02<br>Weather: 88.88000000000001\u00b0F, 0.0mm rain<br><br><i>Insight: Ideal patio weather.<br>Maximize walk-in capacity and patio service.</i>",
@@ -166,14 +165,14 @@
           "<b>Thursday, 2026-11-26</b><br>Revenue: $88.80<br>Weather: 59.18\u00b0F, 0.0mm rain<br><br><i>Insight: Ideal patio weather.<br>Maximize walk-in capacity and patio service.</i>",
           "<b>Friday, 2026-11-27</b><br>Revenue: $3,711.73<br>Weather: 58.64\u00b0F, 0.0mm rain<br><br><i>Insight: Ideal patio weather.<br>Maximize walk-in capacity and patio service.</i>",
           "<b>Saturday, 2026-11-28</b><br>Revenue: $4,285.23<br>Weather: 58.1\u00b0F, 0.0mm rain<br><br><i>Insight: Ideal patio weather.<br>Maximize walk-in capacity and patio service.</i>",
-          "<b>Tuesday, 2026-12-01</b><br>Revenue: $2,083.32<br>Weather: 66.56\u00b0F, 0.0mm rain<br><br><b>\ud83c\udf1f MOST RECENT SALES</b><br><br><i>Insight: Ideal patio weather.<br>Maximize walk-in capacity and patio service.</i>"
+          "<b>Tuesday, 2026-12-01</b><br>Revenue: $2,953.39<br>Weather: 66.56\u00b0F, 0.0mm rain<br><br><i>Insight: Ideal patio weather.<br>Maximize walk-in capacity and patio service.</i>",
+          "<b>Wednesday, 2026-12-02</b><br>Revenue: $387.84<br>Weather: 64.04\u00b0F, 0.0mm rain<br><br><b>\ud83c\udf1f MOST RECENT SALES</b><br><br><i>Insight: Ideal patio weather.<br>Maximize walk-in capacity and patio service.</i>"
         ],
         "hovertemplate": "%{text}<extra></extra>",
         "mode": "markers",
         "name": "Ideal Patio Weather (Normal)",
         "marker": {
           "size": [
-            10,
             10,
             10,
             13.0,
@@ -223,6 +222,7 @@
             10,
             10,
             10,
+            10,
             10
           ],
           "color": "#27ae60",
@@ -266,13 +266,13 @@
               1.5,
               1.5,
               1.5,
-              1.5,
               4,
               1.5,
               1.5,
               1.5,
               1.5,
               4,
+              1.5,
               1.5,
               1.5,
               1.5,
@@ -319,13 +319,13 @@
               "white",
               "white",
               "white",
-              "white",
               "#39ff14",
               "white",
               "white",
               "white",
               "white",
               "#39ff14",
+              "white",
               "white",
               "white",
               "white",
@@ -579,8 +579,8 @@
           "xref": "paper",
           "x0": 0,
           "x1": 1,
-          "y0": 4561.827966101694,
-          "y1": 4561.827966101694,
+          "y0": 4544.600847457628,
+          "y1": 4544.600847457628,
           "line": {
             "color": "#94a3b8",
             "width": 2,
@@ -592,8 +592,8 @@
         {
           "xref": "paper",
           "x": 0.02,
-          "y": 4861.827966101694,
-          "text": "Baseline Target ($4,562)",
+          "y": 4844.600847457628,
+          "text": "Baseline Target ($4,545)",
           "showarrow": false,
           "font": {
             "color": "#94a3b8",
@@ -605,12 +605,12 @@
     }
   },
   "weather_stats": {
-    "normal_avg_usd": 4561.83,
+    "normal_avg_usd": 4544.6,
     "rain_avg_usd": 4463.59,
-    "rain_drop_pct": -2.2,
+    "rain_drop_pct": -1.8,
     "heat_avg_usd": 4894.46,
-    "heat_drop_pct": 8.6,
-    "rain_coef": -0.97,
-    "temp_coef": 9.4
+    "heat_drop_pct": 8.9,
+    "rain_coef": -0.68,
+    "temp_coef": 20.52
   }
 }
