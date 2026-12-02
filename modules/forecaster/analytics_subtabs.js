@@ -672,7 +672,7 @@
     ];
 
     const layout = {
-      height: Math.max(290, 120 + activeGroups.length * 52),
+      height: global.fitChartHeight(Math.max(290, 120 + activeGroups.length * 52)),
       title: {
         text: mobile ? 'Event Sales vs. Typical Day (%)' : 'Actual Event-Day Sales vs. Typical Same-Weekday (% Change)',
         font: { size: mobile ? 11 : 13, color: '#f8fafc', family: 'Inter, system-ui, sans-serif' }
@@ -885,7 +885,7 @@
     ];
 
     const layout = {
-      height: Math.max(290, 120 + activeRegimes.length * 52),
+      height: global.fitChartHeight(Math.max(290, 120 + activeRegimes.length * 52)),
       title: {
         text: mobile ? 'Weather Sales Impact (%)' : 'Historical Sales by Weather Regime vs. Typical Same-Weekday (%)',
         font: { size: mobile ? 11 : 13, color: '#f8fafc', family: 'Inter, system-ui, sans-serif' }

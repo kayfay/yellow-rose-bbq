@@ -30,13 +30,13 @@ test.describe('Forecasting layout & Shop Reports subtab', () => {
     await expect(page.locator('#subtab-view-predictive')).toBeHidden();
     await expect(reports.locator('#daily-sales-bridge-container')).toBeVisible();
     await expect(reports.locator('#ten-tips-container')).toBeVisible();
-    await expect(reports.locator('#pitmaster-analytics-glossary')).toBeVisible();
+    await expect(reports.locator('#pitmaster-analytics-glossary')).toBeHidden();
     await expect(reports.locator('details summary', { hasText: 'Supplier Delivery' })).toBeVisible();
   });
 
   test('Main navigation stays at two tabs', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('.app-tab-btn')).toHaveCount(2);
-    await expect(page.locator('.mobile-bottom-nav-btn')).toHaveCount(2);
+    await expect(page.locator('.mobile-bottom-nav-btn[data-tab]')).toHaveCount(2);
   });
 });

@@ -4,7 +4,7 @@ test.describe('Dashboard Verification', () => {
 
   test('Page loads and essential UI elements are visible', async ({ page }) => {
     await page.goto('/');
-    await expect(page).toHaveTitle(/Sausage & BBQ Prep Command Center/i);
+    await expect(page).toHaveTitle(/Yellow Rose BBQ.*Prep Command Center/i);
     await expect(page.locator('.app-header')).toBeVisible();
     await expect(page.locator('.app-content')).toBeVisible();
   });
@@ -261,55 +261,13 @@ test.describe('Dashboard Verification', () => {
 
     // 5. Quick-Wind Scan Banner removed (intraday pacing handled by OpenJarvis Dr. Cox)
     await expect(page.locator('#daily-quick-wind-banner')).toHaveCount(0);
+    await expect(page.locator('#btn-toggle-recent-alerts')).toHaveCount(0);
 
-    // Toggle recent alerts drawer
-    const recentAlertsToggle = page.locator('#btn-toggle-recent-alerts');
-    await recentAlertsToggle.click();
-    await expect(page.locator('#qw-recent-alerts-drawer')).toBeVisible();
-    await recentAlertsToggle.click();
-    await expect(page.locator('#qw-recent-alerts-drawer')).not.toBeVisible();
-
-    // 6. Pitmaster Analytics Glossary
+    // 6. Pitmaster Analytics Glossary (intentionally hidden from Shop Reports in v2.4.7)
     const glossary = page.locator('#pitmaster-analytics-glossary');
-    await expect(glossary).toBeVisible();
-
+    await expect(glossary).toBeHidden();
     const glossaryCards = page.locator('#glossary-card-grid .glossary-card');
     await expect(glossaryCards).toHaveCount(13);
-
-    // Verify card content explains "What It Means" and "How It Helps Your Pit"
-    const firstCardText = await glossaryCards.first().textContent();
-    expect(firstCardText).toContain('What It Means');
-    expect(firstCardText).toContain('How It Helps Your Pit');
-
-    // Filter by Profit & Costs
-    await page.click('.glossary-cat-btn[data-cat="cost"]');
-    await page.waitForTimeout(200);
-    const costCards = page.locator('#glossary-card-grid .glossary-card');
-    await expect(costCards).toHaveCount(3); // Est. Meat Cost, Meat Cost %, Left After Meat Cost
-
-    // Filter by Pit & Smoker
-    await page.click('.glossary-cat-btn[data-cat="pit"]');
-    await page.waitForTimeout(200);
-    const pitCards = page.locator('#glossary-card-grid .glossary-card');
-    await expect(pitCards).toHaveCount(5); // Prep Target, Meat Used Per Hour, Cooked Yield %, Shrinkage, Tallow Rest
-
-    // Filter by Volume & Math
-    await page.click('.glossary-cat-btn[data-cat="volume"]');
-    await page.waitForTimeout(200);
-    const volCards = page.locator('#glossary-card-grid .glossary-card');
-    await expect(volCards).toHaveCount(5); // Average Ticket, Rush Signal, Typical Day, Hourly Sales Pace, Sales Trend
-
-    // Reset to all
-    await page.click('.glossary-cat-btn[data-cat="all"]');
-    await page.waitForTimeout(200);
-    await expect(page.locator('#glossary-card-grid .glossary-card')).toHaveCount(13);
-
-    // Toggle collapse on glossary
-    const toggleGlossaryBtn = page.locator('#btn-toggle-glossary');
-    await toggleGlossaryBtn.click();
-    await expect(page.locator('#glossary-card-grid')).toHaveClass(/collapsed/);
-    await toggleGlossaryBtn.click();
-    await expect(page.locator('#glossary-card-grid')).not.toHaveClass(/collapsed/);
   });
 
 });

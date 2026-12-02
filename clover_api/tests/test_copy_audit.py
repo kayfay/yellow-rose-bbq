@@ -50,8 +50,8 @@ class TestCopyAudit(unittest.TestCase):
         hits = []
         for path in FILES:
             for n, line in rendered_lines(path):
-                # dead locals (totalLaborHours, totalStaff) are not rendered
-                if re.search(r"\b(let|const)\b.*Labor|Labor\w*\s*[+=]", line):
+                # dead locals (totalLaborHours, totalStaff) and "labor day" holiday regex are not rendered labor copy
+                if re.search(r"\b(let|const)\b.*Labor|Labor\w*\s*[+=]|\blabor day\b", line, re.IGNORECASE):
                     continue
                 for pat in BANNED:
                     if re.search(pat, line, re.IGNORECASE):
