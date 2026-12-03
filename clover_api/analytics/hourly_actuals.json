@@ -1,6 +1,6 @@
 {
   "timezone": "America/New_York",
-  "generated_at": "2026-12-02T11:44:24.980490-05:00",
+  "generated_at": "2026-12-03T13:45:59.831586-05:00",
   "days": {
     "2026-08-23": {
       "buckets": [
@@ -1200,48 +1200,48 @@
         },
         {
           "hour": 12,
-          "sales_usd": 179.78,
-          "orders": 5
+          "sales_usd": 0.0,
+          "orders": 0
         },
         {
           "hour": 13,
-          "sales_usd": 381.92,
-          "orders": 8
+          "sales_usd": 0.0,
+          "orders": 0
         },
         {
           "hour": 14,
-          "sales_usd": 96.35,
-          "orders": 4
+          "sales_usd": 0.0,
+          "orders": 0
         },
         {
           "hour": 15,
-          "sales_usd": 418.48,
-          "orders": 2
+          "sales_usd": 0.0,
+          "orders": 0
         },
         {
           "hour": 16,
-          "sales_usd": 231.64,
-          "orders": 7
+          "sales_usd": 0.0,
+          "orders": 0
         },
         {
           "hour": 17,
-          "sales_usd": 237.85,
-          "orders": 7
+          "sales_usd": 0.0,
+          "orders": 0
         },
         {
           "hour": 18,
-          "sales_usd": 762.69,
-          "orders": 12
+          "sales_usd": 340.5,
+          "orders": 1
         },
         {
           "hour": 19,
-          "sales_usd": 447.53,
-          "orders": 14
+          "sales_usd": 0.0,
+          "orders": 0
         },
         {
           "hour": 20,
-          "sales_usd": 157.28,
-          "orders": 4
+          "sales_usd": 0.0,
+          "orders": 0
         },
         {
           "hour": 21,
@@ -1259,8 +1259,8 @@
           "orders": 0
         }
       ],
-      "total_sales_usd": 2913.52,
-      "total_orders": 63
+      "total_sales_usd": 340.5,
+      "total_orders": 1
     },
     "2026-09-04": {
       "buckets": [
@@ -1316,28 +1316,28 @@
         },
         {
           "hour": 10,
-          "sales_usd": 17.2,
-          "orders": 1
+          "sales_usd": 0.0,
+          "orders": 0
         },
         {
           "hour": 11,
-          "sales_usd": 1056.48,
-          "orders": 34
+          "sales_usd": 0.0,
+          "orders": 0
         },
         {
           "hour": 12,
-          "sales_usd": 783.84,
-          "orders": 19
+          "sales_usd": 0.0,
+          "orders": 0
         },
         {
           "hour": 13,
-          "sales_usd": 267.14,
-          "orders": 8
+          "sales_usd": 0.0,
+          "orders": 0
         },
         {
           "hour": 14,
-          "sales_usd": 223.29,
-          "orders": 6
+          "sales_usd": 44.4,
+          "orders": 1
         },
         {
           "hour": 15,
@@ -1385,8 +1385,8 @@
           "orders": 0
         }
       ],
-      "total_sales_usd": 4399.35,
-      "total_orders": 112
+      "total_sales_usd": 2095.8,
+      "total_orders": 45
     },
     "2026-09-05": {
       "buckets": [
@@ -6391,8 +6391,8 @@
         },
         {
           "hour": 17,
-          "sales_usd": 731.16,
-          "orders": 15
+          "sales_usd": 774.95,
+          "orders": 16
         },
         {
           "hour": 18,
@@ -6425,8 +6425,8 @@
           "orders": 0
         }
       ],
-      "total_sales_usd": 4767.48,
-      "total_orders": 99
+      "total_sales_usd": 4811.27,
+      "total_orders": 100
     },
     "2026-10-20": {
       "buckets": [
@@ -11275,18 +11275,144 @@
         },
         {
           "hour": 11,
-          "sales_usd": 225.83,
-          "orders": 8
+          "sales_usd": 408.81,
+          "orders": 15
         },
         {
           "hour": 12,
+          "sales_usd": 237.72,
+          "orders": 7
+        },
+        {
+          "hour": 13,
+          "sales_usd": 354.28,
+          "orders": 10
+        },
+        {
+          "hour": 14,
+          "sales_usd": 114.27,
+          "orders": 4
+        },
+        {
+          "hour": 15,
+          "sales_usd": 87.9,
+          "orders": 3
+        },
+        {
+          "hour": 16,
+          "sales_usd": 173.39,
+          "orders": 4
+        },
+        {
+          "hour": 17,
+          "sales_usd": 151.85,
+          "orders": 2
+        },
+        {
+          "hour": 18,
+          "sales_usd": 456.61,
+          "orders": 10
+        },
+        {
+          "hour": 19,
+          "sales_usd": 221.68,
+          "orders": 6
+        },
+        {
+          "hour": 20,
+          "sales_usd": 90.36,
+          "orders": 2
+        },
+        {
+          "hour": 21,
           "sales_usd": 0.0,
           "orders": 0
         },
         {
-          "hour": 13,
+          "hour": 22,
           "sales_usd": 0.0,
           "orders": 0
+        },
+        {
+          "hour": 23,
+          "sales_usd": 0.0,
+          "orders": 0
+        }
+      ],
+      "total_sales_usd": 2296.87,
+      "total_orders": 63
+    },
+    "2026-12-03": {
+      "buckets": [
+        {
+          "hour": 0,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 1,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 2,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 3,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 4,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 5,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 6,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 7,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 8,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 9,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 10,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 11,
+          "sales_usd": 449.88,
+          "orders": 11
+        },
+        {
+          "hour": 12,
+          "sales_usd": 432.52,
+          "orders": 10
+        },
+        {
+          "hour": 13,
+          "sales_usd": 212.53,
+          "orders": 9
         },
         {
           "hour": 14,
@@ -11339,8 +11465,8 @@
           "orders": 0
         }
       ],
-      "total_sales_usd": 225.83,
-      "total_orders": 8
+      "total_sales_usd": 1094.93,
+      "total_orders": 30
     }
   },
   "weekday_baseline": {
@@ -11468,16 +11594,16 @@
         306.92,
         358.67,
         693.58,
-        7262.89,
-        7394.06,
-        4527.44,
-        3689.53,
-        2007.68,
-        1378.27,
-        5714.98,
-        5330.6,
-        3037.42,
-        1049.79,
+        7445.87,
+        7631.78,
+        4881.72,
+        3803.8,
+        2095.58,
+        1551.66,
+        5866.83,
+        5787.21,
+        3259.1,
+        1140.15,
         0.0,
         0.0,
         0.0
@@ -11494,23 +11620,23 @@
         1,
         3,
         5,
-        181,
-        201,
-        101,
-        75,
-        46,
-        34,
-        103,
-        130,
-        73,
-        23,
+        188,
+        208,
+        111,
+        79,
+        49,
+        38,
+        105,
+        140,
+        79,
+        25,
         0,
         0,
         0
       ]
     },
     "3": {
-      "n": 13,
+      "n": 14,
       "sales_sum": [
         0.0,
         0.0,
@@ -11523,16 +11649,16 @@
         258.81,
         495.9,
         417.92,
-        7793.0,
-        6767.33,
-        5256.7,
-        2321.61,
-        3553.57,
-        3066.94,
-        4049.3,
-        6534.53,
-        3825.8,
-        1831.45,
+        8242.88,
+        7020.07,
+        5087.31,
+        2225.26,
+        3135.09,
+        2835.3,
+        3811.45,
+        6112.34,
+        3378.27,
+        1674.17,
         0.0,
         0.0,
         0.0
@@ -11549,16 +11675,16 @@
         1,
         1,
         1,
-        185,
-        192,
-        138,
-        78,
-        63,
-        77,
-        98,
-        138,
-        89,
-        34,
+        196,
+        197,
+        139,
+        74,
+        61,
+        70,
+        91,
+        127,
+        75,
+        30,
         0,
         0,
         0
@@ -11577,11 +11703,11 @@
         0.01,
         0.0,
         111.26,
-        1422.94,
-        11097.7,
-        9233.85,
-        6100.47,
-        6749.52,
+        1405.74,
+        10041.22,
+        8450.01,
+        5833.33,
+        6570.63,
         2621.43,
         4868.04,
         6992.96,
@@ -11603,11 +11729,11 @@
         1,
         0,
         1,
-        10,
-        263,
-        247,
-        173,
-        129,
+        9,
+        229,
+        228,
+        165,
+        124,
         78,
         109,
         137,
@@ -11694,7 +11820,7 @@
         7205.64,
         5327.12,
         5605.54,
-        5803.74,
+        5847.53,
         4639.4,
         1774.29,
         -6.93,
@@ -11720,7 +11846,7 @@
         153,
         95,
         103,
-        120,
+        121,
         107,
         53,
         1,
