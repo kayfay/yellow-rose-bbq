@@ -420,28 +420,8 @@
     ]
   },
   "2026-12-04": {
-    "captured_at": "2026-12-04T04:55:23.437020-05:00",
+    "captured_at": "2026-12-04T08:14:27.089918-05:00",
     "hourly_forecast": [
-      {
-        "hour": 4,
-        "predicted_orders": 0.0,
-        "predicted_revenue": 0.0
-      },
-      {
-        "hour": 5,
-        "predicted_orders": 0.0,
-        "predicted_revenue": 0.0
-      },
-      {
-        "hour": 6,
-        "predicted_orders": 0.0,
-        "predicted_revenue": 0.0
-      },
-      {
-        "hour": 7,
-        "predicted_orders": 0.1,
-        "predicted_revenue": 0.0
-      },
       {
         "hour": 8,
         "predicted_orders": 0.0,
