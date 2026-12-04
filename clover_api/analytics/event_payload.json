@@ -76,8 +76,8 @@
     }
   },
   "event_stats": {
-    "normal_avg_usd": 4648.29,
-    "normal_days": 70,
+    "normal_avg_usd": 4577.56,
+    "normal_days": 71,
     "jags_avg_usd": 4667.32,
     "jags_multiplier": 0.86,
     "jags_applied_multiplier": 1.0,
