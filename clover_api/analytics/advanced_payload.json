@@ -52,9 +52,9 @@
     }
   ],
   "interaction_modeling": {
-    "normal": 3995.4,
+    "normal": 3943.02,
     "game_only": 4846.27,
-    "rain_only": 4241.96,
+    "rain_only": 4450.6,
     "game_and_rain": 2308.76
   },
   "order_type_segmentation": [
@@ -545,9 +545,9 @@
     }
   },
   "cannibalization": {
-    "pork_ribs_avg_without_dino": 4.8,
-    "pork_ribs_avg_with_dino": 3.8,
-    "impact_pct": -20.2
+    "pork_ribs_avg_without_dino": 5.8,
+    "pork_ribs_avg_with_dino": 1.8,
+    "impact_pct": -69.3
   },
   "payday_effect": {
     "payday_avg_ticket": 44.69,
