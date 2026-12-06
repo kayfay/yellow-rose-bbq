@@ -52,7 +52,7 @@
     }
   ],
   "interaction_modeling": {
-    "normal": 3964.02,
+    "normal": 4029.9,
     "game_only": 4846.27,
     "rain_only": 4340.01,
     "game_and_rain": 2308.76
@@ -61,8 +61,8 @@
     {
       "order_type": "Dine In",
       "order_count": 4846,
-      "total_revenue": 207588.96,
-      "avg_ticket": 42.837177053239785
+      "total_revenue": 207689.94,
+      "avg_ticket": 42.85801485761453
     },
     {
       "order_type": "In-store Pickup",
@@ -72,9 +72,9 @@
     },
     {
       "order_type": "To-Go",
-      "order_count": 2510,
-      "total_revenue": 159575.0,
-      "avg_ticket": 63.57569721115538
+      "order_count": 2511,
+      "total_revenue": 159595.44,
+      "avg_ticket": 63.55851851851852
     }
   ],
   "sell_out_prediction_chart": {
@@ -546,11 +546,11 @@
   },
   "cannibalization": {
     "pork_ribs_avg_without_dino": 5.1,
-    "pork_ribs_avg_with_dino": 3.1,
-    "impact_pct": -39.3
+    "pork_ribs_avg_with_dino": 3.2,
+    "impact_pct": -37.6
   },
   "payday_effect": {
     "payday_avg_ticket": 44.69,
-    "normal_avg_ticket": 45.83
+    "normal_avg_ticket": 45.84
   }
 }
