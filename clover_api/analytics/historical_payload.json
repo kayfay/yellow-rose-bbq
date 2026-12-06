@@ -5379,15 +5379,15 @@
     {
       "date": "2026-12-06",
       "day_name": "Sun",
-      "actual_revenue": 350.27,
+      "actual_revenue": 1046.2,
       "predicted_revenue": 4200.0,
       "brisket_raw_lbs": 40.0,
       "pork_shoulder_raw_lbs": 24.0,
       "sausage_lbs": 20.0,
-      "tacos_sold": 2.0,
-      "rosebuds_sold": 6.0,
-      "pork_ribs_racks": 1.0,
-      "beef_dino_ribs": 0,
+      "tacos_sold": 7.0,
+      "rosebuds_sold": 7.0,
+      "pork_ribs_racks": 2.0,
+      "beef_dino_ribs": 1.0,
       "is_historical": true,
       "data_type": "ACTUAL",
       "predicted_brisket_raw_lbs": 147.6,
@@ -5409,14 +5409,14 @@
       "actual_pork_cooked_lbs": 10.6,
       "actual_sausage_lbs": 20.0,
       "actual_sausage_links": 60,
-      "actual_pork_ribs_racks": 1.0,
-      "actual_beef_dino_ribs": 0,
+      "actual_pork_ribs_racks": 2.0,
+      "actual_beef_dino_ribs": 1.0,
       "actual_turkey_cooked_lbs": 0.0,
-      "actual_tacos_sold": 2.0,
-      "actual_rosebuds_sold": 6.0,
+      "actual_tacos_sold": 7.0,
+      "actual_rosebuds_sold": 7.0,
       "actual_total_cooked_lbs": 24.6,
-      "estimated_cogs_usd": 0.0,
-      "estimated_food_cost_pct": null
+      "estimated_cogs_usd": 363.26,
+      "estimated_food_cost_pct": 34.7
     }
   ]
 }
