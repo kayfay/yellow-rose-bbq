@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T18:30:43.246838-05:00",
+  "generated_at": "2026-12-05T19:00:43.088411-05:00",
   "total_alerts_detected": 10,
   "active_alert": {
     "alert_id": "qw-aov-2026-12-05-18",
@@ -9,18 +9,18 @@
     "event_type": "ticket_spike",
     "severity": "surge",
     "severity_badge": "\ud83e\udd69 High-Ticket Surge",
-    "headline": "Large Group / Catering Ticket Spike (Average Ticket $52.61 vs $50.36 Usual)",
-    "immediate_present_status": "Counter ticket size jumped to $52.61/order (+4% above normal). Multiple high-density platters (King of the Hill $145, Bevo $79, Pitmaster $54) or bulk meat pounds are clearing the cutting block.",
-    "causal_explanation": "Large office/family group orders concentrated in the 6:00 PM EST window. While ticket volume (8 orders) is steady, meat poundage per transaction has doubled, pulling multiple briskets from holding.",
+    "headline": "Large Group / Catering Ticket Spike (Average Ticket $48.93 vs $50.19 Usual)",
+    "immediate_present_status": "Counter ticket size jumped to $48.93/order (+-3% above normal). Multiple high-density platters (King of the Hill $145, Bevo $79, Pitmaster $54) or bulk meat pounds are clearing the cutting block.",
+    "causal_explanation": "Large office/family group orders concentrated in the 6:00 PM EST window. While ticket volume (11 orders) is steady, meat poundage per transaction has doubled, pulling multiple briskets from holding.",
     "recommended_pit_action": "Carve whole briskets to order rather than pre-slicing to preserve moisture; alert the prep cook to replenish bulk pint containers of potato salad and mac & cheese.",
     "velocity_metrics": {
-      "actual_sales": 420.89,
-      "expected_sales": 631.22,
-      "actual_orders": 8,
-      "expected_orders": 12.5,
-      "aov": 52.61,
-      "baseline_aov": 50.36,
-      "z_score": -0.52
+      "actual_sales": 538.18,
+      "expected_sales": 639.04,
+      "actual_orders": 11,
+      "expected_orders": 12.7,
+      "aov": 48.93,
+      "baseline_aov": 50.19,
+      "z_score": -0.25
     },
     "terms": [
       "Average Ticket",
@@ -150,18 +150,18 @@
       "event_type": "ticket_spike",
       "severity": "surge",
       "severity_badge": "\ud83e\udd69 High-Ticket Surge",
-      "headline": "Large Group / Catering Ticket Spike (Average Ticket $52.61 vs $50.36 Usual)",
-      "immediate_present_status": "Counter ticket size jumped to $52.61/order (+4% above normal). Multiple high-density platters (King of the Hill $145, Bevo $79, Pitmaster $54) or bulk meat pounds are clearing the cutting block.",
-      "causal_explanation": "Large office/family group orders concentrated in the 6:00 PM EST window. While ticket volume (8 orders) is steady, meat poundage per transaction has doubled, pulling multiple briskets from holding.",
+      "headline": "Large Group / Catering Ticket Spike (Average Ticket $48.93 vs $50.19 Usual)",
+      "immediate_present_status": "Counter ticket size jumped to $48.93/order (+-3% above normal). Multiple high-density platters (King of the Hill $145, Bevo $79, Pitmaster $54) or bulk meat pounds are clearing the cutting block.",
+      "causal_explanation": "Large office/family group orders concentrated in the 6:00 PM EST window. While ticket volume (11 orders) is steady, meat poundage per transaction has doubled, pulling multiple briskets from holding.",
       "recommended_pit_action": "Carve whole briskets to order rather than pre-slicing to preserve moisture; alert the prep cook to replenish bulk pint containers of potato salad and mac & cheese.",
       "velocity_metrics": {
-        "actual_sales": 420.89,
-        "expected_sales": 631.22,
-        "actual_orders": 8,
-        "expected_orders": 12.5,
-        "aov": 52.61,
-        "baseline_aov": 50.36,
-        "z_score": -0.52
+        "actual_sales": 538.18,
+        "expected_sales": 639.04,
+        "actual_orders": 11,
+        "expected_orders": 12.7,
+        "aov": 48.93,
+        "baseline_aov": 50.19,
+        "z_score": -0.25
       },
       "terms": [
         "Average Ticket",
