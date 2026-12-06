@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T20:30:41-05:00",
+  "generated_at": "2026-12-05T21:00:40-05:00",
   "timezone": "America/New_York",
   "today_date": "2026-12-05",
   "active_service_brief": {
@@ -82,7 +82,7 @@
     },
     "Sat": {
       "typical_sales_usd": 7108.77,
-      "std_sales_usd": 1791.92,
+      "std_sales_usd": 1791.55,
       "typical_brisket_raw_lbs": 131.4,
       "typical_pork_raw_lbs": 46.6,
       "typical_ribs_racks": 10,
@@ -128,7 +128,7 @@
       1679
     ],
     "left_after_meat_usd": [
-      4961,
+      4962,
       3228,
       2740,
       2695,
