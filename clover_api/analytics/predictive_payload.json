@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T22:30:39.169861-05:00",
+  "generated_at": "2026-12-05T23:00:38.838209-05:00",
   "summary_kpis": {
     "projected_24h_revenue_usd": 3592.3,
     "estimated_24h_cogs_usd": 1124.67,
@@ -8,25 +8,12 @@
     "recommended_staff": 4,
     "pitmaster_hours": 34.0,
     "peak_rush_window": "12:00 PM EST (Sun)",
-    "current_sales_velocity": "0.0 orders/hr",
+    "current_sales_velocity": "0.1 orders/hr",
     "pacing_status": "Normal Pacing",
     "total_brisket_draw_lbs": 51.6,
     "total_pork_draw_lbs": 13.8
   },
   "hourly_forecast": [
-    {
-      "timestamp": "2026-12-05T22:00:00",
-      "hour_display": "10:00 PM EST",
-      "day_name": "Sat",
-      "hour": 22,
-      "predicted_orders": 0.0,
-      "predicted_revenue": 0.0,
-      "estimated_cogs_usd": 0.0,
-      "brisket_cooked_lbs": 0.0,
-      "pork_cooked_lbs": 0.0,
-      "pacing_status": "Normal Pacing",
-      "is_peak": false
-    },
     {
       "timestamp": "2026-12-05T23:00:00",
       "hour_display": "11:00 PM EST",
@@ -321,6 +308,19 @@
       "predicted_orders": 0.1,
       "predicted_revenue": -5.4,
       "estimated_cogs_usd": 1.03,
+      "brisket_cooked_lbs": 0.0,
+      "pork_cooked_lbs": 0.0,
+      "pacing_status": "Normal Pacing",
+      "is_peak": false
+    },
+    {
+      "timestamp": "2026-12-06T22:00:00",
+      "hour_display": "10:00 PM EST",
+      "day_name": "Sun",
+      "hour": 22,
+      "predicted_orders": 0.0,
+      "predicted_revenue": 0.0,
+      "estimated_cogs_usd": 0.0,
       "brisket_cooked_lbs": 0.0,
       "pork_cooked_lbs": 0.0,
       "pacing_status": "Normal Pacing",
