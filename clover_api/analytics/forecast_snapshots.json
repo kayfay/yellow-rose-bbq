@@ -440,62 +440,57 @@
     ]
   },
   "2026-12-06": {
-    "captured_at": "2026-12-06T11:30:39.484114-05:00",
+    "captured_at": "2026-12-06T12:00:39.830265-05:00",
     "hourly_forecast": [
       {
-        "hour": 11,
-        "predicted_orders": 8.5,
-        "predicted_revenue": 544.02
-      },
-      {
         "hour": 12,
-        "predicted_orders": 15.5,
-        "predicted_revenue": 724.76
+        "predicted_orders": 14.6,
+        "predicted_revenue": 679.46
       },
       {
         "hour": 13,
-        "predicted_orders": 11.1,
-        "predicted_revenue": 517.98
+        "predicted_orders": 10.4,
+        "predicted_revenue": 485.6
       },
       {
         "hour": 14,
-        "predicted_orders": 8.7,
-        "predicted_revenue": 396.89
+        "predicted_orders": 8.1,
+        "predicted_revenue": 372.08
       },
       {
         "hour": 15,
-        "predicted_orders": 5.9,
-        "predicted_revenue": 332.82
+        "predicted_orders": 5.5,
+        "predicted_revenue": 312.02
       },
       {
         "hour": 16,
-        "predicted_orders": 6.5,
-        "predicted_revenue": 357.86
+        "predicted_orders": 6.1,
+        "predicted_revenue": 335.5
       },
       {
         "hour": 17,
-        "predicted_orders": 7.4,
-        "predicted_revenue": 353.15
+        "predicted_orders": 6.9,
+        "predicted_revenue": 331.08
       },
       {
         "hour": 18,
-        "predicted_orders": 5.9,
-        "predicted_revenue": 245.41
+        "predicted_orders": 5.6,
+        "predicted_revenue": 230.07
       },
       {
         "hour": 19,
-        "predicted_orders": 3.2,
-        "predicted_revenue": 104.37
+        "predicted_orders": 3.0,
+        "predicted_revenue": 97.84
       },
       {
         "hour": 20,
         "predicted_orders": 0.1,
-        "predicted_revenue": -0.46
+        "predicted_revenue": -0.43
       },
       {
         "hour": 21,
         "predicted_orders": 0.1,
-        "predicted_revenue": -5.4
+        "predicted_revenue": -5.06
       },
       {
         "hour": 22,
