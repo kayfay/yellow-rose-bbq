@@ -1,6 +1,6 @@
 {
   "timezone": "America/New_York",
-  "generated_at": "2026-12-07T02:55:38.598194-05:00",
+  "generated_at": "2026-12-07T16:44:59.276286-05:00",
   "days": {
     "2026-08-23": {
       "buckets": [
@@ -1699,38 +1699,38 @@
         },
         {
           "hour": 11,
-          "sales_usd": 459.22,
-          "orders": 11
+          "sales_usd": 0.0,
+          "orders": 0
         },
         {
           "hour": 12,
-          "sales_usd": 391.15,
-          "orders": 10
+          "sales_usd": 0.0,
+          "orders": 0
         },
         {
           "hour": 13,
-          "sales_usd": 337.2,
-          "orders": 10
+          "sales_usd": 0.0,
+          "orders": 0
         },
         {
           "hour": 14,
-          "sales_usd": 240.71,
-          "orders": 7
+          "sales_usd": 0.0,
+          "orders": 0
         },
         {
           "hour": 15,
-          "sales_usd": 248.87,
-          "orders": 8
+          "sales_usd": 0.0,
+          "orders": 0
         },
         {
           "hour": 16,
-          "sales_usd": 398.38,
-          "orders": 5
+          "sales_usd": 0.0,
+          "orders": 0
         },
         {
           "hour": 17,
-          "sales_usd": 206.85,
-          "orders": 3
+          "sales_usd": 68.71,
+          "orders": 1
         },
         {
           "hour": 18,
@@ -1763,8 +1763,8 @@
           "orders": 0
         }
       ],
-      "total_sales_usd": 3337.73,
-      "total_orders": 78
+      "total_sales_usd": 1124.06,
+      "total_orders": 25
     },
     "2026-09-09": {
       "buckets": [
@@ -11845,11 +11845,137 @@
       ],
       "total_sales_usd": 4685.16,
       "total_orders": 98
+    },
+    "2026-12-07": {
+      "buckets": [
+        {
+          "hour": 0,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 1,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 2,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 3,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 4,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 5,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 6,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 7,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 8,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 9,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 10,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 11,
+          "sales_usd": 646.13,
+          "orders": 2
+        },
+        {
+          "hour": 12,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 13,
+          "sales_usd": 50.0,
+          "orders": 1
+        },
+        {
+          "hour": 14,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 15,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 16,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 17,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 18,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 19,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 20,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 21,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 22,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 23,
+          "sales_usd": 0.0,
+          "orders": 0
+        }
+      ],
+      "total_sales_usd": 696.13,
+      "total_orders": 3
     }
   },
   "weekday_baseline": {
     "0": {
-      "n": 6,
+      "n": 7,
       "sales_sum": [
         0.0,
         0.0,
@@ -11862,9 +11988,9 @@
         915.76,
         0.0,
         3312.65,
+        646.13,
         0.0,
-        0.0,
-        0.0,
+        50.0,
         230.88,
         0.0,
         58.05,
@@ -11888,9 +12014,9 @@
         1,
         0,
         3,
+        2,
         0,
-        0,
-        0,
+        1,
         1,
         0,
         1,
@@ -11917,13 +12043,13 @@
         0.0,
         1907.75,
         515.04,
-        9192.13,
-        10225.62,
-        5545.26,
-        3553.53,
-        2836.51,
-        2415.95,
-        4381.33,
+        8732.91,
+        9834.47,
+        5208.06,
+        3312.82,
+        2587.64,
+        2017.57,
+        4243.19,
         5576.25,
         3693.01,
         876.67,
@@ -11943,13 +12069,13 @@
         0,
         2,
         1,
-        216,
-        237,
-        164,
-        86,
-        74,
-        57,
-        110,
+        205,
+        227,
+        154,
+        79,
+        66,
+        52,
+        108,
         140,
         79,
         26,
