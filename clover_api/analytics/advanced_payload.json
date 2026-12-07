@@ -2,33 +2,33 @@
   "market_basket": [
     {
       "pair": "2 meat plate + Rosebud",
-      "count": 293,
-      "confidence": 23.3
+      "count": 298,
+      "confidence": 23.4
     },
     {
       "pair": "2 meat plate + BBQ plate",
-      "count": 283,
-      "confidence": 20.1
+      "count": 288,
+      "confidence": 20.2
     },
     {
       "pair": "BBQ plate + Rosebud",
-      "count": 226,
+      "count": 229,
       "confidence": 18.0
     },
     {
       "pair": "Crispy Quesa Taco Brisket + Rosebud",
-      "count": 140,
-      "confidence": 20.9
+      "count": 141,
+      "confidence": 20.8
     },
     {
       "pair": "Rosebud + Taco Plate W/2 Sides",
-      "count": 127,
-      "confidence": 19.1
+      "count": 129,
+      "confidence": 19.3
     },
     {
       "pair": "Pitmaster Platter &3 Sm Sides + Rosebud",
-      "count": 111,
-      "confidence": 23.0
+      "count": 113,
+      "confidence": 23.2
     },
     {
       "pair": "Brisket + Turkey",
@@ -37,22 +37,22 @@
     },
     {
       "pair": "2 meat plate + Taco Plate W/2 Sides",
-      "count": 103,
-      "confidence": 15.5
+      "count": 105,
+      "confidence": 15.7
     },
     {
       "pair": "Quesabirria taco + Rosebud",
-      "count": 101,
-      "confidence": 25.8
+      "count": 103,
+      "confidence": 25.9
     },
     {
       "pair": "Brisket + Mac & Cheese",
-      "count": 98,
-      "confidence": 22.4
+      "count": 99,
+      "confidence": 22.3
     }
   ],
   "interaction_modeling": {
-    "normal": 4050.03,
+    "normal": 4037.23,
     "game_only": 4846.27,
     "rain_only": 4340.01,
     "game_and_rain": 2308.76
@@ -60,21 +60,21 @@
   "order_type_segmentation": [
     {
       "order_type": "Dine In",
-      "order_count": 4862,
-      "total_revenue": 208514.17,
-      "avg_ticket": 42.88650143973673
+      "order_count": 4903,
+      "total_revenue": 210486.74,
+      "avg_ticket": 42.9301937589231
     },
     {
       "order_type": "In-store Pickup",
-      "order_count": 342,
-      "total_revenue": 19582.07,
-      "avg_ticket": 57.25751461988304
+      "order_count": 345,
+      "total_revenue": 19725.05,
+      "avg_ticket": 57.17405797101449
     },
     {
       "order_type": "To-Go",
-      "order_count": 2522,
-      "total_revenue": 160223.66,
-      "avg_ticket": 63.53039651070579
+      "order_count": 2543,
+      "total_revenue": 161154.49,
+      "avg_ticket": 63.371801022414466
     }
   ],
   "sell_out_prediction_chart": {
@@ -132,10 +132,10 @@
           164.57999999999998,
           222.57,
           296.49,
-          384.72,
-          491.12,
-          620.28,
-          664.76
+          386.22,
+          492.62,
+          623.28,
+          667.76
         ],
         "name": "Brisket",
         "type": "scatter",
@@ -163,10 +163,10 @@
           21.0,
           54.0,
           99.0,
-          124.0,
-          128.0,
-          139.0,
-          158.0
+          126.0,
+          130.0,
+          141.0,
+          160.0
         ],
         "name": "Crispy Quesa Brisket Taco",
         "type": "scatter",
@@ -194,10 +194,10 @@
           9.113,
           9.347,
           9.538,
-          9.691,
-          9.809000000000001,
-          104.809,
-          104.91199999999999
+          9.695,
+          9.814,
+          107.814,
+          107.91699999999999
         ],
         "name": "Crispy Quesa Taco Brisket",
         "type": "scatter",
@@ -259,7 +259,7 @@
           97.0,
           118.0,
           144.0,
-          159.0
+          160.0
         ],
         "name": "Full Rack Pork Spare Ribs",
         "type": "scatter",
@@ -287,10 +287,10 @@
           148.25,
           179.07999999999998,
           208.07999999999998,
-          263.83,
-          388.15999999999997,
-          420.90999999999997,
-          481.40999999999997
+          264.08,
+          388.40999999999997,
+          421.15999999999997,
+          481.65999999999997
         ],
         "name": "Pulled Pork",
         "type": "scatter",
@@ -546,11 +546,11 @@
   },
   "cannibalization": {
     "pork_ribs_avg_without_dino": 5.2,
-    "pork_ribs_avg_with_dino": 3.1,
-    "impact_pct": -41.1
+    "pork_ribs_avg_with_dino": 2.9,
+    "impact_pct": -43.8
   },
   "payday_effect": {
     "payday_avg_ticket": 44.69,
-    "normal_avg_ticket": 45.86
+    "normal_avg_ticket": 45.88
   }
 }
