@@ -299,7 +299,7 @@ function initDesignDebugPanel() {
       const styles = getComputedStyle(document.documentElement);
       const activeUnitMode = typeof getUnitDisplayMode === 'function' ? getUnitDisplayMode() : 'case';
       const tokenPayload = {
-        version: '2.4.7',
+        version: '2.4.8',
         activeViewportPreset: activePreviewWidth,
         windowInnerWidth: window.innerWidth,
         mobileTouchSafeCharts: isMobileViewport(),
@@ -327,7 +327,7 @@ function initDesignDebugPanel() {
       const jsonStr = JSON.stringify(tokenPayload, null, 2);
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(jsonStr).then(() => {
-          if (statusEl) statusEl.textContent = 'Copied v2.4.7 JSON tokens to clipboard';
+          if (statusEl) statusEl.textContent = 'Copied v2.4.8 JSON tokens to clipboard';
         }).catch(() => {
           if (statusEl) statusEl.textContent = 'Tokens serialized (clipboard unavailable)';
         });

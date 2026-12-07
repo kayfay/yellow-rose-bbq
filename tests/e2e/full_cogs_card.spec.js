@@ -12,7 +12,7 @@ test.describe('Full COGS Card & Adjacent Layout', () => {
 
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/');
-    await page.click('#tab-btn-forecasting');
+    await page.click('.mobile-bottom-nav-btn[data-tab="forecasting-analytics"]');
 
     const meatCard = page.locator('#kpi-card-food-cost-container');
     const fullCard = page.locator('#kpi-card-full-cogs-container');

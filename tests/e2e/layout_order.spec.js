@@ -4,7 +4,7 @@ test.describe('Forecasting layout & Shop Reports subtab', () => {
   test('Date picker, projections, then subtab buttons; brief hidden until Reports is picked', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
-    await page.click('#tab-btn-forecasting');
+    await page.click('.mobile-bottom-nav-btn[data-tab="forecasting-analytics"]');
 
     const top = async (sel) => (await page.locator(sel).boundingBox()).y;
     const subtabY = await top('#btn-subtab-predictive');
@@ -22,7 +22,7 @@ test.describe('Forecasting layout & Shop Reports subtab', () => {
 
   test('Shop Reports subtab holds the brief, tips, glossary and supplier reference', async ({ page }) => {
     await page.goto('/');
-    await page.click('#tab-btn-forecasting');
+    await page.click('.mobile-bottom-nav-btn[data-tab="forecasting-analytics"]');
     await page.click('#btn-subtab-reports');
 
     const reports = page.locator('#subtab-view-reports');
@@ -34,9 +34,10 @@ test.describe('Forecasting layout & Shop Reports subtab', () => {
     await expect(reports.locator('details summary', { hasText: 'Supplier Delivery' })).toBeVisible();
   });
 
-  test('Main navigation stays at two tabs', async ({ page }) => {
+  test('Main navigation uses bottom bar with two tabs and no top tab/debug bars', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('.app-tab-btn')).toHaveCount(2);
     await expect(page.locator('.mobile-bottom-nav-btn[data-tab]')).toHaveCount(2);
+    await expect(page.locator('.app-tab-navigation')).toHaveCount(0);
+    await expect(page.locator('#design-debug-drawer')).toHaveCount(0);
   });
 });

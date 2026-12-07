@@ -3,7 +3,7 @@ const { test, expect } = require('@playwright/test');
 test.describe('Staff Catering Prep Calculator (#subtab-view-catering)', () => {
   test('computes whole units with no +1 daily extra, blocks Monday, and saves orders', async ({ page }) => {
     await page.goto('/');
-    await page.click('#tab-btn-forecasting');
+    await page.click('.mobile-bottom-nav-btn[data-tab="forecasting-analytics"]');
     await page.click('#btn-subtab-catering');
 
     await expect(page.locator('#subtab-view-catering')).toBeVisible();

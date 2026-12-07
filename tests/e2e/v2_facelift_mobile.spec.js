@@ -69,47 +69,16 @@ test.describe('v2.0.0 & v2.1.0 Facelift: Mobile-First Ergonomics, Touch-Safe Cha
     await expect(page.locator('#tab-sausage-tracker')).toHaveClass(/active/);
   });
 
-  test('Design Token & Viewport Debug Drawer: Simulates 375px/1440px, Colorblind modes, and exports JSON tokens', async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto('/?debug=1');
-
-    const toggleBtn = page.locator('#btn-toggle-debug-drawer');
-    const drawer = page.locator('#design-debug-drawer');
-
-    await expect(drawer).toBeHidden();
-    await toggleBtn.click();
-    await expect(drawer).toBeVisible();
-
-    // Simulate 375px and 1440px widths via debug drawer presets
-    await page.click('.debug-vp-btn[data-vp="375"]');
-    expect(await page.locator('body').getAttribute('data-preview-vp')).toBe('375');
-
-    await page.click('.debug-vp-btn[data-vp="1440"]');
-    expect(await page.locator('body').getAttribute('data-preview-vp')).toBe('1440');
-
-    // Simulate Deuteranopia colorblind mode
-    await page.click('.debug-cb-btn[data-cb-mode="deuteranopia"]');
-    expect(await page.locator('body').getAttribute('data-cb-mode')).toBe('deuteranopia');
-
-    // Toggle high-contrast light mode and back
-    await page.click('#btn-debug-contrast');
-    await expect(page.locator('body')).toHaveClass(/pit-high-contrast/);
-    await page.click('#btn-debug-contrast');
-
-    // Copy Settings as JSON and verify exported schema
-    await page.click('#btn-copy-debug-tokens');
-    const exportedTokens = await page.evaluate(() => window.__LAST_COPIED_DESIGN_TOKENS__);
-    expect(exportedTokens).toBeTruthy();
-    expect(exportedTokens.version).toBe(pkg.version);
-    expect(exportedTokens.colorblindMode).toBe('deuteranopia');
-    expect(exportedTokens.okabeItoPalette.orange).toBe('#E69F00');
-    expect(exportedTokens.tokens.touchTargetMinPx).toBe(48);
+  test('Removed Design Token & Viewport Debug Drawer is absent from DOM', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('#btn-toggle-debug-drawer')).toHaveCount(0);
+    await expect(page.locator('#design-debug-drawer')).toHaveCount(0);
   });
 
   test('Executive BI & Plain-English Daily Brief: Renders Insight, Action, Sales Breakdown, Bullet Bars & 7-Day Sparklines', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
-    await page.click('#tab-btn-forecasting');
+    await page.click('.mobile-bottom-nav-btn[data-tab="forecasting-analytics"]');
     await page.click('#btn-subtab-reports');
 
     await expect(page.locator('#daily-executive-brief-banner')).toBeVisible();

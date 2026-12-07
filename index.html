@@ -13,7 +13,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/yr-monogram.svg">
   <link rel="manifest" href="manifest.json">
   <link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=f0560723">
+  <link rel="stylesheet" href="style.css?v=9c4143aa">
   <link href="fonts.css?v=80c4dcd9" rel="stylesheet">
   <!-- Plotly.js (full bundle required for Busy Hours heatmap) & D3.js for executive visualizations -->
   <script src="plotly-2.35.2.min.js"></script>
@@ -26,54 +26,9 @@
       <div class="brand">
         <span class="brand-logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="8" fill="#1A1A1A"/><rect x="4" y="4" width="92" height="92" rx="6" fill="none" stroke="#E5A93C" stroke-width="6"/><text x="50" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="46" letter-spacing="-2" fill="#FDFBF7">YR</text></svg></span>
         <h1>Sausage & BBQ Prep Command</h1>
-        <span class="version-badge">v2.4.7</span>
-      </div>
-      <button type="button" id="btn-toggle-debug-drawer" class="debug-drawer-toggle-btn" aria-expanded="false" aria-controls="design-debug-drawer" hidden>
-        UI &amp; Viewport Controls
-      </button>
-    </div>
-
-    <!-- Collapsible On-Screen Viewport & Design Token Debug Panel -->
-    <div id="design-debug-drawer" class="design-debug-drawer" hidden>
-      <div class="debug-drawer-inner">
-        <div class="debug-control-group">
-          <span class="debug-group-label">Viewport Width Test:</span>
-          <button type="button" class="debug-vp-btn" data-vp="375">375px</button>
-          <button type="button" class="debug-vp-btn" data-vp="414">414px</button>
-          <button type="button" class="debug-vp-btn" data-vp="768">768px</button>
-          <button type="button" class="debug-vp-btn" data-vp="1280">1280px</button>
-          <button type="button" class="debug-vp-btn" data-vp="1440">1440px</button>
-          <button type="button" class="debug-vp-btn active" data-vp="fluid">Fluid 100%</button>
-        </div>
-        <div class="debug-control-group">
-          <span class="debug-group-label">Colorblind Sim:</span>
-          <button type="button" class="debug-cb-btn active" data-cb-mode="standard">Okabe-Ito Standard</button>
-          <button type="button" class="debug-cb-btn" data-cb-mode="deuteranopia">Deuteranopia</button>
-          <button type="button" class="debug-cb-btn" data-cb-mode="protanopia">Protanopia</button>
-        </div>
-        <div class="debug-control-group">
-          <button type="button" id="btn-debug-unit-mode" class="debug-action-btn" data-unit-mode="case">Units: Counts</button>
-          <button type="button" id="btn-debug-contrast" class="debug-action-btn">Contrast: Smokehouse Dark</button>
-          <button type="button" id="btn-debug-rollup-toggle" class="debug-action-btn" data-rollup-all-expanded="true">Roll-Ups: Collapse All</button>
-          <button type="button" id="btn-copy-debug-tokens" class="debug-action-btn debug-copy-btn">Copy Settings as JSON</button>
-          <span id="debug-token-status" class="debug-token-status">Ready (v2.4.7 Tokens)</span>
-        </div>
+        <span class="version-badge">v2.4.8</span>
       </div>
     </div>
-
-    <!-- Multi-Tab Navigation Bar -->
-    <nav class="app-tab-navigation">
-      <div class="tab-nav-container">
-        <button type="button" class="app-tab-btn active" id="tab-btn-sausage" data-tab="sausage-tracker">
-          <span class="tab-btn-icon"></span>
-          <span>Sausage Prep Tracker</span>
-        </button>
-        <button type="button" class="app-tab-btn" id="tab-btn-forecasting" data-tab="forecasting-analytics">
-          <span class="tab-btn-icon"></span>
-          <span>POS Analytics & Forecasting</span>
-        </button>
-      </div>
-    </nav>
   </header>
 
   <main id="main-content" class="app-content">
@@ -1475,8 +1430,8 @@
 
   </main>
 
-  <!-- Sticky Mobile Bottom Thumb-Zone Navigation (<768px) -->
-  <nav class="mobile-bottom-nav" aria-label="Mobile Primary Navigation">
+  <!-- Sticky Bottom Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="Primary Navigation">
     <button type="button" class="mobile-bottom-nav-btn active" data-tab="sausage-tracker" aria-selected="true">
       <span class="mobile-nav-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
       <span class="mobile-nav-label">Sausage Prep</span>
@@ -1485,22 +1440,18 @@
       <span class="mobile-nav-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18M6 16v-5M12 16V8M18 16v-9"/></svg></span>
       <span class="mobile-nav-label">POS &amp; Pit Forecast</span>
     </button>
-    <button type="button" id="mobile-nav-catering" class="mobile-bottom-nav-btn" data-subtab-jump="catering" aria-selected="false">
-      <span class="mobile-nav-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
-      <span class="mobile-nav-label">Catering</span>
-    </button>
   </nav>
 
-  <script id="bbq-payloads-script" src="clover_api/analytics/payloads.js?v=ef156741"></script>
+  <script id="bbq-payloads-script" src="clover_api/analytics/payloads.js?v=d0dadf28"></script>
   <script src="d3_charts.js?v=eee08948" defer></script>
   <script src="tz_utils.js?v=1af1152c" defer></script>
   <script src="modules/shared/core_utils.js?v=52fc8e88" defer></script>
   <script src="modules/shared/resilience.js?v=778f5478" defer></script>
   <script src="modules/recipes/sausage_calc.js?v=e5db3dab" defer></script>
   <script src="modules/reports/shop_reports.js?v=1dac64e9" defer></script>
-  <script src="modules/forecaster/analytics_subtabs.js?v=a9ad4e43" defer></script>
-  <script src="modules/forecaster/catering_calc.js?v=5abd78c4" defer></script>
-  <script src="app.js?v=631946ff" defer></script>
+  <script src="modules/forecaster/analytics_subtabs.js?v=e37832cd" defer></script>
+  <script src="modules/forecaster/catering_calc.js?v=3813de9b" defer></script>
+  <script src="app.js?v=988b0b22" defer></script>
 </body>
 </html>
 

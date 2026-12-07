@@ -337,9 +337,9 @@
         }
       });
     }
-    const mobileCatBtn = document.getElementById('mobile-nav-catering');
-    if (mobileCatBtn && subtabBtn) {
-      mobileCatBtn.addEventListener('click', function () {
+    const topCatBtn = document.getElementById('tab-btn-catering');
+    if (topCatBtn && subtabBtn) {
+      topCatBtn.addEventListener('click', function () {
         const fcTab = document.getElementById('tab-btn-forecasting');
         if (fcTab) fcTab.click();
         subtabBtn.click();
