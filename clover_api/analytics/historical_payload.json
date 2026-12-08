@@ -5463,7 +5463,7 @@
     {
       "date": "2026-12-08",
       "day_name": "Tue",
-      "actual_revenue": 0.0,
+      "actual_revenue": 1088.0,
       "predicted_revenue": 2800.0,
       "brisket_raw_lbs": 40.0,
       "pork_shoulder_raw_lbs": 24.0,
@@ -5499,8 +5499,8 @@
       "actual_tacos_sold": 0,
       "actual_rosebuds_sold": 0,
       "actual_total_cooked_lbs": 24.6,
-      "estimated_cogs_usd": 0.0,
-      "estimated_food_cost_pct": null
+      "estimated_cogs_usd": 321.88,
+      "estimated_food_cost_pct": 29.6
     }
   ]
 }

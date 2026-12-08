@@ -495,62 +495,57 @@
     ]
   },
   "2026-12-08": {
-    "captured_at": "2026-12-08T10:30:40.874071-05:00",
+    "captured_at": "2026-12-08T11:00:42.242985-05:00",
     "hourly_forecast": [
       {
-        "hour": 10,
-        "predicted_orders": 0.1,
-        "predicted_revenue": 36.79
-      },
-      {
         "hour": 11,
-        "predicted_orders": 14.6,
-        "predicted_revenue": 623.78
+        "predicted_orders": 13.7,
+        "predicted_revenue": 582.19
       },
       {
         "hour": 12,
-        "predicted_orders": 16.2,
-        "predicted_revenue": 702.46
+        "predicted_orders": 15.1,
+        "predicted_revenue": 655.63
       },
       {
         "hour": 13,
-        "predicted_orders": 11.0,
-        "predicted_revenue": 372.0
+        "predicted_orders": 10.3,
+        "predicted_revenue": 347.2
       },
       {
         "hour": 14,
-        "predicted_orders": 5.6,
-        "predicted_revenue": 236.63
+        "predicted_orders": 5.3,
+        "predicted_revenue": 220.85
       },
       {
         "hour": 15,
-        "predicted_orders": 4.7,
-        "predicted_revenue": 184.83
+        "predicted_orders": 4.4,
+        "predicted_revenue": 172.51
       },
       {
         "hour": 16,
-        "predicted_orders": 3.7,
-        "predicted_revenue": 144.11
+        "predicted_orders": 3.5,
+        "predicted_revenue": 134.5
       },
       {
         "hour": 17,
-        "predicted_orders": 7.7,
-        "predicted_revenue": 303.08
+        "predicted_orders": 7.2,
+        "predicted_revenue": 282.88
       },
       {
         "hour": 18,
-        "predicted_orders": 10.0,
-        "predicted_revenue": 398.3
+        "predicted_orders": 9.3,
+        "predicted_revenue": 371.75
       },
       {
         "hour": 19,
-        "predicted_orders": 5.6,
-        "predicted_revenue": 263.79
+        "predicted_orders": 5.3,
+        "predicted_revenue": 246.2
       },
       {
         "hour": 20,
-        "predicted_orders": 1.9,
-        "predicted_revenue": 62.62
+        "predicted_orders": 1.7,
+        "predicted_revenue": 58.44
       },
       {
         "hour": 21,
