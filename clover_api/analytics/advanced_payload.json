@@ -2,17 +2,17 @@
   "market_basket": [
     {
       "pair": "2 meat plate + Rosebud",
-      "count": 298,
-      "confidence": 23.5
+      "count": 296,
+      "confidence": 23.4
     },
     {
       "pair": "2 meat plate + BBQ plate",
-      "count": 288,
-      "confidence": 20.3
+      "count": 285,
+      "confidence": 20.2
     },
     {
       "pair": "BBQ plate + Rosebud",
-      "count": 227,
+      "count": 226,
       "confidence": 17.9
     },
     {
@@ -22,13 +22,13 @@
     },
     {
       "pair": "Rosebud + Taco Plate W/2 Sides",
-      "count": 128,
+      "count": 127,
       "confidence": 19.2
     },
     {
       "pair": "Pitmaster Platter &3 Sm Sides + Rosebud",
-      "count": 112,
-      "confidence": 23.4
+      "count": 111,
+      "confidence": 23.3
     },
     {
       "pair": "Brisket + Turkey",
@@ -37,13 +37,13 @@
     },
     {
       "pair": "2 meat plate + Taco Plate W/2 Sides",
-      "count": 104,
-      "confidence": 15.6
+      "count": 103,
+      "confidence": 15.5
     },
     {
       "pair": "Quesabirria taco + Rosebud",
-      "count": 102,
-      "confidence": 25.8
+      "count": 101,
+      "confidence": 25.6
     },
     {
       "pair": "Brisket + Mac & Cheese",
@@ -52,7 +52,7 @@
     }
   ],
   "interaction_modeling": {
-    "normal": 4016.43,
+    "normal": 4062.34,
     "game_only": 4846.27,
     "rain_only": 4340.01,
     "game_and_rain": 2308.76
@@ -60,9 +60,9 @@
   "order_type_segmentation": [
     {
       "order_type": "Dine In",
-      "order_count": 4872,
-      "total_revenue": 209383.04,
-      "avg_ticket": 42.9768144499179
+      "order_count": 4855,
+      "total_revenue": 208548.86,
+      "avg_ticket": 42.95548094747682
     },
     {
       "order_type": "In-store Pickup",
@@ -72,9 +72,9 @@
     },
     {
       "order_type": "To-Go",
-      "order_count": 2532,
-      "total_revenue": 161062.7,
-      "avg_ticket": 63.61086097946288
+      "order_count": 2524,
+      "total_revenue": 160772.82,
+      "avg_ticket": 63.69763074484945
     }
   ],
   "sell_out_prediction_chart": {
@@ -545,9 +545,9 @@
     }
   },
   "cannibalization": {
-    "pork_ribs_avg_without_dino": 5.0,
+    "pork_ribs_avg_without_dino": 5.2,
     "pork_ribs_avg_with_dino": 3.3,
-    "impact_pct": -34.5
+    "impact_pct": -36.9
   },
   "payday_effect": {
     "payday_avg_ticket": 44.69,
