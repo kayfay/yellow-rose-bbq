@@ -495,13 +495,8 @@
     ]
   },
   "2026-12-08": {
-    "captured_at": "2026-12-08T22:30:53.718701-05:00",
+    "captured_at": "2026-12-08T23:00:41.376890-05:00",
     "hourly_forecast": [
-      {
-        "hour": 22,
-        "predicted_orders": 0.0,
-        "predicted_revenue": 0.0
-      },
       {
         "hour": 23,
         "predicted_orders": 0.0,
