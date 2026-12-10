@@ -939,3 +939,11 @@
   - `d3_charts.js`: guarded `renderD3Heatmap` `.attr("x"/"y"/"width"/"height")` with `safeNum` and filtered `undefined` coordinates.
   - Archived broken legacy `pull_clover_data.sh` and `scripts/hourly_sync_job.py` to `archive/legacy_v1/`.
 - **Verification:** `bump_asset_versions.py` (synced `d3_charts.js`), `verify_asset_paths.py` (PASS), `verify_payload_hygiene.py` (`603.3 KB <= 750.0 KB`, PASS), `npm run check` (exit 0), `(cd access_agent && npm test && npm run check)` (8/8 PASS), `unittest` (39/39 PASS). Total verified: **161/500** `passes: true` in `.loop/prd.json`.
+
+## 2026-12-10 · Waves 30–35 (Pre-Commit Security Hook, RO-SQLite Static Gate, Script Load Order, `app.js` Actual-Rev IQR & Turkey Multiplier) on `fix/yrbbq-500-audit-wave1`
+- **Completed (`IMP-448`, `IMP-432`, `IMP-237`, `IMP-293`, `IMP-226`, `IMP-139`, `IMP-140`, `IMP-472`):**
+  - Created `.agents/hooks/pre_commit_security_check.py` (`0755`) gating commits on `verify_payload_hygiene.py`, `verify_asset_paths.py`, and tracked secret/COGS-`.orig` scans; added `--key` deprecation warning in `scripts/secure_data_vault.py`.
+  - Fixed `<script defer>` load order in `index.html` (`core_utils.js` before `d3_charts.js`), delegated `d3_charts.js` viewport check to `window.isMobileViewport`, and routed `app.js` Plotly resize through `safeResizePlot()`.
+  - Fixed `app.js` future fallback IQR to average `r.actual_revenue` (not constant `predicted_revenue`) and scaled `turkey_*` + `estimated_cogs_usd` by `totalMultiplier`.
+  - Created `clover_api/tests/test_ro_sqlite_enforcement.py` verifying all 14 read-only analytics modules open SQLite with `mode=ro`.
+- **Verification:** `pre_commit_security_check.py` (PASS), `bump_asset_versions.py` (synced `d3_charts.js` + `app.js`), `npm run check` (exit 0), `(cd access_agent && npm test && npm run check)` (8/8 PASS), `unittest` across 9 test modules (40/40 PASS). Total verified: **169/500** `passes: true` in `.loop/prd.json`.

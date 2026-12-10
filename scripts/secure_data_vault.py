@@ -381,6 +381,8 @@ def main() -> int:
     if args.command == "audit":
         return audit_repository_security()
 
+    if getattr(args, "key", None):
+        print("[WARN] Passing --key on CLI exposes secrets in process listings; prefer DATA_VAULT_KEY in .env.", file=sys.stderr)
     key = get_vault_key(args.key)
 
     if args.command == "encrypt":

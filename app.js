@@ -74,8 +74,10 @@ window.addEventListener('resize', () => {
       const el = document.getElementById(id);
       if (el) {
         applyChartTouchSafety(el);
-        if (typeof Plotly !== 'undefined' && el.offsetWidth > 0) {
-          try { Plotly.Plots.resize(el); } catch (e) {}
+        if (typeof safeResizePlot === 'function') {
+          safeResizePlot(el);
+        } else if (typeof Plotly !== 'undefined' && el.offsetWidth > 0) {
+          try { Plotly.Plots.resize(el); } catch (_e) {}
         }
       }
     });
@@ -960,14 +962,15 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
         const histDays = records.filter(r => r.day_name === shortDayStr && r.is_historical && !r.is_closed);
 
         if (histDays.length > 0) {
-          const revs = histDays.map(r => r.predicted_revenue || 0).sort((a, b) => a - b);
+          const histRev = (r) => (r.actual_revenue > 0 ? r.actual_revenue : (r.predicted_revenue || 0));
+          const revs = histDays.map(histRev).sort((a, b) => a - b);
           const q1 = revs[Math.floor((revs.length / 4))];
           const q3 = revs[Math.ceil((revs.length * (3 / 4))) - 1] || revs[revs.length - 1];
           const iqr = q3 - q1;
           const lowerBound = q1 - 1.5 * iqr;
           const upperBound = q3 + 1.5 * iqr;
 
-          const validDays = histDays.filter(r => (r.predicted_revenue || 0) >= lowerBound && (r.predicted_revenue || 0) <= upperBound);
+          const validDays = histDays.filter(r => histRev(r) >= lowerBound && histRev(r) <= upperBound);
           const daysToAverage = validDays.length > 0 ? validDays : histDays;
 
           matchedRecord = {
@@ -975,10 +978,14 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
             day_name: shortDayStr,
             is_historical: false,
             is_fallback_average: true,
-            predicted_revenue: daysToAverage.reduce((sum, r) => sum + (r.predicted_revenue || 0), 0) / daysToAverage.length,
+            predicted_revenue: daysToAverage.reduce((sum, r) => sum + histRev(r), 0) / daysToAverage.length,
             brisket_raw_lbs: daysToAverage.reduce((sum, r) => sum + (r.brisket_raw_lbs || 0), 0) / daysToAverage.length,
             pork_shoulder_raw_lbs: daysToAverage.reduce((sum, r) => sum + (r.pork_shoulder_raw_lbs || 0), 0) / daysToAverage.length,
             sausage_lbs: daysToAverage.reduce((sum, r) => sum + (r.sausage_lbs || 0), 0) / daysToAverage.length,
+            turkey_lbs: daysToAverage.reduce((sum, r) => sum + (r.turkey_lbs || 0), 0) / daysToAverage.length,
+            turkey_cooked_lbs: daysToAverage.reduce((sum, r) => sum + (r.turkey_cooked_lbs || r.turkey_lbs || 0), 0) / daysToAverage.length,
+            turkey_raw_lbs: daysToAverage.reduce((sum, r) => sum + (r.turkey_raw_lbs || 0), 0) / daysToAverage.length,
+            estimated_cogs_usd: daysToAverage.reduce((sum, r) => sum + (r.estimated_cogs_usd || 0), 0) / daysToAverage.length,
             tacos_sold: Math.round(daysToAverage.reduce((sum, r) => sum + (r.tacos_sold || 0), 0) / daysToAverage.length),
             rosebuds_sold: Math.round(daysToAverage.reduce((sum, r) => sum + (r.rosebuds_sold || 0), 0) / daysToAverage.length),
             pork_ribs_racks: daysToAverage.reduce((sum, r) => sum + (r.pork_ribs_racks || 0), 0) / daysToAverage.length,
@@ -1006,6 +1013,10 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
             matchedRecord.brisket_raw_lbs *= totalMultiplier;
             matchedRecord.pork_shoulder_raw_lbs *= totalMultiplier;
             matchedRecord.sausage_lbs *= totalMultiplier;
+            matchedRecord.turkey_lbs *= totalMultiplier;
+            matchedRecord.turkey_cooked_lbs *= totalMultiplier;
+            matchedRecord.turkey_raw_lbs *= totalMultiplier;
+            matchedRecord.estimated_cogs_usd *= totalMultiplier;
             matchedRecord.tacos_sold = Math.round(matchedRecord.tacos_sold * totalMultiplier);
             matchedRecord.rosebuds_sold = Math.round(matchedRecord.rosebuds_sold * totalMultiplier);
             matchedRecord.pork_ribs_racks *= totalMultiplier;

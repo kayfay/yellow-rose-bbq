@@ -1394,7 +1394,7 @@
       "description": "Add defensive full_cogs.json['daily'] schema adapter (dict keyed by YYYY-MM-DD) validated in both Python and JS.",
       "failure_mode": "List vs dict mismatch causes silent NaN/0 rendering if any producer emits a list.",
       "acceptance_criteria": "Both Python producer and JS consumer enforce dict-keyed YYYY-MM-DD schema with unit test.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-140",
@@ -1404,7 +1404,7 @@
       "description": "Fix app.js future-date IQR filter and fallback average to use r.actual_revenue instead of constant r.predicted_revenue.",
       "failure_mode": "Averaging static predicted_revenue produces iqr===0 and ignores real POS trends.",
       "acceptance_criteria": "IQR and fallback compute over r.actual_revenue (falling back to predicted_revenue only when actual is absent).",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-141",
@@ -2264,7 +2264,7 @@
       "description": "Replace 8 empty 'catch (e) {}' blocks in app.js with guarded safeResizePlot() / safeStorage() helpers.",
       "failure_mode": "Hides real Plotly lifecycle and localStorage errors during development.",
       "acceptance_criteria": "Zero empty catch blocks remain in app.js; helpers check preconditions before calling Plotly.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-227",
@@ -2374,7 +2374,7 @@
       "description": "Replace silent 'except Exception: pass' in scripts/detect_clover_env.py with explicit [WARN] (after human approval \u2014 protected path).",
       "failure_mode": "Environment detection failure fails silently.",
       "acceptance_criteria": "Emits [WARN] with non-secret diagnostic message on failure.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-238",
@@ -2934,7 +2934,7 @@
       "description": "Add JSDoc typedef for FullCogsDailyEntry consumed by Full COGS card.",
       "failure_mode": "spices_rubs_cost omission occurred due to undocumented contract.",
       "acceptance_criteria": "JSDoc documents all 4 buckets + meat_cost + total_cogs.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-294",
@@ -4324,7 +4324,7 @@
       "description": "Replace hardcoded default vault filename yrbbq_vendor_data_encrypted_20261107.tar.gz.enc with dynamic YYYYMMDD timestamp.",
       "failure_mode": "Silently overwrites prior encrypted backup archive.",
       "acceptance_criteria": "Default archive filename includes current YYYYMMDD date.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-433",
@@ -4484,7 +4484,7 @@
       "description": "Verify no command in cron_smokehouse_pipeline.sh or Python analytics prints .env secrets or raw US Foods unit prices to stdout/logs.",
       "failure_mode": "cron.log (6.1 MB) could accumulate sensitive values if any debug print leaks.",
       "acceptance_criteria": "Automated log-hygiene scan confirms 0 secret tokens or raw invoice prices in logs.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-449",
@@ -4724,7 +4724,7 @@
       "description": "Add static AST/grep test asserting zero read-only analytics scripts call sqlite3.connect() without ?mode=ro or open_sqlite_ro().",
       "failure_mode": "Future scripts could accidentally re-introduce read-write DB opens.",
       "acceptance_criteria": "Test passes in unittest discovery and fails on bare sqlite3.connect().",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-473",

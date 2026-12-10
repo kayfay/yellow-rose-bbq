@@ -9,12 +9,15 @@ function d3EscapeHTML(str) {
     }[tag] || tag));
 }
 
-function isMobileViewport() {
+function _d3IsMobileViewport() {
+    if (typeof window !== 'undefined' && typeof window.isMobileViewport === 'function') {
+        return window.isMobileViewport();
+    }
     return typeof window !== 'undefined' && window.innerWidth < 768;
 }
 
 function enforceMobileTouchSafety(container, svgNode) {
-    const mobile = isMobileViewport();
+    const mobile = _d3IsMobileViewport();
     if (container) {
         container.style.touchAction = 'pan-y';
         container.style.pointerEvents = mobile ? 'none' : '';
