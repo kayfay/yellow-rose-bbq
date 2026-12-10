@@ -127,8 +127,8 @@ def generate_forecast_data_polars(days: int = 14) -> Dict[str, Any]:
             dow_tacos = {"Tue": 35, "Wed": 44, "Thu": 55, "Fri": 70, "Sat": 85, "Sun": 60}.get(day_name, 40)
             tacos_sold = max(int(tacos_sold), dow_tacos)
         
-        # Add 25% safety buffer to Rosebuds due to ARIMA underestimation
-        rosebuds_sold = int(categories.get("rosebuds", {}).get("forecast", [0]*30)[i] * 1.25)
+        # Honor Floor v3 / patterns.md single-unit rule (no multiplicative 1.25x buffer stacking)
+        rosebuds_sold = int(round(categories.get("rosebuds", {}).get("forecast", [0]*30)[i]))
         
         pork_ribs_racks = categories.get("pork_ribs_racks", {}).get("forecast", [0]*30)[i]
         beef_dino_ribs = (
@@ -175,7 +175,7 @@ def generate_forecast_data_polars(days: int = 14) -> Dict[str, Any]:
                 bench_rev = 3500 if day_name in ["Fri", "Sat", "Sun"] else 2800
                 rev_mult = min(1.10, max(0.90, base_revenue / bench_rev)) if base_revenue > 0 else 1.0
                 turkey_cooked_demand = round(dow_turkey * rev_mult, 1)
-            turkey_target_cooked = round(turkey_cooked_demand * 1.10, 1)
+            turkey_target_cooked = round(turkey_cooked_demand, 1)
             # Physical sanity guardrails for open service days
             if brisket_raw_lbs > 450.0:
                 print(f"[WARN] Capping outlier brisket_raw_lbs {brisket_raw_lbs} -> 450.0 on {date_str}")

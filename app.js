@@ -1567,7 +1567,7 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
       if (rosebudsSubElem) rosebudsSubElem.textContent = `(${actRosebuds} sold • ${remRosebuds} remaining)`;
       setBlendedPill('kpi-rosebuds-blended-sub', `
         <strong>Today's Projected Finish</strong>: ${actRosebuds} bites sold so far + ${remRosebuds} needed to close (${blendedRosebuds} total bites)<br>
-        <span style="color:#cbd5e1;">Through ${h12}:00 ${ampm} EST: ${actRosebuds} units (~${(actRosebuds * 0.25).toFixed(1)} lbs brisket draw)</span> • 
+        <span style="color:#cbd5e1;">Through ${h12}:00 ${ampm} EST: ${actRosebuds} units (~${(actRosebuds * 0.10).toFixed(1)} lbs chopped brisket draw)</span> • 
         <span style="color:${pColor}; font-weight:700;">${pSign}${bSum.pacingPct}% Pace</span>
       `);
 
@@ -1735,7 +1735,7 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
         'Predicted Total', rbVal + ' units',
         'Measured Yield', actRosebuds + ' sold (~' + blendedRosebuds + ' units)',
         rbDiff, 'units', rbPct, null,
-        `${actRosebuds} bites sold (~${Math.round(actRosebuds / 4)} orders of 4) so far; tracking toward ~${blendedRosebuds} day-end bites from brisket burnt ends.`
+        `${actRosebuds} individual Rosebuds sold so far; tracking toward ~${blendedRosebuds} day-end units from chopped brisket.`
       ));
 
       const tacoDiff = blendedTacos - tacoVal;
@@ -2007,7 +2007,7 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
           'Predicted Target', pRosebuds + ' units',
           'Actual Measured', aRosebuds + ' units',
           rbDiff, 'units', rbPct, null,
-          `Target ${pRosebuds} bites (~${Math.round(pRosebuds / 4)} orders of 4) vs ${aRosebuds} bites sold.`
+          `Target ${pRosebuds} individual Rosebuds vs ${aRosebuds} units sold.`
         ));
 
         const pTotCooked = pBCooked + pPCooked;
@@ -2096,7 +2096,7 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
         setCompareBadge('kpi-pork-ribs-compare', buildCompareBadgeHTML('Predicted Target', rVal + ' racks (~' + (rVal / 6.0).toFixed(1) + ' cs)', 'Actual Measured', 'Pending Service', null, null, null, { text: 'Scheduled', className: 'pill-pending' }, `Smoke ${rVal} whole spare rib racks (~${rVal * 12} individual bones from ~${(rVal / 6.0).toFixed(1)} cases).`));
         setCompareBadge('kpi-beef-dino-ribs-compare', buildCompareBadgeHTML('Predicted Target', drVal + ' ribs (~' + (drVal / 12.0).toFixed(1) + ' cs)', 'Actual Measured', 'Pending Service', null, null, null, { text: 'Scheduled', className: 'pill-pending' }, `Smoke ${drVal} plate short ribs (~${(drVal / 12.0).toFixed(1)} cases). Pull in small batches to preserve bark.`));
         setCompareBadge('kpi-turkey-compare', buildCompareBadgeHTML('Predicted Target', `${schedTCount} Turkey Breasts (~${tVal} lbs cooked / ~${Math.round(tVal / TURKEY_YIELD)} lbs raw)`, 'Actual Measured', 'Pending Service', null, null, null, { text: 'Scheduled', className: 'pill-pending' }, `Smoke ${schedTCount} turkey breasts (~${tVal} lbs cooked / ~${Math.round(tVal / TURKEY_YIELD)} lbs raw) yielding ~${Math.round(tVal * TURKEY_PORTIONS_PER_LB)} 5-oz sliced plates.`));
-        setCompareBadge('kpi-rosebuds-compare', buildCompareBadgeHTML('Predicted Target', rbVal + ' units', 'Actual Measured', 'Pending Service', null, null, null, { text: 'Scheduled', className: 'pill-pending' }, `Prep ${rbVal} bacon-wrapped brisket bites (~${Math.round(rbVal / 4)} orders of 4). Trims drawn from brisket burnt ends.`));
+        setCompareBadge('kpi-rosebuds-compare', buildCompareBadgeHTML('Predicted Target', rbVal + ' units', 'Actual Measured', 'Pending Service', null, null, null, { text: 'Scheduled', className: 'pill-pending' }, `Prep ${rbVal} individual bacon-wrapped Rosebuds (2 strips bacon + chopped brisket &amp; cream cheese).`));
         setCompareBadge('kpi-tacos-compare', buildCompareBadgeHTML('Predicted Target', tacoVal + ' tacos', 'Actual Measured', 'Pending Service', null, null, null, { text: 'Scheduled', className: 'pill-pending' }, `Target ${tacoVal} tacos across daily service. Portions pulled from hot-holding brisket and pork bins.`));
         setCompareBadge('kpi-total-cooked-compare', buildCompareBadgeHTML('Predicted Target', '~' + totalCooked + ' lbs cooked (~' + totalRaw + ' lbs raw)', 'Actual Measured', 'Pending Service', null, null, null, { text: 'Scheduled', className: 'pill-pending' }, `Total kitchen yield: ~${totalCooked} lbs hot-holding barbecue ready to carve from ~${totalRaw} lbs raw butcher trim.`));
 

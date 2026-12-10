@@ -4,6 +4,7 @@ import os
 from collections import defaultdict
 from datetime import datetime
 from clover_api.analytics.food_cost_engine import record_batch_cost, meat_cost_pct
+from clover_api.analytics.unit_conversions import UNIT_CONVERSIONS
 from clover_api.tz_utils import utc_to_et_date_str
 
 DB_PATH = 'data/clover_sales_master.db' if os.path.exists('data/clover_sales_master.db') else 'clover_api/data/clover_sales.db'
@@ -57,6 +58,7 @@ for d in dates:
     
     cooked_brisket_lbs = 0
     cooked_pork_lbs = 0
+    cooked_turkey_lbs = 0
     sausage_lbs = 0
     
     for item_name, qty, _ in items:
@@ -66,7 +68,7 @@ for d in dates:
         if "taco" in name or "quesabirria" in name:
             taco_units = qty * 2 if "plate" in name else qty
             tacos_sold += taco_units
-            cooked_brisket_lbs += taco_units * 0.20
+            cooked_brisket_lbs += taco_units * 0.125
         if "rosebud" in name:
             rosebuds_sold += qty
             cooked_brisket_lbs += qty * 0.1
@@ -85,6 +87,8 @@ for d in dates:
             cooked_brisket_lbs += qty * 0.4
         if "pork" in name and "rib" not in name:
             cooked_pork_lbs += qty * 0.4
+        if "turkey" in name:
+            cooked_turkey_lbs += qty * (0.422 if "sandwich" in name else 0.375)
         if "sausage" in name:
             sausage_lbs += qty * 0.33
             
@@ -136,6 +140,8 @@ for d in dates:
         "rosebuds_sold": rosebuds_sold,
         "pork_ribs_racks": round(pork_ribs_racks, 1),
         "beef_dino_ribs": round(beef_dino_ribs, 1),
+        "turkey_cooked_lbs": round(cooked_turkey_lbs, 1) if day_name != "Mon" else 0.0,
+        "turkey_raw_lbs": round(cooked_turkey_lbs / UNIT_CONVERSIONS["turkey"]["cook_yield"], 1) if day_name != "Mon" else 0.0,
         "is_historical": True, "data_type": "ACTUAL"
     })
 
@@ -187,14 +193,16 @@ else:
             act_p_raw = r.get('pork_shoulder_raw_lbs', 0.0)
             act_s_lbs = r.get('sausage_lbs', 0.0)
             r['actual_brisket_raw_lbs'] = act_b_raw
-            r['actual_brisket_cooked_lbs'] = round(act_b_raw * 0.35, 1)
+            r['actual_brisket_cooked_lbs'] = round(act_b_raw * UNIT_CONVERSIONS["brisket"]["cook_yield"], 1)
             r['actual_pork_shoulder_raw_lbs'] = act_p_raw
-            r['actual_pork_cooked_lbs'] = round(act_p_raw * 0.44, 1)
+            r['actual_pork_cooked_lbs'] = round(act_p_raw * UNIT_CONVERSIONS["pork_butt"]["cook_yield"], 1)
             r['actual_sausage_lbs'] = act_s_lbs
             r['actual_sausage_links'] = int(round(act_s_lbs * 3))
             r['actual_pork_ribs_racks'] = r.get('pork_ribs_racks', 0.0)
             r['actual_beef_dino_ribs'] = r.get('beef_dino_ribs', 0.0)
-            r['actual_turkey_cooked_lbs'] = round(r.get('turkey_cooked_lbs', 0.0), 1) if r.get('day_name') != 'Mon' else 0.0
+            turk_raw = r.get('turkey_raw_lbs', 0.0)
+            turk_cooked = r.get('turkey_cooked_lbs', 0.0) or (turk_raw * UNIT_CONVERSIONS["turkey"]["cook_yield"])
+            r['actual_turkey_cooked_lbs'] = round(turk_cooked, 1) if r.get('day_name') != 'Mon' else 0.0
             r['actual_tacos_sold'] = r.get('tacos_sold', 0)
             r['actual_rosebuds_sold'] = r.get('rosebuds_sold', 0)
             r['actual_total_cooked_lbs'] = round(r['actual_brisket_cooked_lbs'] + r['actual_pork_cooked_lbs'], 1)

@@ -242,3 +242,21 @@ class TestCalendarMultipliers(unittest.TestCase):
             self.assertLessEqual(rec["brisket_raw_lbs"], 450.0, f"Outlier brisket on {rec['date']}")
             self.assertLessEqual(rec["turkey_cooked_lbs"], 80.0, f"Outlier turkey on {rec['date']}")
             self.assertLess(rec["estimated_cogs_usd"], rec["predicted_revenue"], f"Negative margin on {rec['date']}")
+
+    def test_item_portions_cost_floor_v3(self):
+        from clover_api.analytics.food_cost_engine import compute_effective_meat_costs
+
+        res = compute_effective_meat_costs({
+            "raw_beef_brisket_per_lb": 5.08,
+            "raw_pork_butt_per_lb": 1.82,
+            "raw_pork_sparerib_per_lb": 2.40,
+            "raw_turkey_breast_per_lb": 3.58,
+            "raw_bacon_per_lb": 4.29,
+            "cream_cheese_per_lb": 2.89,
+            "cheddar_cheese_per_lb": 2.67,
+        })
+        portions = res["item_portions_cost"]
+        self.assertAlmostEqual(portions["brisket_taco_2oz"], round((5.08 / 0.40) * (2.0 / 16.0), 2), places=2)
+        self.assertAlmostEqual(portions["turkey_sandwich_6_75oz"], round((3.58 / 0.778) * (6.75 / 16.0), 2), places=2)
+        self.assertAlmostEqual(portions["single_bone_rib"], round((2.40 * 5.0) / 11.0, 2), places=2)
+        self.assertAlmostEqual(portions["two_step_sandwich"], round(portions["brisket_sandwich_7oz"] + 1.25, 2), places=2)

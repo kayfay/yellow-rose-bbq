@@ -1,7 +1,7 @@
 """
 Yellow Rose BBQ - Food Cost & Wholesale Invoice Engine
 Parses US Foods order invoices and computes exact meat cost-per-pound and portion economics.
-Uses range-based cooked yields (~38%-45% net yield, 55%-62% shrinkage & trim).
+Uses Floor Investigation v3 SSoT cooked yields (brisket 40% post-trim w/ 30% trim to sausage, pork butt 60%, turkey 77.8%, sausage 85%).
 """
 
 import csv
@@ -80,9 +80,10 @@ def parse_us_foods_invoices():
                     
     return costs
 
-def compute_effective_meat_costs():
+def compute_effective_meat_costs(raw=None):
     """Calculates cooked yield cost ranges reflecting trim & smoke shrinkage."""
-    raw = parse_us_foods_invoices()
+    if raw is None:
+        raw = parse_us_foods_invoices()
     
     brisket_raw = raw["raw_beef_brisket_per_lb"]
     pork_raw = raw["raw_pork_butt_per_lb"]
@@ -98,7 +99,7 @@ def compute_effective_meat_costs():
                     round(brisket_raw / YIELD_RANGES["brisket"]["max_yield"], 2),
                     round(brisket_raw / YIELD_RANGES["brisket"]["min_yield"], 2)
                 ],
-                "expected_yield_pct": "38% - 45% (est. 55% - 62% trim & smoke shrinkage)"
+                "expected_yield_pct": "40% post-trim cooked yield (30% trim saved for sausage; 6-7 lb cooked/packer)"
             },
             "pulled_pork": {
                 "nominal_cost_per_cooked_lb": round(pork_raw / YIELD_RANGES["pork_butt"]["nominal_yield"], 2),
@@ -106,40 +107,40 @@ def compute_effective_meat_costs():
                     round(pork_raw / YIELD_RANGES["pork_butt"]["max_yield"], 2),
                     round(pork_raw / YIELD_RANGES["pork_butt"]["min_yield"], 2)
                 ],
-                "expected_yield_pct": "40% - 48% (est. 52% - 60% trim & smoke shrinkage)"
+                "expected_yield_pct": "60% cooked yield (~3 lb usable per 5 lb raw butt)"
             },
             "pork_spare_ribs": {
                 "nominal_cost_per_rack": round(rib_raw * RIB_RACK_RAW_LBS, 2), # invoice catch weight per slab
                 "cost_per_lb_raw": rib_raw,
-                "expected_yield_pct": f"Approx. 12 bones per {RIB_RACK_RAW_LBS:g} lb raw rack"
+                "expected_yield_pct": f"10-12 clean bones (default 11) per {RIB_RACK_RAW_LBS:g} lb raw rack"
             },
             "turkey": {
                 "nominal_cost_per_cooked_lb": round(turkey_raw / YIELD_RANGES["turkey"]["nominal_yield"], 2),
-                "expected_yield_pct": "65% - 75% yield"
+                "expected_yield_pct": "77.8% cooked yield (3.5 lb cooked per 4.5 lb raw breast)"
             }
         },
         "item_portions_cost": {
-            "brisket_taco_2oz": round((brisket_raw / 0.35) * (2.0 / 16.0), 2),
-            "brisket_sandwich_7oz": round((brisket_raw / 0.35) * (7.0 / 16.0), 2),
-            "pork_sandwich_8oz": round((pork_raw / 0.44) * (8.0 / 16.0), 2),
-            "turkey_sandwich_5oz": round((turkey_raw / 0.70) * (5.0 / 16.0), 2),
-            "sausage_sandwich": 1.25,
-            "mild_sausage_link": 1.25,
+            "brisket_taco_2oz": round((brisket_raw / YIELD_RANGES["brisket"]["nominal_yield"]) * (2.0 / 16.0), 2),
+            "brisket_sandwich_7oz": round((brisket_raw / YIELD_RANGES["brisket"]["nominal_yield"]) * (7.0 / 16.0), 2),
+            "pork_sandwich_8oz": round((pork_raw / YIELD_RANGES["pork_butt"]["nominal_yield"]) * (7.75 / 16.0), 2),
+            "turkey_sandwich_6_75oz": round((turkey_raw / YIELD_RANGES["turkey"]["nominal_yield"]) * (6.75 / 16.0), 2),
+            "sausage_sandwich": round(SAUSAGE_COST_PER_LINK, 2),
+            "mild_sausage_link": round(SAUSAGE_COST_PER_LINK, 2),
             "jalapeno_cheddar_link": 1.38,
-            "mild_sausage_1lb": 5.00,
-            "two_step_sandwich": 5.74,
-            "quesadilla_brisket": 3.83,
+            "mild_sausage_1lb": round(SAUSAGE_COST_PER_LINK * SAUSAGE_LINKS_PER_LB, 2),
+            "two_step_sandwich": round((brisket_raw / YIELD_RANGES["brisket"]["nominal_yield"]) * (7.0 / 16.0) + SAUSAGE_COST_PER_LINK, 2),
+            "quesadilla_brisket": round((brisket_raw / YIELD_RANGES["brisket"]["nominal_yield"]) * (4.0 / 16.0) + raw["cheddar_cheese_per_lb"] * (2.5 / 16.0), 2),
             "smoked_wings_5pc": 2.25,
             "full_rack_ribs": round(rib_raw * RIB_RACK_RAW_LBS, 2),
             "half_rack_ribs": round((rib_raw * RIB_RACK_RAW_LBS) / 2.0, 2),
-            "single_bone_rib": round((rib_raw * RIB_RACK_RAW_LBS) / 12.0, 2),
-            "beef_dino_rib": 14.50,
-            "bbq_plate_brisket": round((brisket_raw / 0.35) * 0.5, 2),
-            "two_meat_plate": round((brisket_raw / 0.35) * 0.5 + ((rib_raw * RIB_RACK_RAW_LBS) / 12.0) * 2, 2),
-            "pitmaster_platter": round((brisket_raw / 0.35) * 0.5 + (pork_raw / 0.44) * 0.5 + ((rib_raw * RIB_RACK_RAW_LBS) / 12.0) * 3 + 1.25, 2),
-            "hill_country_trinity": round((brisket_raw / 0.35) * 0.5 + ((rib_raw * RIB_RACK_RAW_LBS) / 12.0) * 3 + 1.25, 2),
-            "bevo_platter": round((brisket_raw / 0.35) * 1.0 + 2.50 + (rib_raw * RIB_RACK_RAW_LBS) * 0.5, 2),
-            "rose_buds_portion": 1.85,
+            "single_bone_rib": round((rib_raw * RIB_RACK_RAW_LBS) / 11.0, 2),
+            "beef_dino_rib": DINO_RIB_COST_EACH,
+            "bbq_plate_brisket": round((brisket_raw / YIELD_RANGES["brisket"]["nominal_yield"]) * (7.2 / 16.0), 2),
+            "two_meat_plate": round((brisket_raw / YIELD_RANGES["brisket"]["nominal_yield"]) * (5.5 / 16.0) + ((rib_raw * RIB_RACK_RAW_LBS) / 11.0) * 2, 2),
+            "pitmaster_platter": round((brisket_raw / YIELD_RANGES["brisket"]["nominal_yield"]) * (5.5 / 16.0) + (pork_raw / YIELD_RANGES["pork_butt"]["nominal_yield"]) * (5.5 / 16.0) + ((rib_raw * RIB_RACK_RAW_LBS) / 11.0) * 3 + SAUSAGE_COST_PER_LINK, 2),
+            "hill_country_trinity": round((brisket_raw / YIELD_RANGES["brisket"]["nominal_yield"]) * (5.5 / 16.0) + ((rib_raw * RIB_RACK_RAW_LBS) / 11.0) * 3 + SAUSAGE_COST_PER_LINK, 2),
+            "bevo_platter": round((brisket_raw / YIELD_RANGES["brisket"]["nominal_yield"]) * 1.0 + (SAUSAGE_COST_PER_LINK * 2) + (rib_raw * RIB_RACK_RAW_LBS) * 0.5, 2),
+            "rose_buds_portion": round((brisket_raw / YIELD_RANGES["brisket"]["nominal_yield"]) * 0.10 + raw["cream_cheese_per_lb"] * 0.06 + raw["raw_bacon_per_lb"] * 0.12, 2),
             "elote_street_corn": 0.85,
             "charro_beans": 0.65,
             "mac_and_cheese": 0.95,
@@ -177,7 +178,7 @@ def compute_effective_meat_costs():
     return cooked_costs
 
 SAUSAGE_LINKS_PER_LB = 3.0
-SAUSAGE_COST_PER_LINK = 1.25      # wholesale yield sheet: ~$1.25 per 4 oz link
+SAUSAGE_COST_PER_LINK = 1.25      # wholesale yield sheet: ~$1.25 per 5.33 oz link (3 links/lb stuffed, 177-178 net links/60 lb batch)
 RIB_RACK_RAW_LBS = UNIT_CONVERSIONS["ribs"]["raw_lbs_per_unit"]  # invoice catch weight
 DINO_RIB_COST_EACH = 14.50        # item_portions_cost.beef_dino_rib
 

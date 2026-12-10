@@ -10,8 +10,8 @@ from clover_api.analytics.unit_conversions import UNIT_CONVERSIONS
 
 # PHASE 2: PORTION-TO-WEIGHT TRANSLATION LAYER (PORTION_MAP)
 # We will translate all menu items into raw meat cooked-weight equivalents.
-# Note: For procurement, these equivalents will later be scaled by yield loss 
-# (e.g. 50% loss for brisket) and converted into raw whole units (e.g. whole briskets).
+# Note: For procurement, these equivalents are scaled by Floor v3 yields
+# (e.g. 40% post-trim cooked yield on brisket, 60% on pork butt, 77.8% on turkey) and converted into raw whole units.
 
 PORTION_MAP = {
     "2 meat plate": {

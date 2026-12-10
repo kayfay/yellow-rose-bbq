@@ -214,7 +214,7 @@
       "description": "Update sausage_calc.js stuffed batch weight to Floor v3 ~60 lb total (with spices, milk, water) and model 1-3 casing blowouts.",
       "failure_mode": "mild-sausage and classic-beef compute 55.5 lb stuffed and link formula ignores 1-3 casing blowouts.",
       "acceptance_criteria": "sausage_calc.js displays ~60 lb stuffed batch and net links after 1-3 blowout allowance across all recipes.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-022",
@@ -224,7 +224,7 @@
       "description": "Fix Rosebuds UI copy and brisket draw in app.js from 'orders of 4 / burnt ends / 0.25 lb' to Floor v3 individual chopped brisket.",
       "failure_mode": "UI misleads kitchen staff with 4-pack framing and 3x overstated brisket draw per individual Rosebud.",
       "acceptance_criteria": "app.js renders Rosebuds as individual pieces (~7 oz/pc) drawing 3.5-4.0 lb brisket per 45-50 pcs.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-023",
@@ -264,7 +264,7 @@
       "description": "Update Brisket Taco portion in portion_transformer.py from 0.20 lb (3.2 oz) to Floor v3 2.0 oz (0.125 lb, $5.50 retail).",
       "failure_mode": "Overstates taco brisket consumption by 60%.",
       "acceptance_criteria": "Brisket Taco maps to 0.125 lb cooked brisket and $5.50 live Clover retail reference.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-027",
@@ -274,7 +274,7 @@
       "description": "Align item_portions_cost in food_cost_engine.py to Floor v3 weights and replace hardcoded $5.74 Two-Step with formula.",
       "failure_mode": "Uses legacy 7 oz brisket sw, 5 oz turkey sw, 8 oz 1-Meat, and static $5.74 Two-Step.",
       "acceptance_criteria": "Two-Step computes 6 oz brisket + 2 oz sausage dynamically; all sandwiches/plates match Floor v3.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-028",
@@ -384,7 +384,7 @@
       "description": "Store live Clover per-lb retail prices (Brisket $30/lb, Pork $20/lb, Turkey $21/lb) in unit_conversions.py.",
       "failure_mode": "Retail meat-by-the-lb prices are scattered across scripts and drift from Floor v3 Clover prices.",
       "acceptance_criteria": "UNIT_CONVERSIONS exposes clover_retail_per_lb matching Floor v3 ($30, $20, $21).",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-039",
@@ -514,7 +514,7 @@
       "description": "Remove 1.10x Turkey and 1.25x Rosebud multiplicative buffer stacking in dashboard.py to honor Floor v3 / patterns.md '+1 extra unit' rule.",
       "failure_mode": "Multiplicative buffers stack on top of +1 extra unit, causing systematic over-prep on busy weekends.",
       "acceptance_criteria": "dashboard.py uses expected + 1 extra unit without 1.10x/1.25x multiplicative stacking.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-052",
@@ -534,7 +534,7 @@
       "description": "Reconcile turkey cooked-to-raw conversion in portion_transformer.py to Floor v3 77.8% (3.5/4.5 lb).",
       "failure_mode": "Uses legacy 0.70 yield, overstating raw turkey breast prep by ~11%.",
       "acceptance_criteria": "portion_transformer.py converts turkey cooked lbs using 0.778 yield (4.5 lb raw per 3.5 lb cooked).",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-054",
@@ -544,7 +544,7 @@
       "description": "Update catering_calc.js sausage batch size from unitsPerCase=50 to Floor v3 60 lb stuffed batch (w/ 1-3 blowout allowance).",
       "failure_mode": "Catering calculator understates stuffed batch yield by 10 lbs per batch.",
       "acceptance_criteria": "catering_calc.js computes sausage batches from 60 lb stuffed weight and net link yield after blowouts.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-055",
@@ -554,7 +554,7 @@
       "description": "Update app.js historical record meat conversions to read Floor v3 KITCHEN_UNIT_SPECS instead of inline 0.35/0.44/0.70.",
       "failure_mode": "Historical drill-down cards display legacy pre-Floor-v3 raw weights.",
       "acceptance_criteria": "Historical drill-down cards use KITCHEN_UNIT_SPECS with zero inline yield constants.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-056",
@@ -564,7 +564,7 @@
       "description": "Update app.js chart hover/badge meat weight calculators to Floor v3 yields and portion sizes.",
       "failure_mode": "Chart annotations disagree with KPI cards when yields differ.",
       "acceptance_criteria": "Chart annotations and KPI cards share a single conversion helper in core_utils.js.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-057",
@@ -574,7 +574,7 @@
       "description": "Replace hardcoded 0.35 brisket, 0.44 pork, and 0.0 turkey cooked lbs in generate_historical_payload.py with Floor v3 UNIT_CONVERSIONS.",
       "failure_mode": "Historical payload generator ignores unit_conversions.py and zeroes out turkey_cooked_lbs.",
       "acceptance_criteria": "generate_historical_payload.py imports UNIT_CONVERSIONS and populates accurate turkey_cooked_lbs.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-058",
@@ -594,7 +594,7 @@
       "description": "Reconcile sausage link weight comment ('4 oz link') vs constant SAUSAGE_LINKS_PER_LB=3.0 (5.33 oz/link) in food_cost_engine.py.",
       "failure_mode": "Contradictory 4 oz vs 5.33 oz link specs cause 33% discrepancy in link-level COGS.",
       "acceptance_criteria": "Comment and constant agree on canonical Floor v3 link weight across food_cost_engine.py and recipe_cogs_engine.py.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-060",
@@ -624,7 +624,7 @@
       "description": "Derive rose_buds_portion cost dynamically from 3.5-4.0 lb brisket : 2.0 lb cream cheese + 2 bacon strips/pc instead of hardcoded $1.85.",
       "failure_mode": "Hardcoded $1.85 never updates when brisket, cream cheese, or bacon costs change.",
       "acceptance_criteria": "rose_buds_portion is computed from component weights and yields.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-063",
@@ -684,7 +684,7 @@
       "description": "Reconcile Turkey Breast lbs_per_case (20.0) vs units_per_case * raw_lbs_per_unit (4 * 4.5 = 18.0).",
       "failure_mode": "Case weight arithmetic is internally inconsistent across Python and JS.",
       "acceptance_criteria": "Turkey case weight matches units_per_case * raw_lbs_per_unit (or documents variable catch-weight case).",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-069",
@@ -694,7 +694,7 @@
       "description": "Fix contradictory brisket yield display string ('38% - 45%') in food_cost_engine.py to match Floor v3 40% post-trim.",
       "failure_mode": "Display string contradicts code constant and Floor v3 wording.",
       "acceptance_criteria": "Display string reads '30% trim loss / 40% post-trim yield (6-7 lb cooked)'.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-070",
@@ -704,7 +704,7 @@
       "description": "Update outdated docstring ('50% loss') in portion_transformer.py to Floor v3 yield definitions.",
       "failure_mode": "Misleading docstring causes future maintainers to re-introduce 50% yield assumptions.",
       "acceptance_criteria": "Docstring cites Floor v3 yields and points to unit_conversions.py.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-071",
@@ -714,7 +714,7 @@
       "description": "Expose casing blowout range (1-3 links) as an explicit line item in Sausage Calculator verification summary.",
       "failure_mode": "Pitmaster sees gross links without blowout deduction.",
       "acceptance_criteria": "Verification panel shows gross stuffed weight (~60 lb) and net links after 1-3 blowouts.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-072",
@@ -784,7 +784,7 @@
       "description": "Update Spare Rib portions-per-rack math to Floor v3 10-12 clean bones (default 11 midpoint) per 5 lb slab.",
       "failure_mode": "Hardcodes 12 bones/rack, overstating bone yield on smaller slabs.",
       "acceptance_criteria": "Rib spec documents 10-12 clean bones (midpoint 11) per 5 lb slab.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-079",
@@ -794,7 +794,7 @@
       "description": "Add unit test validating every item in item_portions_cost against Floor v3 portion ounces.",
       "failure_mode": "No automated test catches drift between food_cost_engine.py and Floor v3.",
       "acceptance_criteria": "Unit test asserts exact Floor v3 oz for Brisket sw, Pork sw, Turkey sw, Two-Step, 1-Meat, 2-Meat, Taco.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-080",
@@ -2304,7 +2304,7 @@
       "description": "Either wire causal_impact_analyzer.py into production event_impact.py or archive unwired experimental stub.",
       "failure_mode": "Unwired median-subtraction stub adds dead maintenance surface.",
       "acceptance_criteria": "Clearly wired with PAL tests or archived in archive/experimental_ts/.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-231",
@@ -2314,7 +2314,7 @@
       "description": "Either wire darts_pipeline.py into meat_forecast.py or archive 19-line pass-through stub.",
       "failure_mode": "Misleading 'darts_pipeline' name wraps quantile buffer without Darts.",
       "acceptance_criteria": "Renamed/wired honestly or archived.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-232",
@@ -2324,7 +2324,7 @@
       "description": "Vectorize O(m^2) pure-Python double loop in stumpy_motifs.py or archive unwired experimental module.",
       "failure_mode": "Unwired O(m^2) loop is unused in production and slow on long series.",
       "acceptance_criteria": "Vectorized with NumPy/Polars if wired, or archived cleanly.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-233",
@@ -3114,7 +3114,7 @@
       "description": "Move backup.log (37.3 MB) and cron.log (6.1 MB) out of clover_api/analytics/ into logs/ with rotation (<=5 MB / 7 days).",
       "failure_mode": "43.4 MB of unrotated logs sit inside the analytics directory.",
       "acceptance_criteria": "Logs write to logs/ with size/day rotation; clover_api/analytics/ contains 0 .log files.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-312",

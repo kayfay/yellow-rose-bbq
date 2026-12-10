@@ -964,3 +964,16 @@
   - Hardened `scripts/nginx_staging.conf` CSP (`frame-ancestors 'none'`), `scripts/moxe_inventory_cogs_engine.py` CSV path confinement + UTF-8-SIG/cp1252 decode, `scripts/setup_hourly_cron.sh` (`.venv/bin/python3` + `logs/cron.log`), `generate_historical_payload.py` & `scripts/telegram_dispatcher.py` `[WARN]` logging, and DB/dir permissions (`0600`/`0700`/`0755`).
   - Bumped `?v=` asset hashes in `index.html` via `scripts/bump_asset_versions.py`.
 - **Verification:** `pre_commit_security_check.py` PASS (`payloads.js` 603.0 KB); `npm run check` PASS (10 JS files); `node --check sync_trigger/src/index.js` PASS; `access_agent` 8/8 PASS + check PASS; 12 Python `unittest` suites 51/51 OK.
+
+## 2026-12-10 · Waves 46–49 (Floor v3 Formulas, Experimental Stub Archive & Log Hygiene)
+- **Progress:** 228/500 tasks complete (+23 tasks: `IMP-021`, `IMP-022`, `IMP-026`, `IMP-027`, `IMP-038`, `IMP-051`, `IMP-053`..`IMP-057`, `IMP-059`, `IMP-062`, `IMP-068`..`IMP-071`, `IMP-078`, `IMP-079`, `IMP-230`..`IMP-232`, `IMP-311`).
+- **Changes:**
+  - `clover_api/analytics/food_cost_engine.py`: reconciled `item_portions_cost` and yield display strings to Floor v3 (`0.40` brisket, `0.60` pork, `0.778` turkey, `11` clean spare rib bones/rack, `6.75 oz` turkey sandwich, formula-derived `two_step_sandwich` and `rose_buds_portion`), fixed `SAUSAGE_COST_PER_LINK` comment (`5.33 oz` / 3 links/lb), and added optional `raw` param to `compute_effective_meat_costs`.
+  - `clover_api/analytics/dashboard.py`: removed stacked `1.25x` Rosebud & `1.10x` Turkey multiplicative buffers to honor `+1 extra unit only`.
+  - `clover_api/analytics/portion_transformer.py`: updated brisket docstring from `50% loss` to Floor v3 `40% post-trim cooked yield (30% trim -> sausage)`.
+  - `generate_historical_payload.py`: replaced hardcoded `0.35`/`0.44`/`0.0` cooked lb multipliers with `UNIT_CONVERSIONS` yields, `0.125 lb` brisket taco, and `turkey_cooked_lbs` tracking.
+  - `app.js`: updated 4 Rosebud UI strings from `orders of 4 / burnt ends / 0.25 lb` to Floor v3 individual chopped brisket Rosebuds.
+  - `modules/recipes/sausage_calc.js`: added explicit `1–3 casing blowouts` net link range to `verif-yield-links`.
+  - Archived unwired experimental ML stubs (`causal_impact_analyzer.py`, `darts_pipeline.py`, `stumpy_motifs.py`) to `archive/experimental_ts/` and moved `backup.log`/`cron.log` from `clover_api/analytics/` to `logs/`.
+  - Added `test_item_portions_cost_floor_v3` to `clover_api/tests/test_calculations.py`; bumped `?v=` asset hashes in `index.html`.
+- **Verification:** `pre_commit_security_check.py` PASS (`payloads.js` 603.0 KB); `npm run check` PASS (10 JS files); 12 Python `unittest` suites 52/52 OK.

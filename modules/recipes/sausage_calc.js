@@ -544,8 +544,12 @@
         : '<em>(No Solid Inclusions)</em>');
 
       setText('verif-yield-base', state.weight.toFixed(1));
-      setText('verif-yield-total', ((50.0 + currentRecipe.stuffedAddInLbs) * scale).toFixed(1));
-      setText('verif-yield-links', Math.round(((50.0 + currentRecipe.stuffedAddInLbs) * scale) * 3.0));
+      const stuffedBatchLbs = (50.0 + currentRecipe.stuffedAddInLbs) * scale;
+      const grossLinks = Math.round(stuffedBatchLbs * 3.0);
+      const netLinksMin = Math.max(0, grossLinks - 3);
+      const netLinksMax = Math.max(0, grossLinks - 1);
+      setText('verif-yield-total', stuffedBatchLbs.toFixed(1));
+      setText('verif-yield-links', `${grossLinks} gross (${netLinksMin}–${netLinksMax} net after 1–3 casing blowouts)`);
     }
 
     // Hydrate recipe-specific customSteps (Steps 8, 9, 11) in the Day 2 checklist
