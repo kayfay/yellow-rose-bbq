@@ -4788,7 +4788,7 @@ h1, h2, h3, .section-title {
 .compact-subtab-strip .preset-btn {
   padding: 6px 10px;
   font-size: 13px;
-  min-height: 36px;
+  min-height: 48px;
 }
 @media (max-width: 767px) {
   .compact-subtab-strip {

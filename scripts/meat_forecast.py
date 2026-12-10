@@ -34,14 +34,14 @@ from clover_api.analytics.modules.probabilistic.quantile_buffers import compute_
 from clover_api.analytics.modules.smokehouse_translator import format_quantile_prep_summary
 LOG_FILE = BASE_DIR / "logs" / "drift_alerts.log"
 
-# YIELD & CONVERSION CONSTANTS
+# YIELD & CONVERSION CONSTANTS (Floor Investigation v3 SSoT)
 YIELDS = {
-    "turkey": {"trim_yield": 1.00, "cook_yield": 0.70, "net_yield": 0.70, "pack_lbs": 20.0, "portion_per_lb": 3.2},
-    "brisket": {"trim_yield": 0.85, "cook_yield": 0.41, "net_yield": UNIT_CONVERSIONS["brisket"]["cook_yield"], "pack_lbs": UNIT_CONVERSIONS["brisket"]["lbs_per_case"], "portion_per_lb": 2.29},
-    "pork": {"trim_yield": 0.90, "cook_yield": 0.49, "net_yield": 0.44, "pack_lbs": 32.0, "portion_per_lb": 2.0},
+    "turkey": {"trim_yield": 1.00, "cook_yield": 0.778, "net_yield": UNIT_CONVERSIONS["turkey"]["cook_yield"], "pack_lbs": UNIT_CONVERSIONS["turkey"]["lbs_per_case"], "portion_per_lb": 2.37},
+    "brisket": {"trim_yield": 0.70, "cook_yield": 0.40, "net_yield": UNIT_CONVERSIONS["brisket"]["cook_yield"], "pack_lbs": UNIT_CONVERSIONS["brisket"]["lbs_per_case"], "portion_per_lb": 2.46},
+    "pork": {"trim_yield": 0.70, "cook_yield": 0.60, "net_yield": UNIT_CONVERSIONS["pork_butt"]["cook_yield"], "pack_lbs": UNIT_CONVERSIONS["pork_butt"]["lbs_per_case"], "portion_per_lb": 2.06},
     "sausage": {"stuffed_batch_lbs": 60.0, "links_per_lb": 3.0, "yield": 0.85},
-    "pork_ribs": {"lbs_per_rack": UNIT_CONVERSIONS["ribs"]["raw_lbs_per_unit"], "bones_per_rack": 12},
-    "beef_dino_ribs": {"lbs_per_plate": 6.0, "bones_per_plate": 3}
+    "pork_ribs": {"lbs_per_rack": UNIT_CONVERSIONS["ribs"]["raw_lbs_per_unit"], "bones_per_rack": 11},
+    "beef_dino_ribs": {"lbs_per_plate": UNIT_CONVERSIONS["dino_ribs"]["raw_lbs_per_unit"], "bones_per_plate": 1}
 }
 
 # DAY-OF-WEEK COOKED BASELINES

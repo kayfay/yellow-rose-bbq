@@ -370,7 +370,7 @@ def build_quick_wind_message(alert: dict) -> str:
     if "aov" in metrics:
         metrics_text += f"\n🏷️ <b>AOV (Avg Ticket):</b> ${metrics.get('aov', 0):.2f}"
     if "z_score" in metrics:
-        metrics_text += f"\n📈 <b>Z-Score:</b> {metrics.get('z_score', 0):+.2f}"
+        metrics_text += f"\n📈 <b>Rush Signal:</b> {metrics.get('z_score', 0):+.2f}"
 
     msg = f"""🚨 <b>YELLOW ROSE BBQ — REAL-TIME HOURLY ALERT</b>
 ⏰ <b>{time_str} Live Scan</b> | {badge}
@@ -405,7 +405,7 @@ def answer_smokehouse_query(query: str, gemini_key: str = "") -> str:
             "🤠 <b>YELLOW ROSE BBQ — SMOKEHOUSE BOT COMMANDS</b>\n\n"
             "Ask me anything or send a keyword:\n"
             "• 💰 <b>'sales'</b> — Today's sales pacing, projected revenue & ticket count\n"
-            "• ⚡ <b>'pacing'</b> or <b>'velocity'</b> — Current hourly rush speed & Z-Score\n"
+            "• ⚡ <b>'pacing'</b> — Current hourly rush speed &amp; Rush Signal\n"
             "• 🥩 <b>'depletion'</b> or <b>'meat draw'</b> — Slicing burn rate & sellout risk\n"
             "• 🪵 <b>'brisket'</b> or <b>'pit'</b> — Smoker capacity, raw target & holding temp\n"
             "• 👥 <b>'crew'</b> or <b>'roster'</b> — Station responsibilities & 7 PM transit handoff\n"
@@ -461,9 +461,9 @@ def answer_smokehouse_query(query: str, gemini_key: str = "") -> str:
         return (
             f"⚡ <b>SERVICE PACING &amp; VELOCITY SCAN</b>\n"
             f"• <b>Current State:</b> {headline}\n"
-            f"• <b>Order Rate:</b> {orders} tickets/hour (Z-Score: {z:+.2f})\n"
+            f"• <b>Order Rate:</b> {orders} tickets/hour (Rush Signal: {z:+.2f})\n"
             f"• <b>Peak Rush Windows:</b> 12:00 PM – 1:30 PM (lunch rush, high taco/sandwich mix) &amp; 5:30 PM – 7:00 PM (dinner rush, high platter mix)\n"
-            f"• <b>Action:</b> If Z-Score &gt; +1.2, open secondary slicing station and stage 2 rested briskets from holding."
+            f"• <b>Action:</b> If Rush Signal &gt; +1.2, open secondary slicing station and stage 2 rested briskets from holding."
         )
 
     # 4. Depletion & Meat Draw
@@ -584,7 +584,7 @@ def answer_smokehouse_query(query: str, gemini_key: str = "") -> str:
         f"🤠 I received: '<i>{query}</i>'\n\n"
         "Here are key quick queries you can run right now:\n"
         "• <b>'sales'</b> — Today's revenue & AOV\n"
-        "• <b>'pacing'</b> — Rush speed & Z-Score\n"
+        "• <b>'pacing'</b> — Rush speed &amp; Rush Signal\n"
         "• <b>'depletion'</b> — Slicing burn rate\n"
         "• <b>'brisket'</b> — Smoker load & holding\n"
         "• <b>'crew'</b> — Staff shift handoffs\n"

@@ -47,7 +47,12 @@ EXCLUDES = [
     
     # Chromium/browser binaries
     "**/browser_downloads/**",
-    "**/playwright/**"
+    "**/playwright/**",
+
+    # Actively-written runtime logs (prevents rclone exit code 6 'source file is being updated')
+    "*.log",
+    "**/*.log",
+    "logs/**"
 ]
 
 def check_rclone():

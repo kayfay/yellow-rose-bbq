@@ -20,13 +20,19 @@ from clover_api.analytics.food_cost_engine import batch_meat_cost, meat_cost_pct
 
 def get_dynamic_baseline_revenue() -> float:
     import sqlite3
+    from collections import defaultdict
     try:
-        conn = sqlite3.connect(DB_PATH)
+        conn = sqlite3.connect(f"file:{DB_PATH.resolve()}?mode=ro", uri=True)
         cur = conn.cursor()
-        cur.execute("SELECT SUM(total_usd)/COUNT(DISTINCT date(created_time)) FROM orders WHERE lower(state)='locked'")
-        res = cur.fetchone()[0]
+        cur.execute("SELECT created_time, total_usd FROM orders WHERE lower(COALESCE(state,'')) = 'locked' AND created_time IS NOT NULL")
+        by_day = defaultdict(float)
+        for ts, amt in cur.fetchall():
+            dt = _parse_to_local(str(ts), naive_is_utc=True)
+            if dt is not None and dt.weekday() != 0:  # exclude closed Mondays
+                by_day[dt.strftime("%Y-%m-%d")] += float(amt or 0.0)
         conn.close()
-        return float(res) if res else 5078.63
+        open_totals = [v for v in by_day.values() if v > 0]
+        return float(sum(open_totals) / len(open_totals)) if open_totals else 5078.63
     except Exception:
         return 5078.63
 
@@ -183,7 +189,7 @@ def generate_forecast_data_polars(days: int = 14) -> Dict[str, Any]:
             if pork_ribs_racks > 45:
                 print(f"[WARN] Capping outlier pork_ribs_racks {pork_ribs_racks} -> 45 on {date_str}")
                 pork_ribs_racks = 45
-            turkey_target_raw = round(turkey_target_cooked / 0.70, 1)
+            turkey_target_raw = round(turkey_target_cooked / 0.778, 1)
             staff_count = min(5, max(2, int(base_revenue // 1000) + 1))
             pit_hours = round(staff_count * 8.5, 1)
 
@@ -216,9 +222,9 @@ def generate_forecast_data_polars(days: int = 14) -> Dict[str, Any]:
     # Generate dynamic insight string
     saturday_record = next((r for r in records if r["day_name"] == "Sat"), records[0])
     raw_b = saturday_record['brisket_raw_lbs']
-    cooked_b = round(raw_b * 0.35, 1)
+    cooked_b = round(raw_b * 0.40, 1)
     raw_p = saturday_record['pork_shoulder_raw_lbs']
-    cooked_p = round(raw_p * 0.44, 1)
+    cooked_p = round(raw_p * 0.60, 1)
     total_raw = round(raw_b + raw_p, 1)
     total_cooked = round(cooked_b + cooked_p, 1)
     insight_string = (

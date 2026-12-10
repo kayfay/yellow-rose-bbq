@@ -286,6 +286,7 @@
    */
   const UNIT_MODE_STORAGE_KEY = 'yr_unit_display_mode_v1';
 
+  // Floor Investigation v3 SSoT mirror of clover_api/analytics/unit_conversions.py
   const KITCHEN_UNIT_SPECS = {
     brisket: {
       name: 'Brisket',
@@ -294,55 +295,56 @@
       lbsPerCut: 16.4,
       cutLabelSingular: 'Brisket',
       cutLabelPlural: 'Briskets',
-      yieldRatio: 0.35,
-      portionsPerCookedLb: 2.3
+      yieldRatio: 0.40,
+      portionsPerCookedLb: 2.46
     },
     pork: {
       name: 'Pork Butt',
-      lbsPerCase: 32.0,
+      lbsPerCase: 20.0,
       cutsPerCase: 4,
-      lbsPerCut: 8.0,
+      lbsPerCut: 5.0,
       cutLabelSingular: 'Butt',
       cutLabelPlural: 'Butts',
-      yieldRatio: 0.44,
-      portionsPerCookedLb: 2.0
+      yieldRatio: 0.60,
+      portionsPerCookedLb: 2.06
     },
     pork_ribs: {
       name: 'Pork Spare Ribs',
       racksPerCase: 6,
       racksPerBag: 2,
-      lbsPerRack: 5.6,
-      lbsPerCase: 33.6,
+      lbsPerRack: 5.0,
+      lbsPerCase: 30.0,
       cutLabelSingular: 'Rack',
       cutLabelPlural: 'Racks',
       yieldRatio: 0.60,
-      bonesPerRack: 12
+      bonesPerRack: 11
     },
     dino_ribs: {
       name: 'Beef Dino Ribs',
       ribsPerCase: 12,
       bagsPerCase: 3,
-      lbsPerRib: 4.0,
-      lbsPerCase: 48.0,
+      lbsPerRib: 1.0,
+      lbsPerCase: 12.0,
       cutLabelSingular: 'Rib',
       cutLabelPlural: 'Ribs',
-      yieldRatio: 0.50
+      yieldRatio: 0.70
     },
     turkey: {
       name: 'Smoked Turkey Breast',
-      lbsPerCase: 20.0,
+      lbsPerCase: 18.0,
       cutsPerCase: 4,
-      lbsPerCut: 4.29,
+      lbsPerCut: 4.5,
       cutLabelSingular: 'Breast',
       cutLabelPlural: 'Breasts',
-      yieldRatio: 0.70,
-      portionsPerCookedLb: 3.2
+      yieldRatio: 0.778,
+      portionsPerCookedLb: 2.37
     },
     sausage: {
       name: 'House Sausage',
       lbsPerBatch: 60.0,
       linksPerLb: 3.0,
-      linksPerBatch: 180,
+      linksPerBatch: 178,
+      blowoutRange: [1, 3],
       cutLabelSingular: 'Link',
       cutLabelPlural: 'Links'
     }
@@ -595,7 +597,29 @@
       `</div>`;
   }
 
+  function safeNum(v, fallback = 0) {
+    const n = Number(v);
+    return Number.isFinite(n) ? n : fallback;
+  }
+
+  function isContainerVisible(el) {
+    if (!el || typeof el.getBoundingClientRect !== 'function') return false;
+    return el.offsetParent !== null && el.getBoundingClientRect().width > 0;
+  }
+
+  function safeResizePlot(el) {
+    if (!el || typeof Plotly === 'undefined' || !el._fullLayout || !isContainerVisible(el)) return;
+    try {
+      Plotly.Plots.resize(el);
+    } catch (_err) {
+      // Non-fatal resize guard
+    }
+  }
+
   // Expose on global namespace and BBQModules.shared
+  global.safeNum = safeNum;
+  global.isContainerVisible = isContainerVisible;
+  global.safeResizePlot = safeResizePlot;
   global.escapeHTML = escapeHTML;
   global.isMobileViewport = isMobileViewport;
   global.isLandscapePhone = isLandscapePhone;

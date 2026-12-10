@@ -19,10 +19,11 @@ def _load_from_database():
     if not DB_PATH.exists():
         return None
     import pandas as pd
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(f"file:{DB_PATH.resolve()}?mode=ro", uri=True)
     try:
-        df_orders = pd.read_sql_query("SELECT created_time, total_usd FROM orders WHERE lower(state)='locked' OR state is null", conn)
-        df_orders["date"] = pd.to_datetime(df_orders["created_time"]).dt.strftime("%Y-%m-%d")
+        df_orders = pd.read_sql_query("SELECT created_time, total_usd FROM orders WHERE lower(COALESCE(state,'')) = 'locked'", conn)
+        ts_utc = pd.to_datetime(df_orders["created_time"], format="ISO8601", errors="coerce", utc=True)
+        df_orders["date"] = ts_utc.dt.tz_convert("America/New_York").dt.strftime("%Y-%m-%d")
         df_orders["total_usd"] = pd.to_numeric(df_orders["total_usd"], errors="coerce").fillna(0.0)
         df_events = pd.read_sql_query("SELECT date, is_holiday, is_jaguars_game FROM weather_events", conn)
     except Exception as e:

@@ -85,11 +85,11 @@ export async function handleWebRequestAccess(request, env) {
         const { policy } = await resolvePolicy(env);
         const existing = extractEmailsFromPolicy(policy);
         if (existing.includes(email)) {
+          // Return generic response to prevent unauthenticated email enumeration
           return new Response(
             JSON.stringify({
               success: true,
-              alreadyApproved: true,
-              message: `Your email (${email}) already has active access! You can log in directly at sausage.allen.tools.`,
+              message: "Your access request has been received. If approved, you can log in at sausage.allen.tools.",
             }),
             { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders } }
           );
@@ -170,12 +170,14 @@ function timingSafeEqualStr(a, b) {
  */
 export async function handleTelegramWebhook(request, env) {
   try {
-    if (env.TELEGRAM_WEBHOOK_SECRET) {
-      const providedSecret = request.headers.get("X-Telegram-Bot-Api-Secret-Token") || "";
-      if (!timingSafeEqualStr(providedSecret, env.TELEGRAM_WEBHOOK_SECRET)) {
-        console.warn("Rejected Telegram webhook with missing or invalid secret token.");
-        return new Response("Unauthorized", { status: 401 });
-      }
+    if (!env.TELEGRAM_WEBHOOK_SECRET) {
+      console.error("TELEGRAM_WEBHOOK_SECRET is not configured; failing closed.");
+      return new Response("Unauthorized", { status: 401 });
+    }
+    const providedSecret = request.headers.get("X-Telegram-Bot-Api-Secret-Token") || "";
+    if (!timingSafeEqualStr(providedSecret, env.TELEGRAM_WEBHOOK_SECRET)) {
+      console.warn("Rejected Telegram webhook with missing or invalid secret token.");
+      return new Response("Unauthorized", { status: 401 });
     }
 
     const update = await request.json();

@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [ master, main ]
 
+permissions:
+  contents: read
+
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -23,6 +26,10 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
 
       - name: Install Node dependencies
         run: npm ci
@@ -31,7 +38,15 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Syntax & Lint Check
-        run: npm run check
+        run: |
+          npm run check
+          node --check sync_trigger/src/index.js
 
-      - name: Run Test Suite
+      - name: Run Python Unit Tests
+        run: python -m unittest discover -s clover_api/tests
+
+      - name: Run Access Agent Tests
+        run: (cd access_agent && npm ci && npm test && npm run check)
+
+      - name: Run Playwright E2E Suite
         run: npm test

@@ -111,8 +111,19 @@
     });
     const parts = Object.fromEntries(dtf.formatToParts(noonUtc).map(p => [p.type, p.value]));
     const nyHourAtNoonUtc = parseInt(parts.hour, 10);
-    const diffHours = (hour !== undefined && hour !== null ? hour : 12) - nyHourAtNoonUtc;
-    return new Date(noonUtc.getTime() + diffHours * 3600000);
+    const targetHour = (hour !== undefined && hour !== null ? hour : 12);
+    const diffHours = targetHour - nyHourAtNoonUtc;
+    let candidate = new Date(noonUtc.getTime() + diffHours * 3600000);
+    // Adjust 1h if crossing a 2:00 AM DST boundary (spring-forward / fall-back)
+    const actualParts = Object.fromEntries(dtf.formatToParts(candidate).map(p => [p.type, p.value]));
+    const actualHour = parseInt(actualParts.hour, 10) % 24;
+    if (actualHour !== targetHour) {
+      let delta = targetHour - actualHour;
+      if (delta > 12) delta -= 24;
+      if (delta < -12) delta += 24;
+      candidate = new Date(candidate.getTime() + delta * 3600000);
+    }
+    return candidate;
   }
 
   /**

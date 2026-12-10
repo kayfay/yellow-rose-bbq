@@ -7,6 +7,7 @@ binding = "AI"
 
 # Required Secrets (set using `wrangler secret put <KEY>`):
 # - TELEGRAM_BOT_TOKEN: Telegram bot API token from @BotFather
+# - TELEGRAM_WEBHOOK_SECRET: Mandatory shared secret for X-Telegram-Bot-Api-Secret-Token (fails closed if unset)
 # - TELEGRAM_ADMIN_IDS: Comma-separated list of authorized numeric Telegram User IDs
 # - CF_ACCOUNT_ID: Cloudflare Account ID
 # - CF_ACCESS_APP_ID: Cloudflare Access Application ID for sausage.allen.tools

@@ -24,11 +24,11 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Ground-truth initial authorized staff whitelist
-const DEFAULT_WHITELIST_EMAILS = [
-  'allenchristophertools@gmail.com', // Pitmaster / Sausage Artisan
-  'yellowrosebbqjax@gmail.com'       // Smokehouse Official / Management
-];
+// Authorized staff whitelist loaded from environment (never hardcode personal emails in public repo)
+const DEFAULT_WHITELIST_EMAILS = (process.env.ACCESS_WHITELIST_EMAILS || '')
+  .split(',')
+  .map((e) => e.trim().toLowerCase())
+  .filter(Boolean);
 
 async function main() {
   const accountId = process.env.CF_ACCOUNT_ID;

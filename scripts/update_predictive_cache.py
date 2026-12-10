@@ -191,7 +191,7 @@ def generate_predictive_cache():
                 pacing_tag = "Slow Period"
                 
             day_hourly.append({
-                "timestamp": f"2026-10-0{5+d_idx}T{h_val:02d}:00:00",
+                "timestamp": f"2026-10-{5+d_idx:02d}T{h_val:02d}:00:00",
                 "hour_display": h_disp,
                 "day_name": short_name,
                 "hour": h_val,

@@ -214,8 +214,9 @@ def run_quick_wind_detection() -> dict:
             meat_draw_hour = orders * 0.85
             cumulative_meat_lbs += meat_draw_hour
 
-            # Rule 1: High Ticket AOV Spike (Catering / Texas Platter Feast)
-            if aov >= 48.0 and sales >= 400.0:
+            # Rule 1: High Ticket AOV Spike (require >= 25% lift above typical AOV and >= $48)
+            safe_base_aov = max(float(base.get("avg_aov", 0.0)), 1.0)
+            if aov >= max(48.0, safe_base_aov * 1.25) and sales >= 400.0:
                 all_detected_alerts.append({
                     "alert_id": f"qw-aov-{date_str}-{h}",
                     "date": date_str,
@@ -224,8 +225,8 @@ def run_quick_wind_detection() -> dict:
                     "event_type": "ticket_spike",
                     "severity": "surge",
                     "severity_badge": "🥩 High-Ticket Surge",
-                    "headline": f"Large Group / Catering Ticket Spike (Average Ticket ${aov:.2f} vs ${base['avg_aov']:.2f} Usual)",
-                    "immediate_present_status": f"Counter ticket size jumped to ${aov:.2f}/order (+{(aov - base['avg_aov'])/base['avg_aov']*100:.0f}% above normal). Multiple high-density platters (King of the Hill $145, Bevo $79, Pitmaster $54) or bulk meat pounds are clearing the cutting block.",
+                    "headline": f"Large Group / Catering Ticket Spike (Average Ticket ${aov:.2f} vs ${safe_base_aov:.2f} Usual)",
+                    "immediate_present_status": f"Counter ticket size jumped to ${aov:.2f}/order (+{(aov - safe_base_aov)/safe_base_aov*100:.0f}% above normal). Multiple high-density platters (King of the Hill $145, Bevo $79, Pitmaster $54) or bulk meat pounds are clearing the cutting block.",
                     "causal_explanation": f"Large office/family group orders concentrated in the {format_hour_12_est(h)} window. While ticket volume ({orders} orders) is steady, meat poundage per transaction has doubled, pulling multiple briskets from holding.",
                     "recommended_pit_action": "Carve whole briskets to order rather than pre-slicing to preserve moisture; alert the prep cook to replenish bulk pint containers of potato salad and mac & cheese.",
                     "velocity_metrics": {
@@ -294,17 +295,19 @@ def run_quick_wind_detection() -> dict:
 
     # Weather quick-wind alert synthesis
     if weather_data and "current" in weather_data:
+        from zoneinfo import ZoneInfo
+        now_et = datetime.now(ZoneInfo("America/New_York"))
         curr_weather = weather_data.get("current", {})
-        precip = curr_weather.get("precipitation", 0.0)
-        temp_f = curr_weather.get("temperature_f", 70.0)
-        wind_mph = curr_weather.get("wind_speed_mph", 5.0)
+        precip = curr_weather.get("precip_in", curr_weather.get("precipitation", 0.0)) or 0.0
+        temp_f = curr_weather.get("temp_f", curr_weather.get("temperature_f", 70.0)) or 70.0
+        wind_mph = curr_weather.get("wind_mph", curr_weather.get("wind_speed_mph", 5.0)) or 5.0
 
         if precip > 0.1 or curr_weather.get("condition") in ("Rain", "Thunderstorm", "Drizzle"):
             all_detected_alerts.append({
                 "alert_id": "qw-weather-rain-live",
-                "date": datetime.now().strftime("%Y-%m-%d"),
-                "hour": datetime.now().hour,
-                "hour_formatted": format_hour_12_est(datetime.now().hour),
+                "date": now_et.strftime("%Y-%m-%d"),
+                "hour": now_et.hour,
+                "hour_formatted": format_hour_12_est(now_et.hour),
                 "event_type": "weather_shift",
                 "severity": "weather",
                 "severity_badge": "🌧️ Weather Shift & Draft Warning",

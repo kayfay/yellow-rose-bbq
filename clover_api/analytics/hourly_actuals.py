@@ -164,7 +164,7 @@ def snapshot_forecast(predictive_path: Path, snapshot_path: Path, now: Optional[
 
 
 def export_hourly_actuals(db_path: Path = DEFAULT_DB_PATH, out_file: Path = OUT_FILE) -> Dict[str, Any]:
-    conn = sqlite3.connect(db_path)
+    conn = sqlite3.connect(f"file:{Path(db_path).resolve()}?mode=ro", uri=True)
     try:
         payload = build_payload(conn)
     finally:

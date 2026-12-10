@@ -129,6 +129,7 @@ def calculate_line_item_bom_cost(item_key: str, qty: float, bom: dict, protein_c
         "bakery_cost": bakery_cost,
         "sides_cost": sides_cost,
         "packaging_cost": packaging_cost,
+        "spices_rubs_cost": 0.0,
         "non_meat_cost": non_meat_cost,
         "total_cogs": total_cogs,
     }
@@ -241,14 +242,16 @@ def _estimate_meat_cost_from_forecast_record(rec: dict, protein_costs: dict) -> 
     pork_raw = float(rec.get("pork_shoulder_raw_lbs") or 0.0)
     ribs_racks = float(rec.get("pork_ribs_racks") or 0.0)
     dino_ribs = float(rec.get("beef_dino_ribs") or 0.0)
-    turkey_raw = float(rec.get("turkey_raw_lbs") or rec.get("turkey_lbs") or 0.0)
+    turkey_raw = float(rec.get("turkey_raw_lbs") or 0.0)
+    if turkey_raw <= 0.0 and rec.get("turkey_lbs"):
+        turkey_raw = round(float(rec.get("turkey_lbs") or 0.0) / 0.778, 2)
     sausage_lbs = float(rec.get("sausage_lbs") or 0.0)
 
     cost = (
         brisket_raw * float(protein_costs.get("brisket", 5.08))
         + pork_raw * float(protein_costs.get("pork", 1.82))
-        + (ribs_racks * 5.6) * float(protein_costs.get("ribs", 2.40))
-        + (dino_ribs * (4.0 / 3.0)) * float(protein_costs.get("dino_ribs", 7.95))
+        + (ribs_racks * 5.0) * float(protein_costs.get("ribs", 2.40))
+        + (dino_ribs * 1.0) * float(protein_costs.get("dino_ribs", 7.95))
         + turkey_raw * float(protein_costs.get("turkey", 3.58))
         + sausage_lbs * float(protein_costs.get("sausage", 3.45))
     )

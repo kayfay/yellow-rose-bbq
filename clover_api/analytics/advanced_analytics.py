@@ -20,13 +20,18 @@ class NumpyEncoder(json.JSONEncoder):
         return super(NumpyEncoder, self).default(obj)
 
 def get_db_connection():
-    return sqlite3.connect(DB_PATH)
+    return sqlite3.connect(f"file:{DB_PATH.resolve()}?mode=ro", uri=True)
 
 def run_all():
     conn = get_db_connection()
     
-    # 1. Market Basket
-    query_items = "SELECT order_id, item_name FROM order_line_items WHERE item_name IS NOT NULL"
+    # 1. Market Basket (locked orders only)
+    query_items = """
+        SELECT l.order_id, l.item_name
+        FROM order_line_items l
+        INNER JOIN orders o ON l.order_id = o.order_id
+        WHERE l.item_name IS NOT NULL AND lower(COALESCE(o.state,'')) = 'locked'
+    """
     df_items = pd.read_sql_query(query_items, conn)
     df_items = df_items[(df_items['item_name'] != '') & (df_items['item_name'] != 'Service Charge') & (df_items['item_name'] != 'Coca Cola Products')]
     basket = df_items.groupby('order_id')['item_name'].apply(set).reset_index()
@@ -48,9 +53,12 @@ def run_all():
         if count >= 5:
             top_pairs.append({"pair": f"{item_a} + {item_b}", "count": int(count), "confidence": float(round(max(conf_a, conf_b) * 100, 1))})
 
-    # 2. Multi-Variate Event/Weather Interaction
-    query_orders = "SELECT date(created_time) as date, SUM(total_usd) as daily_revenue FROM orders WHERE lower(state)='locked' OR state is null GROUP BY date(created_time)"
-    df_orders = pd.read_sql_query(query_orders, conn)
+    # 2. Multi-Variate Event/Weather Interaction (America/New_York dates, locked orders only)
+    query_orders = "SELECT created_time, total_usd FROM orders WHERE lower(COALESCE(state,'')) = 'locked' AND created_time IS NOT NULL"
+    df_raw_orders = pd.read_sql_query(query_orders, conn)
+    ts_utc = pd.to_datetime(df_raw_orders['created_time'], format='ISO8601', errors='coerce', utc=True)
+    df_raw_orders['date'] = ts_utc.dt.tz_convert('America/New_York').dt.strftime('%Y-%m-%d')
+    df_orders = df_raw_orders.groupby('date')['total_usd'].sum().reset_index().rename(columns={'total_usd': 'daily_revenue'})
     query_weather = "SELECT * FROM weather_events"
     df_weather = pd.read_sql_query(query_weather, conn)
     df_merged = pd.merge(df_orders, df_weather, on='date', how='inner')

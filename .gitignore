@@ -67,3 +67,12 @@ agents/
 # Plaintext plate & recipe cost explorer (only encrypted plate_cost_vault.enc.json may be tracked)
 **/plate_cost_explorer.json
 plate_cost_explorer.json
+
+# Hardened Security Ignores (Wave 1A)
+*.orig
+*.sqlite3
+archive/*.csv*
+archive/*.xlsx*
+STAFF_ROSTER.md
+logs/
+rclone.conf

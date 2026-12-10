@@ -155,7 +155,7 @@ def parse_line_items(raw_orders: List[Dict[str, Any]]) -> pd.DataFrame:
     for order in raw_orders:
         order_id = order.get("id")
         created_time = order.get("createdTime")
-        dt = pd.to_datetime(created_time, unit="ms") if created_time else pd.NaT
+        dt = pd.to_datetime(created_time, unit="ms", utc=True).tz_convert("America/New_York") if created_time else pd.NaT
         hour = dt.strftime("%H") if not pd.isna(dt) else None
         
         order_type = order.get("orderType", {}).get("label")
@@ -166,7 +166,11 @@ def parse_line_items(raw_orders: List[Dict[str, Any]]) -> pd.DataFrame:
         discount_amount = sum([d.get("amount", 0) for d in discounts]) if discounts else 0
         
         line_items = order.get("lineItems", {}).get("elements", [])
+        if order.get("deleted"):
+            continue
         for li in line_items:
+            if li.get("refunded") or li.get("exchanged") or li.get("isRevenue") is False:
+                continue
             # Flatten modifications
             mods = li.get("modifications", {}).get("elements", [])
             mod_str = "|".join([m.get("name", "") for m in mods]) if mods else None
@@ -183,7 +187,6 @@ def parse_line_items(raw_orders: List[Dict[str, Any]]) -> pd.DataFrame:
                 "hour": hour,
                 "order_type": order_type,
                 "discount_name": discount_name,
-                # # "discount_amount": discount_amount, # Removed to prevent cartesian duplication # Removed to prevent cartesian duplication
                 "modifications": mod_str
             })
 

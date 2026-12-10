@@ -31,11 +31,12 @@ def build_training_dataset() -> pl.DataFrame:
         print("[WARN] DB not found. Ensure ingest.py and ml_features.py have run.")
         return pl.DataFrame()
 
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(f"file:{DB_PATH.resolve()}?mode=ro", uri=True)
     try:
-        # Load orders and resample to daily revenue (using Pandas for the SQL read, then convert to Polars)
-        df_orders = pd.read_sql_query("SELECT created_time, total_usd FROM orders WHERE lower(state)='locked' OR state is null", conn)
-        df_orders['date'] = pd.to_datetime(df_orders['created_time']).dt.strftime('%Y-%m-%d')
+        # Load locked orders and resample to America/New_York daily revenue
+        df_orders = pd.read_sql_query("SELECT created_time, total_usd FROM orders WHERE lower(COALESCE(state,'')) = 'locked'", conn)
+        ts_utc = pd.to_datetime(df_orders['created_time'], format='ISO8601', errors='coerce', utc=True)
+        df_orders['date'] = ts_utc.dt.tz_convert('America/New_York').dt.strftime('%Y-%m-%d')
         df_daily_sales = df_orders.groupby('date')['total_usd'].sum().reset_index()
         
         # Load external features

@@ -21,7 +21,7 @@ class TestMeatCostFormula(unittest.TestCase):
         # 100 lb brisket $500 + 50 lb pork $100 + 10 lb turkey $40
         # + 30 lb sausage = 90 links x $1.25 = $112.50 + 4 racks x 5.6 lb x $3 = $67.20 + 2 dino x $14.50 = $29
         cost = batch_meat_cost(100, 50, 10, 30, 4, 2, raw_costs=RAW)
-        self.assertEqual(cost, 848.70)
+        self.assertEqual(cost, 841.50)
 
     def test_pct_uses_cost_over_revenue(self):
         self.assertEqual(meat_cost_pct(848.70, 3000.0), 28.3)
@@ -39,10 +39,6 @@ class TestMeatCostFormula(unittest.TestCase):
         self.assertEqual(batch_meat_cost(raw_costs=RAW), 0.0)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 import re
 
 from clover_api.analytics.unit_conversions import UNIT_CONVERSIONS, units_for_raw_lbs
@@ -50,26 +46,26 @@ from clover_api.analytics.unit_conversions import UNIT_CONVERSIONS, units_for_ra
 
 class TestUnitConversions(unittest.TestCase):
     def test_cooked_lbs_per_unit_is_raw_times_yield(self):
-        self.assertAlmostEqual(UNIT_CONVERSIONS["brisket"]["lbs_per_unit"], 5.74, places=2)
-        self.assertEqual(UNIT_CONVERSIONS["brisket"]["owner_reported_cooked_lbs_per_unit"], 5.75)
-        self.assertAlmostEqual(UNIT_CONVERSIONS["pork_butt"]["lbs_per_unit"], 3.52, places=2)
-        self.assertAlmostEqual(UNIT_CONVERSIONS["ribs"]["lbs_per_unit"], 3.36, places=2)
-        self.assertAlmostEqual(UNIT_CONVERSIONS["sausage"]["lbs_per_unit"], 0.33, places=2)
-        self.assertAlmostEqual(UNIT_CONVERSIONS["turkey"]["lbs_per_unit"], 3.0, places=1)
-        self.assertEqual(UNIT_CONVERSIONS["turkey"]["owner_reported_cooked_lbs_per_unit"], 3.0)
+        self.assertAlmostEqual(UNIT_CONVERSIONS["brisket"]["lbs_per_unit"], 6.56, places=2)
+        self.assertEqual(UNIT_CONVERSIONS["brisket"]["owner_reported_cooked_lbs_per_unit"], 6.5)
+        self.assertAlmostEqual(UNIT_CONVERSIONS["pork_butt"]["lbs_per_unit"], 3.0, places=2)
+        self.assertAlmostEqual(UNIT_CONVERSIONS["ribs"]["lbs_per_unit"], 3.0, places=2)
+        self.assertAlmostEqual(UNIT_CONVERSIONS["sausage"]["lbs_per_unit"], 0.28, places=2)
+        self.assertAlmostEqual(UNIT_CONVERSIONS["turkey"]["lbs_per_unit"], 3.5, places=1)
+        self.assertEqual(UNIT_CONVERSIONS["turkey"]["owner_reported_cooked_lbs_per_unit"], 3.5)
 
     def test_case_weights_match_invoice(self):
-        self.assertEqual(UNIT_CONVERSIONS["brisket"]["lbs_per_case"], 82.0)   # 3 cs = $1,257.15 / $5.10
-        self.assertEqual(UNIT_CONVERSIONS["ribs"]["lbs_per_case"], 33.6)      # 5 cs = $402.72 / $2.40
-        self.assertEqual(UNIT_CONVERSIONS["turkey"]["lbs_per_case"], 20.0)
+        self.assertEqual(UNIT_CONVERSIONS["brisket"]["lbs_per_case"], 82.0)
+        self.assertEqual(UNIT_CONVERSIONS["ribs"]["lbs_per_case"], 30.0)
+        self.assertEqual(UNIT_CONVERSIONS["turkey"]["lbs_per_case"], 18.0)
 
     def test_pieces_round_up(self):
         self.assertEqual(units_for_raw_lbs("brisket", 140), 9)
         self.assertEqual(units_for_raw_lbs("brisket", 16.4), 1)
         self.assertEqual(units_for_raw_lbs("brisket", 16.5), 2)
-        self.assertEqual(units_for_raw_lbs("turkey", 4.29), 1)
-        self.assertEqual(units_for_raw_lbs("turkey", 8.58), 2)
-        self.assertEqual(units_for_raw_lbs("turkey", 8.6), 3)
+        self.assertEqual(units_for_raw_lbs("turkey", 4.5), 1)
+        self.assertEqual(units_for_raw_lbs("turkey", 9.0), 2)
+        self.assertEqual(units_for_raw_lbs("turkey", 9.1), 3)
 
     def test_js_kitchen_specs_match_python_dictionary(self):
         js = (ROOT_DIR / "modules" / "shared" / "core_utils.js").read_text()

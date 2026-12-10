@@ -7,7 +7,7 @@
 
 **1\. Overview & Timing**
 
-Primary Vendor: US Foods (Port Orange Division, Customer \#91714857).
+Primary Vendor: US Foods (Customer Account ID — see local `.env`).
 
 Schedule: Run on the 1st of every month for the prior calendar month.
 
@@ -23,7 +23,7 @@ Target Storage: yellow-rose-bbq/data/vendor\_invoices/ (Local Repository Vault).
 
 2\. Log in using your primary store credentials.
 
-3\. Verify the active account displayed is Yellow Rose BBQ (\#91714857).
+3\. Verify the active account displayed is Yellow Rose BBQ (Account ID in local `.env`).
 
 **Step 2.2: Export Report \#1 — "Purchase Detail" (Item Summaries)**
 

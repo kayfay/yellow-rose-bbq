@@ -1,6 +1,6 @@
 {
   "timezone": "America/New_York",
-  "generated_at": "2026-12-09T23:30:41.241353-05:00",
+  "generated_at": "2026-12-10T16:00:21.468584-05:00",
   "days": {
     "2026-08-23": {
       "buckets": [
@@ -2067,23 +2067,23 @@
         },
         {
           "hour": 9,
-          "sales_usd": 111.26,
-          "orders": 1
+          "sales_usd": 0.0,
+          "orders": 0
         },
         {
           "hour": 10,
-          "sales_usd": 169.85,
-          "orders": 1
+          "sales_usd": 0.0,
+          "orders": 0
         },
         {
           "hour": 11,
-          "sales_usd": 589.73,
-          "orders": 19
+          "sales_usd": 0.0,
+          "orders": 0
         },
         {
           "hour": 12,
-          "sales_usd": 592.27,
-          "orders": 16
+          "sales_usd": 387.52,
+          "orders": 9
         },
         {
           "hour": 13,
@@ -2141,8 +2141,8 @@
           "orders": 0
         }
       ],
-      "total_sales_usd": 4194.27,
-      "total_orders": 100
+      "total_sales_usd": 3118.68,
+      "total_orders": 72
     },
     "2026-09-12": {
       "buckets": [
@@ -12223,6 +12223,132 @@
       ],
       "total_sales_usd": 4011.92,
       "total_orders": 97
+    },
+    "2026-12-10": {
+      "buckets": [
+        {
+          "hour": 0,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 1,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 2,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 3,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 4,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 5,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 6,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 7,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 8,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 9,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 10,
+          "sales_usd": 54.83,
+          "orders": 1
+        },
+        {
+          "hour": 11,
+          "sales_usd": 281.19,
+          "orders": 9
+        },
+        {
+          "hour": 12,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 13,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 14,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 15,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 16,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 17,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 18,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 19,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 20,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 21,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 22,
+          "sales_usd": 0.0,
+          "orders": 0
+        },
+        {
+          "hour": 23,
+          "sales_usd": 0.0,
+          "orders": 0
+        }
+      ],
+      "total_sales_usd": 336.02,
+      "total_orders": 10
     }
   },
   "weekday_baseline": {
@@ -12392,7 +12518,7 @@
       ]
     },
     "3": {
-      "n": 14,
+      "n": 15,
       "sales_sum": [
         0.0,
         0.0,
@@ -12404,8 +12530,8 @@
         0.0,
         258.81,
         495.9,
-        417.92,
-        7770.47,
+        472.75,
+        8051.66,
         6664.02,
         4822.2,
         2174.36,
@@ -12430,8 +12556,8 @@
         0,
         1,
         1,
-        1,
-        180,
+        2,
+        189,
         185,
         133,
         72,
@@ -12458,10 +12584,10 @@
         0.0,
         0.01,
         0.0,
-        111.26,
-        1405.74,
-        10796.57,
-        9087.19,
+        0.0,
+        1235.89,
+        10206.84,
+        8882.44,
         6814.61,
         6754.81,
         2826.54,
@@ -12484,10 +12610,10 @@
         0,
         1,
         0,
-        1,
-        9,
+        0,
+        8,
+        217,
         236,
-        243,
         176,
         130,
         82,

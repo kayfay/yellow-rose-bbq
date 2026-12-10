@@ -13,55 +13,60 @@ UNIT_CONVERSIONS = {
     "brisket": {
         "unit_name": "Whole Brisket",
         "unit_name_plural": "Briskets",
-        "raw_lbs_per_unit": 16.4,   # invoice: 3 cs = $1,257.15 at $5.10/lb -> ~82 lb/cs of 5
+        "raw_lbs_per_unit": 16.4,
         "units_per_case": 5,
-        "cook_yield": 0.35,
-        # Owner-confirmed 2026-11-07: one brisket yields 5.75 lb cooked (5 3/4 lb), i.e. ~35% of 16.4 lb raw invoice packer.
-        "owner_reported_cooked_lbs_per_unit": 5.75,
-        "source": "US Foods invoice 2026-09-03 (catch weight, 5.75 lbs cooked confirmed)",
+        "cook_yield": 0.40,  # Floor v3: 30% trim loss (saved to sausage), 40% post-trim yield (6-7 lb cooked)
+        "owner_reported_cooked_lbs_per_unit": 6.5,
+        "clover_retail_per_lb": 30.00,
+        "source": "Floor Investigation v3 SSoT (30% trim -> sausage, 40% post-trim yield, 6-7 lb cooked)",
     },
     "pork_butt": {
         "unit_name": "Pork Butt",
         "unit_name_plural": "Pork Butts",
-        "raw_lbs_per_unit": 8.0,    # yield sheet only; no butt on an invoice yet
+        "raw_lbs_per_unit": 5.0,
         "units_per_case": 4,
-        "cook_yield": 0.44,
-        "source": "data/yellow_rose_bbq_wholesale_yields.csv (confirm with an invoice)",
+        "cook_yield": 0.60,  # Floor v3: 5 lb raw -> ~3 lb usable (~30% loss)
+        "owner_reported_cooked_lbs_per_unit": 3.0,
+        "clover_retail_per_lb": 20.00,
+        "source": "Floor Investigation v3 SSoT (5 lb raw -> ~3 lb usable)",
     },
     "ribs": {
         "unit_name": "Rack of Ribs",
         "unit_name_plural": "Racks of Ribs",
-        "raw_lbs_per_unit": 5.6,    # invoice: 5 cs = $402.72 at $2.40/lb -> ~33.6 lb/cs of 6 racks
+        "raw_lbs_per_unit": 5.0,
         "units_per_case": 6,
-        "cook_yield": 0.60,
-        "source": "US Foods invoice 2026-09-03 (catch weight)",
+        "cook_yield": 0.60,  # Floor v3: 5 lb slab, 10-12 clean bones
+        "bones_per_slab": 11,
+        "source": "Floor Investigation v3 SSoT (5 lb slab, 10-12 clean bones)",
     },
     "sausage": {
         "unit_name": "Link",
         "unit_name_plural": "Links",
         "raw_lbs_per_unit": 1.0 / 3.0,  # 3 links per lb
         "units_per_case": None,
-        "cook_yield": 1.0,
-        "source": "house recipe, 3 links per lb",
+        "cook_yield": 0.85,
+        "batch_stuffed_lbs": 60.0,
+        "blowout_links_range": [1, 3],
+        "source": "Floor Investigation v3 SSoT (~60 lb stuffed batch, 1-3 casing blowouts, 3 links/lb)",
     },
     "dino_ribs": {
         "unit_name": "Beef Dino Rib",
         "unit_name_plural": "Beef Dino Ribs",
-        "raw_lbs_per_unit": 4.0,
+        "raw_lbs_per_unit": 1.0,  # Floor v3: 1 large bone chuck plate (~1 lb total plate wt); no short ribs sold
         "units_per_case": 12,
-        "cook_yield": 0.50,
-        "source": "4 lbs/rib, 12 ribs/case (3 bags)",
+        "cook_yield": 0.70,
+        "source": "Floor Investigation v3 SSoT (1 large bone chuck plate ~1 lb; no short ribs sold)",
     },
     "turkey": {
         "unit_name": "Smoked Turkey Breast",
         "unit_name_plural": "Smoked Turkey Breasts",
-        "raw_lbs_per_unit": 4.29,
+        "raw_lbs_per_unit": 4.5,
         "units_per_case": 4,
-        "lbs_per_case": 20.0,
-        "cook_yield": 0.70,
-        # Owner-confirmed 2026-11-13: each turkey comes out to 3.0 lbs cooked (~4.29 lbs raw @ 70% cook yield).
-        "owner_reported_cooked_lbs_per_unit": 3.0,
-        "source": "Cutting block confirmed: 3.0 lbs cooked per breast (~4.29 lbs raw, 70% yield, 20 lbs/case raw)",
+        "lbs_per_case": 18.0,
+        "cook_yield": 0.778,  # Floor v3: 4.5 lb raw -> 3.5 lb cooked (77.8% net yield)
+        "owner_reported_cooked_lbs_per_unit": 3.5,
+        "clover_retail_per_lb": 21.00,
+        "source": "Floor Investigation v3 SSoT (4.5 lb raw -> 3.5 lb cooked, 77.8% net yield)",
     },
 }
 

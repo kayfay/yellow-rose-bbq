@@ -214,14 +214,18 @@ def store_records(conn: sqlite3.Connection, orders: list, payments: list):
             client_dt_str
         ))
 
-        dt = pd.to_datetime(c_time, unit="ms") if c_time else None
+        dt = pd.to_datetime(c_time, unit="ms", utc=True).tz_convert("America/New_York") if c_time else None
         hour = dt.strftime("%H") if dt is not None else None
         order_type = order.get("orderType", {}).get("label") if isinstance(order.get("orderType"), dict) else None
         discounts = order.get("discounts", {}).get("elements", []) if isinstance(order.get("discounts"), dict) else []
         discount_name = discounts[0].get("name") if discounts else None
 
         line_items = order.get("lineItems", {}).get("elements", []) if isinstance(order.get("lineItems"), dict) else []
+        if order.get("deleted"):
+            continue
         for li in line_items:
+            if li.get("refunded") or li.get("exchanged") or li.get("isRevenue") is False:
+                continue
             mods = li.get("modifications", {}).get("elements", []) if isinstance(li.get("modifications"), dict) else []
             mod_str = "|".join([m.get("name", "") for m in mods]) if mods else None
 

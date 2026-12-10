@@ -37,7 +37,7 @@ test.describe('Accessibility & Staff-Site Hygiene', () => {
 
     // Verify no banned jargon in visible text on main prep view
     const bodyText = await page.locator('body').innerText();
-    for (const banned of ['MultiMeatForecaster', 'Z-Score', 'DOW Base', 'Stadium Lift']) {
+    for (const banned of ['MultiMeatForecaster', 'Z-Score', 'DOW Base', 'Stadium Lift', '.csv', '.xlsx']) {
       expect(bodyText).not.toContain(banned);
     }
   });

@@ -261,16 +261,27 @@ def compute_pos_supply_depletion(df_usage: pd.DataFrame) -> List[Dict[str, Any]]
     Uses order_type where populated and 55% Dine-In / 45% To-Go fallback when blank.
     """
     db_path = MASTER_POS_DB if (MASTER_POS_DB.exists() and MASTER_POS_DB.stat().st_size > 65536) else FALLBACK_POS_DB
-    conn = sqlite3.connect(str(db_path))
+    conn = sqlite3.connect(f"file:{db_path.resolve()}?mode=ro", uri=True)
     cur = conn.cursor()
 
     cur.execute("""
-        SELECT item_name, COALESCE(quantity, 1.0) as qty, COALESCE(order_type, '') as otype,
-               COALESCE(modifications, '') as mods, substr(created_time, 1, 10) as dt
-        FROM order_line_items
+        SELECT l.item_name, COALESCE(l.quantity, 1.0) as qty, COALESCE(l.order_type, '') as otype,
+               COALESCE(l.modifications, '') as mods, l.created_time as ts
+        FROM order_line_items l
+        INNER JOIN orders o ON l.order_id = o.order_id
+        WHERE lower(COALESCE(o.state,'')) = 'locked'
     """)
-    pos_rows = cur.fetchall()
+    raw_rows = cur.fetchall()
     conn.close()
+
+    from clover_api.tz_utils import utc_to_et_date_str
+    pos_rows = []
+    for item_name, qty, otype, mods, ts in raw_rows:
+        try:
+            dt_et = utc_to_et_date_str(ts) if ts else ""
+        except Exception:
+            dt_et = str(ts)[:10] if ts else ""
+        pos_rows.append((item_name, qty, otype, mods, dt_et))
 
     service_days = len({r[4] for r in pos_rows if r[4]}) or 90
 

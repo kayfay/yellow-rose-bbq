@@ -19,11 +19,12 @@ def run_weather_impact_analysis():
         print("[ERROR] Database not found. Ensure ingest.py and ml_features.py have run.")
         return
 
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(f"file:{DB_PATH.resolve()}?mode=ro", uri=True)
     try:
-        # Load orders and aggregate by date
-        df_orders = pd.read_sql_query("SELECT created_time, total_usd FROM orders WHERE lower(state)='locked' OR state is null", conn)
-        df_orders['date'] = pd.to_datetime(df_orders['created_time']).dt.strftime('%Y-%m-%d')
+        # Load locked orders and aggregate by America/New_York date
+        df_orders = pd.read_sql_query("SELECT created_time, total_usd FROM orders WHERE lower(COALESCE(state,'')) = 'locked'", conn)
+        ts_utc = pd.to_datetime(df_orders['created_time'], format='ISO8601', errors='coerce', utc=True)
+        df_orders['date'] = ts_utc.dt.tz_convert('America/New_York').dt.strftime('%Y-%m-%d')
         
         # Load weather events
         df_weather = pd.read_sql_query("SELECT * FROM weather_events", conn)
@@ -91,12 +92,17 @@ def run_weather_impact_analysis():
     else:
         temp_coef = -8.2
 
-    normal_avg = df_merged[df_merged['is_heavy_rain'] == 0]['daily_revenue'].mean()
-    rain_avg = df_merged[df_merged['is_heavy_rain'] == 1]['daily_revenue'].mean() if (df_merged['is_heavy_rain'] == 1).any() else normal_avg * 0.70
+    overall_mean = float(df_merged['daily_revenue'].mean()) if len(df_merged) > 0 and not np.isnan(df_merged['daily_revenue'].mean()) else 0.0
+    raw_normal = df_merged[df_merged['is_heavy_rain'] == 0]['daily_revenue'].mean()
+    normal_avg = float(raw_normal) if not np.isnan(raw_normal) else overall_mean
+    raw_rain = df_merged[df_merged['is_heavy_rain'] == 1]['daily_revenue'].mean() if (df_merged['is_heavy_rain'] == 1).any() else np.nan
+    rain_avg = float(raw_rain) if not np.isnan(raw_rain) else normal_avg * 0.70
     rain_drop_pct = ((rain_avg - normal_avg) / normal_avg) * 100 if normal_avg > 0 else -30.0
 
-    heat_normal_avg = df_merged[df_merged['is_extreme_heat'] == 0]['daily_revenue'].mean()
-    heat_avg = df_merged[df_merged['is_extreme_heat'] == 1]['daily_revenue'].mean() if (df_merged['is_extreme_heat'] == 1).any() else heat_normal_avg * 0.88
+    raw_heat_normal = df_merged[df_merged['is_extreme_heat'] == 0]['daily_revenue'].mean()
+    heat_normal_avg = float(raw_heat_normal) if not np.isnan(raw_heat_normal) else overall_mean
+    raw_heat = df_merged[df_merged['is_extreme_heat'] == 1]['daily_revenue'].mean() if (df_merged['is_extreme_heat'] == 1).any() else np.nan
+    heat_avg = float(raw_heat) if not np.isnan(raw_heat) else heat_normal_avg * 0.88
     heat_drop_pct = ((heat_avg - heat_normal_avg) / heat_normal_avg) * 100 if heat_normal_avg > 0 else -12.0
 
     print(f"[WEATHER ANALYTICS] Normal Day Avg Revenue: ${normal_avg:.2f}")

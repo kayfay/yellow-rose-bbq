@@ -875,7 +875,16 @@ def compile_master_workbook_and_docs() -> Dict[str, Any]:
             round(float(grp["wt_num"].sum()), 2),
             round(float(grp["ext_usd"].sum()), 2),
         ])
-    s16_rows.sort(key=lambda x: (str(x[1]), str(x[0])), reverse=True)
+    def _iso_invoice_date(raw_date: Any) -> str:
+        s = str(raw_date or "").strip()
+        for fmt in ("%m/%d/%Y", "%Y-%m-%d", "%m/%d/%y"):
+            try:
+                return datetime.strptime(s, fmt).strftime("%Y-%m-%d")
+            except ValueError:
+                continue
+        return s
+
+    s16_rows.sort(key=lambda x: (_iso_invoice_date(x[1]), str(x[0])), reverse=True)
     wb_tabs.append(("16_USFoods_Invoice_History", s16_hdr, s16_rows))
 
     # -------------------------------------------------------------------------

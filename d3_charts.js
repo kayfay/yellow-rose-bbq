@@ -54,6 +54,7 @@ function injectMobileFaceCallouts(container, peakLabel, lowLabel, nowLabel) {
 function renderD3ForecastingChart(containerId, records, anomalies = [], selectedCat = 'baseline') {
     const container = document.getElementById(containerId);
     if (!container) return;
+    if (typeof isContainerVisible === 'function' && !isContainerVisible(container)) return;
     if (!Array.isArray(records) || records.length === 0) return;
 
     const isMobile = isMobileViewport();
@@ -80,7 +81,7 @@ function renderD3ForecastingChart(containerId, records, anomalies = [], selected
         return {
             ...r,
             turkey_lbs: tRaw || (tCooked ? Math.round(tCooked / 0.70) : 0),
-            pork_ribs_lbs: (r.pork_ribs_racks || 0) * (((window.KITCHEN_UNIT_SPECS || {}).pork_ribs || {}).lbsPerRack || 5.6),
+            pork_ribs_lbs: (r.pork_ribs_racks || 0) * (((window.KITCHEN_UNIT_SPECS || {}).pork_ribs || {}).lbsPerRack || 5.0),
             beef_dino_ribs_lbs: (r.beef_dino_ribs || 0) * 4,
             brisket_raw_lbs: r.brisket_raw_lbs || 0,
             pork_shoulder_raw_lbs: r.pork_shoulder_raw_lbs || 0,
@@ -322,11 +323,12 @@ function renderD3ForecastingChart(containerId, records, anomalies = [], selected
             );
             if (isMobile) {
                 const px = x(`${peakObj.rec.date} (${peakObj.rec.day_name})`);
-                if (px !== undefined) {
+                const _safe = typeof safeNum === 'function' ? safeNum : (v, fb = 0) => (Number.isFinite(Number(v)) ? Number(v) : fb);
+                if (px !== undefined && Number.isFinite(peakObj.total)) {
                     svg.append("text")
                         .attr("class", "d3-mobile-face-annotation")
-                        .attr("x", px + x.bandwidth() / 2)
-                        .attr("y", Math.max(12, y(peakObj.total) - 6))
+                        .attr("x", _safe(px + x.bandwidth() / 2, 0))
+                        .attr("y", Math.max(12, _safe(y(peakObj.total) - 6, 12)))
                         .attr("text-anchor", "middle")
                         .style("fill", "#fbbf24")
                         .style("font-size", "10px")

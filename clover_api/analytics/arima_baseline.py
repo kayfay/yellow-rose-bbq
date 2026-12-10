@@ -54,10 +54,10 @@ def build_arima_forecast(forecast_days: int = 14):
         print("[ERROR] Database not found. Cannot run ARIMA baseline.")
         return
 
-    # 1. Load Data
-    conn = sqlite3.connect(eff_db)
+    # 1. Load Data (read-only, locked orders only)
+    conn = sqlite3.connect(f"file:{Path(eff_db).resolve()}?mode=ro", uri=True)
     try:
-        df_orders = pl.read_database("SELECT created_time, total_usd FROM orders WHERE lower(state)='locked' OR state is null", conn)
+        df_orders = pl.read_database("SELECT created_time, total_usd FROM orders WHERE lower(COALESCE(state,'')) = 'locked'", conn)
     except Exception as e:
         print(f"[WARN] DB Read failed: {e}")
         df_orders = pl.DataFrame()
@@ -85,16 +85,18 @@ def build_arima_forecast(forecast_days: int = 14):
     # Ensure full date range for each category
     all_dates = pd.date_range(start=pd_daily['date'].min(), end=pd_daily['date'].max(), freq='D')
     
-    # 3. Overall Demand Index (from orders total_usd)
+    # 3. Overall Demand Index (from orders total_usd, bucketed in America/New_York)
     df_orders = df_orders.to_pandas()
-    df_orders['date'] = pd.to_datetime(df_orders['created_time'], format='ISO8601', errors='coerce').dt.strftime('%Y-%m-%d')
+    ts_utc = pd.to_datetime(df_orders['created_time'], format='ISO8601', errors='coerce', utc=True)
+    df_orders['date'] = ts_utc.dt.tz_convert('America/New_York').dt.strftime('%Y-%m-%d')
     df_daily_rev = df_orders.groupby('date')['total_usd'].sum().reset_index()
     df_daily_rev['date'] = pd.to_datetime(df_daily_rev['date'])
     df_daily_rev = df_daily_rev[df_daily_rev['date'] < today]
     df_daily_rev.set_index('date', inplace=True)
     df_daily_rev = df_daily_rev.asfreq('D', fill_value=0)
     
-    baseline_avg = df_daily_rev['total_usd'].mean() if len(df_daily_rev) > 0 and df_daily_rev['total_usd'].mean() > 0 else 2700.0
+    open_days_rev = df_daily_rev[df_daily_rev.index.dayofweek != 0]['total_usd']
+    baseline_avg = open_days_rev[open_days_rev > 0].mean() if len(open_days_rev[open_days_rev > 0]) > 0 else 2700.0
     last_rev_date = df_daily_rev.index.max() if len(df_daily_rev) > 0 else (today - pd.Timedelta(days=1))
     gap_rev_days = max(0, int((today - pd.Timedelta(days=1) - last_rev_date).days))
     target_future_index = pd.date_range(start=today, periods=forecast_days, freq='D')

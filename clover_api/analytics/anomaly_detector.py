@@ -27,15 +27,16 @@ def detect_anomalies(contamination: float = 0.05):
         print("[WARN] Database not found. Please run ingest.py to fetch Clover data.")
         return None
 
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(f"file:{DB_PATH.resolve()}?mode=ro", uri=True)
     try:
-        # Load daily sales
-        df_orders = pd.read_sql_query("SELECT created_time, total_usd FROM orders WHERE lower(state)='locked' OR state is null", conn)
+        # Load locked daily sales bucketed in America/New_York
+        df_orders = pd.read_sql_query("SELECT created_time, total_usd FROM orders WHERE lower(COALESCE(state,'')) = 'locked'", conn)
         if df_orders.empty:
             print("[WARN] No order data found in database.")
             return None
             
-        df_orders['date'] = pd.to_datetime(df_orders['created_time']).dt.strftime('%Y-%m-%d')
+        ts_utc = pd.to_datetime(df_orders['created_time'], format='ISO8601', errors='coerce', utc=True)
+        df_orders['date'] = ts_utc.dt.tz_convert('America/New_York').dt.strftime('%Y-%m-%d')
         df_daily = df_orders.groupby('date')['total_usd'].sum().reset_index()
         
     except Exception as e:
@@ -54,7 +55,7 @@ def detect_anomalies(contamination: float = 0.05):
     
     # Calculate the rolling mean for that specific day of the week to establish a baseline
     df_daily['dow_mean'] = df_daily.groupby('day_of_week')['total_usd'].transform('mean')
-    df_daily['dow_std'] = df_daily.groupby('day_of_week')['total_usd'].transform('std').fillna(1.0)
+    df_daily['dow_std'] = df_daily.groupby('day_of_week')['total_usd'].transform('std').replace(0, 1.0).fillna(1.0)
     
     # Feature 1: The Z-Score relative to that specific day of the week
     df_daily['revenue_zscore'] = (df_daily['total_usd'] - df_daily['dow_mean']) / df_daily['dow_std']

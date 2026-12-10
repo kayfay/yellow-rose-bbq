@@ -19,11 +19,11 @@
   ];
 
   const MEAT_META = [
-    { key: 'brisket', label: 'Brisket', unit: 'packer', plural: 'packers', cookedPerUnit: 5.75, rawPerUnit: 16.4, unitsPerCase: 5 },
-    { key: 'pork_butt', label: 'Pulled Pork', unit: 'butt', plural: 'butts', cookedPerUnit: 3.52, rawPerUnit: 8.0, unitsPerCase: 4 },
-    { key: 'pork_ribs', label: 'Pork Ribs', unit: 'rack', plural: 'racks', cookedPerUnit: 3.36, rawPerUnit: 5.6, unitsPerCase: 6 },
-    { key: 'turkey', label: 'Smoked Turkey', unit: 'breast', plural: 'breasts', cookedPerUnit: 3.0, rawPerUnit: 4.29, unitsPerCase: 4 },
-    { key: 'sausage', label: 'House Sausage', unit: 'lb', plural: 'lbs', cookedPerUnit: 1.0, rawPerUnit: 1.18, unitsPerCase: 50 }
+    { key: 'brisket', specKey: 'brisket', label: 'Brisket', unit: 'packer', plural: 'packers', cookedPerUnit: 6.5, rawPerUnit: 16.4, unitsPerCase: 5 },
+    { key: 'pork_butt', specKey: 'pork', label: 'Pulled Pork', unit: 'butt', plural: 'butts', cookedPerUnit: 3.0, rawPerUnit: 5.0, unitsPerCase: 4 },
+    { key: 'pork_ribs', specKey: 'pork_ribs', label: 'Pork Ribs', unit: 'rack', plural: 'racks', cookedPerUnit: 3.0, rawPerUnit: 5.0, unitsPerCase: 6 },
+    { key: 'turkey', specKey: 'turkey', label: 'Smoked Turkey', unit: 'breast', plural: 'breasts', cookedPerUnit: 3.5, rawPerUnit: 4.5, unitsPerCase: 4 },
+    { key: 'sausage', specKey: 'sausage', label: 'House Sausage', unit: 'lb', plural: 'lbs', cookedPerUnit: 1.0, rawPerUnit: 1.18, unitsPerCase: 60 }
   ];
 
   function safeReadOrders() {
@@ -51,16 +51,19 @@
 
   function getSpec(meta) {
     const specs = global.KITCHEN_UNIT_SPECS || {};
-    const s = specs[meta.key];
+    const s = specs[meta.specKey || meta.key];
     if (!s) return meta;
+    const raw = Number(s.lbsPerCut || s.lbsPerRack || s.raw_lbs_per_unit || meta.rawPerUnit);
+    const yieldRatio = Number(s.yieldRatio || 0);
+    const computedCooked = raw && yieldRatio ? Number((raw * yieldRatio).toFixed(2)) : meta.cookedPerUnit;
     return {
       key: meta.key,
       label: meta.label,
       unit: meta.unit,
       plural: meta.plural,
-      cookedPerUnit: Number(s.lbs_per_unit || s.owner_reported_cooked_lbs_per_unit || meta.cookedPerUnit),
-      rawPerUnit: Number(s.raw_lbs_per_unit || meta.rawPerUnit),
-      unitsPerCase: Number(s.units_per_case || meta.unitsPerCase)
+      cookedPerUnit: Number(s.lbs_per_unit || s.owner_reported_cooked_lbs_per_unit || computedCooked),
+      rawPerUnit: raw,
+      unitsPerCase: Number(s.cutsPerCase || s.racksPerCase || s.lbsPerBatch || s.units_per_case || meta.unitsPerCase)
     };
   }
 

@@ -10,19 +10,21 @@ class DatabaseRouter:
         self.hist_payload_path = ANALYTICS_DIR / "historical_payload.json"
 
     def get_actual_sales(self, date: str, item: str):
-        conn = sqlite3.connect(self.db_path)
+        from pathlib import Path
+        conn = sqlite3.connect(f"file:{Path(self.db_path).resolve()}?mode=ro", uri=True)
         cur = conn.cursor()
         # Ensure date format is YYYY-MM-DD
         try:
             parsed_date = datetime.strptime(date, "%m/%d/%Y").strftime("%Y-%m-%d")
-        except:
+        except ValueError:
             parsed_date = date
-            
+
+        escaped_item = str(item or "").lower().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
         cur.execute("""
             SELECT SUM(quantity) 
             FROM order_line_items 
-            WHERE date(created_time) = ? AND lower(item_name) LIKE ?
-        """, (parsed_date, f"%{item}%"))
+            WHERE date(created_time) = ? AND lower(item_name) LIKE ? ESCAPE '\\'
+        """, (parsed_date, f"%{escaped_item}%"))
         res = cur.fetchone()[0]
         conn.close()
 

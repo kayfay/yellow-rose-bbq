@@ -9,6 +9,13 @@
 
 set -eo pipefail
 
+# Prevent overlapping 30-min cron runs from racing on SQLite/git
+exec 9>/tmp/yrb_cron_pipeline.lock
+if ! flock -n 9; then
+    echo "[CRON SKIP] $(date '+%Y-%m-%d %H:%M:%S %Z') — Another pipeline run holds /tmp/yrb_cron_pipeline.lock. Exiting cleanly."
+    exit 0
+fi
+
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 cd "${REPO_ROOT}"
@@ -38,7 +45,7 @@ echo "Using Python: ${PYTHON_BIN}"
 echo "================================================================="
 
 # 1. Live Clover POS Ingestion & Master DB Merge
-echo "--> [1/6] Ingesting Live Clover POS Orders & Itemized Line Items..."
+echo "--> [1/7] Ingesting Live Clover POS Orders & Itemized Line Items..."
 PYTHONPATH="${REPO_ROOT}/clover_api:${REPO_ROOT}" ${PYTHON_BIN} clover_api/ingest.py || echo "[WARN] clover_api/ingest.py encountered non-fatal error"
 PYTHONPATH="${REPO_ROOT}/clover_api:${REPO_ROOT}" ${PYTHON_BIN} clover_api/ingest_itemized.py || echo "[WARN] clover_api/ingest_itemized.py encountered non-fatal error"
 
@@ -77,22 +84,29 @@ if src.exists() and dst.exists() and src.stat().st_size > 4096:
     conn.close()
 ' || true
 
-# 2. Core Forecasting & Analytics Refresh
-echo "--> [2/6] Refreshing Historical, ARIMA, Dashboard & Daily Brief Payloads..."
-${PYTHON_BIN} generate_historical_payload.py || true
-${PYTHON_BIN} clover_api/analytics/food_cost_engine.py || true
-${PYTHON_BIN} clover_api/analytics/arima_baseline.py || true
-${PYTHON_BIN} clover_api/analytics/dashboard.py || true
-${PYTHON_BIN} scripts/update_predictive_cache.py || true
-${PYTHON_BIN} scripts/daily_insight_engine.py || true
+# 2. Core Forecasting & Analytics Refresh (full canonical set)
+echo "--> [2/7] Refreshing Historical, Baselines, Menu Mix, Weather, Events, Shifts, ARIMA, Dashboard & Daily Brief..."
+${PYTHON_BIN} generate_historical_payload.py || echo "[WARN] generate_historical_payload.py failed"
+${PYTHON_BIN} clover_api/analytics/dow_baselines.py || echo "[WARN] dow_baselines.py failed"
+${PYTHON_BIN} clover_api/analytics/menu_mix.py || echo "[WARN] menu_mix.py failed"
+${PYTHON_BIN} clover_api/analytics/ml_features.py || echo "[WARN] ml_features.py failed"
+${PYTHON_BIN} clover_api/analytics/weather_impact.py || echo "[WARN] weather_impact.py failed"
+${PYTHON_BIN} clover_api/analytics/event_impact.py || echo "[WARN] event_impact.py failed"
+${PYTHON_BIN} clover_api/analytics/shift_forecast.py || echo "[WARN] shift_forecast.py failed"
+${PYTHON_BIN} clover_api/analytics/advanced_analytics.py || echo "[WARN] advanced_analytics.py failed"
+${PYTHON_BIN} clover_api/analytics/food_cost_engine.py || echo "[WARN] food_cost_engine.py failed"
+${PYTHON_BIN} clover_api/analytics/arima_baseline.py || echo "[WARN] arima_baseline.py failed"
+${PYTHON_BIN} clover_api/analytics/dashboard.py || echo "[WARN] dashboard.py failed"
+${PYTHON_BIN} scripts/update_predictive_cache.py || echo "[WARN] update_predictive_cache.py failed"
+${PYTHON_BIN} scripts/daily_insight_engine.py || echo "[WARN] daily_insight_engine.py failed"
 
 # 3. Multimodal ML Data Intelligence Engine
-echo "--> [3/6] Running Multimodal ML Data Intelligence Engine..."
-${PYTHON_BIN} scripts/ml_data_intelligence_engine.py || true
+echo "--> [3/7] Running Multimodal ML Data Intelligence Engine..."
+${PYTHON_BIN} scripts/ml_data_intelligence_engine.py || echo "[WARN] ml_data_intelligence_engine.py failed"
 
 # 4. Hourly Quick-Wind Detector
-echo "--> [4/6] Running Hourly Quick-Wind Detector..."
-${PYTHON_BIN} scripts/hourly_quick_wind_detector.py || true
+echo "--> [4/7] Running Hourly Quick-Wind Detector..."
+${PYTHON_BIN} scripts/hourly_quick_wind_detector.py || echo "[WARN] hourly_quick_wind_detector.py failed"
 
 # 5. Analytics Payloads Bundler (clover_api/analytics/payloads.js & sync_status.json)
 echo "--> [5/7] Bundling Analytics Payloads..."
@@ -107,14 +121,21 @@ else
     git add -u clover_api/analytics/ analytics/ api/analytics/ WEBSITE_MENU.md 2>/dev/null || true
     if ! git diff --staged --quiet; then
         git commit -m "chore(data): auto-update clover api analytics data (every 30 mins)" || true
+        PUSH_OK=0
         for attempt in 1 2 3; do
-            if git pull --rebase -X theirs --autostash origin master && git push origin master; then
+            if git pull --rebase origin master && git push origin master; then
                 echo "[GIT SYNC] Successfully pushed fresh analytics payloads to origin/master."
+                PUSH_OK=1
                 break
             fi
+            git rebase --abort 2>/dev/null || true
             echo "[GIT SYNC WARN] Push attempt ${attempt}/3 failed; retrying in 2s..."
             sleep 2
         done
+        if [ "${PUSH_OK}" -ne 1 ]; then
+            echo "[GIT SYNC ERROR] All 3 push attempts to origin/master failed!" >&2
+            exit 1
+        fi
     else
         echo "[GIT SYNC] No payload diffs to commit."
     fi

@@ -1,5 +1,6 @@
 import json
 import os
+import sys
 from pathlib import Path
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -27,7 +28,7 @@ def build_payloads():
     
     payloads = {}
     warn_count = 0
-    for filename in ["dashboard_payload", "weather_payload", "event_payload", "shift_payload", "category_payload", "advanced_payload", "predictive_payload", "historical_payload", "calendar_events", "hourly_actuals", "forecast_snapshots", "daily_executive_brief", "ml_insights", "quick_wind_alerts", "full_cogs", "menu_mix", "plate_cost_vault.enc"]:
+    for filename in ["dashboard_payload", "weather_payload", "event_payload", "shift_payload", "advanced_payload", "predictive_payload", "historical_payload", "calendar_events", "hourly_actuals", "forecast_snapshots", "daily_executive_brief", "ml_insights", "quick_wind_alerts", "full_cogs", "menu_mix"]:
         filepath = analytics_dir / (filename + ".json")
         if filepath.exists():
             with open(filepath, 'r') as f:
@@ -71,8 +72,23 @@ def build_payloads():
                                 
                                 data["forecast"]["forecast_records"] = new_records
                                 
-                    key_name = "plate_cost_vault_enc" if filename == "plate_cost_vault.enc" else filename
-                    payloads[key_name] = data
+                    if filename == "full_cogs" and isinstance(data, dict):
+                        # Strip granular wholesale component breakdowns from public payloads.js (keep aggregate non_meat_cost & totals)
+                        data = dict(data)
+                        if isinstance(data.get("daily"), dict):
+                            sanitized_daily = {}
+                            for d_key, entry in data["daily"].items():
+                                if isinstance(entry, dict):
+                                    sanitized_daily[d_key] = {
+                                        k: v for k, v in entry.items()
+                                        if k not in ("bakery_cost", "sides_cost", "packaging_cost", "spices_rubs_cost")
+                                    }
+                                else:
+                                    sanitized_daily[d_key] = entry
+                            data["daily"] = sanitized_daily
+                        data.pop("non_meat_ratios_by_category", None)
+
+                    payloads[filename] = data
                 except json.JSONDecodeError:
                     warn_count += 1
                     print(f"[WARN] Error parsing {filename}")
@@ -85,15 +101,31 @@ def build_payloads():
     payloads["schema_version"] = "2.4"
 
     js_content = (
-        f"window.BBQ_PAYLOADS = {json.dumps(payloads, indent=2)};\n"
+        f"window.BBQ_PAYLOADS = {json.dumps(payloads, separators=(',', ':'), allow_nan=False)};\n"
         f"window.FULL_COGS_PAYLOAD = window.BBQ_PAYLOADS.full_cogs || {{}};\n"
     )
-    
+
+    # Pre-write secret & private filename leak gate
+    for forbidden_tok in ("CLOVER_API_KEY", "DATA_VAULT_KEY", "91714857", "yellow_rose_bbq_cogs.csv"):
+        if forbidden_tok in js_content:
+            raise RuntimeError(f"[SECURITY ABORT] Forbidden token '{forbidden_tok}' detected in payloads.js!")
+
     outpath = analytics_dir / "payloads.js"
-    with open(outpath, 'w') as f:
+    tmp_path = analytics_dir / "payloads.js.tmp"
+    with open(tmp_path, 'w') as f:
         f.write(js_content)
-        
-    print(f"[PAYLOADS] Built {len(payloads)} sections ({warn_count} warnings) -> {outpath}")
+    os.replace(tmp_path, outpath)
+
+    print(f"[PAYLOADS] Built {len(payloads)} sections ({warn_count} warnings, {outpath.stat().st_size / 1024:.1f} KB) -> {outpath}")
+
+    # Sync ?v= cache-buster hash in index.html
+    try:
+        import subprocess
+        bump_script = analytics_dir.parent.parent / "scripts" / "bump_asset_versions.py"
+        if bump_script.exists():
+            subprocess.run([sys.executable, str(bump_script)], check=False)
+    except Exception as e:
+        print(f"[WARN] bump_asset_versions.py skipped: {e}")
 
     # Generate sync_status.json so payload and sync status are always in sync
     p_data = payloads.get("predictive_payload", {})
@@ -104,11 +136,12 @@ def build_payloads():
     fc = sk.get("estimated_food_cost_pct")
     msg = f"Est. Meat Cost: ${cogs:,.2f} ({fc if fc is not None else '--'}% of sales)" if cogs else "Live POS & Analytics Data Synchronized"
 
+    runner_label = "Every 30 minutes via GitHub Actions" if os.environ.get("GITHUB_ACTIONS") else "Every 30 minutes via local cron"
     status = {
         "last_synced_at": now_ny.isoformat(),
         "status": "success",
         "message": msg,
-        "next_scheduled_sync": "Every 30 minutes via GitHub Actions"
+        "next_scheduled_sync": runner_label
     }
 
     for target_dir in [analytics_dir, analytics_dir.parent.parent / "analytics"]:

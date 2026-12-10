@@ -8,7 +8,7 @@ import polars as pl
 from typing import Dict, Any
 
 MENU_GROUPS = {
-    "brisket_lbs": ["brisket", "sliced brisket", "chopped lean", "moist sandwich", "chopped moist", "bevo platter"],
+    "brisket_lbs": ["brisket", "sliced brisket", "chopped lean", "moist sandwich", "lean sandwich", "two-step", "two step", "chopped moist", "bevo platter"],
     "pulled_pork_lbs": ["pulled pork", "pork sandwich"],
     "pork_ribs_racks": ["pork spare rib", "spare ribs", "1/2 rack", "full rack", "single bone"],
     "beef_dino_ribs": ["dino rib", "beef rib", "beef dino rib"],

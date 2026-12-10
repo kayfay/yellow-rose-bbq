@@ -7,11 +7,11 @@ from clover_api.analytics.food_cost_engine import record_batch_cost, meat_cost_p
 from clover_api.tz_utils import utc_to_et_date_str
 
 DB_PATH = 'data/clover_sales_master.db' if os.path.exists('data/clover_sales_master.db') else 'clover_api/data/clover_sales.db'
-conn = sqlite3.connect(DB_PATH)
+conn = sqlite3.connect(f"file:{os.path.abspath(DB_PATH)}?mode=ro", uri=True)
 cursor = conn.cursor()
 
-# Bucket all orders strictly by America/New_York date
-cursor.execute("SELECT created_time, total_usd FROM orders WHERE created_time IS NOT NULL")
+# Bucket all locked orders strictly by America/New_York date
+cursor.execute("SELECT created_time, total_usd FROM orders WHERE created_time IS NOT NULL AND lower(COALESCE(state,'')) = 'locked'")
 daily_revenue = defaultdict(float)
 for ts, total_usd in cursor.fetchall():
     try:
@@ -19,11 +19,13 @@ for ts, total_usd in cursor.fetchall():
     except Exception:
         continue
 
-# Bucket all line items strictly by America/New_York date using normalized SUM(quantity)
+# Bucket all locked line items strictly by America/New_York date using normalized SUM(quantity)
 cursor.execute("""
-    SELECT created_time, item_name, quantity, price_usd
-    FROM order_line_items
-    WHERE created_time IS NOT NULL AND item_name IS NOT NULL
+    SELECT l.created_time, l.item_name, l.quantity, l.price_usd
+    FROM order_line_items l
+    INNER JOIN orders o ON l.order_id = o.order_id
+    WHERE l.created_time IS NOT NULL AND l.item_name IS NOT NULL
+      AND lower(COALESCE(o.state,'')) = 'locked'
 """)
 daily_items = defaultdict(lambda: defaultdict(lambda: [0.0, 0.0]))
 for ts, item_name, raw_qty, price_usd in cursor.fetchall():

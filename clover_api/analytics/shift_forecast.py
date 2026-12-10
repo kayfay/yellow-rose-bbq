@@ -17,9 +17,9 @@ def build_shift_forecast():
         print("[ERROR] Database not found.")
         return
 
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(f"file:{DB_PATH.resolve()}?mode=ro", uri=True)
     try:
-        df_orders = pd.read_sql_query("SELECT created_time, total_usd FROM orders WHERE lower(state)='locked' OR state is null", conn)
+        df_orders = pd.read_sql_query("SELECT created_time, total_usd FROM orders WHERE lower(COALESCE(state,'')) = 'locked'", conn)
     except Exception as e:
         print(f"[WARN] DB Read failed: {e}")
         df_orders = pd.DataFrame()

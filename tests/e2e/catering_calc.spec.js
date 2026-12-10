@@ -13,9 +13,9 @@ test.describe('Staff Catering Prep Calculator (#subtab-view-catering)', () => {
     await expect(page.locator('#catering-summary-line')).toHaveText('120 guests × 0.5 lb = 60 lb cooked meat');
 
     const tableText = await page.locator('#catering-results-body').innerText();
-    // 30 / 5.75 = 5.21 -> ceil 6 packers (no +1 extra); 30 / 3.52 = 8.52 -> ceil 9 butts
-    expect(tableText).toContain('6 packers');
-    expect(tableText).toContain('9 butts');
+    // Floor v3: 30 / 6.56 = 4.57 -> ceil 5 packers (no +1 extra); 30 / 3.0 = 10 butts
+    expect(tableText).toContain('5 packers');
+    expect(tableText).toContain('10 butts');
     expect(tableText).not.toContain('NaN');
 
     // Scenario 2: Monday pickup date is blocked

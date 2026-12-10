@@ -160,24 +160,19 @@ def decrypt_archive(archive_path: Path, out_dir: Path, key: str) -> list[Path]:
         "-in",
         str(archive_path),
     ]
-    tar_cmd = ["tar", "-xzf", "-", "-C", str(out_dir)]
+    import io
+    import tarfile
 
     dec_proc = subprocess.Popen(
         dec_cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env
     )
-    tar_proc = subprocess.Popen(
-        tar_cmd, stdin=dec_proc.stdout, stdout=subprocess.PIPE, stderr=subprocess.PIPE
-    )
-    if dec_proc.stdout:
-        dec_proc.stdout.close()
-
-    tar_out, tar_err = tar_proc.communicate()
     dec_out, dec_err = dec_proc.communicate()
 
     if dec_proc.returncode != 0:
         raise RuntimeError(f"Decryption failed: {dec_err.decode().strip()}")
-    if tar_proc.returncode != 0:
-        raise RuntimeError(f"tar extraction failed: {tar_err.decode().strip()}")
+
+    with tarfile.open(fileobj=io.BytesIO(dec_out), mode="r:gz") as tf:
+        tf.extractall(path=str(out_dir), filter="data")
 
     extracted_files: list[Path] = []
     for root, dirs, files in os.walk(out_dir):

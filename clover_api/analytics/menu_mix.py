@@ -6,6 +6,7 @@ import os
 import sqlite3
 import sys
 from datetime import datetime, timezone
+from pathlib import Path
 
 
 def compute_rosebuds_batches(pieces: int) -> dict:
@@ -185,51 +186,68 @@ def build_menu_mix(db_path: str = DB_PATH) -> dict:
         return empty_payload("Database unavailable; using default menu mix.")
 
     try:
-        conn = sqlite3.connect(db_path)
+        conn = sqlite3.connect(f"file:{Path(db_path).resolve()}?mode=ro", uri=True)
         cur = conn.cursor()
         tables = {r[0] for r in cur.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
-        if "line_items" not in tables:
+        if "order_line_items" in tables:
+            tbl = "order_line_items"
+            col = "item_name"
+            has_orders = "orders" in tables
+        elif "line_items" in tables:
+            tbl = "line_items"
+            col = "name"
+            has_orders = False
+        else:
             conn.close()
-            print("[WARN] menu_mix.py: line_items table missing; writing default payload.")
+            print("[WARN] menu_mix.py: order_line_items table missing; writing default payload.")
             return empty_payload("Line items table missing.")
 
-        total_tickets = cur.execute("SELECT COUNT(DISTINCT order_id) FROM line_items").fetchone()[0] or 0
+        locked_join = (
+            " JOIN orders o ON li.order_id = o.order_id WHERE lower(COALESCE(o.state,'')) = 'locked'"
+            if has_orders else ""
+        )
+        locked_and = " AND " if has_orders else " WHERE "
+
+        total_tickets = cur.execute(f"SELECT COUNT(DISTINCT li.order_id) FROM {tbl} li{locked_join}").fetchone()[0] or 0
         if total_tickets == 0:
             conn.close()
             return empty_payload("No tickets found.")
 
         addon_tickets = cur.execute(
-            """
-            SELECT COUNT(DISTINCT order_id) FROM line_items
-            WHERE LOWER(name) LIKE '%rosebud%'
-               OR LOWER(name) LIKE '%sausage%'
-               OR LOWER(name) LIKE '%cornbread%'
+            f"""
+            SELECT COUNT(DISTINCT li.order_id) FROM {tbl} li{locked_join}
+            {locked_and} (LOWER(li.{col}) LIKE '%rosebud%'
+               OR LOWER(li.{col}) LIKE '%sausage%'
+               OR LOWER(li.{col}) LIKE '%cornbread%')
             """
         ).fetchone()[0] or 0
 
         drink_tickets = cur.execute(
-            """
-            SELECT COUNT(DISTINCT order_id) FROM line_items
-            WHERE LOWER(name) LIKE '%tea%'
-               OR LOWER(name) LIKE '%soda%'
-               OR LOWER(name) LIKE '%water%'
-               OR LOWER(name) LIKE '%lemonade%'
-               OR LOWER(name) LIKE '%drink%'
-               OR LOWER(name) LIKE '%coke%'
+            f"""
+            SELECT COUNT(DISTINCT li.order_id) FROM {tbl} li{locked_join}
+            {locked_and} (LOWER(li.{col}) LIKE '%tea%'
+               OR LOWER(li.{col}) LIKE '%soda%'
+               OR LOWER(li.{col}) LIKE '%water%'
+               OR LOWER(li.{col}) LIKE '%lemonade%'
+               OR LOWER(li.{col}) LIKE '%drink%'
+               OR LOWER(li.{col}) LIKE '%coke%')
             """
         ).fetchone()[0] or 0
 
-        one_m = cur.execute("SELECT COUNT(*) FROM line_items WHERE LOWER(name) LIKE '%1 meat%' OR LOWER(name) LIKE '%one meat%'").fetchone()[0] or 0
-        two_m = cur.execute("SELECT COUNT(*) FROM line_items WHERE LOWER(name) LIKE '%2 meat%' OR LOWER(name) LIKE '%two meat%'").fetchone()[0] or 0
-        three_m = cur.execute("SELECT COUNT(*) FROM line_items WHERE LOWER(name) LIKE '%3 meat%' OR LOWER(name) LIKE '%three meat%'").fetchone()[0] or 0
+        one_m = cur.execute(f"SELECT COUNT(*) FROM {tbl} li{locked_join}{locked_and}(LOWER(li.{col}) LIKE '%1 meat%' OR LOWER(li.{col}) LIKE '%one meat%')").fetchone()[0] or 0
+        two_m = cur.execute(f"SELECT COUNT(*) FROM {tbl} li{locked_join}{locked_and}(LOWER(li.{col}) LIKE '%2 meat%' OR LOWER(li.{col}) LIKE '%two meat%')").fetchone()[0] or 0
+        three_m = cur.execute(f"SELECT COUNT(*) FROM {tbl} li{locked_join}{locked_and}(LOWER(li.{col}) LIKE '%3 meat%' OR LOWER(li.{col}) LIKE '%three meat%')").fetchone()[0] or 0
 
         # Top 5 co-purchased item pairs
+        pair_where = " WHERE lower(COALESCE(o.state,'')) = 'locked'" if has_orders else ""
+        pair_join = " JOIN orders o ON a.order_id = o.order_id" if has_orders else ""
         pair_rows = cur.execute(
-            """
-            SELECT a.name, b.name, COUNT(DISTINCT a.order_id) AS cnt
-            FROM line_items a
-            JOIN line_items b ON a.order_id = b.order_id AND a.name < b.name
-            GROUP BY a.name, b.name
+            f"""
+            SELECT a.{col}, b.{col}, COUNT(DISTINCT a.order_id) AS cnt
+            FROM {tbl} a
+            JOIN {tbl} b ON a.order_id = b.order_id AND a.{col} < b.{col}
+            {pair_join}{pair_where}
+            GROUP BY a.{col}, b.{col}
             ORDER BY cnt DESC
             LIMIT 5
             """
@@ -238,11 +256,11 @@ def build_menu_mix(db_path: str = DB_PATH) -> dict:
 
         # Bottom 5 slow sellers by unit count
         slow_rows = cur.execute(
-            """
-            SELECT name, COUNT(*) AS cnt
-            FROM line_items
-            GROUP BY name
-            ORDER BY cnt ASC, name ASC
+            f"""
+            SELECT li.{col}, COUNT(*) AS cnt
+            FROM {tbl} li{locked_join}
+            GROUP BY li.{col}
+            ORDER BY cnt ASC, li.{col} ASC
             LIMIT 5
             """
         ).fetchall()

@@ -9,8 +9,8 @@ ROOT_DIR = Path(__file__).resolve().parent.parent.parent
 BANNED = [
     r"plain[- ]english", r"extra prep", r"cushion", r"shift directive", r"labor",
     r"lbs actual", r"actual\b[^.\n]{0,40}\bsold", r"\bactual to\b", r"hourly sales pace",
-    # superseded invoice-based weights (brisket 16.4 lb / 82 lb case, rib 5.6 lb / 33.6 lb case)
-    r"~70 lbs", r"\b70 lbs raw", r"at 5 lbs/rack", r"\(5 lbs/rack\)", r"~30 lbs raw",
+    # superseded pre-Floor-v3 brisket case weights (Floor v3 ribs are 5 lb/slab, 30 lb/case)
+    r"~70 lbs", r"\b70 lbs raw",
     # typed-in demand numbers that disagreed with the payloads, and the old 35/15 70:30 sausage blend
     r"peak saturday surge", r"high friday run", r"heavy rain \(31", r"stadium game day",
     r"97\.37", r"17\.4k", r"17\.3k", r"13\.8k", r"\b3\.5x\b", r"5\.8%", r"\(-37%\)", r"2,330", r"70:30",

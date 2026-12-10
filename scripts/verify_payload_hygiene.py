@@ -11,21 +11,24 @@ SECRET_PATTERNS = [
     re.compile(r"TELEGRAM_BOT_TOKEN\s*[:=]\s*['\"][0-9]+:[A-Za-z0-9_-]{20,}", re.I),
     re.compile(r"BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY"),
     re.compile(r"ghp_[A-Za-z0-9]{30,}"),
+    re.compile(r"91714857"),
+    re.compile(r"yellow_rose_bbq_cogs\.csv", re.I),
+    re.compile(r'"(?:bakery_cost|sides_cost|packaging_cost|spices_rubs_cost)"'),
 ]
 
 
 def main() -> int:
     errors = []
     if os.path.exists(PAYLOAD_JS):
-        size_mb = os.path.getsize(PAYLOAD_JS) / (1024 * 1024)
-        print(f"[BUDGET] payloads.js: {size_mb:.2f} MB (warn > 1.50 MB)")
-        if size_mb > 1.5:
-            print("[WARN] payloads.js exceeds 1.50 MB budget")
+        size_kb = os.path.getsize(PAYLOAD_JS) / 1024
+        print(f"[BUDGET] payloads.js: {size_kb:.1f} KB (hard limit <= 750.0 KB)")
+        if size_kb > 750.0:
+            errors.append(f"payloads.js ({size_kb:.1f} KB) exceeds 750.0 KB hard budget")
         with open(PAYLOAD_JS, "r", encoding="utf-8", errors="ignore") as f:
             text = f.read()
         for pat in SECRET_PATTERNS:
             if pat.search(text):
-                errors.append(f"Secret-like pattern matched in payloads.js: {pat.pattern}")
+                errors.append(f"Forbidden secret/wholesale/CSV pattern matched in payloads.js: {pat.pattern}")
 
     for rel, max_kb in (("style.css", 250), ("app.js", 200)):
         p = os.path.join(ROOT, rel)

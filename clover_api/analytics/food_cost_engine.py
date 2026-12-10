@@ -19,12 +19,12 @@ DATA_DIR = BASE_DIR / "data"
 INVOICE_1 = (DATA_DIR / "Review order detail_91714857_09042026.csv") if (DATA_DIR / "Review order detail_91714857_09042026.csv").exists() else (BASE_DIR / "Review order detail_91714857_09042026.csv")
 INVOICE_2 = (DATA_DIR / "Submitted_Order564310_Cust91714857_09032026.csv") if (DATA_DIR / "Submitted_Order564310_Cust91714857_09032026.csv").exists() else (BASE_DIR / "Submitted_Order564310_Cust91714857_09032026.csv")
 
-# Realistic range bounds for smoked Texas BBQ (Trim scraps + Smoker render loss)
+# Floor Investigation v3 SSoT yield bounds
 YIELD_RANGES = {
-    "brisket": {"min_yield": 0.32, "max_yield": 0.40, "nominal_yield": 0.35},
-    "pork_butt": {"min_yield": 0.40, "max_yield": 0.48, "nominal_yield": 0.44},
+    "brisket": {"min_yield": 0.35, "max_yield": 0.45, "nominal_yield": 0.40},
+    "pork_butt": {"min_yield": 0.55, "max_yield": 0.65, "nominal_yield": 0.60},
     "pork_ribs": {"min_yield": 0.55, "max_yield": 0.65, "nominal_yield": 0.60},
-    "turkey": {"min_yield": 0.65, "max_yield": 0.75, "nominal_yield": 0.70},
+    "turkey": {"min_yield": 0.72, "max_yield": 0.80, "nominal_yield": 0.778},
     "sausage": {"min_yield": 0.80, "max_yield": 0.90, "nominal_yield": 0.85},
 }
 

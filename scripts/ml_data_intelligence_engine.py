@@ -290,7 +290,7 @@ def run_ml_intelligence_engine() -> dict:
                     f"delivering ${top_star['profit_usd']:.2f} in gross profit on a ${top_star['retail_usd']:.2f} ticket "
                     f"with only {top_star['food_cost_pct']}% food cost."
                 ),
-                "evidence": "US Foods Contract Pricing (Order #91714857) & Multi-Tier Meat Cost Model",
+                "evidence": "Supplier Pricing & Multi-Tier Meat Cost Model",
                 "quantitative_proof": f"${top_star['profit_usd']:.2f} profit ({top_star['margin_pct']}% margin) vs the kitchen average",
                 "actionable_recommendation": (
                     f"Train counter staff to actively recommend {top_star['item']} and feature it on POS modifier quick-keys; "
@@ -389,7 +389,7 @@ def run_ml_intelligence_engine() -> dict:
             "Tacos and Rosebuds pull from leftover cooked brisket chop and trim that cannot be served as slices—not straight from whole slicing briskets. "
             "Spare cooked brisket is shrink-wrapped and held in the warmer alongside the rest instead of pre-slicing or letting it dry out."
         ),
-        "evidence": "Floor Kitchen Spec & yellow_rose_bbq_cogs.csv",
+        "evidence": "Floor Kitchen Spec & Menu Cost Sheet",
         "quantitative_proof": "2.0 oz meat/taco; 4.0 oz meat/quesadilla; 3.5 lb chopped brisket per Rosebud batch",
         "actionable_recommendation": (
             "Feed taco steam-wells and Rosebud prep pans from leftover cooked brisket chop and end-cuts; "
@@ -507,7 +507,7 @@ def run_ml_intelligence_engine() -> dict:
             "Menu board analysis identifies the King of the Hill Platter ($145.00, feeds 6-9) and Bevo Platter ($79.00, feeds 4-6) "
             "as the highest dollar-margin items in the restaurant, generating over $55.00 net margin per tray while efficiently clearing mixed cut inventory."
         ),
-        "evidence": "yellow_rose_menu_picture.jpg & yellow_rose_bbq_cogs.csv Category 🍽️ Combination Platters",
+        "evidence": "Menu Board & Combination Platters Cost Sheet",
         "quantitative_proof": "$55.40 gross profit on Bevo Platter (29.9% FC); $33.53 profit on Pitmaster Platter",
         "actionable_recommendation": (
             "Feature Texas Trays prominently on Friday and Saturday display boards; grouping mixed cuts into preset trays accelerates "
@@ -542,7 +542,7 @@ def run_ml_intelligence_engine() -> dict:
         "generated_at": clover_data.get("predictive_payload", {}).get("generated_at", ""),
         "total_insights_mined": len(insights),
         "data_sources_analyzed": [
-            "data/yellow_rose_bbq_cogs.csv (61 Menu Items)",
+            "Menu Cost Sheet (61 Menu Items)",
             "data/yellow_rose_bbq_wholesale_yields.csv (Wholesale Contract Specs)",
             "data/Review order detail_*.csv (Confirmed US Foods Invoices)",
             "yellow_rose_menu_picture.jpg (Live Restaurant Menu Board)",

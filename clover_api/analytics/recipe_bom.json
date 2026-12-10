@@ -1,55 +1,64 @@
 {
-  "version": "1.0.0",
+  "version": "2.0.0",
+  "floor_spec_version": "v3",
   "target_bands": {
     "green_max_pct": 32.0,
     "amber_max_pct": 36.0
   },
-  "protein_raw_cost_per_lb": {
-    "brisket": 5.08,
-    "pork": 1.82,
-    "ribs": 2.40,
-    "dino_ribs": 7.95,
-    "turkey": 3.58,
-    "sausage": 3.45
-  },
+  "protein_raw_cost_per_lb": {},
+  "protein_raw_cost_note": "Wholesale protein unit rates are loaded locally from data/vendor_invoices/ (mode 0600) or calibrated local defaults; never committed to public repo.",
   "protein_yields": {
-    "brisket": 0.35,
-    "pork": 0.44,
+    "brisket": 0.40,
+    "pork": 0.60,
     "ribs": 0.60,
-    "dino_ribs": 0.65,
-    "turkey": 0.70,
+    "dino_ribs": 0.70,
+    "turkey": 0.778,
     "sausage": 0.85
   },
   "non_meat_ratios_by_category": {
     "bakery_per_order": 0.72,
     "sides_per_order": 1.48,
-    "packaging_per_order": 1.05
+    "packaging_per_order": 1.05,
+    "spices_rubs_per_order": 0.48,
+    "pit_consumables_per_plate": 0.64
   },
   "recipes": {
     "brisket_sandwich": {
       "meat_cut": "brisket",
-      "cooked_meat_lbs": 0.33,
+      "cooked_meat_lbs": 0.406,
       "bun_cost": 0.42,
       "sides_cost": 0.00,
-      "sauce_cost": 0.25,
+      "sauce_cost": 0.00,
       "paper_tray_cost": 0.38,
       "pickle_onion_cost": 0.15
     },
     "pulled_pork_sandwich": {
       "meat_cut": "pork",
-      "cooked_meat_lbs": 0.33,
+      "cooked_meat_lbs": 0.484,
+      "owner_target_lbs": 0.4375,
       "bun_cost": 0.42,
       "sides_cost": 0.00,
-      "sauce_cost": 0.25,
+      "sauce_cost": 0.00,
       "paper_tray_cost": 0.38,
       "pickle_onion_cost": 0.15
     },
     "turkey_sandwich": {
       "meat_cut": "turkey",
-      "cooked_meat_lbs": 0.33,
+      "cooked_meat_lbs": 0.422,
       "bun_cost": 0.42,
       "sides_cost": 0.00,
-      "sauce_cost": 0.22,
+      "sauce_cost": 0.00,
+      "paper_tray_cost": 0.38,
+      "pickle_onion_cost": 0.15
+    },
+    "two_step_sandwich": {
+      "meat_cut": "brisket",
+      "cooked_meat_lbs": 0.375,
+      "secondary_meat_cut": "sausage",
+      "secondary_cooked_meat_lbs": 0.125,
+      "bun_cost": 0.42,
+      "sides_cost": 0.00,
+      "sauce_cost": 0.00,
       "paper_tray_cost": 0.38,
       "pickle_onion_cost": 0.15
     },
@@ -58,25 +67,26 @@
       "cooked_meat_lbs": 0.33,
       "bun_cost": 0.42,
       "sides_cost": 0.00,
-      "sauce_cost": 0.22,
+      "sauce_cost": 0.00,
       "paper_tray_cost": 0.38,
       "pickle_onion_cost": 0.15
     },
     "one_meat_plate": {
       "meat_cut": "brisket",
-      "cooked_meat_lbs": 0.50,
+      "cooked_meat_lbs": 0.45,
+      "owner_target_lbs": 0.375,
       "bun_cost": 0.28,
       "sides_cost": 1.35,
-      "sauce_cost": 0.32,
+      "sauce_cost": 0.00,
       "paper_tray_cost": 0.62,
       "pickle_onion_cost": 0.18
     },
     "two_meat_plate": {
       "meat_cut": "brisket",
-      "cooked_meat_lbs": 0.75,
+      "cooked_meat_lbs": 0.625,
       "bun_cost": 0.28,
       "sides_cost": 1.35,
-      "sauce_cost": 0.35,
+      "sauce_cost": 0.00,
       "paper_tray_cost": 0.65,
       "pickle_onion_cost": 0.18
     },
@@ -127,25 +137,29 @@
     },
     "tacos_order": {
       "meat_cut": "brisket",
-      "cooked_meat_lbs": 0.25,
+      "cooked_meat_lbs": 0.125,
       "bun_cost": 0.36,
       "sides_cost": 0.15,
-      "sauce_cost": 0.20,
+      "sauce_cost": 0.00,
       "paper_tray_cost": 0.35,
       "pickle_onion_cost": 0.18
     },
     "rosebuds_order": {
-      "meat_cut": "pork",
-      "cooked_meat_lbs": 0.20,
-      "bun_cost": 0.25,
+      "meat_cut": "brisket",
+      "cooked_meat_lbs": 0.079,
+      "cream_cheese_block_lbs": 2.0,
+      "bacon_strips_per_pc": 2,
+      "bun_cost": 0.00,
       "sides_cost": 0.45,
-      "sauce_cost": 0.22,
+      "sauce_cost": 0.00,
       "paper_tray_cost": 0.35,
-      "pickle_onion_cost": 0.10
+      "pickle_onion_cost": 0.00
     },
     "side_individual": {
       "meat_cut": null,
       "cooked_meat_lbs": 0.00,
+      "portion_fill_oz": 6.0,
+      "container_oz": 8.0,
       "bun_cost": 0.00,
       "sides_cost": 0.72,
       "sauce_cost": 0.00,

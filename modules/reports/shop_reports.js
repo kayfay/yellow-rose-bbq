@@ -155,8 +155,9 @@
     }
 
     if (isNextServicePreview) {
-      insightEl.innerHTML = `<strong>Today is Monday (Shop Closed).</strong> Previewing opening service for <strong>${brief.day_full_name} (${brief.date})</strong>: Projected sales ($${Number(brief.expected_sales_usd || 0).toLocaleString()}) are tracking ${Math.abs(brief.pct_vs_typical || 0)}% ($${Math.abs(brief.sales_diff_usd || 0).toLocaleString()}) ${brief.sales_diff_usd >= 0 ? 'above' : 'below'} a typical ${brief.day_full_name} ($${Number(brief.typical_day_sales_usd || 0).toLocaleString()}), leaving ~$${Number(brief.left_after_meat_cost_usd || 0).toLocaleString()} after ~$${Number(brief.estimated_meat_cost_usd || 0).toLocaleString()} in full menu item costs (see Master Sheet / Plate &amp; Recipe Costs).`;
-      actionEl.innerHTML = `<strong>Monday Pit Maintenance:</strong> Keep main offset smokers cold and fireboxes clean today. For ${brief.day_full_name}'s opening smoke: ${brief.the_action}`;
+      const esc = (v) => (typeof global.escapeHTML === 'function' ? global.escapeHTML(String(v ?? '')) : String(v ?? ''));
+      insightEl.innerHTML = `<strong>Today is Monday (Shop Closed).</strong> Previewing opening service for <strong>${esc(brief.day_full_name)} (${esc(brief.date)})</strong>: Projected sales ($${Number(brief.expected_sales_usd || 0).toLocaleString()}) are tracking ${Math.abs(Number(brief.pct_vs_typical || 0))}% ($${Math.abs(Number(brief.sales_diff_usd || 0)).toLocaleString()}) ${Number(brief.sales_diff_usd || 0) >= 0 ? 'above' : 'below'} a typical ${esc(brief.day_full_name)} ($${Number(brief.typical_day_sales_usd || 0).toLocaleString()}), leaving ~$${Number(brief.left_after_meat_cost_usd || 0).toLocaleString()} after ~$${Number(brief.estimated_meat_cost_usd || 0).toLocaleString()} in full menu item costs (see Master Sheet / Plate &amp; Recipe Costs).`;
+      actionEl.innerHTML = `<strong>Monday Pit Maintenance:</strong> Keep main offset smokers cold and fireboxes clean today. For ${esc(brief.day_full_name)}'s opening smoke: ${esc(brief.the_action)}`;
     } else {
       insightEl.textContent = brief.the_insight || '';
       actionEl.textContent = brief.the_action || '';
@@ -740,7 +741,8 @@
     }
     if (summaryEl) {
       if (isNextServicePreview) {
-        summaryEl.innerHTML = `<strong>Today is Monday (Pit Cold &amp; Maintenance).</strong> Previewing opening service for <strong>${info.day_name}</strong>: ${info.summary}`;
+        const esc = (v) => (typeof global.escapeHTML === 'function' ? global.escapeHTML(String(v ?? '')) : String(v ?? ''));
+        summaryEl.innerHTML = `<strong>Today is Monday (Pit Cold &amp; Maintenance).</strong> Previewing opening service for <strong>${esc(info.day_name)}</strong>: ${esc(info.summary)}`;
       } else {
         summaryEl.textContent = info.summary;
       }
@@ -756,24 +758,25 @@
     const tips = getTenWatchlistTips(matchedRecord, brief, isNextServicePreview);
     const filtered = filterCat === 'all' ? tips : tips.filter(t => t.cat === filterCat);
 
+    const esc = (v) => (typeof global.escapeHTML === 'function' ? global.escapeHTML(String(v ?? '')) : String(v ?? ''));
     container.innerHTML = filtered.map(t => {
       const colonIdx = t.pit_check.indexOf(':');
       const checkLabel = colonIdx !== -1 ? t.pit_check.substring(0, colonIdx) : 'Pit Check';
       const checkVal = colonIdx !== -1 ? t.pit_check.substring(colonIdx + 1) : t.pit_check;
 
       return `
-        <div class="ten-tip-card cat-${t.cat}" data-cat="${t.cat}">
+        <div class="ten-tip-card cat-${esc(t.cat)}" data-cat="${esc(t.cat)}">
           <div class="tip-card-top">
             <div class="tip-meta-wrap">
-              <span class="tip-number-badge">${t.id}</span>
-              <span class="tip-cat-badge cat-${t.cat}">${t.cat_label}</span>
+              <span class="tip-number-badge">${esc(t.id)}</span>
+              <span class="tip-cat-badge cat-${esc(t.cat)}">${esc(t.cat_label)}</span>
             </div>
-            <span class="tip-importance-badge">${t.importance}</span>
+            <span class="tip-importance-badge">${esc(t.importance)}</span>
           </div>
-          <h4 class="tip-title">${t.title}</h4>
-          <p class="tip-desc">${t.desc}</p>
+          <h4 class="tip-title">${esc(t.title)}</h4>
+          <p class="tip-desc">${esc(t.desc)}</p>
           <div class="tip-action-box">
-            <strong>${checkLabel}:</strong>${checkVal}
+            <strong>${esc(checkLabel)}:</strong>${esc(checkVal)}
           </div>
         </div>
       `;

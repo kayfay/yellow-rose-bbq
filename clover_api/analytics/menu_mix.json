@@ -1,16 +1,44 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-06T16:56:13.361539+00:00",
-  "status": "limited_data",
-  "note": "Line items table missing.",
-  "ticket_count": 0,
-  "addon_rate_pct": 0.0,
-  "drink_attach_rate_pct": 0.0,
+  "generated_at": "2026-12-10T21:00:05.468362+00:00",
+  "status": "ok",
+  "insufficient_data": false,
+  "ticket_count": 10326,
+  "basis": "Based on 10,326 POS tickets",
+  "addon_rate_pct": 22.0,
+  "drink_attach_rate_pct": 1.3,
   "platter_mix": {
     "one_meat": 0,
-    "two_meat": 0,
+    "two_meat": 2830,
     "three_meat": 0
   },
+  "top_pairs": [
+    {
+      "item_a": "Coca Cola Products",
+      "item_b": "Service Charge",
+      "tickets": 3907
+    },
+    {
+      "item_a": "2 meat plate",
+      "item_b": "Service Charge",
+      "tickets": 2115
+    },
+    {
+      "item_a": "BBQ plate",
+      "item_b": "Service Charge",
+      "tickets": 1667
+    },
+    {
+      "item_a": "2 meat plate",
+      "item_b": "Coca Cola Products",
+      "tickets": 1504
+    },
+    {
+      "item_a": "Rosebud",
+      "item_b": "Service Charge",
+      "tickets": 1409
+    }
+  ],
   "top_sides": [
     "Mac & Cheese",
     "Smoked Baked Beans",
@@ -18,5 +46,26 @@
     "Coleslaw",
     "Collard Greens"
   ],
-  "slow_sellers": []
+  "slow_sellers": [
+    {
+      "item": "16 ounce ranch",
+      "units": 1
+    },
+    {
+      "item": "40ct Wing Catering Tray",
+      "units": 1
+    },
+    {
+      "item": "Black Raspberry Carbliss",
+      "units": 1
+    },
+    {
+      "item": "Brian Walmart run. tortillas bread",
+      "units": 1
+    },
+    {
+      "item": "Caesar Salad Catering Tray",
+      "units": 1
+    }
+  ]
 }

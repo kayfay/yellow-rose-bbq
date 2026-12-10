@@ -19,11 +19,11 @@ def load_sales_data(db_path: Path = DB_PATH) -> pd.DataFrame:
         print(f"[WARN] Database {db_path} not found. Generating synthetic baseline for pipeline demo.")
         return generate_synthetic_bbq_sales()
 
-    conn = sqlite3.connect(db_path)
-    df = pd.read_sql_query("SELECT created_time, total_usd FROM orders WHERE lower(state)='locked' OR state is null", conn)
+    conn = sqlite3.connect(f"file:{db_path.resolve()}?mode=ro", uri=True)
+    df = pd.read_sql_query("SELECT created_time, total_usd FROM orders WHERE lower(COALESCE(state,'')) = 'locked'", conn)
     conn.close()
 
-    df['created_time'] = pd.to_datetime(df['created_time'])
+    df['created_time'] = pd.to_datetime(df['created_time'], format='ISO8601', errors='coerce', utc=True).dt.tz_convert('America/New_York').dt.tz_localize(None)
     df.set_index('created_time', inplace=True)
     return df
 

@@ -22,9 +22,14 @@
 
 // Brisket weights come from the shared kitchen spec (invoice catch weights), not literals.
 const BRISKET_CASE_LBS = (window.KITCHEN_UNIT_SPECS && window.KITCHEN_UNIT_SPECS.brisket.lbsPerCase) || 82.0;
-const DINO_RIB_LBS = (window.KITCHEN_UNIT_SPECS && window.KITCHEN_UNIT_SPECS.dino_ribs.lbsPerRib) || 4.0;
-const RIB_RACK_LBS = (window.KITCHEN_UNIT_SPECS && window.KITCHEN_UNIT_SPECS.pork_ribs.lbsPerRack) || 5.6;
+const DINO_RIB_LBS = (window.KITCHEN_UNIT_SPECS && window.KITCHEN_UNIT_SPECS.dino_ribs.lbsPerRib) || 1.0;
+const RIB_RACK_LBS = (window.KITCHEN_UNIT_SPECS && window.KITCHEN_UNIT_SPECS.pork_ribs.lbsPerRack) || 5.0;
 const BRISKET_PIECE_LBS = (window.KITCHEN_UNIT_SPECS && window.KITCHEN_UNIT_SPECS.brisket.lbsPerCut) || 16.4;
+const BRISKET_YIELD = (window.KITCHEN_UNIT_SPECS && window.KITCHEN_UNIT_SPECS.brisket.yieldRatio) || 0.40;
+const BRISKET_COOKED_PER_UNIT = Number((BRISKET_PIECE_LBS * BRISKET_YIELD).toFixed(2));
+const PORK_YIELD = (window.KITCHEN_UNIT_SPECS && window.KITCHEN_UNIT_SPECS.pork.yieldRatio) || 0.60;
+const TURKEY_YIELD = (window.KITCHEN_UNIT_SPECS && window.KITCHEN_UNIT_SPECS.turkey.yieldRatio) || 0.778;
+const TURKEY_PORTIONS_PER_LB = (window.KITCHEN_UNIT_SPECS && window.KITCHEN_UNIT_SPECS.turkey.portionsPerCookedLb) || 2.37;
 
 let _lastViewportIsMobile = typeof isMobileViewport === 'function' ? isMobileViewport() : false;
 let _lastViewportIsLandscape = typeof isLandscapePhone === 'function' ? isLandscapePhone() : false;
@@ -1102,7 +1107,7 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
       const revMultiplier = rev > 0 ? Math.min(1.10, Math.max(0.90, rev / benchmark)) : 1.0;
       const cookedDemand = baseCooked * revMultiplier;
       const cookedTarget = Math.round(cookedDemand * 1.10 * 10) / 10; // built-in 10% prep margin (kept in the math on purpose; never shown in the UI)
-      const rawTarget = Math.round((cookedTarget / 0.70) * 10) / 10;   // 70% nominal yield
+      const rawTarget = Math.round((cookedTarget / TURKEY_YIELD) * 10) / 10;   // 70% nominal yield
       return { cooked: cookedTarget, raw: rawTarget };
     }
 
@@ -1155,8 +1160,8 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
       totalCogs = targetRecord.estimated_cogs_usd || 0;
     }
 
-    const bCooked = Math.round(bRaw * 0.35);
-    const pCooked = Math.round(pRaw * 0.44);
+    const bCooked = Math.round(bRaw * BRISKET_YIELD);
+    const pCooked = Math.round(pRaw * PORK_YIELD);
     const totalRaw = Math.round(bRaw + pRaw);
     const totalCooked = bCooked + pCooked;
 
@@ -1164,9 +1169,9 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
     const openRecords = records.filter(r => !r.is_closed && r.day_name !== 'Mon');
     const baselineRev = openRecords.length ? Math.max(1, Math.round(openRecords.reduce((acc, curr) => acc + (curr.predicted_revenue || 0), 0) / openRecords.length)) : 2700;
     const avgBrisketRaw = Math.round(openRecords.reduce((acc, curr) => acc + (curr.brisket_raw_lbs || 0), 0) / (openRecords.length || 1));
-    const avgBrisketCooked = Math.round(avgBrisketRaw * 0.35);
+    const avgBrisketCooked = Math.round(avgBrisketRaw * BRISKET_YIELD);
     const avgPorkRaw = Math.round(openRecords.reduce((acc, curr) => acc + (curr.pork_shoulder_raw_lbs || 0), 0) / (openRecords.length || 1));
-    const avgPorkCooked = Math.round(avgPorkRaw * 0.44);
+    const avgPorkCooked = Math.round(avgPorkRaw * PORK_YIELD);
 
     const weekdays = records.filter(r => ['Tue', 'Wed', 'Thu'].includes(r.day_name));
     const weekends = records.filter(r => ['Fri', 'Sat', 'Sun'].includes(r.day_name));
@@ -1451,17 +1456,17 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
       const actCookedBrisket = bSum.actualBrisketCooked !== undefined ? bSum.actualBrisketCooked : Math.round(bCooked * salesProgress * pacingRatio * 10) / 10;
       const remCookedBrisket = bSum.remainingBrisketCooked !== undefined ? bSum.remainingBrisketCooked : Math.round(bCooked * (1 - salesProgress) * 10) / 10;
       const blendedCookedBrisket = Math.round((actCookedBrisket + remCookedBrisket) * 10) / 10;
-      const blendedRawBrisket = Math.round(blendedCookedBrisket / 0.35);
+      const blendedRawBrisket = Math.round(blendedCookedBrisket / BRISKET_YIELD);
 
-      const actBrisketCount = Math.round(actCookedBrisket / 5.75);
-      const remBrisketCount = Math.max(0, Math.round(remCookedBrisket / 5.75));
+      const actBrisketCount = Math.round(actCookedBrisket / BRISKET_COOKED_PER_UNIT);
+      const remBrisketCount = Math.max(0, Math.round(remCookedBrisket / BRISKET_COOKED_PER_UNIT));
       const totBrisketCount = Math.max(1, Math.ceil(blendedRawBrisket / BRISKET_PIECE_LBS));
       if (brisketElem) brisketElem.textContent = blendedRawBrisket;
       if (bCasesElem) bCasesElem.textContent = `(~${blendedRawBrisket} lbs raw / ~${(blendedRawBrisket / BRISKET_CASE_LBS).toFixed(1)} Cases)`;
       if (bCookedElem) bCookedElem.textContent = `(~${actBrisketCount} Briskets / ${Math.round(actCookedBrisket)} Cooked lbs Sold • ~${remBrisketCount} remaining)`;
       setBlendedPill('kpi-brisket-blended-sub', `
         <strong>Today's Projected Finish</strong>: ~${actBrisketCount} Briskets sold so far + ~${remBrisketCount} remaining = ${totBrisketCount} Briskets (~${Math.round(blendedCookedBrisket)} lbs cooked)<br>
-        <span style="color:#cbd5e1;">Through ${h12}:00 ${ampm} EST: ~${actBrisketCount} Briskets (~${Math.round(actCookedBrisket)} lbs cooked / ~${Math.round(actCookedBrisket / 0.35)} lbs raw)</span> • 
+        <span style="color:#cbd5e1;">Through ${h12}:00 ${ampm} EST: ~${actBrisketCount} Briskets (~${Math.round(actCookedBrisket)} lbs cooked / ~${Math.round(actCookedBrisket / BRISKET_YIELD)} lbs raw)</span> • 
         <span style="color:${pColor}; font-weight:700;">${pSign}${bSum.pacingPct}% Pace</span>
       `);
 
@@ -1469,7 +1474,7 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
       const actCookedPork = bSum.actualPorkCooked !== undefined ? bSum.actualPorkCooked : Math.round(pCooked * salesProgress * pacingRatio * 10) / 10;
       const remCookedPork = bSum.remainingPorkCooked !== undefined ? bSum.remainingPorkCooked : Math.round(pCooked * (1 - salesProgress) * 10) / 10;
       const blendedCookedPork = Math.round((actCookedPork + remCookedPork) * 10) / 10;
-      const blendedRawPork = Math.round(blendedCookedPork / 0.44);
+      const blendedRawPork = Math.round(blendedCookedPork / PORK_YIELD);
       const actPorkCount = Math.round(actCookedPork / 3.52);
       const remPorkCount = Math.max(0, Math.round(remCookedPork / 3.52));
       const totPorkCount = Math.max(1, Math.ceil(blendedRawPork / 8.0));
@@ -1479,7 +1484,7 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
       if (pCookedElem) pCookedElem.textContent = `(~${actPorkCount} Butts / ${Math.round(actCookedPork)} Cooked lbs Sold • ~${remPorkCount} remaining)`;
       setBlendedPill('kpi-pork-blended-sub', `
         <strong>Today's Projected Finish</strong>: ~${actPorkCount} Butts sold so far + ~${remPorkCount} remaining = ${totPorkCount} Butts (~${Math.round(blendedCookedPork)} lbs cooked)<br>
-        <span style="color:#cbd5e1;">Through ${h12}:00 ${ampm} EST: ~${actPorkCount} Butts (~${Math.round(actCookedPork)} lbs cooked / ~${Math.round(actCookedPork / 0.44)} lbs raw)</span> • 
+        <span style="color:#cbd5e1;">Through ${h12}:00 ${ampm} EST: ~${actPorkCount} Butts (~${Math.round(actCookedPork)} lbs cooked / ~${Math.round(actCookedPork / PORK_YIELD)} lbs raw)</span> • 
         <span style="color:${pColor}; font-weight:700;">${pSign}${bSum.pacingPct}% Pace</span>
       `);
 
@@ -1529,7 +1534,7 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
       const actTurkeyCooked = Math.round(tVal * salesProgress * pacingRatio * 10) / 10;
       const remTurkeyCooked = Math.round(tVal * (1 - salesProgress) * 10) / 10;
       const blendedTurkeyCooked = Math.round((actTurkeyCooked + remTurkeyCooked) * 10) / 10;
-      const blendedTurkeyRaw = Math.round(blendedTurkeyCooked / 0.70);
+      const blendedTurkeyRaw = Math.round(blendedTurkeyCooked / TURKEY_YIELD);
 
       const actTurkeyCount = Math.round(actTurkeyCooked / 3.0);
       const remTurkeyCount = Math.max(0, Math.round(remTurkeyCooked / 3.0));
@@ -1577,7 +1582,7 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
       if (totalCookedSub) totalCookedSub.textContent = `(~${actTotalCooked} Cooked lbs Sold • ~${remTotalCooked} lbs remaining)`;
       setBlendedPill('kpi-total-cooked-blended-sub', `
         <strong>Today's Projected Finish</strong>: ~${actTotalCooked} lbs pulled so far + ~${remTotalCooked} lbs needed to close (~${blendedTotalCooked} lbs total cooked)<br>
-        <span style="color:#cbd5e1;">Through ${h12}:00 ${ampm} EST: ~${actTotalCooked} lbs cooked (~${Math.round(actCookedBrisket / 0.35 + actCookedPork / 0.44)} lbs raw trim)</span> • 
+        <span style="color:#cbd5e1;">Through ${h12}:00 ${ampm} EST: ~${actTotalCooked} lbs cooked (~${Math.round(actCookedBrisket / BRISKET_YIELD + actCookedPork / PORK_YIELD)} lbs raw trim)</span> • 
         <span style="color:${pColor}; font-weight:700;">${pSign}${bSum.pacingPct}% Pace</span>
       `);
 
@@ -1652,7 +1657,7 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
       const actBPortions = Math.round(actCookedBrisket * 2.3);
       const estBPortions = Math.round(blendedCookedBrisket * 2.3);
       const predBCount = Math.max(1, Math.ceil(bVal / BRISKET_PIECE_LBS));
-      const actBCount = Math.round(actCookedBrisket / 5.75);
+      const actBCount = Math.round(actCookedBrisket / BRISKET_COOKED_PER_UNIT);
       setCompareBadge('kpi-brisket-compare', buildCompareBadgeHTML(
         'Predicted Total', `${predBCount} Briskets (~${bCooked} lbs cooked / ~${bVal} lbs raw)`,
         'Measured Yield', `${actBCount} Briskets (~${Math.round(actCookedBrisket)} lbs cooked / ~${blendedRawBrisket} lbs raw)`,
@@ -1702,12 +1707,12 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
 
       const tDiff = Math.round(blendedTurkeyCooked - tVal);
       const tPct = tVal > 0 ? Math.round((tDiff / tVal) * 1000) / 10 : 0;
-      const actTPortions = Math.round(actTurkeyCooked * 3.2);
-      const estTPortions = Math.round(blendedTurkeyCooked * 3.2);
+      const actTPortions = Math.round(actTurkeyCooked * TURKEY_PORTIONS_PER_LB);
+      const estTPortions = Math.round(blendedTurkeyCooked * TURKEY_PORTIONS_PER_LB);
       const predTCount = Math.max(1, Math.ceil(tVal / 3.0));
       const actTCount = Math.round(actTurkeyCooked / 3.0);
       setCompareBadge('kpi-turkey-compare', buildCompareBadgeHTML(
-        'Predicted Total', `${predTCount} Turkey Breasts (~${tVal} lbs cooked / ~${Math.round(tVal / 0.70)} lbs raw)`,
+        'Predicted Total', `${predTCount} Turkey Breasts (~${tVal} lbs cooked / ~${Math.round(tVal / TURKEY_YIELD)} lbs raw)`,
         'Measured Yield', `${actTCount} Turkey Breasts (~${Math.round(actTurkeyCooked)} lbs cooked / ~${Math.round(blendedTurkeyRaw)} lbs raw)`,
         tDiff, 'lbs', tPct, null,
         `~${actTCount} Breasts (~${actTPortions} plates) sold so far; tracking toward ${totTurkeyCount} Breasts (~${estTPortions} day-end portions).`
@@ -1806,9 +1811,9 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
       if (ribsElem) ribsElem.textContent = rVal;
       if (dinoElem) dinoElem.textContent = drVal;
       if (turkeyElem) turkeyElem.textContent = tVal;
-      const tRaw = Math.round(tVal / 0.70);
+      const tRaw = Math.round(tVal / TURKEY_YIELD);
       const tCases = (tRaw / 20.0).toFixed(1);
-      const tPortions = Math.round(tVal * 3.2);
+      const tPortions = Math.round(tVal * TURKEY_PORTIONS_PER_LB);
       if (turkeySubElem) turkeySubElem.textContent = `(~${tRaw} lbs raw / ~${tCases} cs / ~${tPortions} port)`;
       if (rosebudsElem) rosebudsElem.textContent = rbVal;
       if (rosebudsSubElem) rosebudsSubElem.textContent = '(Draws from Brisket)';
@@ -1892,14 +1897,14 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
 
         const pBRawRound = Math.round(sumPredBRaw);
         const aBRawRound = Math.round(sumActBRaw);
-        const pBCooked = Math.round(pBRawRound * 0.35);
-        const aBCooked = Math.round(aBRawRound * 0.35);
+        const pBCooked = Math.round(pBRawRound * BRISKET_YIELD);
+        const aBCooked = Math.round(aBRawRound * BRISKET_YIELD);
         const bDiff = aBRawRound - pBRawRound;
         const bPct = pBRawRound > 0 ? Math.round((bDiff / pBRawRound) * 1000) / 10 : 0;
         const pBPortions = Math.round(pBCooked * 2.3);
         const aBPortions = Math.round(aBCooked * 2.3);
         const pBCount = Math.max(1, Math.ceil(pBRawRound / BRISKET_PIECE_LBS));
-        const aBCount = Math.round(aBCooked / 5.75);
+        const aBCount = Math.round(aBCooked / BRISKET_COOKED_PER_UNIT);
         setCompareBadge('kpi-brisket-compare', buildCompareBadgeHTML(
           'Predicted Target', `${pBCount} Briskets (~${pBCooked} lbs cooked / ~${pBRawRound} lbs raw)`,
           'Actual Measured', `${aBCount} Briskets (~${aBCooked} lbs cooked / ~${aBRawRound} lbs raw)`,
@@ -1909,8 +1914,8 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
 
         const pPRawRound = Math.round(sumPredPRaw);
         const aPRawRound = Math.round(sumActPRaw);
-        const pPCooked = Math.round(pPRawRound * 0.44);
-        const aPCooked = Math.round(aPRawRound * 0.44);
+        const pPCooked = Math.round(pPRawRound * PORK_YIELD);
+        const aPCooked = Math.round(aPRawRound * PORK_YIELD);
         const pDiff = aPRawRound - pPRawRound;
         const pPct = pPRawRound > 0 ? Math.round((pDiff / pPRawRound) * 1000) / 10 : 0;
         const pPPortions = Math.round(pPCooked * 2.0);
@@ -1961,13 +1966,13 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
         const aTCooked = Math.round(sumActTCooked);
         const tDiff = aTCooked - pTCooked;
         const tPct = pTCooked > 0 ? Math.round((tDiff / pTCooked) * 1000) / 10 : 0;
-        const pTPortions = Math.round(pTCooked * 3.2);
-        const aTPortions = Math.round(aTCooked * 3.2);
+        const pTPortions = Math.round(pTCooked * TURKEY_PORTIONS_PER_LB);
+        const aTPortions = Math.round(aTCooked * TURKEY_PORTIONS_PER_LB);
         const pTCount = Math.max(1, Math.ceil(pTCooked / 3.0));
         const aTCount = Math.round(aTCooked / 3.0);
         setCompareBadge('kpi-turkey-compare', buildCompareBadgeHTML(
-          'Predicted Target', `${pTCount} Turkey Breasts (~${pTCooked} lbs cooked / ~${Math.round(pTCooked / 0.70)} lbs raw)`,
-          'Actual Measured', `${aTCount} Turkey Breasts (~${aTCooked} lbs cooked / ~${Math.round(aTCooked / 0.70)} lbs raw)`,
+          'Predicted Target', `${pTCount} Turkey Breasts (~${pTCooked} lbs cooked / ~${Math.round(pTCooked / TURKEY_YIELD)} lbs raw)`,
+          'Actual Measured', `${aTCount} Turkey Breasts (~${aTCooked} lbs cooked / ~${Math.round(aTCooked / TURKEY_YIELD)} lbs raw)`,
           tDiff, 'lbs', tPct, null,
           `Target ${pTCount} Breasts (~${pTPortions} plates) vs ${aTCount} Breasts (~${aTPortions} plates served).`
         ));
@@ -2079,7 +2084,7 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
         setCompareBadge('kpi-sausage-compare', buildCompareBadgeHTML('Predicted Target', sausageLinks + ' links (~' + sVal + ' lbs)', 'Actual Measured', 'Pending Service', null, null, null, { text: 'Scheduled', className: 'pill-pending' }, `Mix & stuff ${sausageBatches} batches (~${sausageLinks} links, 1/3-lb each).`));
         setCompareBadge('kpi-pork-ribs-compare', buildCompareBadgeHTML('Predicted Target', rVal + ' racks (~' + (rVal / 6.0).toFixed(1) + ' cs)', 'Actual Measured', 'Pending Service', null, null, null, { text: 'Scheduled', className: 'pill-pending' }, `Smoke ${rVal} whole spare rib racks (~${rVal * 12} individual bones from ~${(rVal / 6.0).toFixed(1)} cases).`));
         setCompareBadge('kpi-beef-dino-ribs-compare', buildCompareBadgeHTML('Predicted Target', drVal + ' ribs (~' + (drVal / 12.0).toFixed(1) + ' cs)', 'Actual Measured', 'Pending Service', null, null, null, { text: 'Scheduled', className: 'pill-pending' }, `Smoke ${drVal} plate short ribs (~${(drVal / 12.0).toFixed(1)} cases). Pull in small batches to preserve bark.`));
-        setCompareBadge('kpi-turkey-compare', buildCompareBadgeHTML('Predicted Target', `${schedTCount} Turkey Breasts (~${tVal} lbs cooked / ~${Math.round(tVal / 0.70)} lbs raw)`, 'Actual Measured', 'Pending Service', null, null, null, { text: 'Scheduled', className: 'pill-pending' }, `Smoke ${schedTCount} turkey breasts (~${tVal} lbs cooked / ~${Math.round(tVal / 0.70)} lbs raw) yielding ~${Math.round(tVal * 3.2)} 5-oz sliced plates.`));
+        setCompareBadge('kpi-turkey-compare', buildCompareBadgeHTML('Predicted Target', `${schedTCount} Turkey Breasts (~${tVal} lbs cooked / ~${Math.round(tVal / TURKEY_YIELD)} lbs raw)`, 'Actual Measured', 'Pending Service', null, null, null, { text: 'Scheduled', className: 'pill-pending' }, `Smoke ${schedTCount} turkey breasts (~${tVal} lbs cooked / ~${Math.round(tVal / TURKEY_YIELD)} lbs raw) yielding ~${Math.round(tVal * TURKEY_PORTIONS_PER_LB)} 5-oz sliced plates.`));
         setCompareBadge('kpi-rosebuds-compare', buildCompareBadgeHTML('Predicted Target', rbVal + ' units', 'Actual Measured', 'Pending Service', null, null, null, { text: 'Scheduled', className: 'pill-pending' }, `Prep ${rbVal} bacon-wrapped brisket bites (~${Math.round(rbVal / 4)} orders of 4). Trims drawn from brisket burnt ends.`));
         setCompareBadge('kpi-tacos-compare', buildCompareBadgeHTML('Predicted Target', tacoVal + ' tacos', 'Actual Measured', 'Pending Service', null, null, null, { text: 'Scheduled', className: 'pill-pending' }, `Target ${tacoVal} tacos across daily service. Portions pulled from hot-holding brisket and pork bins.`));
         setCompareBadge('kpi-total-cooked-compare', buildCompareBadgeHTML('Predicted Target', '~' + totalCooked + ' lbs cooked (~' + totalRaw + ' lbs raw)', 'Actual Measured', 'Pending Service', null, null, null, { text: 'Scheduled', className: 'pill-pending' }, `Total kitchen yield: ~${totalCooked} lbs hot-holding barbecue ready to carve from ~${totalRaw} lbs raw butcher trim.`));
@@ -2268,7 +2273,7 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
         layout.title.text = "7-Day Brisket Pull: Raw Packers vs. Cooked Yield";
         layout.yaxis.title = "Weight (lbs)";
         const rawVals = chartRecords.map(r => (r.is_closed || r.day_name === 'Mon') ? 0 : +(r.brisket_raw_lbs || 0).toFixed(1));
-        const cookedVals = rawVals.map(v => +(v * 0.35).toFixed(1));
+        const cookedVals = rawVals.map(v => +(v * BRISKET_YIELD).toFixed(1));
         const bMax = Math.max(10, ...rawVals);
         layout.yaxis.range = [0, bMax * 1.24];
         traces.push({
@@ -2284,12 +2289,12 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
           hovertemplate: "%{y:.1f} lbs Cooked<extra></extra>"
         });
         const totRaw = Math.round(rawVals.reduce((a, b) => a + b, 0));
-        setChartNote(`${chartRecords.length}-day Brisket pull: ${totRaw} lbs raw (~${Math.round(totRaw / 16.4)} packers / ${(totRaw / 82).toFixed(1)} cases) yielding ~${Math.round(totRaw * 0.35)} lbs sliced.`);
+        setChartNote(`${chartRecords.length}-day Brisket pull: ${totRaw} lbs raw (~${Math.round(totRaw / 16.4)} packers / ${(totRaw / 82).toFixed(1)} cases) yielding ~${Math.round(totRaw * BRISKET_YIELD)} lbs sliced.`);
       } else if (selectedCat === 'pulled_pork_lbs') {
         layout.title.text = "7-Day Pork Butt Pull: Raw vs. Cooked Yield";
         layout.yaxis.title = "Weight (lbs)";
         const rawVals = chartRecords.map(r => (r.is_closed || r.day_name === 'Mon') ? 0 : +(r.pork_shoulder_raw_lbs || 0).toFixed(1));
-        const cookedVals = rawVals.map(v => +(v * 0.44).toFixed(1));
+        const cookedVals = rawVals.map(v => +(v * PORK_YIELD).toFixed(1));
         const pMax = Math.max(10, ...rawVals);
         layout.yaxis.range = [0, pMax * 1.24];
         traces.push({
@@ -2305,7 +2310,7 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
           hovertemplate: "%{y:.1f} lbs Cooked<extra></extra>"
         });
         const totRaw = Math.round(rawVals.reduce((a, b) => a + b, 0));
-        setChartNote(`${chartRecords.length}-day Pork Butt pull: ${totRaw} lbs raw (~${Math.round(totRaw / 8.0)} butts / ${(totRaw / 32).toFixed(1)} cases) yielding ~${Math.round(totRaw * 0.44)} lbs pulled.`);
+        setChartNote(`${chartRecords.length}-day Pork Butt pull: ${totRaw} lbs raw (~${Math.round(totRaw / 8.0)} butts / ${(totRaw / 32).toFixed(1)} cases) yielding ~${Math.round(totRaw * PORK_YIELD)} lbs pulled.`);
       } else if (selectedCat === 'pork_ribs_racks') {
         layout.title.text = "7-Day Pork Spare Ribs: Raw Weight vs. Cooked Yield";
         layout.yaxis.title = "Weight (lbs)";
@@ -2357,7 +2362,7 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
           const benchmark = ['Fri', 'Sat', 'Sun'].includes(r.day_name) ? 5500 : 3800;
           const revMultiplier = rev > 0 ? Math.min(1.15, Math.max(0.85, rev / benchmark)) : 1.0;
           const cookedTarget = Math.round(baseCooked * revMultiplier * 10) / 10;
-          const rawTarget = Math.round((cookedTarget / 0.70) * 10) / 10;
+          const rawTarget = Math.round((cookedTarget / TURKEY_YIELD) * 10) / 10;
           return { cooked: cookedTarget, raw: rawTarget };
         };
         const tData = chartRecords.map(getTurkeyData);

@@ -1,52 +1,24 @@
 #!/usr/bin/env python3
-import os
+"""Hardened local preview server delegating to scripts/shared_http_security.py."""
+import argparse
 import sys
-from http.server import HTTPServer, SimpleHTTPRequestHandler
+from pathlib import Path
 
-ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
-class NoCacheHandler(SimpleHTTPRequestHandler):
-    BLOCKED_EXTENSIONS = (
-        ".env", ".db", ".sqlite", ".csv", ".xlsx", ".xls", ".enc",
-        ".tar.gz", ".zip", ".7z", ".bak", ".orig", ".py", ".sh", ".log"
-    )
-    BLOCKED_DIRS = {"data", "backups", "backup_db", "archive", "agent", "analysis", "services", ".loop"}
-    BLOCKED_FILES = {"plate_cost_explorer.json", "telegram_state.json"}
+from scripts.shared_http_security import serve_local
 
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, directory=ROOT_DIR, **kwargs)
-
-    def do_GET(self):
-        clean_path = self.path.split("?")[0]
-        parts = [seg for seg in clean_path.split("/") if seg]
-        if (
-            any(seg in self.BLOCKED_DIRS or seg.startswith(".") for seg in parts)
-            or (parts and parts[-1] in self.BLOCKED_FILES)
-            or clean_path.lower().endswith(self.BLOCKED_EXTENSIONS)
-            or clean_path.startswith("/clover_api/data/")
-        ):
-            self.send_response(403)
-            self.end_headers()
-            return
-        super().do_GET()
-
-    def end_headers(self):
-        self.send_header("Cache-Control", "no-cache, no-store, must-revalidate, max-age=0")
-        self.send_header("Pragma", "no-cache")
-        self.send_header("Expires", "0")
-        port = self.server.server_address[1]
-        self.send_header("Access-Control-Allow-Origin", f"http://127.0.0.1:{port}")
-        super().end_headers()
 
 def main():
-    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
-    server = HTTPServer(("127.0.0.1", port), NoCacheHandler)
-    print(f"Yellow Rose BBQ preview server running at: http://localhost:{port}")
-    sys.stdout.flush()
-    try:
-        server.serve_forever()
-    except KeyboardInterrupt:
-        pass
+    parser = argparse.ArgumentParser(description="Hardened local preview server")
+    parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--bind", type=str, default="127.0.0.1")
+    args = parser.parse_args()
+    print(f"Preview server running at http://{args.bind}:{args.port}")
+    serve_local(port=args.port, host=args.bind)
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     main()

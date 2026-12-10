@@ -35,11 +35,10 @@ class TestDowBaselinesAndUnitParity(unittest.TestCase):
         js_path = os.path.join(root, "modules", "forecaster", "catering_calc.js")
         with open(js_path, encoding="utf-8") as f:
             js = f.read()
-        self.assertAlmostEqual(UNIT_CONVERSIONS["pork_butt"]["lbs_per_unit"], 3.52)
-        self.assertIn("3.52", js)
-        self.assertIn("5.75", js)
-        self.assertIn("3.36", js)
+        self.assertAlmostEqual(UNIT_CONVERSIONS["pork_butt"]["lbs_per_unit"], 3.0)
+        self.assertIn("6.5", js)
         self.assertIn("3.0", js)
+        self.assertIn("3.5", js)
 
 
 if __name__ == "__main__":

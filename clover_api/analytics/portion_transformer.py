@@ -56,22 +56,30 @@ PORTION_MAP = {
         "pork_ribs_racks": 0.08  # approx 1/12 of a rack
     },
     "turkey sandwich": {
-        "turkey_lbs": 0.3
+        "turkey_lbs": 0.422  # Floor v3: 6.5-7.0 oz (2-3 slices)
     },
     "bbq sandwich (brisket)": {
-        "brisket_lbs": 0.3
+        "brisket_lbs": 0.406  # Floor v3: 6.5 oz
     },
     "pork sandwich": {
-        "pulled_pork_lbs": 0.3
+        "pulled_pork_lbs": 0.484  # Floor v3: 7.5-8.0 oz actual (7.0 oz owner target)
     },
     "pulled pork sandwich": {
-        "pulled_pork_lbs": 0.3
+        "pulled_pork_lbs": 0.484  # Floor v3: 7.5-8.0 oz actual (7.0 oz owner target)
     },
     "moist sandwich": {
-        "brisket_lbs": 0.3
+        "brisket_lbs": 0.406  # Floor v3: 6.5 oz
     },
     "lean sandwich": {
-        "brisket_lbs": 0.3
+        "brisket_lbs": 0.406  # Floor v3: 6.5 oz
+    },
+    "two-step sandwich": {
+        "brisket_lbs": 0.375,  # Floor v3: 6 oz brisket + 2 oz sausage
+        "sausage_lbs": 0.125
+    },
+    "two step sandwich": {
+        "brisket_lbs": 0.375,
+        "sausage_lbs": 0.125
     },
     "turkey": {
         "turkey_lbs": 1.0
@@ -85,11 +93,11 @@ PORTION_MAP = {
     },
     "crispy quesa taco brisket": {
         "tacos": 1.0,
-        "brisket_lbs": 0.2
+        "brisket_lbs": 0.125  # Floor v3: 2.0 oz ($5.50)
     },
     "crispy quesa brisket taco": {
         "tacos": 1.0,
-        "brisket_lbs": 0.2
+        "brisket_lbs": 0.125  # Floor v3: 2.0 oz ($5.50)
     },
     "crispy quesa taco turkey": {
         "tacos": 1.0,
@@ -151,14 +159,15 @@ def resolve_db_path(db_path: str = "clover_api/data/clover_sales.db") -> str:
     return str(db_path)
 
 def load_transactions(db_path: str = "clover_api/data/clover_sales.db") -> pl.DataFrame:
-    """Loads raw transactional data from SQLite."""
+    """Loads raw transactional data from SQLite (strictly read-only, locked orders only)."""
     import sqlite3
-    conn = sqlite3.connect(resolve_db_path(db_path))
+    resolved = Path(resolve_db_path(db_path)).resolve()
+    conn = sqlite3.connect(f"file:{resolved}?mode=ro", uri=True)
     query = """
         SELECT l.order_id, l.created_time, l.item_name, l.quantity, l.modifications 
         FROM order_line_items l
-        LEFT JOIN orders o ON l.order_id = o.order_id
-        WHERE lower(o.state)='locked' OR o.state IS NULL
+        INNER JOIN orders o ON l.order_id = o.order_id
+        WHERE lower(COALESCE(o.state, '')) = 'locked'
     """
     
     # Read directly into Polars via Pandas (since Polars read_database needs an engine)
@@ -178,10 +187,7 @@ def normalize_quantity(df: pl.DataFrame) -> pl.DataFrame:
     
     df = df.with_columns(pl.col("quantity").cast(pl.Float64, strict=False).fill_null(0.0))
     return df.with_columns(
-        pl.when(
-            (pl.col("item_name").str.to_lowercase().is_in(weight_items))
-            | (pl.col("quantity") >= 100.0)
-        )
+        pl.when(pl.col("quantity") >= 100.0)
         .then(pl.col("quantity") / 1000.0)
         .otherwise(pl.col("quantity"))
         .alias("normalized_quantity")
@@ -277,9 +283,14 @@ def get_daily_category_aggregates(db_path: str = "clover_api/data/clover_sales.d
     df_norm = normalize_quantity(df_raw)
     df_exploded = explode_and_translate_portions(df_norm)
     
-    # Extract date
+    # Extract date in America/New_York (preventing UTC evening rollover into closed Monday)
     df_exploded = df_exploded.with_columns(
-        pl.col("created_time").cast(pl.Utf8).str.replace("T", " ").str.slice(0, 19).str.to_datetime(strict=False).dt.date().alias("date")
+        pl.col("created_time").cast(pl.Utf8).str.replace("T", " ").str.slice(0, 19)
+        .str.to_datetime(strict=False)
+        .dt.replace_time_zone("UTC")
+        .dt.convert_time_zone("America/New_York")
+        .dt.date()
+        .alias("date")
     )
     
     # Filter out 'other'
@@ -298,7 +309,7 @@ def get_daily_category_aggregates(db_path: str = "clover_api/data/clover_sales.d
         pl.when(pl.col("category") == "brisket_lbs")
         .then(pl.col("qty_sold") / UNIT_CONVERSIONS["brisket"]["cook_yield"])
         .when(pl.col("category") == "pulled_pork_lbs")
-        .then(pl.col("qty_sold") / 0.44)
+        .then(pl.col("qty_sold") / UNIT_CONVERSIONS["pork_butt"]["cook_yield"])
         .otherwise(pl.col("qty_sold"))
         .alias("qty_sold")
     )
@@ -310,9 +321,14 @@ def calculate_daily_procurement(df_joined: pl.DataFrame) -> pl.DataFrame:
     Aggregates the exploded components into total daily procurement demand.
     Converts cooked/yield weights into raw inventory units based on owner's rules.
     """
-    # Group by date and ingredient
+    # Group by date and ingredient in America/New_York
     df_joined = df_joined.with_columns(
-        pl.col("created_time").cast(pl.Utf8).str.replace("T", " ").str.slice(0, 19).str.to_datetime(strict=False).dt.date().alias("date")
+        pl.col("created_time").cast(pl.Utf8).str.replace("T", " ").str.slice(0, 19)
+        .str.to_datetime(strict=False)
+        .dt.replace_time_zone("UTC")
+        .dt.convert_time_zone("America/New_York")
+        .dt.date()
+        .alias("date")
     )
     
     daily_totals = df_joined.group_by(["date", "ingredient"]).agg([

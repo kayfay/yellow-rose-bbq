@@ -73,10 +73,20 @@ def upsert_to_sqlite(df: pd.DataFrame, table_name: str, pk_columns: List[str] = 
         print(f"[DATABASE] Saved {len(df)} rows to table '{table_name}' (Replace Mode)")
         return
         
+    import re
+    ALLOWED_TABLES = {"orders", "payments", "order_line_items", "line_items"}
+    if table_name not in ALLOWED_TABLES:
+        conn.close()
+        raise ValueError(f"Disallowed SQL table name: {table_name!r}")
+    for col in df.columns:
+        if not re.match(r"^[A-Za-z_][A-Za-z0-9_]*$", str(col)):
+            conn.close()
+            raise ValueError(f"Disallowed SQL column identifier: {col!r}")
+
     temp_table = f"temp_{table_name}"
     df.to_sql(temp_table, conn, if_exists="replace", index=False)
     
-    cols = ", ".join(df.columns)
+    cols = ", ".join(str(c) for c in df.columns)
     
     # We use INSERT OR REPLACE because we defined Primary Keys in init_schema
     query = f"""

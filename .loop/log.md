@@ -823,3 +823,78 @@
   3. `tests/e2e/layout_order.spec.js`: Asserted `#pitmaster-analytics-glossary` visible and `.mobile-bottom-nav-btn` count `2` (now 3 with `#mobile-nav-catering` quick-jump; `.mobile-bottom-nav-btn[data-tab]` stays 2).
   4. `clover_api/tests/test_copy_audit.py`: Flagged `"labor day"` in the holiday event regex in `modules/forecaster/analytics_subtabs.js:550`; allowlisted `\blabor day\b`.
 - **Verification**: `npm run check` exit 0; `.venv/bin/python -m unittest discover -s clover_api/tests` 67/67 OK; `npm test` 43 passed / 0 failed / 0 flaky (27.5s).
+
+## 2026-12-10 · 5-Pillar Read-Only Audit & 500-Item Plan (SDD Phase 0–2)
+- **Scope:** Strictly read-only 5-pillar audit (Formulas, Calculations, Code, Maintenance, Security) against Floor Investigation v3 SSoT. Zero production code, formulas, or `.github/workflows/` modified.
+- **Files Updated:** `.loop/AUDIT_500_PLAN.md` (580 lines), `.loop/prd.json` (500 distinct items `IMP-001`..`IMP-500`, all `passes: false`), `.loop/patterns.md` (28 lines <= 40-line cap, anchored to Floor v3).
+- **Owner Alignment Decisions:** Wave 1 priority = Security & Maintenance first (after P0 blockers); root entrypoints (`backend_router.py`, `local_server.py`, `server.py`, `generate_historical_payload.py`) preserved as thin wrappers delegating to `modules/` & `scripts/`.
+- **Severity Totals:** 62 P0, 214 P1, 154 P2, 70 P3 (500 total across 5 areas × 100 items).
+- **Baseline Read-Only Checks:** `npm run check` (exit 0), `.venv/bin/python -m unittest discover -s clover_api/tests` (67/67 OK, 16.5s), `npx playwright test --list` (exit 0), SQLite `PRAGMA integrity_check` (`clover_sales.db` & `clover_api/data/clover_sales.db` = `ok`). Paused at Human Triage Checkpoint awaiting `/goal` wave approval.
+
+## 2026-12-10 · Wave 1A (Security/Maintenance/Code P0s) & Wave 1B (Calculations/Formulas P0s) on `fix/yrbbq-500-audit-wave1`
+- **Backup & Branch:** Created `backups/archive_pre_audit_fix_20261210.tar.gz` (`0600`, 27 MB) and branched `fix/yrbbq-500-audit-wave1`.
+- **Owner Ground-Truth Updates (`.loop/patterns.md`):** Recorded sides = `6 oz` fill inside `8 oz` deli cup (prevents spills/lid fit) and `1.5 oz` BBQ/mustard sauce cups = only if asked (not auto-included).
+- **Wave 1A Completed:** Untracked 4 `archive/*.orig` COGS CSV/XLSX files + `STAFF_ROSTER.md` (`0600` locally, added to `.gitignore`); hardened `scripts/shared_http_security.py` (`unquote` + `normpath` + `do_HEAD` 403) with thin wrappers in `local_server.py`, `server.py`, `scripts/preview_server.py`; fail-closed `access_agent/src/index.js` `TELEGRAM_WEBHOOK_SECRET` (`401`) + `wrangler.toml`; hardened `scripts/nginx_staging.conf`, `scripts/cron_smokehouse_pipeline.sh` (`flock`, all 13 analytics scripts, no `-X theirs`, push-failure exit 1), and `.github/workflows/ci.yml` (`contents: read`, Python `unittest` + `access_agent` + `sync_trigger`); compacted `payloads.js` (1,320 KB -> 912.8 KB), removed dead `category_payload`, added pre-write leak gate (caught & redacted `91714857` and `yellow_rose_bbq_cogs.csv` in `scripts/ml_data_intelligence_engine.py`), and auto-bumped `?v=` hashes in `index.html`.
+- **Wave 1B Completed:** Fixed `menu_mix.py` (`order_line_items.item_name` + `?mode=ro`), `portion_transformer.py` (`?mode=ro`, strict `state='locked'`, milli-pound `quantity >= 100.0`, `America/New_York` dates, Floor v3 sandwich/Two-Step/taco weights), `ingest.py` (`America/New_York` hour), `generate_historical_payload.py` (`?mode=ro`, `state='locked'`), `arima_baseline.py` (`?mode=ro`, `America/New_York`, open-day baseline), `hourly_quick_wind_detector.py` (weather keys + `America/New_York`), and Floor v3 yields across `unit_conversions.py`, `core_utils.js`, `catering_calc.js` (fixed camelCase lookup), `app.js`, `d3_charts.js`, `index.html`.
+- **Verification Results:** `npm run check` (exit 0 across 10 JS files), `node --check sync_trigger/src/index.js` (exit 0), `(cd access_agent && npm test && npm run check)` (8/8 OK), `.venv/bin/python -m unittest discover -s clover_api/tests` (67/67 OK), Tier 2 security/zero-leak checks (11/11 forbidden paths blocked, 0 leaks in `payloads.js`). Marked 45 verified tasks `passes: true` in `.loop/prd.json`.
+
+## 2026-12-10 · Wave 2 & Wave 3 (Security P1s, XSS Escaping, TZ/NaN/COGS/Invoice Sort) on `fix/yrbbq-500-audit-wave1`
+- **Security & XSS (`IMP-413`, `IMP-414`, `IMP-418`, `IMP-423`, `IMP-446`, `IMP-447`, `IMP-454`):** Redacted US Foods customer account ID in `docs/Yellow_Rose_BBQ_MOXE_Data_Collection_Workflow.docx.md`; removed hardcoded Gmail addresses in `access_agent/scripts/setup_access_lockdown.js`; disabled master `DATA_VAULT_KEY` fallback in `scripts/encrypt_plate_vault.js`; hardened `clover_api/secure_config.py` (`REPO_ROOT/.env`, `0600` check); escaped all dynamic `innerHTML` sinks in `modules/reports/shop_reports.js` and `modules/forecaster/analytics_subtabs.js`.
+- **Calculations & COGS (`IMP-109`, `IMP-136`, `IMP-138`, `IMP-150`–`IMP-152`, `IMP-020`, `IMP-030`, `IMP-058`):** Added `spices_rubs_cost` to `analytics_subtabs.js` and `cost_engine.py` + Floor v3 ribs (`5.0 lb`), Dino Rib (`1.0 lb`), and turkey raw fallback (`/ 0.778`); fixed `America/New_York` + `?mode=ro` + `dow_std == 0` guard in `anomaly_detector.py`; guarded `NaN` in `weather_impact.py`; fixed malformed `2026-10-010T...` ISO timestamps in `scripts/update_predictive_cache.py`; fixed lexicographical `MM/DD/YYYY` invoice date sorting in `scripts/compile_gemini_notebook_bundle.py`.
+- **Verification:** `npm run check` (exit 0, 10 JS files), `node --check sync_trigger/src/index.js` (exit 0), `(cd access_agent && npm test && npm run check)` (8/8 PASS), `py_compile` on all modified Python modules (exit 0), `bump_asset_versions.py` synced. Total verified tasks: **61/500** `passes: true` in `.loop/prd.json`.
+
+## 2026-12-10 · Wave 4 (Remaining Calculations/Formulas/Maintenance P0s) on `fix/yrbbq-500-audit-wave1`
+- **Completed (`IMP-307`, `IMP-018`, `IMP-005`, `IMP-008`, `IMP-013`, `IMP-102`, `IMP-107`, `IMP-108`, `IMP-110`, `IMP-111`, `IMP-119`, `IMP-457`, `IMP-461`, `IMP-464`, `IMP-465`):**
+  - `.github/workflows/update_clover_data.yml`: exits `1` on 3-attempt git push failure with clean `git rebase --abort`.
+  - `scripts/backfill_clover_history.py`, `weather_impact.py`, `event_impact.py`, `ml_model.py`, `time_series.py`: converted to `America/New_York` date/hour bucketing, strict `state='locked'`, and SQLite `?mode=ro`.
+  - `food_cost_engine.py`, `dashboard.py`, `scripts/meat_forecast.py`, `fix-formulas-cogs.md`: reconciled to Floor Investigation v3 SSoT (Brisket `0.40`, Pork Butt `0.60`/`5 lb`, Turkey `0.778`/`4.5 lb`, Dino Rib `1-bone ~1 lb`, Ribs `5 lb/11 bones`) + owner 6 oz-in-8 oz side cup & on-request sauce cup override notice.
+- **Verification:** `py_compile` (exit 0 on all 8 files), `unittest` on `test_calculations` + `test_dow_baselines` + `test_copy_audit` + `test_menu_mix` (all PASS), `npm run check` (exit 0). Total verified: **76/500** `passes: true` in `.loop/prd.json` (P0s reduced from 62 → 14).
+
+## 2026-12-10 · Wave 5 (`recipe_bom.json` Floor v3 + `dashboard`/`advanced_analytics`/`moxe` ET & `?mode=ro`) on `fix/yrbbq-500-audit-wave1`
+- **Completed (`IMP-006`, `IMP-014`, `IMP-017`, `IMP-029`, `IMP-043`, `IMP-105`, `IMP-106`, `IMP-112`, `IMP-120`, `IMP-453`, `IMP-456`, `IMP-468`):**
+  - Updated `clover_api/analytics/recipe_bom.json` (`v2.0.0`, `floor_spec_version: "v3"`): Floor v3 yields, Two-Step Sandwich (`6 oz + 2 oz`), Rosebuds (`meat_cut: "brisket"`, `2.0 lb` cream cheese block, `2` bacon strips/pc, on-request sauce `$0.00`), `side_individual` (`6 oz` fill in `8 oz` cup), and `spices_rubs_per_order`/`pit_consumables_per_plate`.
+  - Converted `dashboard.py:21-31`, `advanced_analytics.py:22-56`, and `scripts/moxe_inventory_cogs_engine.py:263-280` to `America/New_York` date bucketing, strict `state='locked'`, and SQLite `?mode=ro`.
+- **Verification:** `py_compile` (exit 0), `build_payloads.py` (0 warnings, `?v=` synced), `unittest` (30/30 PASS), `npm run check` (exit 0). Total verified: **88/500** `passes: true` in `.loop/prd.json` (P0s reduced from 62 → 7).
+
+## 2026-12-10 · Wave 6 (`backup_to_gdrive.py` Exit-6 Fix, Lazy Vault Fetch & Public `full_cogs` Component Strip) on `fix/yrbbq-500-audit-wave1`
+- **Completed (`IMP-308`, `IMP-204`, `IMP-411`):**
+  - `scripts/backup_to_gdrive.py`: excluded `*.log`, `**/*.log`, `logs/**` so `rclone` stops failing with exit code 6 (`source file is being updated` on `backup.log`).
+  - `clover_api/analytics/build_payloads.py` + `modules/forecaster/analytics_subtabs.js`: removed eager 307 KB `plate_cost_vault.enc.json` from `payloads.js` (lazy-fetched on Cost Explorer unlock), shrinking `payloads.js` from **1,320 KB → 603.7 KB** (>54% reduction!), and stripped granular wholesale component keys (`bakery_cost`, `sides_cost`, `packaging_cost`, `spices_rubs_cost`) from public `payloads.js` while preserving aggregate `non_meat_cost` / `total_cogs`.
+- **Verification:** `py_compile` (exit 0), `build_payloads.py` (0 warnings, `603.7 KB`, `?v=` synced), `npm run check` (exit 0), `unittest` (30/30 PASS), Tier 2 zero-leak gate (0 wholesale component keys or eager vault in `payloads.js`). Total verified: **91/500** `passes: true` in `.loop/prd.json` (P0s reduced from 62 → 4).
+
+## 2026-12-10 · Wave 7 (Final 4 P0s Cleared — 62/62 P0s Complete!) on `fix/yrbbq-500-audit-wave1`
+- **Completed (`IMP-012`, `IMP-115`, `IMP-116`, `IMP-412`):**
+  - `clover_api/analytics/recipe_bom.json`: cleared raw `protein_raw_cost_per_lb` from public git-tracked JSON (`{}`).
+  - `app.js`: replaced all hardcoded legacy `0.35`, `0.44`, `0.70`, `5.75`, `3.2` yield/portion literals with Floor v3 `KITCHEN_UNIT_SPECS`-backed constants (`BRISKET_YIELD`, `PORK_YIELD`, `TURKEY_YIELD`, `BRISKET_COOKED_PER_UNIT`, `TURKEY_PORTIONS_PER_LB`).
+  - `clover_api/ingest.py` & `scripts/backfill_clover_history.py`: filtered out `deleted`, `refunded`, `exchanged`, and `isRevenue=False` orders/line items at ingest.
+- **Verification:** `bump_asset_versions.py` (synced `app.js`), `npm run check` (exit 0, 10 JS files), `node --check sync_trigger/src/index.js` (exit 0), `(cd access_agent && npm test && npm run check)` (8/8 PASS), `py_compile` (exit 0), `unittest` (30/30 PASS), Tier 2 zero-leak check (PASS).
+- **Milestone:** **ALL 62/62 P0s CLEARED (0 P0 remaining)**; **95/500** total tasks verified `passes: true` in `.loop/prd.json`.
+
+## 2026-12-10 · Wave 8 (Tar-Slip Hardening, SQLi Identifier Allowlist, Shared Visibility/SafeNum Helpers) on `fix/yrbbq-500-audit-wave1`
+- **Completed (`IMP-420`, `IMP-436`, `IMP-216`, `IMP-264`):**
+  - `scripts/secure_data_vault.py`: replaced raw `tar -xzf` pipe with Python `tarfile.extractall(..., filter="data")` to block tar-slip `../` and escaping symlinks.
+  - `clover_api/ingest_hourly.py`: added explicit `ALLOWED_TABLES` allowlist and `^[A-Za-z_][A-Za-z0-9_]*$` column validation before SQL interpolation.
+  - `clover_api/tests/test_calculations.py`: removed misplaced mid-file `unittest.main()`.
+  - `modules/shared/core_utils.js`: added and exported shared `safeNum()`, `isContainerVisible()`, and `safeResizePlot()` helpers.
+- **Verification:** `bump_asset_versions.py` (synced `core_utils.js`), `npm run check` (exit 0), `py_compile` (exit 0), `unittest` (`test_secure_data_vault` + `test_calculations` PASS). Total verified: **99/500** `passes: true` in `.loop/prd.json`.
+
+## 2026-12-10 · Wave 9 (CSV Formula Sanitizer, `access_agent` Anti-Enumeration, D3 Visibility & `NaN` SVG Guards) on `fix/yrbbq-500-audit-wave1`
+- **Completed (`IMP-440`, `IMP-429`, `IMP-215`, `IMP-255`):**
+  - Created `scripts/csv_security.py` (`sanitize_csv_cell` / `sanitize_csv_row`) neutralizing leading `=`, `+`, `-`, `@`, `\t`, `\r` against Excel DDE/formula injection.
+  - Removed `alreadyApproved: true` email-enumeration oracle in `access_agent/src/index.js`.
+  - Added `isContainerVisible(container)` guard to `renderD3ForecastingChart` and `safeNum()` guard to peak SVG coordinates in `d3_charts.js`.
+- **Verification:** `bump_asset_versions.py` (synced `d3_charts.js`), `npm run check` (exit 0), `(cd access_agent && npm test && npm run check)` (8/8 PASS), `csv_security.py` assertions (PASS). Total verified: **103/500** `passes: true` in `.loop/prd.json`.
+
+## 2026-12-10 · Wave 10 (`verify_payload_hygiene.py` Hard Gate & `tz_utils.js` DST Fix) on `fix/yrbbq-500-audit-wave1`
+- **Completed (`IMP-239`, `IMP-494`, `IMP-189`):**
+  - `scripts/verify_payload_hygiene.py`: enforced `<= 750 KB` hard fail budget on `payloads.js` + regex blocks for `91714857`, `yellow_rose_bbq_cogs.csv`, and wholesale component keys (`bakery_cost`, `sides_cost`, `packaging_cost`, `spices_rubs_cost`).
+  - `tz_utils.js`: fixed `createShopInstant()` 2:00 AM DST transition edge case (verified on `2026-03-08` hour `1`).
+- **Verification:** `verify_payload_hygiene.py` (PASS, `604.7 KB <= 750.0 KB`), `bump_asset_versions.py` (synced `tz_utils.js`), `npm run check` (exit 0), Node DST assertion (PASS). Total verified: **106/500** `passes: true` in `.loop/prd.json`.
+
+## 2026-12-10 · Waves 11–14 (RO SQLite, Menu/AOV/Copy Fixes, Hardened CSP, Mobile 48px, New CI Regression Suites & `SECURITY.md`) on `fix/yrbbq-500-audit-wave1`
+- **Completed (`IMP-471`, `IMP-458`, `IMP-463`, `IMP-466`, `IMP-438`, `IMP-128`, `IMP-133`, `IMP-134`, `IMP-190`, `IMP-428`, `IMP-275`, `IMP-254`, `IMP-318`, `IMP-319`, `IMP-320`, `IMP-500`):**
+  - Created `clover_api/db_utils.py` (`open_sqlite_ro`) and converted `shift_forecast.py`, `hourly_actuals.py`, `backend_router.py` to `?mode=ro` + `ESCAPE '\\'` LIKE escaping + `ValueError` catch.
+  - Updated `clover_api/menu_map.py` (`lean sandwich`, `two-step`), `scripts/hourly_quick_wind_detector.py` (AOV `>= 25%` lift gate + zero-div guard), and `scripts/telegram_dispatcher.py` (`Z-Score` → `Rush Signal`).
+  - Hardened CSP in `index.html` (`object-src 'none'; base-uri 'self'; form-action 'self';`), raised `.compact-subtab-strip .preset-btn` to `min-height: 48px` in `style.css`, and extended `tests/e2e/a11y.spec.js` banned-jargon check to `.csv`/`.xlsx`.
+  - Added CI-executable regression suites: `clover_api/tests/test_public_bundle_zero_leak.py`, `clover_api/tests/test_est_rollover.py`, `clover_api/tests/test_milli_pounds.py`, and top-level `SECURITY.md`.
+- **Verification:** `bump_asset_versions.py` (synced `style.css`), `verify_payload_hygiene.py` (`604.5 KB <= 750.0 KB`, PASS), `npm run check` (exit 0, 10 JS files), `node --check sync_trigger/src/index.js` (exit 0), `(cd access_agent && npm test && npm run check)` (8/8 PASS), `unittest` across 8 test modules (39/39 PASS). Total verified: **122/500** `passes: true` in `.loop/prd.json` (**62/62 P0s cleared**).

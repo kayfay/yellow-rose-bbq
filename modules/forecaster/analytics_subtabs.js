@@ -192,10 +192,11 @@
     const cannList = document.getElementById('cannibalization-list');
     if (cannList) {
       const cann = payload.cannibalization || {};
+      const fmtVal = (v, fb) => (v === null || v === undefined ? fb : global.escapeHTML(String(v)));
       cannList.innerHTML = `
-        <li><strong>Avg Pork Ribs without Dino Ribs:</strong> ${cann.pork_ribs_avg_without_dino ?? '--'}</li>
-        <li><strong>Avg Pork Ribs with Dino Ribs:</strong> ${cann.pork_ribs_avg_with_dino ?? '--'}</li>
-        <li><strong>Impact on Pork Ribs:</strong> ${cann.impact_pct ?? 0}%</li>
+        <li><strong>Avg Pork Ribs without Dino Ribs:</strong> ${fmtVal(cann.pork_ribs_avg_without_dino, '--')}</li>
+        <li><strong>Avg Pork Ribs with Dino Ribs:</strong> ${fmtVal(cann.pork_ribs_avg_with_dino, '--')}</li>
+        <li><strong>Impact on Pork Ribs:</strong> ${fmtVal(cann.impact_pct, '0')}%</li>
       `;
     }
 
@@ -1774,6 +1775,7 @@
     let bakeryCost = 0;
     let sidesCost = 0;
     let packagingCost = 0;
+    let spicesRubsCost = 0;
 
     if (matchedDaily && matchedDaily.status === 'ok' && grossRev <= 0) {
       grossRev = Number(matchedDaily.gross_revenue || 0);
@@ -1781,16 +1783,19 @@
       bakeryCost = Number(matchedDaily.bakery_cost || 0);
       sidesCost = Number(matchedDaily.sides_cost || 0);
       packagingCost = Number(matchedDaily.packaging_cost || 0);
+      spicesRubsCost = Number(matchedDaily.spices_rubs_cost || 0);
     } else if (grossRev > 0) {
       if (matchedDaily && matchedDaily.status === 'ok') {
         bakeryCost = Number(matchedDaily.bakery_cost || 0);
         sidesCost = Number(matchedDaily.sides_cost || 0);
         packagingCost = Number(matchedDaily.packaging_cost || 0);
+        spicesRubsCost = Number(matchedDaily.spices_rubs_cost || 0);
       } else {
         const estOrders = Math.max(1, grossRev / 48.5);
         bakeryCost = Math.round(estOrders * Number(ratios.bakery_per_order || 0.72) * 100) / 100;
         sidesCost = Math.round(estOrders * Number(ratios.sides_per_order || 1.48) * 100) / 100;
         packagingCost = Math.round(estOrders * Number(ratios.packaging_per_order || 1.05) * 100) / 100;
+        spicesRubsCost = Math.round(estOrders * Number(ratios.spices_rubs_per_order || 0.48) * 100) / 100;
       }
     }
 
@@ -1806,7 +1811,10 @@
       return;
     }
 
-    const nonMeatCost = Math.round((bakeryCost + sidesCost + packagingCost) * 100) / 100;
+    const componentSum = Math.round((bakeryCost + sidesCost + packagingCost + spicesRubsCost) * 100) / 100;
+    const nonMeatCost = componentSum > 0
+      ? componentSum
+      : Math.round(Number((matchedDaily && matchedDaily.non_meat_cost) || 0) * 100) / 100;
     const totalCogs = Math.round((meatCost + nonMeatCost) * 100) / 100;
     const meatPct = Math.round((meatCost / grossRev) * 1000) / 10;
     const nonMeatPct = Math.round((nonMeatCost / grossRev) * 1000) / 10;
@@ -2003,7 +2011,14 @@
   }
 
   async function decryptPlateVault(passphrase) {
-    const vault = window.BBQ_PAYLOADS && window.BBQ_PAYLOADS.plate_cost_vault_enc;
+    let vault = window.BBQ_PAYLOADS && window.BBQ_PAYLOADS.plate_cost_vault_enc;
+    if (!vault || !vault.ciphertext_b64) {
+      const resp = await fetch('clover_api/analytics/plate_cost_vault.enc.json', { cache: 'no-store' });
+      if (resp.ok) {
+        vault = await resp.json();
+        if (window.BBQ_PAYLOADS) window.BBQ_PAYLOADS.plate_cost_vault_enc = vault;
+      }
+    }
     if (!vault || !vault.ciphertext_b64) {
       throw new Error('Encrypted vault payload is missing.');
     }
