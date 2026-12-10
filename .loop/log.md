@@ -931,3 +931,11 @@
   - `generate_historical_payload.py`: removed hardcoded 40/24/20 lb floors on closed Mondays and aligned open-day yields to Floor v3 (`0.40`/`0.60`).
   - `d3_charts.js`: added `isContainerVisible` guards to `renderD3GenericChart` and `renderD3Heatmap`; `tests/e2e/debug.spec.js`: added real `expect(isD3).toBe(true)` and zero-pageerror assertions; removed tracked `archive/legacy_v1/server.log`.
 - **Verification:** `bump_asset_versions.py` (synced `d3_charts.js`), `verify_asset_paths.py` (PASS), `verify_payload_hygiene.py` (`603.3 KB <= 750.0 KB`, PASS), `npm run check` (exit 0), `(cd access_agent && npm test && npm run check)` (8/8 PASS), `unittest` (39/39 PASS). Total verified: **154/500** `passes: true` in `.loop/prd.json`.
+
+## 2026-12-10 · Waves 26–29 (Sausage Batch Smoke Yield, Weather Date String Fix, Floor v3 Rosebud Baselines, D3 Heatmap `NaN` Guard & Legacy Script Archival) on `fix/yrbbq-500-audit-wave1`
+- **Completed (`IMP-061`, `IMP-149`, `IMP-155`, `IMP-256`, `IMP-297`, `IMP-346`, `IMP-347`):**
+  - `scripts/meat_forecast.py`: fixed sausage batch yield (`s_lbs / 0.85` before dividing by `60 lb` batch) and calibrated Rosebuds DOW baselines to Floor v3 (`45-50` busy / `25` slow).
+  - `clover_api/analytics/weather_impact.py`: fixed `Timestamp` vs `str` comparison for `yesterday_str`.
+  - `d3_charts.js`: guarded `renderD3Heatmap` `.attr("x"/"y"/"width"/"height")` with `safeNum` and filtered `undefined` coordinates.
+  - Archived broken legacy `pull_clover_data.sh` and `scripts/hourly_sync_job.py` to `archive/legacy_v1/`.
+- **Verification:** `bump_asset_versions.py` (synced `d3_charts.js`), `verify_asset_paths.py` (PASS), `verify_payload_hygiene.py` (`603.3 KB <= 750.0 KB`, PASS), `npm run check` (exit 0), `(cd access_agent && npm test && npm run check)` (8/8 PASS), `unittest` (39/39 PASS). Total verified: **161/500** `passes: true` in `.loop/prd.json`.

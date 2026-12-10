@@ -47,12 +47,12 @@ YIELDS = {
 # DAY-OF-WEEK COOKED BASELINES
 DOW_BASELINES: Dict[str, Dict[str, float]] = {
     "Mon": {"turkey_cooked": 0.0, "brisket_cooked": 0.0, "pork_cooked": 0.0, "sausage_links": 0.0, "ribs_racks": 0.0, "dino_ribs": 0.0, "tacos": 0.0, "rosebuds": 0.0},
-    "Tue": {"turkey_cooked": 6.2, "brisket_cooked": 28.0, "pork_cooked": 7.0, "sausage_links": 45.0, "ribs_racks": 3.0, "dino_ribs": 0.0, "tacos": 25.0, "rosebuds": 15.0},
-    "Wed": {"turkey_cooked": 7.2, "brisket_cooked": 35.0, "pork_cooked": 9.0, "sausage_links": 55.0, "ribs_racks": 4.0, "dino_ribs": 0.0, "tacos": 35.0, "rosebuds": 20.0},
-    "Thu": {"turkey_cooked": 7.0, "brisket_cooked": 38.0, "pork_cooked": 9.5, "sausage_links": 60.0, "ribs_racks": 4.0, "dino_ribs": 0.0, "tacos": 35.0, "rosebuds": 20.0},
-    "Fri": {"turkey_cooked": 11.5, "brisket_cooked": 55.0, "pork_cooked": 10.5, "sausage_links": 90.0, "ribs_racks": 8.0, "dino_ribs": 4.0, "tacos": 55.0, "rosebuds": 30.0},
-    "Sat": {"turkey_cooked": 12.9, "brisket_cooked": 63.25, "pork_cooked": 17.6, "sausage_links": 130.0, "ribs_racks": 12.0, "dino_ribs": 8.0, "tacos": 75.0, "rosebuds": 40.0},
-    "Sun": {"turkey_cooked": 8.9, "brisket_cooked": 45.0, "pork_cooked": 10.5, "sausage_links": 75.0, "ribs_racks": 6.0, "dino_ribs": 4.0, "tacos": 45.0, "rosebuds": 25.0}
+    "Tue": {"turkey_cooked": 6.2, "brisket_cooked": 28.0, "pork_cooked": 7.0, "sausage_links": 45.0, "ribs_racks": 3.0, "dino_ribs": 0.0, "tacos": 25.0, "rosebuds": 45.0},
+    "Wed": {"turkey_cooked": 7.2, "brisket_cooked": 35.0, "pork_cooked": 9.0, "sausage_links": 55.0, "ribs_racks": 4.0, "dino_ribs": 0.0, "tacos": 35.0, "rosebuds": 25.0},
+    "Thu": {"turkey_cooked": 7.0, "brisket_cooked": 38.0, "pork_cooked": 9.5, "sausage_links": 60.0, "ribs_racks": 4.0, "dino_ribs": 0.0, "tacos": 35.0, "rosebuds": 25.0},
+    "Fri": {"turkey_cooked": 11.5, "brisket_cooked": 55.0, "pork_cooked": 10.5, "sausage_links": 90.0, "ribs_racks": 8.0, "dino_ribs": 4.0, "tacos": 55.0, "rosebuds": 45.0},
+    "Sat": {"turkey_cooked": 12.9, "brisket_cooked": 63.25, "pork_cooked": 17.6, "sausage_links": 130.0, "ribs_racks": 12.0, "dino_ribs": 8.0, "tacos": 75.0, "rosebuds": 50.0},
+    "Sun": {"turkey_cooked": 8.9, "brisket_cooked": 45.0, "pork_cooked": 10.5, "sausage_links": 75.0, "ribs_racks": 6.0, "dino_ribs": 4.0, "tacos": 45.0, "rosebuds": 45.0}
 }
 
 # PAIRED DRIFT THRESHOLDS & DEADBANDS
@@ -167,7 +167,8 @@ class MultiMeatForecaster:
         s_links_demand = calc_item(baselines["sausage_links"], "sausage", max_damp=15.0)
         s_links_target = int(round(s_links_demand * (1.0 + buf)))
         s_lbs = round(s_links_target / YIELDS["sausage"]["links_per_lb"], 1)
-        s_batches = int(round(s_lbs / YIELDS["sausage"]["stuffed_batch_lbs"])) or (1 if s_lbs > 0 else 0)
+        s_stuffed_lbs = s_lbs / YIELDS["sausage"]["yield"]
+        s_batches = int(math.ceil(s_stuffed_lbs / YIELDS["sausage"]["stuffed_batch_lbs"])) if s_lbs > 0 else 0
 
         # 5. Ribs
         r_racks_demand = calc_item(baselines["ribs_racks"], "pork_ribs", max_damp=2.0)

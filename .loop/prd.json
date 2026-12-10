@@ -614,7 +614,7 @@
       "description": "Calibrate Rosebuds DOW baselines in meat_forecast.py to Floor v3 (45-50 busy Tue/Fri/Sat/Sun, 20-30 slow Wed/Thu).",
       "failure_mode": "Current baselines (Tue 15, Fri 30, Sat 40, Sun 25) under-forecast busy days by 20%-67%.",
       "acceptance_criteria": "Rosebuds DOW baselines align with Floor v3 busy/slow ranges and pass backtest.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-062",
@@ -1494,7 +1494,7 @@
       "description": "Bound event and holiday multipliers in event_multipliers.py to prevent small-sample (N<3) explosion.",
       "failure_mode": "Holiday N=2 sample produces unstable multipliers.",
       "acceptance_criteria": "Multipliers with N<4 shrink toward 1.0x and emit explicit sample_size metadata.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-150",
@@ -1554,7 +1554,7 @@
       "description": "Remove non-deterministic np.random.uniform(2000,3000) fallback in arima_baseline.py and exclude closed Mondays from baseline_avg.",
       "failure_mode": "Fallback injects random revenue on closed Mondays and makes builds non-reproducible.",
       "acceptance_criteria": "Fallback uses deterministic DOW median (0.0 on Monday) and open-day baseline_avg.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-156",
@@ -2564,7 +2564,7 @@
       "description": "Add flat eslint.config.mjs covering root JS and modules/ (catching undef vars, empty catches, unused vars).",
       "failure_mode": "node --check only checks syntax, missing undefined references and empty catches.",
       "acceptance_criteria": "npx eslint app.js d3_charts.js tz_utils.js modules/ exits 0.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-257",
@@ -2974,7 +2974,7 @@
       "description": "Ensure focus-visible outlines meet >=3:1 contrast on all interactive buttons and date inputs.",
       "failure_mode": "Keyboard navigation focus rings can blend into dark smokehouse theme.",
       "acceptance_criteria": "High-contrast Okabe-Ito focus-visible ring verified in a11y audit.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-298",
@@ -3464,7 +3464,7 @@
       "description": "Archive broken legacy scripts/hourly_sync_job.py (fake SMTP alert log, overwrites sync_status.json) to archive/legacy_v1/.",
       "failure_mode": "Prints 'Alert email sent successfully' while SMTP is commented out.",
       "acceptance_criteria": "Archived with entry in archive/README.md.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-347",
@@ -3474,7 +3474,7 @@
       "description": "Update stale DATA_LOCATIONS.md to list data/clover_sales_master.db, root .env, and scripts/cron_smokehouse_pipeline.sh (removing wrong-repo cron).",
       "failure_mode": "Lists 0-byte DBs, wrong .env path, and wrong-repo yellow-rose-inventory cron.",
       "acceptance_criteria": "Every path in DATA_LOCATIONS.md verified to exist on disk.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-348",

@@ -757,14 +757,15 @@ function renderD3Heatmap(containerId, trace, title, shift = 'all') {
         });
     });
 
+    const _safe = typeof safeNum === 'function' ? safeNum : (v, fb = 0) => (Number.isFinite(Number(v)) ? Number(v) : fb);
     const cells = svg.selectAll("rect.heatmap-cell")
-        .data(flattened, d => d.x + ':' + d.y)
+        .data(flattened.filter(d => d.x !== undefined && d.y !== undefined), d => d.x + ':' + d.y)
         .join("rect")
         .attr("class", "heatmap-cell")
-        .attr("x", d => x(d.x))
-        .attr("y", d => y(d.y))
-        .attr("width", x.bandwidth())
-        .attr("height", y.bandwidth())
+        .attr("x", d => _safe(x(d.x), 0))
+        .attr("y", d => _safe(y(d.y), 0))
+        .attr("width", Math.max(0, _safe(x.bandwidth(), 0)))
+        .attr("height", Math.max(0, _safe(y.bandwidth(), 0)))
         .attr("rx", 2)
         .style("fill", d => myColor(d.z));
 

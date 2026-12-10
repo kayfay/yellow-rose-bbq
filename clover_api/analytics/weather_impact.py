@@ -144,8 +144,9 @@ def run_weather_impact_analysis():
         date_str = d_obj.strftime('%A, %Y-%m-%d')
         
         rank_str = ""
+        row_date_str = d_obj.strftime('%Y-%m-%d')
         yesterday_str = (datetime.now() - timedelta(days=1)).strftime('%Y-%m-%d')
-        if row['date'] == yesterday_str:
+        if row_date_str == yesterday_str:
             rank_str += f"<br><br><b>🌟 YESTERDAY'S SALES</b>"
         elif row['date'] == most_recent_date:
             rank_str += f"<br><br><b>🌟 MOST RECENT SALES</b>"
