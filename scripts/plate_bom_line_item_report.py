@@ -500,12 +500,13 @@ def generate_full_reports() -> dict:
     menu_items = data["menu_items"]
     recipes = data["recipes"]
 
-    # 1. Write public SPA explorer payload (mode 0644)
-    for target_dir in (ANALYTICS_DIR, BASE_DIR / "analytics", BASE_DIR / "api" / "analytics"):
-        target_dir.mkdir(parents=True, exist_ok=True)
-        out_json = target_dir / "plate_cost_explorer.json"
-        out_json.write_text(json.dumps(data, indent=2), encoding="utf-8")
-        os.chmod(out_json, 0o644)
+    # 1. Write plaintext explorer payload ONLY to gitignored data/reports/ (mode 0600)
+    reports_dir = BASE_DIR / "data" / "reports"
+    reports_dir.mkdir(parents=True, exist_ok=True)
+    os.chmod(reports_dir, 0o700)
+    out_json = reports_dir / "plate_cost_explorer.json"
+    out_json.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    os.chmod(out_json, 0o600)
 
     # 2. Write flat line-by-line CSV (mode 0600)
     flat_csv_rows = []

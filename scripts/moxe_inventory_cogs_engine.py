@@ -184,15 +184,27 @@ def classify_cogs_bucket(moxe_class: str, desc: str) -> str:
     return "Bucket 2: Sides / Grocery / Dairy / Produce"
 
 
+def _read_confined_moxe_csv(csv_path: Path, allowed_dir: Path) -> pd.DataFrame:
+    """Read a MOXE CSV confined within data/vendor_invoices/ using UTF-8-SIG with cp1252 fallback."""
+    resolved = csv_path.resolve()
+    allowed_resolved = allowed_dir.resolve()
+    try:
+        resolved.relative_to(allowed_resolved)
+    except ValueError as exc:
+        raise ValueError(f"Path traversal blocked outside {allowed_resolved}: {resolved}") from exc
+    if not resolved.exists():
+        raise FileNotFoundError(f"Missing {resolved}")
+    try:
+        return pd.read_csv(resolved, encoding="utf-8-sig", low_memory=False)
+    except UnicodeDecodeError:
+        return pd.read_csv(resolved, encoding="cp1252", low_memory=False)
+
+
 def validate_and_load_moxe() -> Tuple[pd.DataFrame, pd.DataFrame]:
     """Validate schemas and completeness of both MOXE CSV exports."""
-    if not USAGE_CSV.exists():
-        raise FileNotFoundError(f"Missing {USAGE_CSV}")
-    if not DETAIL_CSV.exists():
-        raise FileNotFoundError(f"Missing {DETAIL_CSV}")
-
-    df_usage = pd.read_csv(USAGE_CSV, low_memory=False)
-    df_detail = pd.read_csv(DETAIL_CSV, low_memory=False)
+    allowed_dir = USAGE_CSV.parent
+    df_usage = _read_confined_moxe_csv(USAGE_CSV, allowed_dir)
+    df_detail = _read_confined_moxe_csv(DETAIL_CSV, allowed_dir)
 
     missing_u = REQUIRED_USAGE_COLS - set(df_usage.columns)
     missing_d = REQUIRED_DETAIL_COLS - set(df_detail.columns)

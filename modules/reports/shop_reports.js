@@ -647,7 +647,7 @@
       const m = active.velocity_metrics;
       const pills = [];
       if (m.actual_orders !== undefined && m.expected_orders !== undefined) {
-        pills.push(`<span class="qw-metric-pill">Orders/hr: <strong>${m.actual_orders}</strong> (exp ${m.expected_orders})</span>`);
+        pills.push(`<span class="qw-metric-pill">Orders/hr: <strong>${global.escapeHTML(m.actual_orders)}</strong> (exp ${global.escapeHTML(m.expected_orders)})</span>`);
       }
       if (m.actual_sales !== undefined && m.expected_sales !== undefined) {
         pills.push(`<span class="qw-metric-pill">Sales/hr: <strong>$${m.actual_sales.toFixed(0)}</strong> (exp $${m.expected_sales.toFixed(0)})</span>`);

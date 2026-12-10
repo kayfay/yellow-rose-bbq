@@ -2,7 +2,7 @@
 /**
  * Encrypts local plaintext plate_cost_explorer.json into client-side decryptable
  * AES-256-GCM ciphertext (clover_api/analytics/plate_cost_vault.enc.json) using
- * DATA_VAULT_KEY from .env (PBKDF2-HMAC-SHA256, 310,000 iterations).
+ * DATA_VAULT_KEY / PLATE_VAULT_PASSPHRASE from .env (PBKDF2-HMAC-SHA256, 600,000 iterations).
  * Never prints, logs, or embeds the passphrase or plaintext financial data.
  */
 'use strict';
@@ -13,7 +13,7 @@ const path = require('path');
 
 const BASE_DIR = path.resolve(__dirname, '..');
 const ENV_PATH = path.join(BASE_DIR, '.env');
-const SRC_JSON = path.join(BASE_DIR, 'clover_api', 'analytics', 'plate_cost_explorer.json');
+const SRC_JSON = path.join(BASE_DIR, 'data', 'reports', 'plate_cost_explorer.json');
 const OUT_ENC = path.join(BASE_DIR, 'clover_api', 'analytics', 'plate_cost_vault.enc.json');
 
 function loadVaultKey() {
@@ -52,7 +52,7 @@ function main() {
   const passphrase = loadVaultKey();
   const plaintext = fs.readFileSync(SRC_JSON, 'utf8');
 
-  const iterations = 310000;
+  const iterations = 600000;
   const salt = crypto.randomBytes(16);
   const iv = crypto.randomBytes(12);
   const key = crypto.pbkdf2Sync(passphrase, salt, iterations, 32, 'sha256');

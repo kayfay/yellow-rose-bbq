@@ -72,7 +72,7 @@ class TestUnitConversions(unittest.TestCase):
 
         def spec_block(key):
             start = js.index(f"    {key}: {{")
-            return js[start:js.index("\n    },", start)]
+            return js[start:js.index("\n    }", start)]
 
         def num(block, field):
             return float(re.search(rf"{field}:\s*([0-9.]+)", block).group(1))
@@ -84,6 +84,7 @@ class TestUnitConversions(unittest.TestCase):
         ribs = spec_block("pork_ribs")
         self.assertEqual(num(ribs, "lbsPerRack"), UNIT_CONVERSIONS["ribs"]["raw_lbs_per_unit"])
         self.assertEqual(num(ribs, "lbsPerCase"), UNIT_CONVERSIONS["ribs"]["lbs_per_case"])
+        self.assertEqual(num(ribs, "yieldRatio"), UNIT_CONVERSIONS["ribs"]["cook_yield"])
         pork = spec_block("pork")
         self.assertEqual(num(pork, "lbsPerCase"), UNIT_CONVERSIONS["pork_butt"]["lbs_per_case"])
         self.assertEqual(num(pork, "lbsPerCut"), UNIT_CONVERSIONS["pork_butt"]["raw_lbs_per_unit"])
@@ -92,6 +93,13 @@ class TestUnitConversions(unittest.TestCase):
         self.assertEqual(num(turkey, "lbsPerCase"), UNIT_CONVERSIONS["turkey"]["lbs_per_case"])
         self.assertEqual(num(turkey, "lbsPerCut"), UNIT_CONVERSIONS["turkey"]["raw_lbs_per_unit"])
         self.assertEqual(num(turkey, "yieldRatio"), UNIT_CONVERSIONS["turkey"]["cook_yield"])
+        dino = spec_block("dino_ribs")
+        self.assertEqual(num(dino, "ribsPerCase"), UNIT_CONVERSIONS["dino_ribs"]["units_per_case"])
+        self.assertEqual(num(dino, "lbsPerRib"), UNIT_CONVERSIONS["dino_ribs"]["raw_lbs_per_unit"])
+        self.assertEqual(num(dino, "yieldRatio"), UNIT_CONVERSIONS["dino_ribs"]["cook_yield"])
+        sausage = spec_block("sausage")
+        self.assertEqual(num(sausage, "lbsPerBatch"), UNIT_CONVERSIONS["sausage"]["batch_stuffed_lbs"])
+        self.assertEqual(num(sausage, "linksPerLb"), 1.0 / UNIT_CONVERSIONS["sausage"]["raw_lbs_per_unit"])
 
 
 import json

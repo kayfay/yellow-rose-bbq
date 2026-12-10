@@ -201,6 +201,38 @@ class Test56PctAuditAndDrCox(unittest.TestCase):
             score, notes = adversarial_critic_score(p, breakdown)
             self.assertGreaterEqual(score, 9, f"{ckpt} critic score {score}/10 < 9/10: {notes}")
 
+    def test_synthetic_floor_v3_and_monday_closed_ci(self):
+        """CI-safe synthetic fixture test running without private XLSX/DB files."""
+        from unittest import mock
+        import scripts.dr_cox_pacing_recap as cox_mod
+
+        synthetic_breakdown = {
+            "clover_pos_audit": {
+                "daypart_concentration": {"lunch_open_to_3pm_share_pct": 55.76},
+                "reconciliation": {"within_1_dollar_invariant": True, "reconciled_balance_diff_usd": 0.12},
+            },
+            "weekday_benchmarks": {
+                "Tuesday": {"target_day_sales_usd": 3327.57, "avg_ticket_usd": 42.50},
+            },
+        }
+        synthetic_pos = {
+            "current_sales_usd": 1860.00,
+            "orders_count": 44,
+            "avg_ticket_usd": 42.27,
+        }
+        with mock.patch.object(cox_mod, "load_breakdown", return_value=synthetic_breakdown, create=True), \
+             mock.patch.object(cox_mod, "get_todays_pos_status", return_value=synthetic_pos, create=True):
+            mon_dt = datetime(2026, 11, 30, 14, 0, tzinfo=NY_TZ)
+            mon_payload = build_cox_recap_payload("2pm", now_dt=mon_dt, max_jitter_minutes=12)
+            self.assertEqual(mon_payload["current_sales_usd"], 0.0)
+            self.assertEqual(mon_payload["target_day_sales_usd"], 0.0)
+            self.assertIn("$0 (Closed)", mon_payload["immediate_action"])
+
+            tue_dt = datetime(2026, 12, 1, 14, 0, tzinfo=NY_TZ)
+            tue_payload = build_cox_recap_payload("2pm", now_dt=tue_dt, max_jitter_minutes=12)
+            self.assertGreater(tue_payload["target_day_sales_usd"], 0.0)
+            self.assertNotIn("NaN", json.dumps(tue_payload))
+
 
 if __name__ == "__main__":
     unittest.main()

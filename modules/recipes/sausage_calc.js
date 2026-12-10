@@ -337,8 +337,10 @@
   function saveState() {
     try {
       localStorage.setItem(`sausage_run_${sessionName}`, JSON.stringify(state));
-    } catch (_e) {
-      // Ignore storage quota errors in private browsing
+    } catch (err) {
+      if (typeof console !== 'undefined' && console.warn) {
+        console.warn('[sausage_calc] Unable to persist run state:', err && err.message ? err.message : err);
+      }
     }
   }
 

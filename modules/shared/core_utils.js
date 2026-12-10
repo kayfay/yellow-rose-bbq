@@ -200,7 +200,11 @@
       if (global.localStorage) {
         global.localStorage.setItem(ROLLUP_STORAGE_KEY, JSON.stringify(stateMap));
       }
-    } catch (_err) {}
+    } catch (err) {
+      if (typeof console !== 'undefined' && console.warn) {
+        console.warn('[core_utils] Unable to persist roll-up state:', err && err.message ? err.message : err);
+      }
+    }
   }
 
   function applyRollUpExpansion(sectionEl, expanded) {
@@ -218,7 +222,7 @@
       if (chevronEl) chevronEl.textContent = '▼';
       if (typeof global.Plotly !== 'undefined' && bodyEl) {
         bodyEl.querySelectorAll('.js-plotly-plot').forEach(plotEl => {
-          try { global.Plotly.Plots.resize(plotEl); } catch (_e) {}
+          safeResizePlot(plotEl);
         });
       }
     } else {
@@ -371,7 +375,11 @@
       if (global.localStorage) {
         global.localStorage.setItem(UNIT_MODE_STORAGE_KEY, cleanMode);
       }
-    } catch (_e) {}
+    } catch (err) {
+      if (typeof console !== 'undefined' && console.warn) {
+        console.warn('[core_utils] Unable to persist unit display mode:', err && err.message ? err.message : err);
+      }
+    }
     const btn = typeof document !== 'undefined' ? document.getElementById('btn-debug-unit-mode') : null;
     if (btn) {
       btn.textContent = cleanMode === 'case' ? 'Units: Counts' : 'Units: Lbs';

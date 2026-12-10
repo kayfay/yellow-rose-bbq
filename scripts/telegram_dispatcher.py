@@ -68,8 +68,8 @@ def load_credentials() -> tuple[str, list[str], str]:
                         chat_ids_str = v
                     elif k == "GEMINI_API_KEY" and not gemini_key:
                         gemini_key = v
-        except Exception:
-            pass
+        except Exception as exc:
+            print(f"[WARN] Failed reading GEMINI_API_KEY from .env: {exc}", file=sys.stderr)
 
     if (not token or not chat_ids_str) and CONFIG_PATH.exists():
         try:
@@ -83,8 +83,8 @@ def load_credentials() -> tuple[str, list[str], str]:
                         chat_ids_str = ",".join(str(x) for x in c)
                     elif c:
                         chat_ids_str = str(c).strip()
-        except Exception:
-            pass
+        except Exception as exc:
+            print(f"[WARN] Failed reading TELEGRAM_CHAT_ID from .env: {exc}", file=sys.stderr)
 
     chat_ids = [cid.strip() for cid in chat_ids_str.split(",") if cid.strip()]
     return token, chat_ids, gemini_key
@@ -95,8 +95,8 @@ def load_telegram_state() -> dict:
         try:
             with open(STATE_PATH, "r", encoding="utf-8") as f:
                 return json.load(f)
-        except Exception:
-            pass
+        except Exception as exc:
+            print(f"[WARN] Failed reading telegram state JSON: {exc}", file=sys.stderr)
     return {"last_update_id": 0, "pushed_alerts": []}
 
 
@@ -206,7 +206,8 @@ def get_previous_night_wrapup() -> str:
             lines.append(f"• <b>Evening Rush (5–8 PM):</b> ${eve_s:,.2f} ({eve_o} tickets • ~{meat_carved:.0f} lbs meat carved)")
 
         return "\n".join(lines)
-    except Exception:
+    except Exception as exc:
+        print(f"[WARN] Failed building sales summary: {exc}", file=sys.stderr)
         return ""
 
 
@@ -225,8 +226,8 @@ def get_operational_attentions() -> list[str]:
                     headline = active.get("headline", "")
                     action = active.get("recommended_pit_action", "")
                     attentions.append(f"• <b>{badge}:</b> {headline}\n  <i>Pit Action:</i> {action}")
-        except Exception:
-            pass
+        except Exception as exc:
+            print(f"[WARN] Failed reading quick-wind alert for brief: {exc}", file=sys.stderr)
 
     # 2. Weather & Stack Draft Flag
     if WEATHER_PAYLOAD_PATH.exists():
@@ -240,8 +241,8 @@ def get_operational_attentions() -> list[str]:
                     attentions.append(f"• <b>🌧️ Stack Draft Warning ({cond}):</b> Outer chimney steel cooling suppresses draw by 10-15°F. Crack firebox air damper +10% to sustain 250°F post oak burn; stage extra carryout bags.")
                 elif temp < 55:
                     attentions.append(f"• <b>❄️ Chilly Morning ({temp:.0f}°F):</b> Pre-heat pits 20 mins longer before meat loading; monitor warming cabinet door seals.")
-        except Exception:
-            pass
+        except Exception as exc:
+            print(f"[WARN] Failed reading weather morning check: {exc}", file=sys.stderr)
 
     # 3. Scale Tare & Trim Loss Invariant
     attentions.append("• <b>⚖️ Scale Tare & Yield Invariant:</b> Zero counter scale with butcher paper tare before slicing flat brisket. Trevor's brisket trim target strictly &lt;18% loss to preserve 35.0% cooked yield (5.75 lbs cooked per 16.4 lb packer).")
@@ -273,8 +274,8 @@ def build_morning_brief_message() -> str:
                         forecast = r
                         is_closed = r.get("is_closed", False)
                         break
-        except Exception:
-            pass
+        except Exception as exc:
+            print(f"[WARN] Failed reading daily executive brief: {exc}", file=sys.stderr)
 
     weather_summary = "75°F • Typical smokehouse draft"
     if WEATHER_PAYLOAD_PATH.exists():
@@ -283,8 +284,8 @@ def build_morning_brief_message() -> str:
                 w = json.load(f)
                 curr = w.get("current", {})
                 weather_summary = f"{curr.get('temperature_f', 72):.0f}°F • {curr.get('condition', 'Clear')} • Wind {curr.get('wind_speed_mph', 5):.0f} mph"
-        except Exception:
-            pass
+        except Exception as exc:
+            print(f"[WARN] Failed reading current weather summary: {exc}", file=sys.stderr)
 
     rev = forecast.get("predicted_revenue", 0.0)
     brisket_raw = float(forecast.get("brisket_raw_lbs", 0.0))
@@ -436,8 +437,8 @@ def answer_smokehouse_query(query: str, gemini_key: str = "") -> str:
                         if r.get("day_name") == day_name:
                             proj_rev = r.get("predicted_revenue", 0.0)
                             break
-            except Exception:
-                pass
+            except Exception as exc:
+                print(f"[WARN] Failed reading historical brief context: {exc}", file=sys.stderr)
         return (
             f"💰 <b>SALES &amp; REVENUE INTEL</b>\n"
             f"• <b>Projected Daily Sales:</b> ${proj_rev:,.2f}\n"
@@ -453,8 +454,8 @@ def answer_smokehouse_query(query: str, gemini_key: str = "") -> str:
             try:
                 with open(QUICK_WIND_PATH, "r", encoding="utf-8") as f:
                     qw = json.load(f).get("active_alert", {})
-            except Exception:
-                pass
+            except Exception as exc:
+                print(f"[WARN] Failed reading quick-wind payload: {exc}", file=sys.stderr)
         headline = qw.get("headline", "Velocity Normal")
         z = qw.get("velocity_metrics", {}).get("z_score", 0.0)
         orders = qw.get("velocity_metrics", {}).get("actual_orders", 12)
@@ -529,8 +530,8 @@ def answer_smokehouse_query(query: str, gemini_key: str = "") -> str:
                 with open(WEATHER_PAYLOAD_PATH, "r", encoding="utf-8") as f:
                     w = json.load(f).get("current", {})
                     w_summary = f"{w.get('temperature_f', 72):.0f}°F • {w.get('condition', 'Clear')} • Wind {w.get('wind_speed_mph', 5):.0f} mph • Precip: {w.get('precipitation', 0):.2f}\""
-            except Exception:
-                pass
+            except Exception as exc:
+                print(f"[WARN] Failed formatting weather summary: {exc}", file=sys.stderr)
         return (
             f"🌦️ <b>WEATHER &amp; SMOKER DRAFT CONDITIONS</b>\n"
             f"• <b>Live Stats:</b> {w_summary}\n"
@@ -547,8 +548,8 @@ def answer_smokehouse_query(query: str, gemini_key: str = "") -> str:
                     active = json.load(f).get("active_alert", {})
                     if active:
                         return build_quick_wind_message(active)
-            except Exception:
-                pass
+            except Exception as exc:
+                print(f"[WARN] Failed checking active quick-wind alert: {exc}", file=sys.stderr)
         return "⚡ <b>Quick-Wind Status:</b> All pit metrics nominal. No active rushes or depletion warnings detected."
 
     # 10. Natural Language Fallback (Gemini API if key available)
@@ -576,8 +577,8 @@ def answer_smokehouse_query(query: str, gemini_key: str = "") -> str:
                 res = json.loads(resp.read().decode("utf-8"))
                 text = res["candidates"][0]["content"]["parts"][0]["text"].strip()
                 return f"🤖 <b>PITMASTER AI INTEL:</b>\n{text}"
-        except Exception:
-            pass
+        except Exception as exc:
+            print(f"[WARN] Gemini pitmaster summary request failed: {exc}", file=sys.stderr)
 
     # Generic Helpful Fallback
     return (

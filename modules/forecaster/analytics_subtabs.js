@@ -347,8 +347,8 @@
       if (typeof Plotly !== 'undefined') {
         selloutChartElem.style.minHeight = `${sLayout.height}px`;
         Plotly.newPlot('plotly-sellout-chart', sTraces, sLayout, global.getPlotlyConfig());
-        if (selloutChartElem.offsetWidth > 0) {
-          try { Plotly.Plots.resize(selloutChartElem); } catch (_e) {}
+        if (selloutChartElem.offsetWidth > 0 && typeof global.safeResizePlot === 'function') {
+          global.safeResizePlot(selloutChartElem);
         }
       }
       global.applyChartTouchSafety(selloutChartElem);
@@ -706,8 +706,8 @@
     if (typeof Plotly !== 'undefined') {
       container.style.minHeight = `${layout.height}px`;
       Plotly.newPlot('plotly-event-impact-chart', traces, layout, global.getPlotlyConfig());
-      if (container.offsetWidth > 0) {
-        try { Plotly.Plots.resize(container); } catch (_e) {}
+      if (container.offsetWidth > 0 && typeof global.safeResizePlot === 'function') {
+        global.safeResizePlot(container);
       }
       global.applyChartTouchSafety(container);
       if (typeof global.injectMobileFaceCallouts === 'function' && activeGroups.length > 0) {
@@ -923,8 +923,8 @@
     if (typeof Plotly !== 'undefined') {
       container.style.minHeight = `${layout.height}px`;
       Plotly.newPlot('plotly-weather-impact-chart', traces, layout, global.getPlotlyConfig());
-      if (container.offsetWidth > 0) {
-        try { Plotly.Plots.resize(container); } catch (_e) {}
+      if (container.offsetWidth > 0 && typeof global.safeResizePlot === 'function') {
+        global.safeResizePlot(container);
       }
       global.applyChartTouchSafety(container);
       if (typeof global.injectMobileFaceCallouts === 'function' && activeRegimes.length > 0) {
@@ -1363,8 +1363,8 @@
 
     if (typeof Plotly !== 'undefined') {
       Plotly.newPlot('plotly-predictive-velocity-chart', traces, layout, global.getPlotlyConfig());
-      if (chartElem.offsetWidth > 0) {
-        try { Plotly.Plots.resize(chartElem); } catch (_e) {}
+      if (chartElem.offsetWidth > 0 && typeof global.safeResizePlot === 'function') {
+        global.safeResizePlot(chartElem);
       }
       global.applyChartTouchSafety(chartElem);
       if (typeof global.injectMobileFaceCallouts === 'function') {
@@ -2037,7 +2037,7 @@
       {
         name: 'PBKDF2',
         salt: b64ToBytes(vault.salt_b64),
-        iterations: Number(vault.iterations || 310000),
+        iterations: Number(vault.iterations || 600000),
         hash: 'SHA-256'
       },
       baseKey,

@@ -31,8 +31,8 @@
           global.localStorage.setItem(key, String(val));
           return true;
         }
-      } catch (_e) {
-        /* ignore quota / private mode */
+      } catch (err) {
+        recordWarning('safeStorage.set failed: ' + (err && err.message ? err.message : 'storage unavailable'));
       }
       return false;
     },
@@ -136,7 +136,9 @@
             if (global.history && global.history.replaceState) {
               global.history.replaceState(null, '', '#tab=' + encodeURIComponent(tab.id));
             }
-          } catch (_e) { /* ignore */ }
+          } catch (err) {
+            recordWarning('history.replaceState skipped: ' + (err && err.message ? err.message : 'unavailable'));
+          }
         });
         tab.addEventListener('keydown', function (e) {
           const idx = tabs.indexOf(tab);
@@ -154,8 +156,8 @@
 
   function registerServiceWorker() {
     if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(function () {
-        /* non-fatal on insecure origins or test harnesses */
+      navigator.serviceWorker.register('./sw.js').catch(function (err) {
+        recordWarning('ServiceWorker registration skipped: ' + (err && err.message ? err.message : 'unavailable'));
       });
     }
   }
@@ -194,6 +196,9 @@
   }
 
   function escapeHTML(str) {
+    if (typeof global.escapeHTML === 'function' && global.escapeHTML !== escapeHTML) {
+      return global.escapeHTML(str);
+    }
     return String(str == null ? '' : str)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
@@ -235,7 +240,9 @@
     document.querySelectorAll('[id^="subtab-view-"]').forEach(function (pane) {
       if (pane.style.display === 'none') {
         pane.querySelectorAll('.js-plotly-plot').forEach(function (plot) {
-          try { global.Plotly.purge(plot); } catch (_e) { /* ignore */ }
+          try { global.Plotly.purge(plot); } catch (err) {
+            recordWarning('Plotly.purge skipped: ' + (err && err.message ? err.message : 'unavailable'));
+          }
         });
       }
     });

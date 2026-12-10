@@ -16,7 +16,8 @@ daily_revenue = defaultdict(float)
 for ts, total_usd in cursor.fetchall():
     try:
         daily_revenue[utc_to_et_date_str(ts)] += float(total_usd or 0.0)
-    except Exception:
+    except Exception as exc:
+        print(f"[WARN] Skipping malformed order timestamp {ts!r}: {exc}")
         continue
 
 # Bucket all locked line items strictly by America/New_York date using normalized SUM(quantity)
@@ -31,7 +32,8 @@ daily_items = defaultdict(lambda: defaultdict(lambda: [0.0, 0.0]))
 for ts, item_name, raw_qty, price_usd in cursor.fetchall():
     try:
         d_et = utc_to_et_date_str(ts)
-    except Exception:
+    except Exception as exc:
+        print(f"[WARN] Skipping malformed line-item timestamp {ts!r}: {exc}")
         continue
     q = float(raw_qty) if raw_qty is not None else 1.0
     if q >= 100.0:

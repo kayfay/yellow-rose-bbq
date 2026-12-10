@@ -87,6 +87,27 @@ class TestMoxeInventoryCogsEngine(unittest.TestCase):
             self.assertNotIn("HGC", r["Recipe_Name"])
             self.assertNotIn("Dine Happy", r["Recipe_Name"])
 
+    def test_synthetic_four_bucket_cogs_ci(self):
+        """CI-safe synthetic 4-bucket COGS fixture test without private US Foods CSVs."""
+        import pandas as pd
+        from scripts.moxe_inventory_cogs_engine import classify_cogs_bucket, compute_four_bucket_cogs, parse_money
+
+        self.assertEqual(parse_money("$1,234.56"), 1234.56)
+        self.assertEqual(classify_cogs_bucket("BEEF", "Brisket Choice"), "Bucket 1: Proteins")
+        self.assertEqual(classify_cogs_bucket("DAIRY", "Cheddar Cheese"), "Bucket 2: Sides / Grocery / Dairy / Produce")
+        self.assertEqual(classify_cogs_bucket("DISPOSABLES", "8 oz Deli Cup"), "Bucket 3: Paper & To-Go Packaging")
+        self.assertEqual(classify_cogs_bucket("DISPOSABLES", "Hardwood Charcoal"), "Bucket 4: Pit & Kitchen Consumables")
+
+        df_usage = pd.DataFrame([
+            {"Product Number": "1001", "Product Description": "Beef Brisket", "Class": "BEEF", "Dollars": "$500.00", "Pack": "4/16 LB", "Cases": 5, "Net Weight Shipped": 320.0},
+            {"Product Number": "2001", "Product Description": "Elbow Macaroni", "Class": "DRY", "Dollars": "$100.00", "Pack": "2/10 LB", "Cases": 2, "Net Weight Shipped": 40.0},
+            {"Product Number": "3001", "Product Description": "8 oz Deli Cup", "Class": "DISPOSABLES", "Dollars": "$80.00", "Pack": "10/50 EA", "Cases": 2, "Net Weight Shipped": 10.0},
+            {"Product Number": "4001", "Product Description": "Hardwood Charcoal", "Class": "DISPOSABLES", "Dollars": "$60.00", "Pack": "40 LB", "Cases": 2, "Net Weight Shipped": 80.0},
+        ])
+        df_detail = pd.DataFrame(columns=["Product Number", "Invoice Number", "Invoice Date", "Dollars"])
+        res = compute_four_bucket_cogs(df_usage, df_detail, [])
+        self.assertIsInstance(res, dict)
+
 
 if __name__ == "__main__":
     unittest.main()

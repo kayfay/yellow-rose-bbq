@@ -2174,7 +2174,7 @@
       "description": "Extend Python/JS unit parity test to verify all 6 proteins (including dino_ribs, sausage, ribs.yieldRatio, units_per_case).",
       "failure_mode": "Parity test currently skips dino_ribs, sausage, and ribs yieldRatio, allowing silent drift.",
       "acceptance_criteria": "Parity test asserts exact equality across all 6 proteins in UNIT_CONVERSIONS vs KITCHEN_UNIT_SPECS.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-218",
@@ -2184,7 +2184,7 @@
       "description": "Replace 12 silent 'except Exception: pass' blocks in scripts/telegram_dispatcher.py with [WARN] logging.",
       "failure_mode": "Silent catches hide malformed payloads, network timeouts, and state-file errors.",
       "acceptance_criteria": "Zero bare pass catches remain in telegram_dispatcher.py; every exception logs [WARN].",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-219",
@@ -2254,7 +2254,7 @@
       "description": "Replace silent 'except Exception: continue' in generate_historical_payload.py with [WARN] logging.",
       "failure_mode": "Corrupt POS rows disappear silently from historical payload.",
       "acceptance_criteria": "Skipped row count logged via [WARN].",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-226",
@@ -2274,7 +2274,7 @@
       "description": "Replace 5 empty/comment-only catch blocks in analytics_subtabs.js with shared safeResizePlot() helper.",
       "failure_mode": "Silent catches hide broken chart resize calls.",
       "acceptance_criteria": "Zero empty catch blocks remain in analytics_subtabs.js.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-228",
@@ -2284,7 +2284,7 @@
       "description": "Replace 3 empty catch blocks in core_utils.js with structured fallback helpers.",
       "failure_mode": "Silent catches hide storage/JSON parse issues.",
       "acceptance_criteria": "Zero empty catch blocks remain in core_utils.js.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-229",
@@ -2294,7 +2294,7 @@
       "description": "Replace 4 comment-only catch blocks in resilience.js with guarded error reporting.",
       "failure_mode": "Swallows offline/cache errors without dev diagnostics.",
       "acceptance_criteria": "Non-fatal catches log via console.debug when debug flag is active.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-230",
@@ -2334,7 +2334,7 @@
       "description": "Remove duplicate isMobileViewport() in d3_charts.js and load modules/shared/core_utils.js first in index.html.",
       "failure_mode": "d3_charts.js version ignores isLandscapePhone(), creating load-order collision.",
       "acceptance_criteria": "Single window.isMobileViewport defined in core_utils.js; landscape phones always get static charts.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-234",
@@ -2344,7 +2344,7 @@
       "description": "Remove duplicate d3EscapeHTML() and resilience.js:195 escapeHTML() in favor of single core_utils.js escapeHTML().",
       "failure_mode": "Three separate HTML escapers risk inconsistent escaping rules.",
       "acceptance_criteria": "Single window.escapeHTML in core_utils.js used everywhere.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-235",
@@ -2354,7 +2354,7 @@
       "description": "Make scripts/verify_payload_hygiene.py exit non-zero on payload budget overruns (>750 KB) and wholesale leaks.",
       "failure_mode": "Currently logs warning and exits 0 even when payloads exceed budget.",
       "acceptance_criteria": "Exits 1 on budget breach, raw CSV filename leak, or wholesale cost key in public bundles.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-236",
@@ -2384,7 +2384,7 @@
       "description": "Replace comment-only catch block in sausage_calc.js with guarded storage helper.",
       "failure_mode": "Silent localStorage catch hides persistence bugs.",
       "acceptance_criteria": "Uses shared safeStorage helper from core_utils.js.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-239",
@@ -2444,7 +2444,7 @@
       "description": "Extend bump_asset_versions.py to update all CSS/JS ?v= query strings including payloads.js and modules/*.js.",
       "failure_mode": "Partial asset bumping leaves stale browser caches on sub-modules.",
       "acceptance_criteria": "All local <script>/<link> ?v= hashes match 8-char SHA-256 prefixes.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-245",
@@ -3124,7 +3124,7 @@
       "description": "Fix setup_hourly_cron.sh:11 to use $REPO_DIR/.venv/bin/python3 instead of bare system python3 and redirect logs to logs/.",
       "failure_mode": "System python3 lacks polars/xgboost/statsmodels.",
       "acceptance_criteria": "Cron crontab template invokes .venv/bin/python3 and writes to logs/cron.log.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-313",
@@ -3154,7 +3154,7 @@
       "description": "Patch TestPipelineExecution output directory to tempfile.TemporaryDirectory() so unittest leaves git status 100% clean.",
       "failure_mode": "Running python -m unittest overwrites 6 tracked JSON files under clover_api/analytics/.",
       "acceptance_criteria": "git status --short is identical before and after unittest discovery.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-316",
@@ -3164,7 +3164,7 @@
       "description": "Add synthetic-fixture unit tests for Floor v3 baselines and 56% audit that execute in CI without private XLSX/DB files.",
       "failure_mode": "@unittest.skipUnless skips both core tests in CI.",
       "acceptance_criteria": "CI runs synthetic Floor v3 & 56% formula tests with 0 skips.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-317",
@@ -3174,7 +3174,7 @@
       "description": "Add synthetic 4-bucket COGS fixture test that executes in CI without private US Foods CSVs.",
       "failure_mode": "Test skips completely in CI when data/vendor_invoices/ is absent.",
       "acceptance_criteria": "Synthetic 4-bucket fixture tests Proteins, Sides/Grocery, Paper/To-Go, and Pit Consumables in CI.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-318",
@@ -3344,7 +3344,7 @@
       "description": "Normalize inconsistent step counters ([1/6]..[4/6] then [5/7]..[7/7]) in cron_smokehouse_pipeline.sh.",
       "failure_mode": "Confusing log output during incident triage.",
       "acceptance_criteria": "All steps numbered consistently [1/N]..[N/N].",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-335",
@@ -4164,7 +4164,7 @@
       "description": "Write plaintext plate_cost_explorer.json ONLY to gitignored data/reports/plate_cost_explorer.json (mode 0600), never to analytics/, api/analytics/, or clover_api/analytics/.",
       "failure_mode": "Plaintext 235 KB wholesale vault sits in 3 public static directories at mode 0644.",
       "acceptance_criteria": "find analytics api clover_api -name 'plate_cost_explorer.json' returns 0 files.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-417",
@@ -4174,7 +4174,7 @@
       "description": "Point encrypt_plate_vault.js input path to data/reports/plate_cost_explorer.json and output only clover_api/analytics/plate_cost_vault.enc.json.",
       "failure_mode": "Reads from public directory where plaintext should never exist.",
       "acceptance_criteria": "Encryption pipeline reads 0600 data/reports/ source and emits only encrypted .enc.json.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-418",
@@ -4214,7 +4214,7 @@
       "description": "Harden permissions on all SQLite DBs (clover_api/data/*.db, backup_db/*.db, data/*.db) from 0644 to 0600.",
       "failure_mode": "5 SQLite POS databases are world-readable (0644), violating 0600 sensitive-data invariant.",
       "acceptance_criteria": "stat -c '%a' reports 600 on every *.db file in workspace.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-422",
@@ -4224,7 +4224,7 @@
       "description": "Remediate world-writable 0777 permissions on playwright-report/, test-results/, and analysis/__pycache__/ to 0755.",
       "failure_mode": "World-writable directories violate zero-trust filesystem hygiene.",
       "acceptance_criteria": "find . -maxdepth 3 -type d -perm -0002 -not -path './.git/*' returns 0 matches.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-423",
@@ -4244,7 +4244,7 @@
       "description": "Add 'agents', 'scripts', 'clover_api/data', 'STAFF_ROSTER.md', 'full_cogs.json', and 'recipe_bom.json' to BLOCKED_DIRS/FILES.",
       "failure_mode": "Local server currently serves scripts/, agents/, and recipe_bom.json.",
       "acceptance_criteria": "All listed paths return HTTP 403 on GET and HEAD.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-425",
@@ -4254,7 +4254,7 @@
       "description": "Add agents/, docs/, scripts/, STAFF_ROSTER.md, AGENTS.md, CLAUDE.md, recipe_bom.json, and full_cogs.json to nginx_staging.conf 403 rules.",
       "failure_mode": "Staging container exposes private agents/, docs/, and BOM JSONs.",
       "acceptance_criteria": "Staging curl test asserts HTTP 403 on every blocked path.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-426",
@@ -4264,7 +4264,7 @@
       "description": "Align nginx_staging.conf CSP with index.html:11 and switch from Report-Only to enforced CSP (removing unsafe-inline script-src).",
       "failure_mode": "Staging CSP diverges from index.html and permits unsafe-inline scripts.",
       "acceptance_criteria": "Staging and index.html CSP match cleanly with 0 console CSP violations in Playwright.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-427",
@@ -4274,7 +4274,7 @@
       "description": "Harden index.html CSP by adding object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none' (via header).",
       "failure_mode": "Missing object-src/base-uri/form-action directives weaken XSS defense-in-depth.",
       "acceptance_criteria": "Hardened CSP passes full Playwright suite with 0 CSP errors.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-428",
@@ -4444,7 +4444,7 @@
       "description": "Open untrusted MOXE CSVs with explicit encoding='utf-8-sig' (and cp1252 fallback) + path confinement inside data/vendor_invoices/.",
       "failure_mode": "Locale-dependent default encoding and unchecked paths risk crashes or path traversal.",
       "acceptance_criteria": "Explicit utf-8-sig decoding with fallback and Path.resolve() confinement.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-445",
@@ -4454,7 +4454,7 @@
       "description": "Escape all dynamic fields in shop_reports.js innerHTML templates via global.escapeHTML().",
       "failure_mode": "Unescaped brief/tip strings create DOM XSS sinks if upstream JSON is tampered.",
       "acceptance_criteria": "All string interpolations wrapped in escapeHTML(); XSS payload renders as inert text.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-446",
@@ -4514,7 +4514,7 @@
       "description": "Verify all backups/*.enc archives are mode 0600 and backups/ directory is mode 0700.",
       "failure_mode": "Group/other bits on backups/ weaken vault isolation.",
       "acceptance_criteria": "stat confirms backups/ is 700 and all *.enc files are 600.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-452",
@@ -4524,7 +4524,7 @@
       "description": "Verify WebCrypto PBKDF2 iteration count in encrypt_plate_vault.js and analytics_subtabs.js is >= 600,000 (OWASP 2023+).",
       "failure_mode": "Lower PBKDF2 iteration counts weaken public ciphertext against offline GPU brute-force.",
       "acceptance_criteria": "Both encryptor and browser decryptor use >= 600,000 PBKDF2-HMAC-SHA256 iterations.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-453",
