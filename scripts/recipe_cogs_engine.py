@@ -474,7 +474,7 @@ YRBBQ_RECIPES_SPEC: List[Dict[str, Any]] = [
         "portion_unit": "4 oz rub per brisket packer",
         "portions_per_batch": 52.0,
         "half_pan_portions": 0.0,
-        "linked_menu_items": "Sliced Beef Brisket, Beef Dino Short Rib, Burnt Ends",
+        "linked_menu_items": "Sliced Beef Brisket, Beef Dino Rib, Burnt Ends",
         "ingredients": [
             ("16-Mesh Coarse Black Pepper (2 Quarts)", "2 quarts (~4 lbs)", "US Foods #3184920 16-Mesh Black Pepper", 18.40),
             ("Restaurant Fine Black Pepper (2 Quarts)", "2 quarts (~4 lbs)", "US Foods Restaurant Ground Pepper", 17.60),
@@ -671,19 +671,20 @@ def build_recipe_cogs_tables() -> Tuple[List[Dict[str, Any]], List[Dict[str, Any
 
 
 def export_recipe_cogs_csvs() -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    from scripts.csv_security import sanitize_csv_cell
     DATA_DIR.mkdir(exist_ok=True)
     summary_rows, detail_rows = build_recipe_cogs_tables()
 
     with open(RECIPE_CSV_OUT, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(summary_rows[0].keys()))
         writer.writeheader()
-        writer.writerows(summary_rows)
+        writer.writerows([{k: sanitize_csv_cell(v) for k, v in r.items()} for r in summary_rows])
     os.chmod(RECIPE_CSV_OUT, 0o600)
 
     with open(INGREDIENT_CSV_OUT, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(detail_rows[0].keys()))
         writer.writeheader()
-        writer.writerows(detail_rows)
+        writer.writerows([{k: sanitize_csv_cell(v) for k, v in r.items()} for r in detail_rows])
     os.chmod(INGREDIENT_CSV_OUT, 0o600)
 
     return summary_rows, detail_rows

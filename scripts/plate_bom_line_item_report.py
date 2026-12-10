@@ -588,10 +588,11 @@ def generate_full_reports() -> dict:
             f"</section>"
         )
 
+    from scripts.csv_security import sanitize_csv_cell
     with open(OUT_CSV, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(flat_csv_rows[0].keys()))
         writer.writeheader()
-        writer.writerows(flat_csv_rows)
+        writer.writerows([{k: sanitize_csv_cell(v) for k, v in row.items()} for row in flat_csv_rows])
     os.chmod(OUT_CSV, 0o600)
 
     s = data["summary"]

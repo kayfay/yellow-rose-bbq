@@ -46,7 +46,7 @@ def verify(mock_fetch):
     except Exception as e:
         print(f"Failed: {e}")
     
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(f"file:{Path(DB_PATH).resolve()}?mode=ro", uri=True)
     cur = conn.cursor()
     cur.execute("SELECT COUNT(*) FROM orders")
     count_1 = cur.fetchone()[0]

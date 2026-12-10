@@ -167,8 +167,8 @@ def run_quick_wind_detection() -> dict:
         try:
             with open(WEATHER_PAYLOAD_PATH, "r", encoding="utf-8") as f:
                 weather_data = json.load(f)
-        except Exception:
-            pass
+        except Exception as e:
+            print(f"[WARN] hourly_quick_wind_detector weather_payload load failed: {e}")
 
     baselines = compute_hourly_baselines(hourly_data)
 

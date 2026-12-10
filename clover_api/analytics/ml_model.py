@@ -52,15 +52,15 @@ def build_training_dataset() -> pl.DataFrame:
     pl_sales = pl.from_pandas(df_daily_sales)
     pl_features = pl.from_pandas(df_features)
 
-    # Join and create date-based features
-    pl_merged = pl_sales.join(pl_features, on="date", how="inner")
-    
-    # Feature Engineering: Day of week, Month
+    # Join, sort chronologically (prevent TimeSeriesSplit leakage), and create date features
+    pl_merged = pl_sales.join(pl_features, on="date", how="inner").sort("date")
+
+    # Feature Engineering: standardize day_of_week to Python 0=Mon..6=Sun and exclude closed Mondays
     pl_merged = pl_merged.with_columns([
-        pl.col("date").str.to_datetime().dt.weekday().alias("day_of_week"),
+        (pl.col("date").str.to_datetime().dt.weekday() - 1).alias("day_of_week"),
         pl.col("date").str.to_datetime().dt.month().alias("month")
-    ])
-    
+    ]).filter((pl.col("day_of_week") != 0) & (pl.col("total_usd") >= 500.0))
+
     # Drop rows with null weather data if any
     pl_merged = pl_merged.drop_nulls()
     return pl_merged

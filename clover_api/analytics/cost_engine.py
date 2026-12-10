@@ -81,7 +81,8 @@ def reconcile_vendor_unit_costs(bom: dict, invoices_dir: Path = VENDOR_INVOICES_
                     elif "turkey" in desc and "breast" in desc:
                         protein_costs["turkey"] = round(price, 2)
                         matched = True
-        except Exception:
+        except Exception as e:
+            print(f"[WARN] cost_engine skipped invoice CSV {csv_path.name}: {e}")
             continue
 
     if not matched:

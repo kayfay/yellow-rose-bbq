@@ -48,7 +48,7 @@ EXPLICIT_MAP = {
     'Full Rack Pork Spare Ribs': 'Full Rack Pork Spare Ribs',
     'Half Rack Pork Spare Ribs': '1/2 Rack Pork Spare Ribs',
     'Single Bone Pork Rib': 'Single Bone Pork Rib',
-    'Beef Dino Short Rib': 'Dino Beef Rib',
+    'Beef Dino Rib': 'Dino Beef Rib',
     'BBQ Plate (1 Meat w/ 2 Sides)': 'BBQ plate',
     '2 Meat Plate (w/ 2 Sides)': '2 meat plate',
     'Taco Plate (w/ 2 Sides)': 'Taco Plate W/2 Sides',
@@ -243,10 +243,11 @@ def run_audit():
         "Audit Status",
         "Operational Audit Note",
     ]
+    from scripts.csv_security import sanitize_csv_cell
     with open(AUDIT_CSV, 'w', newline='', encoding='utf-8') as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
-        writer.writerows(audit_rows)
+        writer.writerows([{k: sanitize_csv_cell(v) for k, v in r.items()} for r in audit_rows])
     os.chmod(AUDIT_CSV, 0o600)
 
     mapped_clover = {v.lower() for v in EXPLICIT_MAP.values()}

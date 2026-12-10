@@ -218,16 +218,19 @@ def explode_and_translate_portions(df: pl.DataFrame) -> pl.DataFrame:
         tokens = []
         for part in mods.split("|"):
             p = part.strip()
+            mult = 2.0 if ("double" in p or "extra" in p) else 1.0
+            one_m_wt = 0.45   # Floor v3: 7.2 oz actual (6.0 oz target)
+            two_m_wt = 0.3125  # Floor v3: 5.0 oz + 5.0 oz
             if "rib" in p:
-                tokens.append(("pork_ribs_racks", 0.33 if name == "bbq plate" else 0.25))
-            elif "brisket" in p:
-                tokens.append(("brisket_lbs", 0.5 if name == "bbq plate" else 0.33))
+                tokens.append(("pork_ribs_racks", (0.33 if name == "bbq plate" else 0.25) * mult))
+            elif "brisket" in p or p in ("moist", "lean") or "moist" in p or "lean" in p:
+                tokens.append(("brisket_lbs", (one_m_wt if name == "bbq plate" else two_m_wt) * mult))
             elif "pork" in p:
-                tokens.append(("pulled_pork_lbs", 0.5 if name == "bbq plate" else 0.33))
+                tokens.append(("pulled_pork_lbs", (one_m_wt if name == "bbq plate" else two_m_wt) * mult))
             elif "turkey" in p:
-                tokens.append(("turkey_lbs", 0.5 if name == "bbq plate" else 0.33))
+                tokens.append(("turkey_lbs", (one_m_wt if name == "bbq plate" else two_m_wt) * mult))
             elif "sausage" in p:
-                tokens.append(("sausage_links", 2.0 if name == "bbq plate" else 1.5))
+                tokens.append(("sausage_links", (2.0 if name == "bbq plate" else 1.5) * mult))
         return [{"ingredient": ing, "base_portion": val} for ing, val in tokens]
 
     combo_mask = pl.col("item_name_lower").is_in(["bbq plate", "2 meat plate"]) & pl.col("modifications").is_not_null() & (pl.col("modifications") != "")

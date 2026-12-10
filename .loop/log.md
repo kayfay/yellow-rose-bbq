@@ -898,3 +898,28 @@
   - Hardened CSP in `index.html` (`object-src 'none'; base-uri 'self'; form-action 'self';`), raised `.compact-subtab-strip .preset-btn` to `min-height: 48px` in `style.css`, and extended `tests/e2e/a11y.spec.js` banned-jargon check to `.csv`/`.xlsx`.
   - Added CI-executable regression suites: `clover_api/tests/test_public_bundle_zero_leak.py`, `clover_api/tests/test_est_rollover.py`, `clover_api/tests/test_milli_pounds.py`, and top-level `SECURITY.md`.
 - **Verification:** `bump_asset_versions.py` (synced `style.css`), `verify_payload_hygiene.py` (`604.5 KB <= 750.0 KB`, PASS), `npm run check` (exit 0, 10 JS files), `node --check sync_trigger/src/index.js` (exit 0), `(cd access_agent && npm test && npm run check)` (8/8 PASS), `unittest` across 8 test modules (39/39 PASS). Total verified: **122/500** `passes: true` in `.loop/prd.json` (**62/62 P0s cleared**).
+
+## 2026-12-10 · Checkpoint Commit `f05691a` & Wave 15 (CSV Formula Sanitization) on `fix/yrbbq-500-audit-wave1`
+- **Commit:** Committed 122-task / 0-P0 checkpoint (`f05691a`) on `fix/yrbbq-500-audit-wave1`.
+- **Wave 15 Completed (`IMP-441`, `IMP-442`, `IMP-443`):** Wired `sanitize_csv_cell` / `sanitize_csv_row` from `scripts/csv_security.py` into `scripts/plate_bom_line_item_report.py`, `scripts/recipe_cogs_engine.py`, `scripts/verify_cogs_with_clover.py`, and `scripts/export_cogs_sheets.py`.
+- **Verification:** `py_compile` (exit 0), `unittest` (3/3 CI suites PASS). Total verified: **125/500** `passes: true` in `.loop/prd.json`.
+
+## 2026-12-10 · Wave 16 (Replace Silent `except Exception: pass` with `[WARN]` + `?mode=ro`) on `fix/yrbbq-500-audit-wave1`
+- **Completed (`IMP-219`, `IMP-220`, `IMP-221`, `IMP-469`):** Replaced silent `except Exception: pass` blocks with explicit `[WARN]` logging in `clover_api/analytics/dashboard.py`, `scripts/ml_data_intelligence_engine.py`, and `scripts/hourly_quick_wind_detector.py`; converted `scripts/verify_hourly_sync.py` to SQLite `?mode=ro`.
+- **Verification:** `py_compile` (exit 0), `unittest` (27/27 PASS across 4 suites). Total verified: **129/500** `passes: true` in `.loop/prd.json`.
+
+## 2026-12-10 · Wave 17 (Asset `?v=` Hash Verifier, E2E Security Spec & `VERSION_PLAN.md` Archive) on `fix/yrbbq-500-audit-wave1`
+- **Completed (`IMP-241`, `IMP-322`, `IMP-350`):**
+  - `scripts/verify_asset_paths.py`: added SHA-256 `?v=` cache-buster freshness assertion for all local assets in `index.html`.
+  - `tests/e2e/security_headers.spec.js`: added Playwright E2E spec probing HTTP `403` on `/.env`, `/%2eenv`, `/clover_api/analytics/plate_cost_explorer.json`, `/clover_api/data/clover_sales.db`, and `/STAFF_ROSTER.md`.
+  - `archive/plans_completed_milestones/VERSION_PLAN.md`: archived completed Oct 2026 v2.0.0 plan.
+- **Verification:** `verify_asset_paths.py` (PASS), `verify_payload_hygiene.py` (PASS), `npm run check` (exit 0). Total verified: **132/500** `passes: true` in `.loop/prd.json`.
+
+## 2026-12-10 · Waves 18–21 (Floor v3 Combo Mods & Dino Rib Naming, ML TimeSeriesSort, Silent Catches, Frozen JS Specs, XLSX Zip/XXE Guard & Dynamic Vault Date) on `fix/yrbbq-500-audit-wave1`
+- **Completed (`IMP-024`, `IMP-025`, `IMP-063`, `IMP-064`, `IMP-065`, `IMP-126`, `IMP-127`, `IMP-153`, `IMP-222`–`IMP-224`, `IMP-288`, `IMP-300`, `IMP-434`, `IMP-439`):**
+  - `clover_api/analytics/portion_transformer.py`: updated `_parse_combo_mods()` to Floor v3 1-Meat (`7.2 oz`) / 2-Meat (`5.0+5.0 oz`), standalone `Moist`/`Lean` brisket tokens, and `Double`/`Extra` multiplier.
+  - `clover_api/analytics/ml_model.py`: sorted `pl_merged` chronologically before `TimeSeriesSplit`, standardized `day_of_week` (`0..6`), and excluded closed Mondays.
+  - Renamed `"Beef Dino Short Rib"` → `"Beef Dino Rib"` across `export_cogs_sheets.py`, `verify_cogs_with_clover.py`, and `recipe_cogs_engine.py`.
+  - Replaced silent `except Exception: continue/pass` with `[WARN]` logs in `arima_baseline.py`, `cost_engine.py`, and `backfill_clover_history.py`; froze `KITCHEN_UNIT_SPECS` (`core_utils.js`) and `ShopTime` (`tz_utils.js`).
+  - Hardened `scripts/drill_down_56_pct.py` `.xlsx` zip/XML parser (`xl/` confinement, 50 MB cap, DOCTYPE/ENTITY rejection) and replaced hardcoded `20261107` vault filename in `scripts/secure_data_vault.py` with dynamic `YYYYMMDD`.
+- **Verification:** `bump_asset_versions.py` (synced), `verify_asset_paths.py` (PASS), `verify_payload_hygiene.py` (`603.3 KB <= 750.0 KB`, PASS), `npm run check` (exit 0), `node --check sync_trigger/src/index.js` (exit 0), `(cd access_agent && npm test && npm run check)` (8/8 PASS), `py_compile` (exit 0), `unittest` (39/39 PASS). Total verified: **147/500** `passes: true` in `.loop/prd.json`.

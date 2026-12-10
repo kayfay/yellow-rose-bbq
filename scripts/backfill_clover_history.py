@@ -106,8 +106,8 @@ def init_db(db_path: Path):
     conn.close()
     try:
         os.chmod(db_path, 0o600)
-    except Exception:
-        pass
+    except Exception as e:
+        print(f"[WARN] backfill_clover_history chmod 0600 failed on {db_path}: {e}")
 
 def fetch_with_retry(url: str, headers: dict, params: dict) -> dict:
     """Fetch from Clover with exponential backoff on 429 and 5xx errors."""

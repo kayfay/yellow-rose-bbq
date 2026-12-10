@@ -60,15 +60,15 @@ def get_last_updated_time() -> str:
     import sqlite3
     db_time = None
     try:
-        conn = sqlite3.connect(DB_PATH)
+        conn = sqlite3.connect(f"file:{DB_PATH.resolve()}?mode=ro", uri=True)
         cur = conn.cursor()
         cur.execute("SELECT MAX(created_time) FROM orders")
         res = cur.fetchone()[0]
         conn.close()
         if res:
             db_time = _parse_to_local(res, naive_is_utc=True)
-    except Exception:
-        pass
+    except Exception as e:
+        print(f"[WARN] dashboard.get_last_updated_time DB read failed: {e}")
 
     existing_time = None
     try:
@@ -79,8 +79,8 @@ def get_last_updated_time() -> str:
                 raw = data.get("forecast", {}).get("generated_at")
                 if raw:
                     existing_time = _parse_to_local(raw, naive_is_utc=False)
-    except Exception:
-        pass
+    except Exception as e:
+        print(f"[WARN] dashboard.get_last_updated_time JSON read failed: {e}")
 
     candidates = [t for t in [db_time, existing_time] if t]
     if candidates:

@@ -514,7 +514,8 @@
     buildActualsOverlay,
     computeBlendedDayMetrics
   };
-  if (typeof module !== 'undefined' && module.exports) module.exports = api;
-  root.ShopTime = api;
+  const frozenApi = Object.freeze(api);
+  if (typeof module !== 'undefined' && module.exports) module.exports = frozenApi;
+  root.ShopTime = frozenApi;
 })(typeof window !== 'undefined' ? window : globalThis);
 

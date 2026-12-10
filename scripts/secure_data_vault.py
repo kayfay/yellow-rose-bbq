@@ -401,9 +401,11 @@ def main() -> int:
             print("[ERROR] No confidential files found to encrypt.")
             return 1
 
+        from datetime import datetime
+        stamp = datetime.now().strftime("%Y%m%d")
         output_path = Path(
             args.output
-            or (BACKUPS_DIR / "yrbbq_vendor_data_encrypted_20261107.tar.gz.enc")
+            or (BACKUPS_DIR / f"yrbbq_vendor_data_encrypted_{stamp}.tar.gz.enc")
         )
         encrypt_archive(input_files, output_path, key)
         return 0

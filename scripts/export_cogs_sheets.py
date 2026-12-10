@@ -814,7 +814,7 @@ FLOOR_V3_OVERRIDES: Dict[str, Dict[str, Any]] = {
         "cogs": 1.09,
         "retail": 5.00,
     },
-    "Beef Dino Short Rib": {
+    "Beef Dino Rib": {
         "spec": "1 single giant beef rib chuck plate (1 large bone ~0.5 lb, ~1.0–1.5 lb plate wt; NOT 3-bone short ribs)",
         "math": "1-bone chuck plate cut ($14.50 raw portion cost; cook shrink TBD)",
         "cogs": 14.50,
@@ -929,11 +929,12 @@ def main() -> None:
         "Operational Guidance",
     ]
 
+    from scripts.csv_security import sanitize_csv_row
     with open(COGS_CSV, "w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         writer.writerow(fieldnames)
         for item in menu_items:
-            writer.writerow([
+            writer.writerow(sanitize_csv_row([
                 item["category"],
                 item["item_name"],
                 item["portion_spec"],
@@ -945,7 +946,7 @@ def main() -> None:
                 f"{item['gross_margin_pct']:.1f}%",
                 item["profitability_tier"],
                 item["operational_guidance"],
-            ])
+            ]))
     os.chmod(COGS_CSV, 0o600)
 
     yields_fields = [

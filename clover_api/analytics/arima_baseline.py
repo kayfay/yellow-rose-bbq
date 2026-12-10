@@ -157,7 +157,8 @@ def build_arima_forecast(forecast_days: int = 14):
                     if results.aic < best_aic:
                         best_aic = results.aic
                         best_model = results
-                except Exception:
+                except Exception as e:
+                    print(f"[WARN] arima_baseline SARIMA({p},{d},{q}) skipped: {e}")
                     continue
                     
             if best_model is None:

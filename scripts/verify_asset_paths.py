@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Verify all local asset paths in index.html, fonts.css, and style.css are relative and exist."""
+import hashlib
 import os
 import re
 import sys
@@ -25,6 +26,13 @@ def check_html(path: str) -> list[str]:
         full = os.path.normpath(os.path.join(ROOT, clean))
         if not os.path.exists(full):
             errors.append(f"{os.path.basename(path)}: missing asset: {url}")
+            continue
+        if "?v=" in url:
+            actual_v = url.split("?v=", 1)[1].split("#")[0]
+            with open(full, "rb") as af:
+                expected_v = hashlib.sha256(af.read()).hexdigest()[:8]
+            if actual_v != expected_v:
+                errors.append(f"{os.path.basename(path)}: stale ?v= hash for {clean} ({actual_v} != {expected_v})")
     return errors
 
 

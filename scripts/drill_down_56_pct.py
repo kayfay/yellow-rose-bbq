@@ -77,14 +77,27 @@ def scan_master_xlsx_for_56(xlsx_path: Path) -> Dict[str, Any]:
     primary_marker: Dict[str, Any] | None = None
     exec_kpi_cells: Dict[str, str] = {}
 
+    def _safe_read_xml(zf_obj: zipfile.ZipFile, member: str, max_bytes: int = 50 * 1024 * 1024) -> ET.Element:
+        import posixpath
+        norm = posixpath.normpath(member.lstrip("/"))
+        if norm.startswith("..") or "/../" in norm or not norm.startswith("xl/"):
+            raise ValueError(f"Unsafe XLSX zip member path: {member!r}")
+        info = zf_obj.getinfo(norm)
+        if info.file_size > max_bytes:
+            raise ValueError(f"XLSX member {norm!r} exceeds max uncompressed size ({info.file_size} > {max_bytes})")
+        raw = zf_obj.read(norm)
+        if b"<!DOCTYPE" in raw[:4096].upper() or b"<!ENTITY" in raw[:4096].upper():
+            raise ValueError(f"Disallowed XML DOCTYPE/ENTITY in {norm!r}")
+        return ET.fromstring(raw)
+
     with zipfile.ZipFile(xlsx_path, "r") as zf:
-        wb = ET.fromstring(zf.read("xl/workbook.xml"))
-        rels = ET.fromstring(zf.read("xl/_rels/workbook.xml.rels"))
+        wb = _safe_read_xml(zf, "xl/workbook.xml")
+        rels = _safe_read_xml(zf, "xl/_rels/workbook.xml.rels")
         rel_map = {r.attrib["Id"]: r.attrib["Target"] for r in rels}
 
         shared_strings: List[str] = []
         if "xl/sharedStrings.xml" in zf.namelist():
-            ss_root = ET.fromstring(zf.read("xl/sharedStrings.xml"))
+            ss_root = _safe_read_xml(zf, "xl/sharedStrings.xml")
             for si in ss_root:
                 shared_strings.append(
                     "".join(
@@ -100,7 +113,7 @@ def scan_master_xlsx_for_56(xlsx_path: Path) -> Dict[str, Any]:
             sheet_names.append(name)
             rid = sh.attrib["{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"]
             target = "xl/" + rel_map[rid].lstrip("/")
-            s_root = ET.fromstring(zf.read(target))
+            s_root = _safe_read_xml(zf, target)
 
             for c in s_root.iter("{http://schemas.openxmlformats.org/spreadsheetml/2006/main}c"):
                 ref = c.attrib.get("r", "")

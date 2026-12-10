@@ -244,7 +244,7 @@
       "description": "Update 1-Meat Plate portion in portion_transformer.py from 8.0 oz to Floor v3 7.2 oz actual (tracking 6.0 oz owner target).",
       "failure_mode": "Hardcodes 0.50 lb (8.0 oz), obscuring the +1.2 oz portion creep gap above the 6.0 oz owner target.",
       "acceptance_criteria": "1-Meat Plate models 7.2 oz actual depletion and emits creep variance vs 6.0 oz target.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-025",
@@ -254,7 +254,7 @@
       "description": "Update 2-Meat Plate portion in portion_transformer.py to Floor v3 5.0 oz + 5.0 oz (0.3125 lb each).",
       "failure_mode": "Fallback uses 8 oz brisket + 2 ribs and mod parser uses 0.33 lb (5.28 oz), mismatching Floor v3 5.0 + 5.0 oz.",
       "acceptance_criteria": "2-Meat Plate allocates exactly 0.3125 lb per selected meat in both fallback and modifier parser paths.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-026",
@@ -634,7 +634,7 @@
       "description": "Rename 'Beef Dino Short Rib' to 'Beef Dino Rib' in export_cogs_sheets.py (Floor v3: no short ribs sold).",
       "failure_mode": "Incorrect cut name misleads buyers and confuses short rib vs chuck plate rib specs.",
       "acceptance_criteria": "Zero occurrences of 'Dino Short Rib' remain in export_cogs_sheets.py.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-064",
@@ -644,7 +644,7 @@
       "description": "Rename 'Beef Dino Short Rib' to 'Beef Dino Rib' in verify_cogs_with_clover.py.",
       "failure_mode": "Legacy naming persists in Clover verification script.",
       "acceptance_criteria": "verify_cogs_with_clover.py uses canonical 'Beef Dino Rib' name.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-065",
@@ -654,7 +654,7 @@
       "description": "Rename 'Beef Dino Short Rib' to 'Beef Dino Rib' in recipe_cogs_engine.py.",
       "failure_mode": "Legacy naming persists in recipe COGS engine.",
       "acceptance_criteria": "recipe_cogs_engine.py uses canonical 'Beef Dino Rib' name.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-066",
@@ -1264,7 +1264,7 @@
       "description": "Fix _parse_combo_mods() to recognize standalone 'Moist' and 'Lean' brisket modifiers on 1-Meat/2-Meat plates.",
       "failure_mode": "2-Meat Plate with 'Moist|Pulled Pork' drops brisket completely because token lacks substring 'brisket'.",
       "acceptance_criteria": "Standalone 'Moist' and 'Lean' map to brisket with unit test coverage.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-127",
@@ -1274,7 +1274,7 @@
       "description": "Parse 'Double Brisket' and 'Extra Meat' modifiers across plates, sandwiches, and tacos in portion_transformer.py.",
       "failure_mode": "Double Brisket modifiers add zero extra brisket weight to daily depletion.",
       "acceptance_criteria": "'Double Brisket' doubles brisket portion allocation on sandwiches, plates, and tacos.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-128",
@@ -1534,7 +1534,7 @@
       "description": "Fix invalid ISO date formatting '2026-10-0{5+d_idx}' in update_predictive_cache.py.",
       "failure_mode": "Emits malformed '2026-10-010T...' and '2026-10-011T...' timestamps on Sat/Sun.",
       "acceptance_criteria": "Uses zero-padded {5+d_idx:02d}; all emitted timestamps parse cleanly via datetime.fromisoformat().",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-154",
@@ -2194,7 +2194,7 @@
       "description": "Replace silent 'except Exception: pass' in dashboard.py timestamp parsing with [WARN] logging.",
       "failure_mode": "Corrupt DB timestamps are silently ignored.",
       "acceptance_criteria": "Malformed timestamp rows emit [WARN] with row context.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-220",
@@ -2204,7 +2204,7 @@
       "description": "Replace silent 'except Exception: pass' in ml_data_intelligence_engine.py with [WARN] logging.",
       "failure_mode": "Silent swallows mask broken feature inputs.",
       "acceptance_criteria": "Exceptions log [WARN] and degrade gracefully with default values.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-221",
@@ -2214,7 +2214,7 @@
       "description": "Replace silent 'except Exception: pass' in hourly_quick_wind_detector.py with [WARN] logging.",
       "failure_mode": "Alert evaluation failures disappear silently.",
       "acceptance_criteria": "Exception logs [WARN] and increments degraded stage counter.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-222",
@@ -2224,7 +2224,7 @@
       "description": "Replace silent 'except Exception: pass' in backfill_clover_history.py with [WARN] logging.",
       "failure_mode": "Failed historical API pages are silently skipped without retry or log.",
       "acceptance_criteria": "Page failures log [WARN] with page offset and error details.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-223",
@@ -2234,7 +2234,7 @@
       "description": "Replace silent 'except Exception: continue' in arima_baseline.py with [WARN] logging.",
       "failure_mode": "Failed SARIMA candidate grid points vanish without diagnostics.",
       "acceptance_criteria": "Grid failures log [WARN] summary count.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-224",
@@ -2244,7 +2244,7 @@
       "description": "Replace silent 'except Exception: continue' in cost_engine.py CSV/row parsing with [WARN] logging.",
       "failure_mode": "Corrupt invoice rows drop silently without warning.",
       "acceptance_criteria": "Malformed rows increment skipped counter and emit [WARN] summary.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-225",
@@ -2414,7 +2414,7 @@
       "description": "Ensure renderD3ForecastingChart clones input records before filtering or sorting.",
       "failure_mode": "Mutating shared historicalRecords breaks subsequent chart renders.",
       "acceptance_criteria": "Input records cloned via .map() before any transform.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-242",
@@ -2884,7 +2884,7 @@
       "description": "Add 'lint' and 'check:all' npm scripts combining node --check, eslint, and python unittest.",
       "failure_mode": "Developers must memorize 4 separate verification commands.",
       "acceptance_criteria": "npm run check:all executes JS + Python checks with single exit code.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-289",
@@ -3004,7 +3004,7 @@
       "description": "Export clean JSDoc signatures and immutable ShopTime API in tz_utils.js so date utilities cannot be monkey-patched.",
       "failure_mode": "Shared global ShopTime helper lacks frozen API surface.",
       "acceptance_criteria": "Object.freeze(ShopTime) passes npm run check and Playwright E2E.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-301",
@@ -3224,7 +3224,7 @@
       "description": "Create Playwright E2E spec probing HTTP 403 blocking on /.env, /%2eenv, /clover_api/analytics/plate_cost_explorer.json, and /clover_api/data/clover_sales.db.",
       "failure_mode": "No E2E test enforces dev/staging server secret blocking.",
       "acceptance_criteria": "security_headers.spec.js asserts 403 on all sensitive paths against baseURL.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-323",
@@ -3504,7 +3504,7 @@
       "description": "Add completion status column to RECOMMENDATIONS_ROADMAP.md marking completed P0-P3 batches vs open audit items.",
       "failure_mode": "Completed items appear open, causing duplicate work.",
       "acceptance_criteria": "Every roadmap item has accurate [DONE]/[OPEN] status.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-351",
@@ -4344,7 +4344,7 @@
       "description": "Scope 'contents: write' strictly to update-data job and pin all GitHub Actions uses: tags to 40-char commit SHAs (after human approval).",
       "failure_mode": "Mutable @v4/@v5 tags are vulnerable to supply-chain tag hijacking.",
       "acceptance_criteria": "All actions pinned to 40-char SHAs with version comments.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-435",
@@ -4394,7 +4394,7 @@
       "description": "Harden .xlsx zip/XML parser in drill_down_56_pct.py: confine target under xl/, cap uncompressed size <=50 MB, reject DOCTYPE/ENTITY.",
       "failure_mode": "Trusts XML relationship Target without .. traversal check, zip-bomb cap, or XXE rejection.",
       "acceptance_criteria": "Unit test rejects '../' zip target, >50 MB bomb, and <!DOCTYPE XML.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-440",
@@ -4414,7 +4414,7 @@
       "description": "Apply sanitize_csv_cell() to all CSV output rows in plate_bom_line_item_report.py.",
       "failure_mode": "CSV export lacks formula injection protection.",
       "acceptance_criteria": "Formula-prefixed item names neutralized in CSV output.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-442",
@@ -4424,7 +4424,7 @@
       "description": "Apply sanitize_csv_cell() to all CSV output rows in recipe_cogs_engine.py.",
       "failure_mode": "CSV export lacks formula injection protection.",
       "acceptance_criteria": "Formula-prefixed strings neutralized in CSV output.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-443",
@@ -4434,7 +4434,7 @@
       "description": "Apply sanitize_csv_cell() to all CSV output rows in export_cogs_sheets.py and verify_cogs_with_clover.py:247.",
       "failure_mode": "CSV exports lack formula injection protection.",
       "acceptance_criteria": "Both scripts neutralize leading =, +, -, @, \\t, \\r.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-444",
@@ -4694,7 +4694,7 @@
       "description": "Open SQLite in strict read-only URI mode (?mode=ro, uri=True) in verify_hourly_sync.py and analysis/pos_miner.py:189.",
       "failure_mode": "Read-only verification/mining scripts open DB read-write.",
       "acceptance_criteria": "Both use ?mode=ro with uri=True.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-470",

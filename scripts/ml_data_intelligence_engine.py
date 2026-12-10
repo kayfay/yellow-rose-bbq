@@ -111,8 +111,8 @@ def ingest_spreadsheets() -> dict:
                             "uom": row.get("PRODUCT UOM", "").strip(),
                             "case_qty": _clean_num(row.get("CASE QUANTITY"))
                         })
-        except Exception:
-            pass
+        except Exception as e:
+            print(f"[WARN] ml_data_intelligence_engine skipped item: {e}")
 
     return data
 
@@ -235,8 +235,8 @@ def ingest_pdfs() -> list[dict]:
                 "path": str(p),
                 "size_bytes": stat.st_size
             })
-        except Exception:
-            pass
+        except Exception as e:
+            print(f"[WARN] ml_data_intelligence_engine skipped item: {e}")
     return pdf_docs
 
 

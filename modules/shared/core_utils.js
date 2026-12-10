@@ -633,6 +633,8 @@
   global.resolveOpenMeteoWeatherImpact = resolveOpenMeteoWeatherImpact;
   global.initRollUpAccordions = initRollUpAccordions;
   global.setAllRollUpSections = setAllRollUpSections;
+  Object.keys(KITCHEN_UNIT_SPECS).forEach(k => Object.freeze(KITCHEN_UNIT_SPECS[k]));
+  Object.freeze(KITCHEN_UNIT_SPECS);
   global.KITCHEN_UNIT_SPECS = KITCHEN_UNIT_SPECS;
   global.getUnitDisplayMode = getUnitDisplayMode;
   global.setUnitDisplayMode = setUnitDisplayMode;
