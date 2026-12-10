@@ -88,6 +88,25 @@ def aggregate_by_category(df_line_items: pl.DataFrame) -> pl.DataFrame:
         .alias("quantity")
     )
 
+    # Convert unit-counted sandwiches/melts/quesadillas in *_lbs categories from 1.0 ea to Floor v3 cooked lbs
+    name_lower_col = pl.col("item_name").str.to_lowercase()
+    is_sandwich_like = (
+        name_lower_col.str.contains("sandwich")
+        | name_lower_col.str.contains("melt")
+        | name_lower_col.str.contains("quesadilla")
+        | name_lower_col.str.contains("grilled cheese")
+    )
+    df = df.with_columns(
+        pl.when(is_sandwich_like & (pl.col("category") == "brisket_lbs"))
+        .then(pl.col("quantity") * 0.406)
+        .when(is_sandwich_like & (pl.col("category") == "pulled_pork_lbs"))
+        .then(pl.col("quantity") * 0.484)
+        .when(is_sandwich_like & (pl.col("category") == "turkey_lbs"))
+        .then(pl.col("quantity") * 0.422)
+        .otherwise(pl.col("quantity"))
+        .alias("quantity")
+    )
+
     # Group by date, hour, category and sum quantities
     agg_df = df.group_by(["date", "hour", "category"]).agg([
         pl.col("quantity").cast(pl.Float64).sum().alias("qty_sold")

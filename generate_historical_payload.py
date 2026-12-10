@@ -23,24 +23,25 @@ for ts, total_usd in cursor.fetchall():
 
 # Bucket all locked line items strictly by America/New_York date using normalized SUM(quantity)
 cursor.execute("""
-    SELECT l.created_time, l.item_name, l.quantity, l.price_usd
+    SELECT l.created_time, l.item_name, l.quantity, l.price_usd, COALESCE(l.modifications, '')
     FROM order_line_items l
     INNER JOIN orders o ON l.order_id = o.order_id
     WHERE l.created_time IS NOT NULL AND l.item_name IS NOT NULL
       AND lower(COALESCE(o.state,'')) = 'locked'
 """)
 daily_items = defaultdict(lambda: defaultdict(lambda: [0.0, 0.0]))
-for ts, item_name, raw_qty, price_usd in cursor.fetchall():
+for ts, item_name, raw_qty, price_usd, mods in cursor.fetchall():
     try:
         d_et = utc_to_et_date_str(ts)
     except Exception as exc:
         print(f"[WARN] Skipping malformed line-item timestamp {ts!r}: {exc}")
         continue
-    q = float(raw_qty) if raw_qty is not None else 1.0
-    if q >= 100.0:
-        q = q / 1000.0
-    daily_items[d_et][item_name][0] += q
-    daily_items[d_et][item_name][1] += float(price_usd or 0.0)
+    raw_f = float(raw_qty) if raw_qty is not None else 1.0
+    is_milli = raw_f >= 100.0
+    q = (raw_f / 1000.0) if is_milli else raw_f
+    key = (item_name, str(mods or ""), is_milli)
+    daily_items[d_et][key][0] += q
+    daily_items[d_et][key][1] += float(price_usd or 0.0)
 
 dates = sorted(daily_revenue.keys())
 
@@ -49,7 +50,7 @@ historical_records = []
 for d in dates:
     day_name = datetime.strptime(d, '%Y-%m-%d').strftime('%a')
     revenue = daily_revenue[d]
-    items = [(name, vals[0], vals[1]) for name, vals in daily_items[d].items()]
+    items = [(k[0], k[1], k[2], v[0], v[1]) for k, v in daily_items[d].items()]
     
     tacos_sold = 0
     rosebuds_sold = 0
@@ -61,8 +62,8 @@ for d in dates:
     cooked_turkey_lbs = 0
     sausage_lbs = 0
     
-    for item_name, qty, _ in items:
-        name = item_name.lower()
+    for item_name, mods, is_milli, qty, _ in items:
+        name = f"{item_name} {mods}".lower()
         
         # Exact counts
         if "taco" in name or "quesabirria" in name:
@@ -82,15 +83,16 @@ for d in dates:
             else:
                 pork_ribs_racks += qty * 0.25 # assume plate portion
                 
-        # Meat weight approximations
-        if "brisket" in name and "taco" not in name:
-            cooked_brisket_lbs += qty * 0.4
-        if "pork" in name and "rib" not in name:
-            cooked_pork_lbs += qty * 0.4
+        # Meat weight approximations: preserve by-weight (milli-lb) quantities directly in lbs
+        is_unit_item = any(w in name for w in ("sandwich", "melt", "quesadilla", "grilled cheese", "plate", "platter"))
+        if "brisket" in name and "taco" not in name and "rosebud" not in name and "2 meat" not in name and "3 meat" not in name and "trinity" not in name and "bbq plate" not in name:
+            cooked_brisket_lbs += qty if (is_milli and not is_unit_item) else (qty * 0.406)
+        if "pork" in name and "rib" not in name and "2 meat" not in name and "3 meat" not in name and "trinity" not in name and "bbq plate" not in name:
+            cooked_pork_lbs += qty if (is_milli and not is_unit_item) else (qty * 0.484)
         if "turkey" in name:
-            cooked_turkey_lbs += qty * (0.422 if "sandwich" in name else 0.375)
-        if "sausage" in name:
-            sausage_lbs += qty * 0.33
+            cooked_turkey_lbs += qty if (is_milli and not is_unit_item) else (qty * (0.422 if "sandwich" in name else 0.375))
+        if "sausage" in name and "3 meat" not in name and "trinity" not in name:
+            sausage_lbs += qty if (is_milli and not is_unit_item) else (qty * 0.33)
             
         # Platters
         if "2 meat" in name:
@@ -105,13 +107,13 @@ for d in dates:
             cooked_brisket_lbs += qty * 0.3
             cooked_pork_lbs += qty * 0.1
 
-    # Base baseline amounts if too low (never apply floors on closed Mondays)
+    # Base baseline amounts if too low (never apply floors on closed Mondays or partial <$500 days)
     base_rev = 2000
     rev_multiplier = max(1.0, revenue / base_rev)
-    if day_name == "Mon":
-        brisket_raw = 0.0
-        pork_raw = 0.0
-        sausage_final = 0.0
+    if day_name == "Mon" or revenue < 500.0:
+        brisket_raw = cooked_brisket_lbs / UNIT_CONVERSIONS["brisket"]["cook_yield"] if day_name != "Mon" else 0.0
+        pork_raw = cooked_pork_lbs / UNIT_CONVERSIONS["pork_butt"]["cook_yield"] if day_name != "Mon" else 0.0
+        sausage_final = sausage_lbs if day_name != "Mon" else 0.0
     else:
         brisket_raw = max(40.0, cooked_brisket_lbs / 0.40) * (1 if cooked_brisket_lbs > 10 else rev_multiplier)
         pork_raw = max(24.0, cooked_pork_lbs / 0.60) * (1 if cooked_pork_lbs > 5 else rev_multiplier)

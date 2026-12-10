@@ -524,7 +524,7 @@
       "description": "Align sausage batch calculation in meat_forecast.py to Floor v3 ~60 lb stuffed batch and 0.85 smoke yield.",
       "failure_mode": "Divides cooked sausage lbs directly by 60 lb raw stuffed batch, understating batches by ~15%.",
       "acceptance_criteria": "meat_forecast.py converts cooked sausage lbs / 0.85 before dividing by 60 lb batch weight.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-053",
@@ -1234,7 +1234,7 @@
       "description": "Fix generate_historical_payload.py multiplying normalized by-weight brisket/pork/sausage lbs by 0.4/0.33.",
       "failure_mode": "1.0 lb Brisket sold by weight is multiplied by 0.4 -> 0.4 lb (60%-67% undercount).",
       "acceptance_criteria": "By-weight meat items keep 1.0x normalized lbs; only discrete sandwiches/plates multiply by portion weight.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-124",
@@ -1244,7 +1244,7 @@
       "description": "Fix menu_map.py classifying sandwiches into *_lbs where quantity=1 is summed as 1.0 lb.",
       "failure_mode": "Each brisket/pork/turkey sandwich counts as 1.0 lb instead of Floor v3 6.5-7.5 oz.",
       "acceptance_criteria": "menu_map.py separates by-weight meat items from discrete sandwich/plate items with exact oz multipliers.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-125",
@@ -1294,7 +1294,7 @@
       "description": "Select modifications column in generate_historical_payload.py and include Moist/Lean sandwiches and turkey_cooked_lbs.",
       "failure_mode": "Never selects modifications, drops Moist/Lean sandwiches, and leaves turkey_cooked_lbs permanently 0.0.",
       "acceptance_criteria": "generate_historical_payload.py delegates item depletion to shared portion_transformer logic.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-130",
@@ -1434,7 +1434,7 @@
       "description": "Ensure dow_baselines.py excludes closed Mondays, partial-day (<$500) outliers, and UTC rollover rows.",
       "failure_mode": "Low-dollar partial days or phantom Monday rows drag down weekday baseline averages.",
       "acceptance_criteria": "dow_baselines.py filters strictly to America/New_York open days with revenue >= $500.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-144",
@@ -1444,7 +1444,7 @@
       "description": "Verify hourly_actuals.py excludes refunded line items and voided payments when summing hourly revenue.",
       "failure_mode": "Gross order totals without refund/void subtraction overstate live POS pace.",
       "acceptance_criteria": "hourly_actuals.py subtracts refunds/voids and matches Clover net sales totals.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-145",
@@ -1474,7 +1474,7 @@
       "description": "Return null (not 0.0% or a static ratio constant) for meat_cost_pct on closed Mondays and partial-service days.",
       "failure_mode": "Partial days produce misleading >100% or 0% meat cost ratios.",
       "acceptance_criteria": "meat_cost_pct is None on closed/partial days and computed as batch_cost / actual_pos_revenue on complete days.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-148",
@@ -1484,7 +1484,7 @@
       "description": "Convert timestamps to America/New_York and enforce locked-order filter in hourly_feature_engineering.py.",
       "failure_mode": "ML hourly features inherit UTC hour shift and open-order noise.",
       "acceptance_criteria": "Hourly feature table aligns 1:1 with hourly_actuals.json America/New_York buckets.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-149",
@@ -1584,7 +1584,7 @@
       "description": "Remove hardcoded 40/24/20 lb floors on closed Mondays and partial days in generate_historical_payload.py.",
       "failure_mode": "Any stray row on Monday outputs 40 lb brisket / 24 lb pork / 20 lb sausage.",
       "acceptance_criteria": "Closed Mondays emit exactly 0.0 lbs and $0.00 revenue.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-159",
@@ -1594,7 +1594,7 @@
       "description": "Verify projection formula anchors strictly to min(now, lastSyncedAt) so mid-day sync lag never copies actual_revenue into predicted_revenue.",
       "failure_mode": "Stale sync snapshots can flatten remaining-hours projection.",
       "acceptance_criteria": "Unit + E2E projection tests verify mid-day sync lag projects remaining hours accurately.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-160",
@@ -1604,7 +1604,7 @@
       "description": "Verify paired drift detection (|P-A|/A > 0.25 AND |P-A| >= deadband OR |TS| > 4) guards A == 0 on closed Mondays.",
       "failure_mode": "Closed Monday actual=0 risks division by zero or false drift alarm.",
       "acceptance_criteria": "drift_alert.py skips closed Mondays and guards actual <= 0 cleanly.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-161",
@@ -2124,7 +2124,7 @@
       "description": "Stop switchMainTab('forecasting-analytics') from rendering all 6 subtab charts into hidden 0x0 containers simultaneously.",
       "failure_mode": "Renders 5 hidden display:none subtabs on tab switch, causing layout thrash and 0x0 clipped charts.",
       "acceptance_criteria": "Only the active subtab chart renders on tab switch; other subtabs render lazily when selected.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-213",
@@ -2364,7 +2364,7 @@
       "description": "Eliminate duplicate api/analytics/predictive_hourly.json (311.2 KB) copy of predictive_payload.json.",
       "failure_mode": "Two identical 311 KB files clutter repo and double git churn.",
       "acceptance_criteria": "Single canonical predictive_payload.json path referenced by SPA.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-237",
@@ -3094,7 +3094,7 @@
       "description": "Replace blanket '|| true' stage swallowing with per-stage exit code tracking recorded into sync_status.json.",
       "failure_mode": "build_payloads.py:109 hardcodes status='success' even if ingest.py or analytics stages crash.",
       "acceptance_criteria": "sync_status.json reports stage_health ('ok'/'degraded'/'failed') accurately.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-310",
@@ -3104,7 +3104,7 @@
       "description": "Fix uncommitted cron_smokehouse_pipeline.sh TELEGRAM_BOT_TOKEN shell check that silently disables Telegram in non-interactive cron.",
       "failure_mode": "Cron never sources .env, so [ -n \"$TELEGRAM_BOT_TOKEN\" ] is always false even when .env has the token.",
       "acceptance_criteria": "Let telegram_dispatcher.py load .env via dotenv and exit 0 cleanly if unconfigured.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-311",

@@ -988,3 +988,14 @@
   - `app.js`: replaced browser-local `getTimezoneOffset()` / `toLocaleDateString()` date stepping in `slicedRecords` padding with `ShopTime` (`America/New_York`).
   - Added `clover_api/tests/test_quick_wind_alerts.py`, `clover_api/tests/test_cost_engine.py`, and `order_line_items` schema test in `test_menu_mix.py`.
 - **Verification:** `pre_commit_security_check.py` PASS (`payloads.js` 603.0 KB); `npm run check` PASS; `node --check sync_trigger/src/index.js` PASS; `access_agent` 8/8 PASS; 14 Python `unittest` suites 59/59 OK (`test_cost_engine.py` 4/4 re-run OK after fix).
+
+## 2026-12-10 · Waves 53–55 (Historical/Menu Map Portions, Lazy Subtabs, Duplicate Payload Removal)
+- **Progress:** 258/500 tasks complete (+15 tasks: `IMP-052`, `IMP-123`, `IMP-124`, `IMP-129`, `IMP-143`, `IMP-144`, `IMP-147`, `IMP-148`, `IMP-158`..`IMP-160`, `IMP-212`, `IMP-236`, `IMP-309`, `IMP-310`).
+- **Changes:**
+  - `generate_historical_payload.py`: selected `COALESCE(l.modifications, '')`, preserved milli-pound by-weight quantities directly in lbs instead of scaling by `0.4`/`0.33`, and skipped `40/24/20 lb` floors on closed Mondays and partial `<$500` days.
+  - `clover_api/menu_map.py`: converted unit-counted sandwiches/melts/quesadillas in `*_lbs` categories from `1.0 ea` to Floor v3 cooked lbs (`0.406` brisket, `0.484` pork, `0.422` turkey).
+  - `clover_api/analytics/food_cost_engine.py`: returned `None` (`null`) from `meat_cost_pct()` on closed or partial (`<$500`) days, and used `UNIT_CONVERSIONS["turkey"]["cook_yield"]` (`0.778`) fallback in `record_batch_cost()`.
+  - `app.js`: updated `switchMainTab('forecasting-analytics')` to render only the visible subtab (avoiding `0x0` hidden Plotly renders) and used `safeResizePlot()`.
+  - Removed duplicate unreferenced `api/analytics/predictive_hourly.json` (`318 KB`).
+  - Bumped `?v=` asset hashes in `index.html`.
+- **Verification:** `pre_commit_security_check.py` PASS (`payloads.js` 603.0 KB); `npm run check` PASS (10 JS files); `node --check sync_trigger/src/index.js` PASS; `access_agent` 8/8 PASS + check PASS; 14 Python `unittest` suites 59/59 OK.

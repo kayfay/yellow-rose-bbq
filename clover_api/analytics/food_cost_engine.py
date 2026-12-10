@@ -202,13 +202,13 @@ def batch_meat_cost(brisket_raw_lbs=0.0, pork_raw_lbs=0.0, turkey_raw_lbs=0.0,
 
 
 def meat_cost_pct(batch_cost_usd, revenue_usd):
-    """Estimated Meat Cost % = batch meat cost / revenue x 100. None when revenue is 0 (closed day)."""
+    """Estimated Meat Cost % = batch meat cost / revenue x 100. None on closed or partial (<$500) days."""
     try:
         revenue = float(revenue_usd)
         cost = float(batch_cost_usd)
     except (TypeError, ValueError):
         return None
-    if revenue <= 0:
+    if revenue < 500.0:
         return None
     return round(cost / revenue * 100.0, 1)
 
@@ -219,7 +219,7 @@ def record_batch_cost(rec):
         return float(rec["estimated_cogs_usd"])
     turkey_raw = rec.get("turkey_raw_lbs")
     if turkey_raw is None:
-        turkey_raw = float(rec.get("turkey_cooked_lbs", rec.get("turkey_lbs", 0.0)) or 0.0) / 0.70
+        turkey_raw = float(rec.get("turkey_cooked_lbs", rec.get("turkey_lbs", 0.0)) or 0.0) / UNIT_CONVERSIONS["turkey"]["cook_yield"]
     return batch_meat_cost(
         brisket_raw_lbs=rec.get("brisket_raw_lbs", 0.0) or 0.0,
         pork_raw_lbs=rec.get("pork_shoulder_raw_lbs", 0.0) or 0.0,

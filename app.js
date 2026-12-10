@@ -118,11 +118,11 @@ function switchMainTab(targetTab) {
     window.scrollTo(0, 0);
     if (typeof Plotly !== 'undefined') {
       activePane.querySelectorAll('.js-plotly-plot').forEach(el => {
-        try { Plotly.Plots.resize(el); } catch (e) {}
+        if (typeof safeResizePlot === 'function') safeResizePlot(el);
       });
       requestAnimationFrame(() => {
         activePane.querySelectorAll('.js-plotly-plot').forEach(el => {
-          try { Plotly.Plots.resize(el); } catch (e) {}
+          if (typeof safeResizePlot === 'function') safeResizePlot(el);
         });
       });
     }
@@ -137,20 +137,35 @@ function switchMainTab(targetTab) {
       if (authGate) authGate.style.display = 'none';
     }
 
-    renderPlotlyForecastingChart(getActiveDaysCount());
-    if (typeof renderPlotlyPredictiveChart === 'function') renderPlotlyPredictiveChart();
-    if (typeof renderPlotlyEventChart === 'function') renderPlotlyEventChart();
-    if (typeof renderPlotlyWeatherChart === 'function') renderPlotlyWeatherChart();
-    if (typeof renderPlotlyShiftHeatmap === 'function') renderPlotlyShiftHeatmap();
-    if (typeof renderAdvancedAnalytics === 'function') renderAdvancedAnalytics();
-    [
-      'plotly-meat-sales-chart',
-      'plotly-predictive-velocity-chart',
-      'plotly-weather-impact-chart',
-      'plotly-event-impact-chart',
-      'plotly-sellout-chart',
-      'plotly-shift-heatmap'
-    ].forEach(applyChartTouchSafety);
+    // Render only the currently visible subtab (lazy-render others on subtab click to avoid 0x0 hidden Plotly renders)
+    const isVisiblePane = (id) => {
+      const el = document.getElementById(id);
+      return el && el.style.display !== 'none';
+    };
+    if (isVisiblePane('subtab-view-arima')) {
+      renderPlotlyForecastingChart(getActiveDaysCount());
+      applyChartTouchSafety('plotly-meat-sales-chart');
+    }
+    if (isVisiblePane('subtab-view-predictive') && typeof renderPlotlyPredictiveChart === 'function') {
+      renderPlotlyPredictiveChart();
+      applyChartTouchSafety('plotly-predictive-velocity-chart');
+    }
+    if (isVisiblePane('subtab-view-event') && typeof renderPlotlyEventChart === 'function') {
+      renderPlotlyEventChart();
+      applyChartTouchSafety('plotly-event-impact-chart');
+    }
+    if (isVisiblePane('subtab-view-weather') && typeof renderPlotlyWeatherChart === 'function') {
+      renderPlotlyWeatherChart();
+      applyChartTouchSafety('plotly-weather-impact-chart');
+    }
+    if (isVisiblePane('subtab-view-shift') && typeof renderPlotlyShiftHeatmap === 'function') {
+      renderPlotlyShiftHeatmap();
+      applyChartTouchSafety('plotly-shift-heatmap');
+    }
+    if (isVisiblePane('subtab-view-advanced') && typeof renderAdvancedAnalytics === 'function') {
+      renderAdvancedAnalytics();
+      applyChartTouchSafety('plotly-sellout-chart');
+    }
     document.body.classList.add('hide-footer');
     const footer = document.querySelector('.app-footer');
     if (footer) footer.style.display = 'none';
