@@ -111,8 +111,12 @@ def build_arima_forecast(forecast_days: int = 14):
         raw_pred_rev = np.maximum(raw_pred_rev, 0)
         pred_future_rev = pd.Series(raw_pred_rev.iloc[gap_rev_days:].values, index=target_future_index)
         pred_future_rev = _cap_forecast_by_dow(pred_future_rev, rev_dow_medians)
-    except Exception:
-        pred_future_rev = pd.Series(np.random.uniform(2000, 3000, forecast_days), index=target_future_index)
+    except Exception as e:
+        print(f"[WARN] SARIMA revenue fit failed ({e}); using deterministic DOW median fallback.")
+        pred_future_rev = pd.Series(
+            [0.0 if d.dayofweek == 0 else float(rev_dow_medians.get(d.dayofweek, baseline_avg)) for d in target_future_index],
+            index=target_future_index,
+        )
         
     future_dates = [d.strftime("%Y-%m-%d (%a)") for d in pred_future_rev.index]
     future_demand_index = [round(v / baseline_avg, 2) for v in pred_future_rev]

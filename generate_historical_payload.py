@@ -99,13 +99,17 @@ for d in dates:
             cooked_brisket_lbs += qty * 0.3
             cooked_pork_lbs += qty * 0.1
 
-    # Base baseline amounts if too low (catering/bulk not tracked in line items)
+    # Base baseline amounts if too low (never apply floors on closed Mondays)
     base_rev = 2000
     rev_multiplier = max(1.0, revenue / base_rev)
-    
-    brisket_raw = max(40.0, cooked_brisket_lbs / 0.35) * (1 if cooked_brisket_lbs > 10 else rev_multiplier)
-    pork_raw = max(24.0, cooked_pork_lbs / 0.44) * (1 if cooked_pork_lbs > 5 else rev_multiplier)
-    sausage_final = max(20.0, sausage_lbs) * (1 if sausage_lbs > 5 else rev_multiplier)
+    if day_name == "Mon":
+        brisket_raw = 0.0
+        pork_raw = 0.0
+        sausage_final = 0.0
+    else:
+        brisket_raw = max(40.0, cooked_brisket_lbs / 0.40) * (1 if cooked_brisket_lbs > 10 else rev_multiplier)
+        pork_raw = max(24.0, cooked_pork_lbs / 0.60) * (1 if cooked_pork_lbs > 5 else rev_multiplier)
+        sausage_final = max(20.0, sausage_lbs) * (1 if sausage_lbs > 5 else rev_multiplier)
     
     DOW_BASELINE_REV = {
         "Mon": 0.0,

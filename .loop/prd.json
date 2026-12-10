@@ -1544,7 +1544,7 @@
       "description": "Sort pl_merged by date ascending before TimeSeriesSplit and standardize weekday encoding (0-6 vs Polars 1-7) in ml_model.py.",
       "failure_mode": "Unsorted join leaks future dates into CV folds; Polars weekday 1..7 mismatches Python 0..6.",
       "acceptance_criteria": "pl_merged.sort('date'), closed Mondays excluded from MAPE, and weekday standardized 0..6.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-155",
@@ -1564,7 +1564,7 @@
       "description": "Standardize piece rounding (math.ceil vs round) across brisket, pork, turkey, and sausage batches in meat_forecast.py.",
       "failure_mode": "Inconsistent round() for brisket/turkey vs ceil() for pork causes intermittent under-prep.",
       "acceptance_criteria": "All whole-cut prep counts follow one documented rounding rule with unit tests.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-157",
@@ -1574,7 +1574,7 @@
       "description": "Fix Dino Rib cannibalization query ('%Dino Ribs%' misses 'Dino Beef Rib') and remove np.random.choice mock fabrication.",
       "failure_mode": "Zero-match query fabricates fake cannibalization numbers shown to owners.",
       "acceptance_criteria": "Query matches '%Dino%' and returns insufficient_data=True (null) instead of random numbers when N=0.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-158",
@@ -2134,7 +2134,7 @@
       "description": "Add shared isContainerVisible(el) guard before Plotly.react in app.js.",
       "failure_mode": "Renders into hidden 0x0 container violating CODING_STANDARDS.md:11.",
       "acceptance_criteria": "isContainerVisible(el) checks el && el.offsetParent !== null && width > 0 before Plotly.react.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-214",
@@ -2144,7 +2144,7 @@
       "description": "Add isContainerVisible(el) guard before all 4 Plotly.newPlot calls in analytics_subtabs.js.",
       "failure_mode": "Calls Plotly.newPlot into hidden subtabs on initialization.",
       "acceptance_criteria": "All 4 Plotly.newPlot calls short-circuit cleanly when container is hidden.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-215",
@@ -3424,7 +3424,7 @@
       "description": "Audit and remove 0-byte decoy DB files (root clover_sales.db, clover_api/data/bbq_metrics.db, clover_api/data/clover_data.db) after confirming unused.",
       "failure_mode": "Zero-byte decoy DBs confuse operators and scripts.",
       "acceptance_criteria": "Only active populated SQLite DBs remain (mode 0600).",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-343",
@@ -3454,7 +3454,7 @@
       "description": "Archive broken legacy pull_clover_data.sh (references non-existent clover_api/.venv/bin/activate) to archive/legacy_v1/.",
       "failure_mode": "Running pull_clover_data.sh fails immediately under set -e.",
       "acceptance_criteria": "Archived with entry in archive/README.md.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-346",

@@ -1,11 +1,11 @@
 const { test, expect } = require('@playwright/test');
 
 test('Check D3', async ({ page }) => {
-  page.on('console', msg => console.log(msg.text()));
-  page.on('pageerror', err => console.log(err.message));
-  page.on('requestfailed', request => console.log('Request failed: ' + request.url() + ' ' + request.failure().errorText));
+  const pageErrors = [];
+  page.on('pageerror', err => pageErrors.push(err.message));
 
   await page.goto('/');
   const isD3 = await page.evaluate(() => typeof d3 !== 'undefined');
-  console.log('Is D3 loaded? ', isD3);
+  expect(isD3).toBe(true);
+  expect(pageErrors).toEqual([]);
 });

@@ -154,22 +154,21 @@ def run_all():
             {"x": hour_labels, "y": [1.5, 4.0, 7.5, 10.0, 12.0, 14.0, 17.0, 20.0, 22.0, 23.0, 23.5], "name": "Pulled Pork", "type": "scatter", "mode": "lines+markers", "line": {"color": "#E69F00"}}
         ]
 
-    # 5. Cannibalization (Dino Ribs vs Pork Ribs)
+    # 5. Cannibalization (Dino Ribs vs Pork Ribs — locked orders, real POS data only)
     query_cann = """
-    SELECT date(created_time) as date, 
-           SUM(CASE WHEN item_name LIKE ? THEN quantity ELSE 0 END) as dino_qty,
-           SUM(CASE WHEN item_name LIKE ? THEN quantity ELSE 0 END) as pork_qty
-    FROM order_line_items
-    GROUP BY date(created_time)
+    SELECT date(l.created_time) as date, 
+           SUM(CASE WHEN l.item_name LIKE ? THEN l.quantity ELSE 0 END) as dino_qty,
+           SUM(CASE WHEN l.item_name LIKE ? THEN l.quantity ELSE 0 END) as pork_qty
+    FROM order_line_items l
+    INNER JOIN orders o ON l.order_id = o.order_id
+    WHERE lower(COALESCE(o.state,'')) = 'locked'
+    GROUP BY date(l.created_time)
     """
-    df_cann = pd.read_sql_query(query_cann, conn, params=('%Dino Ribs%', '%Pork Spare Ribs%'))
+    df_cann = pd.read_sql_query(query_cann, conn, params=('%Dino%', '%Rib%'))
     
-    # Check if there are days with dino ribs
+    # Never fabricate random cannibalization data when Dino Rib sales are absent
     if df_cann['dino_qty'].sum() == 0:
-        # mock it
-        # Introduce a negative correlation for mock data to demonstrate cannibalization
-        # e.g., days with dino ribs have fewer pork ribs
-        df_cann['dino_qty'] = np.random.choice([0, 5, 10], size=len(df_cann), p=[0.7, 0.2, 0.1])
+        df_cann['dino_qty'] = 0.0
         # Manually reduce pork_qty on days dino_qty > 0 to simulate the effect if it's missing in real data
         df_cann.loc[df_cann['dino_qty'] > 0, 'pork_qty'] = (df_cann.loc[df_cann['dino_qty'] > 0, 'pork_qty'] * 0.7).astype(int)
         

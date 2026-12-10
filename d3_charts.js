@@ -478,6 +478,7 @@ function renderD3ForecastingChart(containerId, records, anomalies = [], selected
 function renderD3GenericChart(containerId, traces, title, isBar = false, shift = 'all') {
     const container = document.getElementById(containerId);
     if (!container) return;
+    if (typeof isContainerVisible === 'function' && !isContainerVisible(container)) return;
 
     if (!Array.isArray(traces) || traces.length === 0 || !traces[0] || !traces[0].x) {
         container.innerHTML = '<div style="padding: 24px; text-align: center; color: #94a3b8; font-family: Inter, sans-serif; font-size: 13px;">No chart data available</div>';
@@ -626,6 +627,7 @@ function formatHourAMPM(hrStr, includeMinutes = false) {
 function renderD3Heatmap(containerId, trace, title, shift = 'all') {
     const container = document.getElementById(containerId);
     if (!container || !trace || !trace.x) return;
+    if (typeof isContainerVisible === 'function' && !isContainerVisible(container)) return;
     container.innerHTML = '';
 
     const isMobile = isMobileViewport();

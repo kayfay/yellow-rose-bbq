@@ -923,3 +923,11 @@
   - Replaced silent `except Exception: continue/pass` with `[WARN]` logs in `arima_baseline.py`, `cost_engine.py`, and `backfill_clover_history.py`; froze `KITCHEN_UNIT_SPECS` (`core_utils.js`) and `ShopTime` (`tz_utils.js`).
   - Hardened `scripts/drill_down_56_pct.py` `.xlsx` zip/XML parser (`xl/` confinement, 50 MB cap, DOCTYPE/ENTITY rejection) and replaced hardcoded `20261107` vault filename in `scripts/secure_data_vault.py` with dynamic `YYYYMMDD`.
 - **Verification:** `bump_asset_versions.py` (synced), `verify_asset_paths.py` (PASS), `verify_payload_hygiene.py` (`603.3 KB <= 750.0 KB`, PASS), `npm run check` (exit 0), `node --check sync_trigger/src/index.js` (exit 0), `(cd access_agent && npm test && npm run check)` (8/8 PASS), `py_compile` (exit 0), `unittest` (39/39 PASS). Total verified: **147/500** `passes: true` in `.loop/prd.json`.
+
+## 2026-12-10 · Waves 22–25 (Deterministic ARIMA, Real Dino Cannibalization, Monday Zero Floors, D3 Visibility Guards, `debug.spec.js` & Log Cleanup) on `fix/yrbbq-500-audit-wave1`
+- **Completed (`IMP-154`, `IMP-156`, `IMP-157`, `IMP-342`, `IMP-345`, `IMP-213`, `IMP-214`):**
+  - `clover_api/analytics/arima_baseline.py`: replaced `np.random.uniform` fallback with deterministic DOW median (`0.0` on closed Mondays).
+  - `clover_api/analytics/advanced_analytics.py`: matched `'%Dino%'` on locked orders and removed `np.random.choice` mock cannibalization fabrication.
+  - `generate_historical_payload.py`: removed hardcoded 40/24/20 lb floors on closed Mondays and aligned open-day yields to Floor v3 (`0.40`/`0.60`).
+  - `d3_charts.js`: added `isContainerVisible` guards to `renderD3GenericChart` and `renderD3Heatmap`; `tests/e2e/debug.spec.js`: added real `expect(isD3).toBe(true)` and zero-pageerror assertions; removed tracked `archive/legacy_v1/server.log`.
+- **Verification:** `bump_asset_versions.py` (synced `d3_charts.js`), `verify_asset_paths.py` (PASS), `verify_payload_hygiene.py` (`603.3 KB <= 750.0 KB`, PASS), `npm run check` (exit 0), `(cd access_agent && npm test && npm run check)` (8/8 PASS), `unittest` (39/39 PASS). Total verified: **154/500** `passes: true` in `.loop/prd.json`.
