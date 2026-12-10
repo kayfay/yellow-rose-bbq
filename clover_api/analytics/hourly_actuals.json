@@ -1,6 +1,6 @@
 {
   "timezone": "America/New_York",
-  "generated_at": "2026-12-09T20:00:47.507711-05:00",
+  "generated_at": "2026-12-09T20:30:45.076504-05:00",
   "days": {
     "2026-08-23": {
       "buckets": [
@@ -12197,13 +12197,13 @@
         },
         {
           "hour": 19,
-          "sales_usd": 64.61,
-          "orders": 2
+          "sales_usd": 137.6,
+          "orders": 3
         },
         {
           "hour": 20,
-          "sales_usd": 0.0,
-          "orders": 0
+          "sales_usd": 23.32,
+          "orders": 1
         },
         {
           "hour": 21,
@@ -12221,8 +12221,8 @@
           "orders": 0
         }
       ],
-      "total_sales_usd": 3915.61,
-      "total_orders": 95
+      "total_sales_usd": 4011.92,
+      "total_orders": 97
     }
   },
   "weekday_baseline": {
@@ -12358,8 +12358,8 @@
         1745.84,
         5826.6,
         5921.75,
-        3236.01,
-        1140.15,
+        3309.0,
+        1163.47,
         0.0,
         0.0,
         0.0
@@ -12384,8 +12384,8 @@
         43,
         101,
         142,
-        79,
-        25,
+        80,
+        26,
         0,
         0,
         0
