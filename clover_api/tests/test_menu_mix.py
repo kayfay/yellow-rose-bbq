@@ -101,6 +101,23 @@ class TestMenuMix(unittest.TestCase):
         sellouts = detect_likely_sellouts({"Dino Rib": 16, "Pulled Pork": 19}, close_hour=20)
         self.assertEqual(sellouts, ["Dino Rib"])
 
+    def test_init_db_order_line_items_schema(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            db = os.path.join(tmp, "init_schema.db")
+            conn = sqlite3.connect(db)
+            conn.execute("CREATE TABLE orders (order_id TEXT PRIMARY KEY, state TEXT)")
+            conn.execute("CREATE TABLE order_line_items (order_id TEXT, item_name TEXT, quantity REAL)")
+            conn.execute("INSERT INTO orders VALUES ('O1', 'locked'), ('O2', 'locked')")
+            conn.executemany(
+                "INSERT INTO order_line_items VALUES (?, ?, ?)",
+                [("O1", "2 Meat Platter", 1.0), ("O1", "Sweet Tea", 1.0), ("O2", "Brisket Sandwich", 1.0)],
+            )
+            conn.commit()
+            conn.close()
+
+            res = build_menu_mix(db)
+            self.assertGreater(res["ticket_count"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

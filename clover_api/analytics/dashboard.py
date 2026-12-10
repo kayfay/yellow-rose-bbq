@@ -136,9 +136,9 @@ def generate_forecast_data_polars(days: int = 14) -> Dict[str, Any]:
             or categories.get("dino_ribs", {}).get("forecast", [0]*30)[i]
         )
         
-        # PORTION_MAP already explodes taco meat (+0.2 lb cooked/taco) into brisket_lbs, pulled_pork_lbs, and turkey_lbs;
-        # only add rosebuds brisket raw weight here to avoid double-counting taco proteins.
-        brisket_raw_rosebuds = rosebuds_sold * 0.25
+        # PORTION_MAP already explodes taco meat (+0.125 lb cooked/brisket taco) into brisket_lbs, pulled_pork_lbs, and turkey_lbs;
+        # only add rosebuds chopped brisket raw weight here (0.10 lb/unit) to avoid double-counting taco proteins.
+        brisket_raw_rosebuds = rosebuds_sold * 0.10
 
         brisket_raw_lbs = brisket_pure_raw_lbs + brisket_raw_rosebuds
         pork_lbs = pork_pure_raw_lbs

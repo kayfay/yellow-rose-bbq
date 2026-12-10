@@ -26,6 +26,7 @@
     "brisket_sandwich": {
       "meat_cut": "brisket",
       "cooked_meat_lbs": 0.406,
+      "retail_price_usd": 14.00,
       "bun_cost": 0.42,
       "sides_cost": 0.00,
       "sauce_cost": 0.00,
@@ -36,6 +37,7 @@
       "meat_cut": "pork",
       "cooked_meat_lbs": 0.484,
       "owner_target_lbs": 0.4375,
+      "retail_price_usd": 14.00,
       "bun_cost": 0.42,
       "sides_cost": 0.00,
       "sauce_cost": 0.00,
@@ -45,6 +47,7 @@
     "turkey_sandwich": {
       "meat_cut": "turkey",
       "cooked_meat_lbs": 0.422,
+      "retail_price_usd": 14.00,
       "bun_cost": 0.42,
       "sides_cost": 0.00,
       "sauce_cost": 0.00,
@@ -165,6 +168,26 @@
       "sauce_cost": 0.00,
       "paper_tray_cost": 0.24,
       "pickle_onion_cost": 0.00
+    }
+  },
+  "modifiers": {
+    "double_brisket": {
+      "upcharge_usd": 0.00,
+      "extra_cooked_meat_lbs": 0.25,
+      "note": "Track margin-leak impact when $0.00 POS modifier is rung"
+    },
+    "extra_meat": {
+      "upcharge_usd": 4.50,
+      "extra_cooked_meat_lbs": 0.25
+    },
+    "extra_sauce_cup": {
+      "cup_oz": 1.5,
+      "on_request_only": true,
+      "note": "Owner policy: 1.5 oz OG/Spicy BBQ or Mustard sauce cups given only if asked"
+    },
+    "cheese_addon": {
+      "upcharge_usd": 1.00,
+      "cheese_oz": 1.5
     }
   }
 }

@@ -117,8 +117,14 @@ def run_all():
             {"order_type": "Catering", "order_count": 15, "total_revenue": 12000, "avg_ticket": 800.0}
         ]
 
-    # 4. Sell-Out Prediction (Cumulative by hour)
-    query_hour = "SELECT hour, item_name, SUM(quantity) as qty FROM order_line_items WHERE item_name LIKE ? OR item_name LIKE ? OR item_name LIKE ? GROUP BY hour, item_name"
+    # 4. Sell-Out Prediction (Cumulative by hour; normalize milli-pounds per line item before summing)
+    query_hour = """
+        SELECT hour, item_name,
+               SUM(CASE WHEN quantity >= 100.0 THEN quantity / 1000.0 ELSE quantity END) as qty
+        FROM order_line_items
+        WHERE item_name LIKE ? OR item_name LIKE ? OR item_name LIKE ?
+        GROUP BY hour, item_name
+    """
     df_hour = pd.read_sql_query(query_hour, conn, params=('%Brisket%', '%Ribs%', '%Pork%'))
     df_hour['hour'] = pd.to_numeric(df_hour['hour'], errors='coerce')
     df_hour = df_hour.dropna(subset=['hour']).sort_values('hour')
@@ -133,8 +139,6 @@ def run_all():
             running = 0
             for h in hours:
                 val = item_df[item_df['hour'] == h]['qty'].sum()
-                if item in ['Brisket', 'Pulled Pork', 'Turkey', 'Holiday Brisket', 'Holiday Turkey'] or val >= 100.0:
-                    val = val / 1000.0
                 running += float(val)
                 cumsum.append(running)
             traces.append({

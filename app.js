@@ -1039,11 +1039,17 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
       slicedRecords = records.slice(startIndex, startIndex + daysCount).map(r => ({ ...r }));
       while (slicedRecords.length < daysCount) {
         const lastRec = slicedRecords[slicedRecords.length - 1];
-        const lastDate = parseValidDate(lastRec.date) || new Date();
-        const nextDate = new Date(lastDate);
-        nextDate.setDate(nextDate.getDate() + 1);
-        const sDay = nextDate.toLocaleDateString('en-US', { weekday: 'short' });
-        const dStr = (new Date(nextDate.getTime() - nextDate.getTimezoneOffset() * 60000)).toISOString().split('T')[0];
+        const baseInstant = (typeof ShopTime !== 'undefined' && ShopTime.createShopInstant)
+          ? ShopTime.createShopInstant(lastRec.date, 12)
+          : (parseValidDate(lastRec.date) || new Date());
+        const nextDate = new Date(baseInstant.getTime() + 86400000);
+        const dStr = (typeof ShopTime !== 'undefined' && ShopTime.shopDateStr)
+          ? ShopTime.shopDateStr(nextDate)
+          : nextDate.toISOString().split('T')[0];
+        const dayNamesMon0 = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+        const sDay = (typeof ShopTime !== 'undefined' && ShopTime.weekdayIndexMon0)
+          ? dayNamesMon0[ShopTime.weekdayIndexMon0(dStr)]
+          : nextDate.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'America/New_York' });
         const found = records.find(x => x.day_name === sDay);
         const paddedRec = found ? { ...found, date: dStr, day_name: sDay } : safeDefaultRecord(dStr, sDay);
         slicedRecords.push(paddedRec);

@@ -28,6 +28,30 @@ def load_recipe_bom(bom_path: Path = RECIPE_BOM_PATH) -> dict:
         return json.load(f)
 
 
+def _csv_sort_key(csv_path: Path) -> tuple[str, float]:
+    """Sort vendor invoice CSVs by max parsed Invoice Date inside file, falling back to st_mtime."""
+    max_date = ""
+    try:
+        with open(csv_path, "r", encoding="utf-8-sig", errors="ignore") as f:
+            reader = csv.DictReader(f)
+            for idx, row in enumerate(reader):
+                if idx > 200:
+                    break
+                raw_d = (row.get("Invoice Date") or row.get("INVOICE_DATE") or row.get("Date") or "").strip()
+                if raw_d:
+                    for fmt in ("%Y-%m-%d", "%m/%d/%Y", "%m/%d/%y"):
+                        try:
+                            iso = datetime.strptime(raw_d, fmt).strftime("%Y-%m-%d")
+                            if iso > max_date:
+                                max_date = iso
+                            break
+                        except ValueError:
+                            continue
+    except Exception:
+        pass
+    return (max_date, csv_path.stat().st_mtime)
+
+
 def reconcile_vendor_unit_costs(bom: dict, invoices_dir: Path = VENDOR_INVOICES_DIR) -> dict:
     """
     Fault-isolated reconciliation of protein raw costs against local vendor invoice CSVs.
@@ -38,7 +62,7 @@ def reconcile_vendor_unit_costs(bom: dict, invoices_dir: Path = VENDOR_INVOICES_
         print("[WARN] Vendor invoices directory missing; using calibrated BOM defaults.")
         return protein_costs
 
-    csv_files = sorted(invoices_dir.glob("*.csv"), key=lambda p: p.stat().st_mtime, reverse=True)
+    csv_files = sorted(invoices_dir.glob("*.csv"), key=_csv_sort_key, reverse=True)
     if not csv_files:
         print("[WARN] No vendor invoice CSVs found; using calibrated BOM defaults.")
         return protein_costs
@@ -206,9 +230,10 @@ def build_daily_full_cogs_record(
     bakery_cost = round(orders * float(ratios.get("bakery_per_order", 0.72)), 2)
     sides_cost = round(orders * float(ratios.get("sides_per_order", 1.48)), 2)
     packaging_cost = round(orders * float(ratios.get("packaging_per_order", 1.05)), 2)
+    pit_consumables_cost = round(orders * float(ratios.get("pit_consumables_per_plate", 0.64)), 2)
 
     meat_cost_clean = round(max(0.0, float(meat_cost or 0.0)), 2)
-    non_meat_cost = round(spices_rubs_cost + bakery_cost + sides_cost + packaging_cost, 2)
+    non_meat_cost = round(spices_rubs_cost + bakery_cost + sides_cost + packaging_cost + pit_consumables_cost, 2)
     total_cogs = round(meat_cost_clean + non_meat_cost, 2)
 
     meat_cost_pct = round((meat_cost_clean / gross_rev) * 100.0, 1)
@@ -228,6 +253,7 @@ def build_daily_full_cogs_record(
         "bakery_cost": bakery_cost,
         "sides_cost": sides_cost,
         "packaging_cost": packaging_cost,
+        "pit_consumables_cost": pit_consumables_cost,
         "non_meat_cost": non_meat_cost,
         "total_cogs": total_cogs,
         "meat_cost_pct": meat_cost_pct,
@@ -244,8 +270,9 @@ def _estimate_meat_cost_from_forecast_record(rec: dict, protein_costs: dict) -> 
     ribs_racks = float(rec.get("pork_ribs_racks") or 0.0)
     dino_ribs = float(rec.get("beef_dino_ribs") or 0.0)
     turkey_raw = float(rec.get("turkey_raw_lbs") or 0.0)
-    if turkey_raw <= 0.0 and rec.get("turkey_lbs"):
-        turkey_raw = round(float(rec.get("turkey_lbs") or 0.0) / 0.778, 2)
+    if turkey_raw <= 0.0 and (rec.get("turkey_cooked_lbs") or rec.get("turkey_lbs")):
+        turkey_cooked = float(rec.get("turkey_cooked_lbs") or rec.get("turkey_lbs") or 0.0)
+        turkey_raw = round(turkey_cooked / 0.778, 2)
     sausage_lbs = float(rec.get("sausage_lbs") or 0.0)
 
     cost = (
@@ -265,6 +292,20 @@ def export_full_cogs_payload(analytics_dir: Path = ANALYTICS_DIR) -> dict:
     protein_costs = reconcile_vendor_unit_costs(bom)
     target_bands = bom.get("target_bands", {"green_max_pct": 32.0, "amber_max_pct": 36.0})
 
+    locked_order_counts: dict[str, int] = {}
+    try:
+        from clover_api.db_utils import open_sqlite_ro
+        from clover_api.secure_config import DB_PATH
+        if DB_PATH.exists():
+            with open_sqlite_ro(DB_PATH) as conn:
+                rows = conn.execute(
+                    "SELECT substr(datetime(created_time/1000, 'unixepoch', '-5 hours'), 1, 10) AS d, COUNT(*) "
+                    "FROM orders WHERE lower(COALESCE(state,''))='locked' GROUP BY d"
+                ).fetchall()
+                locked_order_counts = {str(r[0]): int(r[1]) for r in rows if r[0]}
+    except Exception:
+        locked_order_counts = {}
+
     daily_records = {}
     dash_path = analytics_dir / "dashboard_payload.json"
     if dash_path.exists():
@@ -280,7 +321,8 @@ def export_full_cogs_payload(analytics_dir: Path = ANALYTICS_DIR) -> dict:
                 is_closed = bool(rec.get("is_closed")) or day_name == "Mon"
                 gross_rev = float(rec.get("predicted_revenue") or 0.0)
                 meat_cost = _estimate_meat_cost_from_forecast_record(rec, protein_costs)
-                est_orders = (gross_rev / EST_AVG_TICKET_USD) if gross_rev > 0 else 0.0
+                actual_orders = locked_order_counts.get(d_str)
+                est_orders = float(actual_orders) if actual_orders else ((gross_rev / EST_AVG_TICKET_USD) if gross_rev > 0 else 0.0)
                 daily_records[d_str] = build_daily_full_cogs_record(
                     date_str=d_str,
                     day_name=day_name,

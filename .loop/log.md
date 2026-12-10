@@ -977,3 +977,14 @@
   - Archived unwired experimental ML stubs (`causal_impact_analyzer.py`, `darts_pipeline.py`, `stumpy_motifs.py`) to `archive/experimental_ts/` and moved `backup.log`/`cron.log` from `clover_api/analytics/` to `logs/`.
   - Added `test_item_portions_cost_floor_v3` to `clover_api/tests/test_calculations.py`; bumped `?v=` asset hashes in `index.html`.
 - **Verification:** `pre_commit_security_check.py` PASS (`payloads.js` 603.0 KB); `npm run check` PASS (10 JS files); 12 Python `unittest` suites 52/52 OK.
+
+## 2026-12-10 · Waves 50–52 (Milli-Pound SQL Fix, Cost Engine 4-Bucket/SQLite Orders, ShopTime & Unit Tests)
+- **Progress:** 243/500 tasks complete (+15 tasks: `IMP-028`, `IMP-036`, `IMP-039`, `IMP-045`, `IMP-048`, `IMP-067`, `IMP-077`, `IMP-122`, `IMP-130`, `IMP-137`, `IMP-141`, `IMP-142`, `IMP-336`..`IMP-338`).
+- **Changes:**
+  - `clover_api/analytics/advanced_analytics.py`: normalized Clover milli-pounds per line item in SQL (`CASE WHEN quantity >= 100.0 THEN quantity / 1000.0 ELSE quantity END`) before 90-day `SUM(quantity)`.
+  - `clover_api/analytics/dashboard.py`: unified Rosebuds chopped brisket draw to `0.10 lb/unit`.
+  - `clover_api/analytics/cost_engine.py`: added Bucket 4 `pit_consumables_cost` (`$0.64/order`), actual locked SQLite order-count lookup (falling back to `gross_rev / 48.50`), `_csv_sort_key` sorting vendor CSVs by parsed max `Invoice Date`, and `turkey_cooked_lbs` fallback yield conversion (`0.778`).
+  - `clover_api/analytics/recipe_bom.json`: added Floor v3 `$14.00` sandwich `retail_price_usd` fields and `modifiers` schema (`double_brisket`, `extra_meat`, `extra_sauce_cup` on-request only, `cheese_addon`); preserved `6.0 oz` fill in `8.0 oz` deli container.
+  - `app.js`: replaced browser-local `getTimezoneOffset()` / `toLocaleDateString()` date stepping in `slicedRecords` padding with `ShopTime` (`America/New_York`).
+  - Added `clover_api/tests/test_quick_wind_alerts.py`, `clover_api/tests/test_cost_engine.py`, and `order_line_items` schema test in `test_menu_mix.py`.
+- **Verification:** `pre_commit_security_check.py` PASS (`payloads.js` 603.0 KB); `npm run check` PASS; `node --check sync_trigger/src/index.js` PASS; `access_agent` 8/8 PASS; 14 Python `unittest` suites 59/59 OK (`test_cost_engine.py` 4/4 re-run OK after fix).

@@ -284,7 +284,7 @@
       "description": "Add Bucket 4 (Pit & Kitchen Consumables: charcoal $0.64/plate, firewood, gloves, foil, pans) to production Full COGS engine.",
       "failure_mode": "Production cost_engine.py omits Bucket 4 entirely, understating true full COGS vs MOXE 4-bucket model.",
       "acceptance_criteria": "full_cogs output includes explicit 4-bucket breakdown (Proteins, Sides/Grocery, Paper/To-Go, Pit Consumables).",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-029",
@@ -364,7 +364,7 @@
       "description": "Recalibrate sides_per_order in cost_engine.py and recipe_bom.json:150 for Floor v3 8 oz level-fill deli cups (+33.3% vs 6 oz).",
       "failure_mode": "Production cost_engine still reflects legacy 6 oz side cup fill, understating side grocery cost.",
       "acceptance_criteria": "Side portion cost reflects 8 oz level-fill deli cup volume across recipe_bom.json and cost_engine.py.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-037",
@@ -394,7 +394,7 @@
       "description": "Reconcile Brisket, Pulled Pork, and Turkey sandwich retail prices to Floor v3 $14.00 (replacing stale $13/$17 model prices).",
       "failure_mode": "fix-formulas-cogs.md cites $13 live / $17 model while Floor v3 confirms $14.00 Clover price for all three.",
       "acceptance_criteria": "Sandwich retail baseline in BOM and COGS reports uses $14.00 with live POS override when >$0.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-040",
@@ -454,7 +454,7 @@
       "description": "Add modifier schema to recipe_bom.json for Double Brisket, Extra Meat, Extra Sauce Cup, and Cheese add-ons.",
       "failure_mode": "Modifiers have zero representation in recipe_bom.json, understating protein and sauce depletion.",
       "acceptance_criteria": "recipe_bom.json includes a 'modifiers' section consumed by cost_engine.py.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-046",
@@ -484,7 +484,7 @@
       "description": "Replace static gross_rev / 48.50 order-count proxy in cost_engine.py with actual locked order count from SQLite when available.",
       "failure_mode": "Dividing gross_rev by hardcoded $48.50 AOV distorts non-meat order costs on high-ticket catering or low-ticket lunch days.",
       "acceptance_criteria": "cost_engine.py uses actual locked order_count from hourly_actuals/DB, falling back to AOV proxy only when missing.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-049",
@@ -674,7 +674,7 @@
       "description": "Update side deli cup labels from '6-8 oz Clear Deli Cup' / '6 oz Side Cup' to Floor v3 '8 oz Deli Cup (Level Fill)'.",
       "failure_mode": "Legacy 6 oz labels contradict Floor v3 8 oz level-fill standard.",
       "acceptance_criteria": "All side cup specs in plate_bom_line_item_report.py state 8 oz level fill.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-068",
@@ -774,7 +774,7 @@
       "description": "Verify all side recipes in recipe_bom.json (Mac & Cheese, Charro Beans, Tex-Mex Rice, Potato Salad, Street Corn, Fries) reflect 8 oz level fill.",
       "failure_mode": "Side portions in recipe_bom.json were calibrated to 6 oz scoops.",
       "acceptance_criteria": "Every side recipe uses 8 oz (0.50 lb/vol) portion scaling.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-078",
@@ -1224,7 +1224,7 @@
       "description": "Fix advanced_analytics.py normalizing milli-pounds AFTER 90-day SUM(quantity) instead of per-line-item.",
       "failure_mode": "Divides any discrete item with >=100 cumulative 90-day sales by 1000.0 (e.g. 120 sandwiches -> 0.12).",
       "acceptance_criteria": "Milli-pound normalization runs per line item BEFORE SUM(), and chart plots daily averages.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-123",
@@ -1304,7 +1304,7 @@
       "description": "Unify Rosebud brisket weight constant across dashboard.py (0.25 lb raw), generate_historical_payload.py (0.10 lb), and menu_mix.py (3.5/48 lb).",
       "failure_mode": "Three modules disagree by >3x on brisket required per Rosebud.",
       "acceptance_criteria": "All modules import a single ROSEBUD_COOKED_BRISKET_LBS constant (3.75 / 47.5 midpoint) from unit_conversions.py.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-131",
@@ -1374,7 +1374,7 @@
       "description": "Sort US Foods vendor invoice CSVs by parsed max invoice_date inside file rather than filesystem st_mtime.",
       "failure_mode": "Copying/restoring an older CSV bumps its mtime and overrides newer invoice pricing.",
       "acceptance_criteria": "cost_engine.py selects latest invoice by parsed date column, falling back to filename date.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-138",
@@ -1414,7 +1414,7 @@
       "description": "Apply totalMultiplier in app.js to turkey_lbs, turkey_cooked_lbs, turkey_raw_lbs, and estimated_cogs_usd.",
       "failure_mode": "Event/weather multipliers scale brisket/pork/ribs/sausage but leave turkey and COGS unscaled.",
       "acceptance_criteria": "All meats and estimated_cogs_usd scale consistently under weather/event multipliers.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-142",
@@ -1424,7 +1424,7 @@
       "description": "Replace browser-local getTimezoneOffset() / toLocaleDateString() date stepping in app.js with ShopTime (America/New_York).",
       "failure_mode": "Users outside Eastern Time see off-by-one dates on forecast calendar stepping.",
       "acceptance_criteria": "Date stepping uses ShopTime exclusively; verified under non-ET timezone in Playwright.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-143",
@@ -3364,7 +3364,7 @@
       "description": "Create unit test for hourly_quick_wind_detector.py verifying weather alert firing, AOV >=25% surge gate, and zero-division guard.",
       "failure_mode": "Weather key mismatch and +2% AOV false-positive shipped undetected.",
       "acceptance_criteria": "Unit test covers rain/heat weather alerts, AOV surge gate, and avg_aov=0.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-337",
@@ -3374,7 +3374,7 @@
       "description": "Create unit test for menu_mix.py against init_db.py schema asserting order_line_items query returns ticket_count > 0.",
       "failure_mode": "Broken 'line_items' table query went undetected for months.",
       "acceptance_criteria": "test_menu_mix.py creates in-memory DB via init_db.py and asserts status=='ok'.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-338",
@@ -3384,7 +3384,7 @@
       "description": "Create unit test for cost_engine.py verifying spices_rubs_cost key parity, turkey fallback yield, and invoice_date sorting.",
       "failure_mode": "Key omission and turkey raw/cooked fallback bug lacked unit coverage.",
       "acceptance_criteria": "test_cost_engine.py passes on synthetic fixture.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-339",
