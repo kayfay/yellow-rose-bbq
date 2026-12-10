@@ -1,12 +1,10 @@
 name: Update Clover Data
 
 on:
-  schedule:
-    # Fallback only. The 30-minute trigger is the Cloudflare cron Worker in
-    # sync_trigger/ (fires workflow_dispatch at :05 and :35). GitHub drops many
-    # top-of-hour schedules, so this fallback runs off-peak at :07 and :37.
-    - cron: '7,37 * * * *'
-  workflow_dispatch: # Every 30 mins from sync_trigger Worker; also manual from the Actions tab
+  # Disabled scheduled polling to avoid double-polling Clover alongside local Debian cron (*/30 10-23 * * 0,2-6).
+  # schedule:
+  #   - cron: '7,37 * * * *'
+  workflow_dispatch: # Manual trigger from the Actions tab only
 
 # Never run two syncs at once; a queued run waits and checks out the latest data.
 concurrency:

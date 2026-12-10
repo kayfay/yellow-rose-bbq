@@ -3,10 +3,9 @@ main = "src/index.js"
 compatibility_date = "2024-10-01"
 workers_dev = false
 
-# Cloudflare cron triggers run in UTC and fire reliably, unlike GitHub's
-# best-effort `schedule:` events. Runs at :05 and :35 every hour (every 30 minutes).
+# Disabled to avoid double-polling Clover alongside local Debian cron (*/30 10-23 * * 0,2-6).
 [triggers]
-crons = ["5,35 * * * *"]
+crons = []
 
 [vars]
 GITHUB_REPO = "kayfay/yellow-rose-bbq"
