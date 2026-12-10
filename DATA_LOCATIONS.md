@@ -8,10 +8,9 @@ This document indexes all critical business data, databases, cost models, recipe
 
 | File / Location | Description |
 | :--- | :--- |
-| `clover_api/data/clover_sales.db` | Live/primary SQLite database storing Clover POS sales records, order line items, and transaction history. |
-| `clover_api/data/clover_data.db` | Secondary Clover synced data, sync tokens, and transaction logs. |
-| `clover_api/data/bbq_metrics.db` | Precomputed business metrics, daily/hourly aggregations, and performance counters. |
-| `backup_db/bbq_pos_data.db` | Snapshot backup copy of the POS database. |
+| `data/clover_sales_master.db` | Master consolidated SQLite POS database (mode 0600, gitignored). |
+| `clover_api/data/clover_sales.db` | Live SQLite database storing Clover POS sales records, order line items, and transaction history (mode 0600). |
+| `backup_db/bbq_pos_data.db` | Snapshot backup copy of the POS database (mode 0600). |
 
 ---
 
@@ -21,7 +20,7 @@ Located in `data/` and `data/vendor_invoices/` (with historical versions in `arc
 
 | File / Location | Description |
 | :--- | :--- |
-| `data/vendor_invoices/YRBBQ_Submitted_Order723891_Cust91714857_11072026.csv` | Recent vendor meat wholesale order confirmation (US Foods / distributor, 11/07/2026). Mode 0600. |
+| `data/vendor_invoices/YRBBQ_Submitted_Order*.csv` | Recent vendor meat wholesale order confirmation (US Foods / distributor). Mode 0600, gitignored. |
 | `data/vendor_invoices/YRBBQ_Invoice History 08-09-2026 - 11-06-2026.csv` | Vendor invoice history across orders and will-call pickups. Mode 0600. |
 | `data/vendor_invoices/YRBBQ_Detail Data 08-09-2026 - 11-06-2026.csv` | Vendor line-item delivery inspection and detailed order item transactions. Mode 0600. |
 | `data/vendor_invoices/YRBBQDetail Data 08-08-2026 - 11-05-2026.xlsx` | Excel workbook of detailed delivery data and product transactions. Mode 0600. |

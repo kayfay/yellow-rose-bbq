@@ -769,15 +769,16 @@ def build_executive_profit_analytics(df_usage: pd.DataFrame, df_detail: pd.DataF
         cur.execute("SELECT COUNT(DISTINCT order_id) FROM order_line_items")
         total_orders = int(cur.fetchone()[0] or 1)
         attach_specs = [
-            ("Beverages (Soda / Tea / Drinks)", "lower(item_name) LIKE '%coca cola%' OR lower(item_name) LIKE '%drink%' OR lower(item_name) LIKE '%tea%' OR lower(item_name) LIKE '%limeade%' OR lower(item_name) LIKE '%horchata%'"),
-            ("Rosebuds (Appetizer)", "lower(item_name) LIKE '%rosebud%'"),
-            ("Desserts (Banana Pudding / Churros)", "lower(item_name) LIKE '%banana pudding%' OR lower(item_name) LIKE '%churro%'"),
-            ("Smoked Wings (5-Piece)", "lower(item_name) LIKE '%wing%'"),
-            ("Skillet Cornbread (Add-On)", "lower(item_name) LIKE '%cornbread%'"),
-            ("Single Bone Pork Rib (Add-On)", "lower(item_name) LIKE '%single bone%'"),
+            ("Beverages (Soda / Tea / Drinks)", ["%coca cola%", "%drink%", "%tea%", "%limeade%", "%horchata%"]),
+            ("Rosebuds (Appetizer)", ["%rosebud%"]),
+            ("Desserts (Banana Pudding / Churros)", ["%banana pudding%", "%churro%"]),
+            ("Smoked Wings (5-Piece)", ["%wing%"]),
+            ("Skillet Cornbread (Add-On)", ["%cornbread%"]),
+            ("Single Bone Pork Rib (Add-On)", ["%single bone%"]),
         ]
-        for label, cond in attach_specs:
-            cur.execute(f"SELECT COUNT(DISTINCT order_id) FROM order_line_items WHERE {cond}")
+        for label, patterns in attach_specs:
+            where_clause = " OR ".join(["lower(item_name) LIKE ?" for _ in patterns])
+            cur.execute(f"SELECT COUNT(DISTINCT order_id) FROM order_line_items WHERE {where_clause}", patterns)
             cnt = int(cur.fetchone()[0] or 0)
             ticket_attachments.append({
                 "Category": label,

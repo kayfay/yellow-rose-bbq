@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-10T21:00:04.928978+00:00",
+  "generated_at": "2026-12-10T21:30:05.028213+00:00",
   "pre_opening_cutoff": "2026-07-21",
   "window_days": 8,
   "weekdays": {
@@ -32,7 +32,7 @@
         "ribs_racks": 3.0,
         "dino_ribs": 0.0,
         "tacos": 25.0,
-        "rosebuds": 15.0
+        "rosebuds": 45.0
       }
     },
     "Wed": {
@@ -48,7 +48,7 @@
         "ribs_racks": 4.0,
         "dino_ribs": 0.0,
         "tacos": 35.0,
-        "rosebuds": 20.0
+        "rosebuds": 25.0
       }
     },
     "Thu": {
@@ -64,7 +64,7 @@
         "ribs_racks": 4.0,
         "dino_ribs": 0.0,
         "tacos": 35.0,
-        "rosebuds": 20.0
+        "rosebuds": 25.0
       }
     },
     "Fri": {
@@ -80,7 +80,7 @@
         "ribs_racks": 8.0,
         "dino_ribs": 4.0,
         "tacos": 55.0,
-        "rosebuds": 30.0
+        "rosebuds": 45.0
       }
     },
     "Sat": {
@@ -96,7 +96,7 @@
         "ribs_racks": 12.0,
         "dino_ribs": 8.0,
         "tacos": 75.0,
-        "rosebuds": 40.0
+        "rosebuds": 50.0
       }
     },
     "Sun": {
@@ -112,7 +112,7 @@
         "ribs_racks": 6.0,
         "dino_ribs": 4.0,
         "tacos": 45.0,
-        "rosebuds": 25.0
+        "rosebuds": 45.0
       }
     }
   }

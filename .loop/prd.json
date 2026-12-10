@@ -934,7 +934,7 @@
       "description": "Add Floor v3 provenance comment above KITCHEN_UNIT_SPECS in core_utils.js.",
       "failure_mode": "Developers editing JS specs lack pointer to Python unit_conversions.py SSoT.",
       "acceptance_criteria": "Comment explicitly links KITCHEN_UNIT_SPECS to unit_conversions.py and Floor v3.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-094",
@@ -1324,7 +1324,7 @@
       "description": "Emit canonical 'condition' string in weather_payload.json['current'] for Quick-Wind weather alerts.",
       "failure_mode": "weather_payload.json['current'] omits 'condition', causing detector fallback to empty string.",
       "acceptance_criteria": "weather_payload.json['current'] includes temp_f, precip_in, wind_mph, and condition.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-133",
@@ -1934,7 +1934,7 @@
       "description": "Emit explicit timezone: 'America/New_York' metadata field in hourly_actuals.json.",
       "failure_mode": "Consumers cannot verify timezone provenance from JSON header alone.",
       "acceptance_criteria": "hourly_actuals.json top-level includes timezone='America/New_York'.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-194",
@@ -1944,7 +1944,7 @@
       "description": "Include Jacksonville lat/lon coordinates and Open-Meteo units metadata in weather_payload.json.",
       "failure_mode": "Implicit units risk F vs C or in vs mm confusion.",
       "acceptance_criteria": "weather_payload.json declares units={'temp':'F','precip':'in','wind':'mph'}.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-195",
@@ -2894,7 +2894,7 @@
       "description": "Update CODING_STANDARDS.md to document Floor v3 SSoT, compact payloads.js, and shared core_utils.js helpers.",
       "failure_mode": "Standards doc predates modularized modules/ layout.",
       "acceptance_criteria": "CODING_STANDARDS.md reflects current module boundaries.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-290",
@@ -3484,7 +3484,7 @@
       "description": "Update AGENTS.md \u00a72 note on run_tests.sh (uses /tmp/yrb_test_server.py, not regenerating local_server.py) and npm run check coverage.",
       "failure_mode": "Doc contradicts actual run_tests.sh behavior.",
       "acceptance_criteria": "AGENTS.md accurately describes run_tests.sh and npm run check.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-349",
@@ -4374,7 +4374,7 @@
       "description": "Refactor f-string SQL interpolation in generate_boss_master_exports.py:780 to parameterized LIKE ? placeholders.",
       "failure_mode": "Dynamic f-string SQL violates parameterized-SQL security guardrail.",
       "acceptance_criteria": "Zero f-string SQL queries remain in generate_boss_master_exports.py.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-438",
@@ -4974,7 +4974,7 @@
       "description": "Verify .gitignore covers .env.*, *.pem, *.key, rclone.conf, and *.sqlite*.",
       "failure_mode": "Variant secret filenames could slip past exact .env ignore.",
       "acceptance_criteria": "All secret/key/DB patterns present in .gitignore.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-498",

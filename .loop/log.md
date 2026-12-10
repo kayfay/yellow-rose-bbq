@@ -947,3 +947,10 @@
   - Fixed `app.js` future fallback IQR to average `r.actual_revenue` (not constant `predicted_revenue`) and scaled `turkey_*` + `estimated_cogs_usd` by `totalMultiplier`.
   - Created `clover_api/tests/test_ro_sqlite_enforcement.py` verifying all 14 read-only analytics modules open SQLite with `mode=ro`.
 - **Verification:** `pre_commit_security_check.py` (PASS), `bump_asset_versions.py` (synced `d3_charts.js` + `app.js`), `npm run check` (exit 0), `(cd access_agent && npm test && npm run check)` (8/8 PASS), `unittest` across 9 test modules (40/40 PASS). Total verified: **169/500** `passes: true` in `.loop/prd.json`.
+
+## 2026-12-10 · Waves 36–40 (Parameterized SQL in Boss Exports, Weather Units/Condition Metadata, `DATA_LOCATIONS.md` Sync & Redaction, Strict D3) on `fix/yrbbq-500-audit-wave1`
+- **Completed (`IMP-437`, `IMP-132`, `IMP-193`, `IMP-194`, `IMP-093`, `IMP-348`, `IMP-289`, `IMP-497`):**
+  - Refactored f-string SQL interpolation in `scripts/generate_boss_master_exports.py:772-787` to parameterized `LIKE ?` placeholders.
+  - Added `units` (`F`/`in`/`mph`) and `condition` to `clover_api/analytics/weather_impact.py`; verified `timezone: "America/New_York"` in `hourly_actuals.py` and `floor_spec_version: "v3"` in `recipe_bom.json`.
+  - Updated `DATA_LOCATIONS.md` (`data/clover_sales_master.db`, redacted customer account ID in filename) and added `'use strict';` to `d3_charts.js`.
+- **Verification:** `pre_commit_security_check.py` (PASS), `bump_asset_versions.py` (synced `d3_charts.js`), `npm run check` (exit 0), `(cd access_agent && npm test && npm run check)` (8/8 PASS), `unittest` across 9 test modules (40/40 PASS). Total verified: **177/500** `passes: true` in `.loop/prd.json`.

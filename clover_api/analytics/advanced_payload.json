@@ -545,9 +545,9 @@
     }
   },
   "cannibalization": {
-    "pork_ribs_avg_without_dino": 5.3,
-    "pork_ribs_avg_with_dino": 3.0,
-    "impact_pct": -43.2
+    "pork_ribs_avg_without_dino": 6.3,
+    "pork_ribs_avg_with_dino": 13.5,
+    "impact_pct": 115.5
   },
   "payday_effect": {
     "payday_avg_ticket": 44.69,
