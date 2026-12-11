@@ -7,6 +7,25 @@ from zoneinfo import ZoneInfo
 
 os.umask(0o022)
 
+PAYLOAD_MANIFEST = {
+    "dashboard_payload": {"slice": None},
+    "weather_payload": {"slice": None},
+    "event_payload": {"slice": None},
+    "shift_payload": {"slice": None},
+    "advanced_payload": {"slice": None},
+    "predictive_payload": {"slice": None},
+    "historical_payload": {"slice": 60},
+    "calendar_events": {"slice": None},
+    "hourly_actuals": {"slice": 35},
+    "forecast_snapshots": {"slice": None},
+    "daily_executive_brief": {"slice": 14},
+    "ml_insights": {"slice": None},
+    "quick_wind_alerts": {"slice": None},
+    "full_cogs": {"slice": None, "sanitize_wholesale": True},
+    "menu_mix": {"slice": None},
+}
+
+
 def build_payloads():
     analytics_dir = Path(__file__).parent
 
@@ -28,7 +47,7 @@ def build_payloads():
     
     payloads = {}
     warn_count = 0
-    for filename in ["dashboard_payload", "weather_payload", "event_payload", "shift_payload", "advanced_payload", "predictive_payload", "historical_payload", "calendar_events", "hourly_actuals", "forecast_snapshots", "daily_executive_brief", "ml_insights", "quick_wind_alerts", "full_cogs", "menu_mix"]:
+    for filename in PAYLOAD_MANIFEST:
         filepath = analytics_dir / (filename + ".json")
         if filepath.exists():
             with open(filepath, 'r') as f:

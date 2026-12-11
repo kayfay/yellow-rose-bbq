@@ -393,8 +393,9 @@ def generate_daily_executive_brief() -> dict:
     print(f"  -> What's Happening: {active_brief['the_insight']}")
     print(f"  -> Recommended Next Step: {active_brief['the_action']}")
 
-    from build_payloads import build_payloads
-    build_payloads()
+    if "--build-payloads" in sys.argv:
+        from build_payloads import build_payloads
+        build_payloads()
     return payload
 
 

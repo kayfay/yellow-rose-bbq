@@ -1065,3 +1065,12 @@
 ## 2026-12-10 · Wave 69 (Verified Invariants: MOXE 4-Bucket Coverage, Event Same-Weekday, Dashboard TZ & Catering Rules)
 - **Progress:** 329/500 tasks complete (+5 P2 tasks verified: `IMP-083`, `IMP-084`, `IMP-163`, `IMP-178`, `IMP-181`).
 - **Verification:** Confirmed `moxe_inventory_cogs_engine.py` 4-bucket classifier (0 unmapped SKUs), `event_impact.py` same-weekday Jaguars baseline, `dashboard.py:get_last_updated_time()` tz-aware `America/New_York` fallback, and `catering_calc.js` Monday block + zero `+1` daily extra.
+
+## 2026-12-10 · Wave 70 (Declarative PAYLOAD_MANIFEST, A11y Jargon Guard, Playwright Artifacts & Explicit Insight Build)
+- **Progress:** 335/500 tasks complete (+6 P2 tasks: `IMP-273`, `IMP-274`, `IMP-277`, `IMP-279`, `IMP-370`, `IMP-371`).
+- **Changes:**
+  - `clover_api/analytics/build_payloads.py`: introduced declarative `PAYLOAD_MANIFEST` dict for bundled analytics payloads.
+  - `scripts/daily_insight_engine.py`: gated `build_payloads()` side-effect behind `--build-payloads` CLI flag.
+  - `tests/e2e/a11y.spec.js`: added `'COGS'` to banned UI jargon assertions.
+  - `playwright.config.js`: added `screenshot: 'only-on-failure'`.
+- **Verification:** `build_payloads.py` PASS (`463.9 KB`, 0 warnings); `pre_commit_security_check.py` PASS; `npm run check` PASS.

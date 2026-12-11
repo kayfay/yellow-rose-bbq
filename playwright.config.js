@@ -9,6 +9,7 @@ module.exports = defineConfig({
   use: {
     baseURL: 'http://127.0.0.1:8013',
     trace: 'on-first-retry',
+    screenshot: 'only-on-failure',
   },
   projects: [
     {

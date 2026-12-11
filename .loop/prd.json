@@ -2734,7 +2734,7 @@
       "description": "Extend a11y.spec.js banned-jargon regex to also catch '.csv', '.xlsx', 'COGS', and 'MultiMeatForecaster' in visible text.",
       "failure_mode": "Private CSV filename leaked into visible UI without failing a11y.spec.js.",
       "acceptance_criteria": "a11y.spec.js fails if any banned jargon or raw spreadsheet filename renders.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-274",
@@ -2744,7 +2744,7 @@
       "description": "Replace hardcoded list of analytics file paths with a declarative PAYLOAD_MANIFEST dict (source, target_key, max_kb, slice_days).",
       "failure_mode": "Ad-hoc path lists caused dead category_payload and eager vault bundling.",
       "acceptance_criteria": "Declarative manifest drives build_payloads.py and verify_payload_hygiene.py.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-275",
@@ -2774,7 +2774,7 @@
       "description": "Add input clamping (0..500 guests) and NaN guards to catering_calc.js.",
       "failure_mode": "Negative or empty guest count inputs could render NaN meat weights.",
       "acceptance_criteria": "Invalid inputs clamp safely to 0 with zero console errors.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-278",
@@ -2794,7 +2794,7 @@
       "description": "Remove implicit build_payloads() side-effect from daily_insight_engine.py main() (gate behind --build flag).",
       "failure_mode": "Causes build_payloads.py to run twice per cron tick.",
       "acceptance_criteria": "Running daily_insight_engine.py writes only daily_executive_brief.json unless --build is passed.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-280",
@@ -3704,7 +3704,7 @@
       "description": "Configure Playwright HTML/trace artifacts to output only on failure and clean old test-results/ automatically.",
       "failure_mode": "test-results/ and playwright-report/ accumulate stale artifacts.",
       "acceptance_criteria": "Clean output dir with 0755 permissions on each run.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-371",
@@ -3714,7 +3714,7 @@
       "description": "Add logs/, *.orig, archive/*.csv*, archive/*.xlsx*, and clover_api/analytics/*.log to .gitignore.",
       "failure_mode": "Permitted accidental tracking of archive/*.orig COGS files and server.log.",
       "acceptance_criteria": "git status ignores all log and .orig backup files.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-372",
