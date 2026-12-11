@@ -834,7 +834,7 @@
       "description": "Validate 4-bucket SKU classifier coverage (Proteins, Sides/Grocery, Paper/To-Go, Pit Consumables) so <2% of spend falls into 'Unclassified'.",
       "failure_mode": "Unclassified SKUs silently drop out of 4-bucket COGS percentages.",
       "acceptance_criteria": "Unit test asserts unclassified spend share < 2% on synthetic MOXE fixture.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-084",
@@ -844,7 +844,7 @@
       "description": "Ensure hardwood charcoal briquets, oak/hickory wood, foil, gloves, and pans map deterministically to Bucket 4 (Pit Consumables).",
       "failure_mode": "Pit fuel items risk falling into Paper/To-Go or Unclassified buckets.",
       "acceptance_criteria": "Classifier maps charcoal/wood/foil/gloves/pans strictly to Bucket 4 with unit test.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-085",
@@ -1634,7 +1634,7 @@
       "description": "Compare Jaguars game days strictly against same-weekday non-game averages in America/New_York.",
       "failure_mode": "Pooling across weekdays conflates Sunday game lift with Tue/Wed slow days.",
       "acceptance_criteria": "Same-weekday comparison verified with synthetic fixture.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-164",
@@ -1784,7 +1784,7 @@
       "description": "Ensure get_last_updated_time() returns tz-aware ISO-8601 in America/New_York even when DB has 0 rows.",
       "failure_mode": "Empty DB fallback can return naive timestamp.",
       "acceptance_criteria": "Always returns tz-aware America/New_York ISO string.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-179",
@@ -1814,7 +1814,7 @@
       "description": "Ensure catering_calc.js never adds '+1 daily extra' to catering orders and blocks Monday delivery selection.",
       "failure_mode": "Regression in catering calc could over-order catering packs or allow Monday prep.",
       "acceptance_criteria": "catering_calc.spec.js verifies exact whole-unit math with no +1 extra and Monday block.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-182",

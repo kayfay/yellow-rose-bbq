@@ -1061,3 +1061,7 @@
   - `scripts/moxe_inventory_cogs_engine.py`: added parenthesized credit-memo (`($12.34)` -> `-12.34`) parsing to `parse_money()`.
   - `scripts/hourly_quick_wind_detector.py`: replaced hardcoded `z_score: 0.05` / `variance_pct: "+2.1%"` nominal fallback with `0.0` / `"0.0%"`.
 - **Verification:** `test_menu_mix.py`, `test_menu_map.py`, `test_moxe_inventory_cogs.py`, `test_quick_wind_alerts.py` 16/16 OK.
+
+## 2026-12-10 · Wave 69 (Verified Invariants: MOXE 4-Bucket Coverage, Event Same-Weekday, Dashboard TZ & Catering Rules)
+- **Progress:** 329/500 tasks complete (+5 P2 tasks verified: `IMP-083`, `IMP-084`, `IMP-163`, `IMP-178`, `IMP-181`).
+- **Verification:** Confirmed `moxe_inventory_cogs_engine.py` 4-bucket classifier (0 unmapped SKUs), `event_impact.py` same-weekday Jaguars baseline, `dashboard.py:get_last_updated_time()` tz-aware `America/New_York` fallback, and `catering_calc.js` Monday block + zero `+1` daily extra.
