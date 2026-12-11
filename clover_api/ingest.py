@@ -61,15 +61,17 @@ def fetch_clover_endpoint(endpoint: str, params: Optional[Dict[str, Any]] = None
 
     raise RuntimeError(f"Failed to fetch {url} after {MAX_RETRIES} attempts due to rate limiting or errors.")
 
-def paginated_fetch(endpoint: str, expand: Optional[str] = None) -> List[Dict[str, Any]]:
+def paginated_fetch(endpoint: str, expand: Optional[str] = None, max_pages: int = 500) -> List[Dict[str, Any]]:
     """
-    Paginates through Clover endpoints using limit and offset parameters.
+    Paginates through Clover endpoints using limit and offset parameters with a max-page safety cap.
     """
     records = []
     offset = 0
     limit = DEFAULT_PAGE_LIMIT
+    pages = 0
 
-    while True:
+    while pages < max_pages:
+        pages += 1
         params = {"limit": limit, "offset": offset}
         if expand:
             params["expand"] = expand
@@ -181,6 +183,7 @@ def parse_line_items(raw_orders: List[Dict[str, Any]]) -> pd.DataFrame:
                 "item_name": li.get("name"),
                 "item_id": li.get("item", {}).get("id") if isinstance(li.get("item"), dict) else None,
                 "quantity": li.get("unitQty", 1) if li.get("unitQty") else 1, # Some Clover items use unitQty, others implicit 1
+                "unit_name": li.get("unitName"),
                 "price_cents": li.get("price", 0),
                 "price_usd": li.get("price", 0) / 100.0,
                 "created_time": dt,

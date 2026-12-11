@@ -1254,7 +1254,7 @@
       "description": "Persist Clover li.get('unitName') (e.g. 'lb', 'oz') in order_line_items to eliminate heuristic milli-pound guessing.",
       "failure_mode": "Without unit_name, code must guess milli-pounds from numeric threshold >=100.",
       "acceptance_criteria": "order_line_items stores unit_name; normalize_line_item_qty uses unit_name when present.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-126",
@@ -3744,7 +3744,7 @@
       "description": "Verify Clover API pagination loop has max-page safety cap and explicit HTTP timeout.",
       "failure_mode": "Infinite pagination or hung socket stalls 30-min sync.",
       "acceptance_criteria": "Timeout and max-page guard verified in ingest.py.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-375",
@@ -4804,7 +4804,7 @@
       "description": "Verify clover_api/test_credentials.py masks API keys (never prints full CLOVER_API_KEY) and never runs during automated tests.",
       "failure_mode": "Credential test scripts risk printing secrets to terminal logs.",
       "acceptance_criteria": "Prints only boolean present/length or last 4 chars; excluded from unittest discovery.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-481",
@@ -4864,7 +4864,7 @@
       "description": "Ensure ingest.py raises clear error if CLOVER_API_KEY is missing without echoing partial env dumps.",
       "failure_mode": "Verbose env dumps on failure risk secret exposure in cron.log.",
       "acceptance_criteria": "Logs only missing variable name, never env values.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-487",

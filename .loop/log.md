@@ -1144,3 +1144,10 @@
   - `clover_api/analytics/food_cost_engine.py`: exposed optional 4-bucket `full_cogs_pct(batch_cost_usd, non_meat_cost_usd, revenue_usd)`.
   - `index.html`: added `defer` attribute to `payloads.js` script tag so all 10 scripts load deferred in exact deterministic order without parser blocking.
 - **Verification:** `test_cost_engine.py` + `test_calculations.py` 27/27 OK; `pre_commit_security_check.py` PASS (`463.9 KB`).
+
+## 2026-12-10 · Wave 80 (Clover Ingest unitName Persistence, Pagination Cap & Credential Hygiene)
+- **Progress:** 383/500 tasks complete (+4 tasks: `IMP-125`, `IMP-374`, `IMP-480`, `IMP-486`).
+- **Changes:**
+  - `clover_api/ingest.py`: persisted `li.get("unitName")` as `unit_name` in parsed line items and added `max_pages=500` safety cap to `paginated_fetch()`.
+  - Verified `clover_api/test_credentials.py` masks `CLOVER_API_KEY` and `get_secure_credentials()` fails cleanly without env dumps.
+- **Verification:** `py_compile clover_api/ingest.py` PASS; `pre_commit_security_check.py` PASS (`463.9 KB`).
