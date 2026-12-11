@@ -2984,7 +2984,7 @@
       "description": "Include git short SHA and schema_version in sync_status.json for instant deployment debugging.",
       "failure_mode": "Hard to tell which pipeline commit generated a live GitHub Pages payload.",
       "acceptance_criteria": "sync_status.json includes generator_version / schema_version.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-299",
@@ -3874,7 +3874,7 @@
       "description": "Maintain .loop/patterns.md <= 35 lines leaving headroom under the 40-line hard cap.",
       "failure_mode": "Previously at 39/40 lines with minor drift.",
       "acceptance_criteria": "wc -l .loop/patterns.md <= 35.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-388",
@@ -3884,7 +3884,7 @@
       "description": "Add concise session summary entry to .loop/log.md after every audit/fix wave without rewriting past entries.",
       "failure_mode": "Append-only audit trail must remain current.",
       "acceptance_criteria": "Latest session dated and includes real test counts.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-389",
@@ -3894,7 +3894,7 @@
       "description": "Maintain archive/README.md index documenting every archived script and reason for archival.",
       "failure_mode": "Orphaned files in archive/ lack context.",
       "acceptance_criteria": "Every archived file has a 1-line rationale in archive/README.md.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-390",
@@ -3904,7 +3904,7 @@
       "description": "Verify pre-fix tarball backups/archive_pre_audit_fix_YYYYMMDD.tar.gz is created and tested before Phase 3 edits.",
       "failure_mode": "Rollback safety net required before Wave 1 code changes.",
       "acceptance_criteria": "tar -tzf verifies archive integrity and mode 0600.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-391",
@@ -3934,7 +3934,7 @@
       "description": "Ensure bump_asset_versions.py prints a clean diff summary of updated ?v= hashes.",
       "failure_mode": "Silent execution makes CI logs harder to audit.",
       "acceptance_criteria": "Prints exact old->new hash for each bumped asset.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-394",
@@ -3954,7 +3954,7 @@
       "description": "Keep CNAME pinned to sausage.allen.tools with 0644 permissions.",
       "failure_mode": "Currently mode 0755.",
       "acceptance_criteria": "CNAME mode 0644, exact single-line domain.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-396",
@@ -3964,7 +3964,7 @@
       "description": "Document local crontab installation and troubleshooting steps in docs/RUNBOOK.md.",
       "failure_mode": "Cron recovery steps are scattered across scripts and logs.",
       "acceptance_criteria": "Concise 1-page runbook covers cron, backup, and rollback.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-397",
@@ -4004,7 +4004,7 @@
       "description": "Add total duration and pass/fail summary line at end of scripts/test_staging_suite.sh.",
       "failure_mode": "Hard to read overall suite verdict at a glance.",
       "acceptance_criteria": "Prints exact pass/fail counts and total elapsed seconds.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-401",

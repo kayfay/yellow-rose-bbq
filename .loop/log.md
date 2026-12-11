@@ -1091,3 +1091,11 @@
   - Created `docs/INDEX.md` separating public architecture docs from private operational/vendor docs.
   - Archived legacy `scripts/backtest_turkey.py` to `archive/legacy_verifiers/backtest_turkey.py` and verified zero `'Stadium Lift'` strings in `event_impact.py`.
 - **Verification:** `test_est_rollover.py` + `test_calculations.py` 24/24 OK; `pre_commit_security_check.py` PASS (`463.9 KB`).
+
+## 2026-12-10 · Wave 73 (sync_status git_sha/schema_version, Archive Index, Cron Runbook & Staging Duration)
+- **Progress:** 359/500 tasks complete (+9 P3 tasks: `IMP-298`, `IMP-387`..`IMP-390`, `IMP-393`, `IMP-395`, `IMP-396`, `IMP-400`).
+- **Changes:**
+  - `clover_api/analytics/build_payloads.py`: added `git_sha` and `schema_version` to `sync_status.json`.
+  - Created `archive/README.md` and `docs/RUNBOOK.md`.
+  - `scripts/test_staging_suite.sh`: added `${SECONDS}s` duration summary line.
+- **Verification:** `build_payloads.py` PASS (`463.9 KB`, 0 warnings); `pre_commit_security_check.py` PASS.

@@ -178,12 +178,26 @@ def build_payloads():
     fc = sk.get("estimated_food_cost_pct")
     msg = f"Est. Meat Cost: ${cogs:,.2f} ({fc if fc is not None else '--'}% of sales)" if cogs else "Live POS & Analytics Data Synchronized"
 
+    git_sha = "unknown"
+    try:
+        import subprocess
+        git_sha = subprocess.check_output(
+            ["git", "rev-parse", "--short", "HEAD"],
+            cwd=str(analytics_dir.parent.parent),
+            stderr=subprocess.DEVNULL,
+            text=True,
+        ).strip() or "unknown"
+    except Exception:
+        pass
+
     runner_label = "Every 30 minutes via GitHub Actions" if os.environ.get("GITHUB_ACTIONS") else "Every 30 minutes via local cron"
     status = {
         "last_synced_at": now_ny.isoformat(),
         "status": "success",
         "message": msg,
-        "next_scheduled_sync": runner_label
+        "next_scheduled_sync": runner_label,
+        "schema_version": payloads.get("schema_version", "2.4"),
+        "git_sha": git_sha,
     }
 
     for target_dir in [analytics_dir, analytics_dir.parent.parent / "analytics"]:

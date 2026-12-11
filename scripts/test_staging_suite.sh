@@ -35,4 +35,4 @@ else
   echo "  SKIP: Staging container not reachable at ${STAGING_URL} (run sudo docker compose -f docker-compose.staging.yml up -d)"
 fi
 
-echo "=== ALL STAGING VERIFICATION GATES PASSED ==="
+echo "=== ALL STAGING VERIFICATION GATES PASSED (duration: ${SECONDS}s) ==="
