@@ -15,3 +15,7 @@ Run `bash scripts/setup_hourly_cron.sh` to print the Tuesday–Sunday crontab en
 - Check `logs/cron.log` for stage warnings or Clover API timeouts.
 - Run `.venv/bin/python .agents/hooks/pre_commit_security_check.py` to verify `payloads.js <= 750 KB` and zero leaked secrets.
 - Run `bash scripts/test_staging_suite.sh` to execute all JS, Python, worker, and Playwright verification gates.
+
+## 4. Dependency Security Audits
+- Node.js: `npm run audit` (`npm audit --omit=dev --audit-level=high`)
+- Python (optional local CVE scan): `.venv/bin/pip-audit -r requirements.txt`

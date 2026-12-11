@@ -1273,3 +1273,10 @@
   - `scripts/verify_timezone_and_actuals.py`: added spring-forward (`2026-03-08`) and fall-back (`2026-11-01`) DST assertions (`28/28` checks passed).
   - `tests/e2e/projection.spec.js`: added DST transition day test for `ShopTime.createShopInstant`.
 - **Verification:** `verify_timezone_and_actuals.py` 28/28 PASS; `node --check tests/e2e/projection.spec.js` PASS; `py_compile` PASS; `pre_commit_security_check.py` PASS (`463.8 KB`).
+
+## 2026-12-11 · Wave 101 (Owner-Target Portion Reference & Dependency Audit Runbook)
+- **Progress:** 453/500 tasks complete (+4 tasks: `IMP-042`, `IMP-192`, `IMP-490`, `IMP-491`).
+- **Changes:**
+  - `clover_api/analytics/portion_transformer.py`: added `OWNER_TARGET_PORTIONS_LBS` parallel reference (`pulled_pork_sandwich` 7.0 vs 7.75 oz; `one_meat_plate` 6.0 vs 7.2 oz).
+  - `docs/RUNBOOK.md`: documented `npm audit --omit=dev --audit-level=high` and optional `pip-audit -r requirements.txt` CVE scans.
+- **Verification:** `py_compile` PASS; `pre_commit_security_check.py` PASS (`463.8 KB`); `npm run check` PASS.

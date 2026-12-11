@@ -13,6 +13,12 @@ from clover_api.analytics.unit_conversions import UNIT_CONVERSIONS
 # Note: For procurement, these equivalents are scaled by Floor v3 yields
 # (e.g. 40% post-trim cooked yield on brisket, 60% on pork butt, 77.8% on turkey) and converted into raw whole units.
 
+# Parallel Owner-Target vs Floor v3 Actual portion reference (cooked lbs)
+OWNER_TARGET_PORTIONS_LBS: Dict[str, Dict[str, float]] = {
+    "pulled_pork_sandwich": {"owner_target_lbs": 0.4375, "floor_v3_actual_lbs": 0.484},  # 7.0 oz vs 7.75 oz
+    "one_meat_plate": {"owner_target_lbs": 0.375, "floor_v3_actual_lbs": 0.45},          # 6.0 oz vs 7.2 oz
+}
+
 PORTION_MAP = {
     "2 meat plate": {
         "brisket_lbs": 0.5,

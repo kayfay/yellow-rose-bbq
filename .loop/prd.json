@@ -424,7 +424,7 @@
       "description": "Add parallel owner-target vs Floor-v3-actual portion tracking for Pulled Pork sw (7.0 vs 7.5-8.0 oz) and 1-Meat plate (6.0 vs 7.2 oz).",
       "failure_mode": "No pipeline metric quantifies weekly dollar cost of portion creep.",
       "acceptance_criteria": "portion_transformer emits portion_creep_oz and portion_creep_lbs_daily for pork sw and 1-meat plates.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-043",
@@ -1924,7 +1924,7 @@
       "description": "Ensure all float percentages in dashboard_payload.json are rounded to 1 decimal place.",
       "failure_mode": "15-digit floats bloat JSON and clutter debug views.",
       "acceptance_criteria": "Percentages rounded cleanly to 1 decimal place.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-193",
@@ -4904,7 +4904,7 @@
       "description": "Run npm audit --omit=dev in CI and fail on high/critical vulnerabilities.",
       "failure_mode": "Vendored/dev JS dependencies lack automated vulnerability checks.",
       "acceptance_criteria": "npm audit reports 0 high/critical vulnerabilities.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-491",
@@ -4914,7 +4914,7 @@
       "description": "Add pip-audit check (optional/local) to scan pinned Python packages for known CVEs.",
       "failure_mode": "Python dependencies have no CVE scanning.",
       "acceptance_criteria": "Documented security scan command exits 0.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-492",
