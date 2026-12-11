@@ -1,8 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-echo "=== 1. JS Syntax Check (npm run check) ==="
+echo "=== 1. JS Syntax Check (npm run check) & Worker Checks ==="
 npm run check
+node --check sync_trigger/src/index.js
+(cd access_agent && npm test && npm run check)
+
+echo "=== 1b. Security, Payload Hygiene & Asset Path Verifiers ==="
+.venv/bin/python .agents/hooks/pre_commit_security_check.py
+.venv/bin/python scripts/verify_payload_hygiene.py
+.venv/bin/python scripts/verify_asset_paths.py
 
 echo "=== 2. Python Unit Tests ==="
 .venv/bin/python -m unittest discover -s clover_api/tests

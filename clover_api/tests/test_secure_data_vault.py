@@ -80,6 +80,23 @@ class TestSecureDataVault(unittest.TestCase):
 
             self.assertFalse(verify_archive(archive_path, bad_key))
 
+    def test_tampered_ciphertext_fails(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            work_dir = Path(tmpdir)
+            source_file = work_dir / "secret.csv"
+            source_file.write_text("top secret payload\n")
+
+            archive_path = work_dir / "tampered.tar.gz.enc"
+            encrypt_archive([source_file], archive_path, self.test_key, base_dir=work_dir)
+
+            raw = bytearray(archive_path.read_bytes())
+            raw[-1] ^= 0xFF
+            archive_path.write_bytes(bytes(raw))
+
+            self.assertFalse(verify_archive(archive_path, self.test_key))
+            with self.assertRaises(RuntimeError):
+                decrypt_archive(archive_path, work_dir / "tampered_extract", self.test_key)
+
     def test_audit_repository_security(self):
         violations = audit_repository_security()
         self.assertEqual(violations, 0, f"Expected 0 security audit violations, found {violations}")

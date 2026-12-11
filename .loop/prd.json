@@ -2104,7 +2104,7 @@
       "description": "Add key_path / rolling-window slicing (last 45 days) for >7.5 KB JSONs (hourly_actuals, historical_payload, daily_executive_brief) in initial payloads.js.",
       "failure_mode": "17 JSON payloads exceed 7.5 KB and load full multi-month history synchronously on first paint.",
       "acceptance_criteria": "Initial payloads.js <= 650 KB; older history loads lazily via fetch when user picks an earlier date.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-211",
@@ -2454,7 +2454,7 @@
       "description": "Slice daily_executive_brief.json in payloads.js to last 14 days (keeping full 43+ day archive in standalone JSON).",
       "failure_mode": "79.6 KB brief history bloats initial payloads.js.",
       "acceptance_criteria": "Initial bundle embeds 14 days of briefs; older dates fetch on demand.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-246",
@@ -2474,7 +2474,7 @@
       "description": "Slice hourly_actuals embedded in payloads.js to trailing 35 days; lazy-fetch full history when date picker >35 days ago.",
       "failure_mode": "97 days x 24 hours (228.8 KB) loads synchronously on every visit.",
       "acceptance_criteria": "Embedded hourly_actuals <= 45 KB; historical date picker seamlessly fetches older dates.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-248",
@@ -2484,7 +2484,7 @@
       "description": "Slice historical_payload embedded in payloads.js to trailing 60 days; lazy-fetch full 132-day history on demand.",
       "failure_mode": "184.3 KB historical records load synchronously on every mobile visit.",
       "acceptance_criteria": "Embedded historical_payload <= 70 KB; full range available on demand.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-249",
@@ -2494,7 +2494,7 @@
       "description": "Exclude clover_api/analytics/arima_payload.json (7.7 KB) cleanly or remove unused producer if superseded by predictive_payload.",
       "failure_mode": "arima_payload.json is written on disk but never bundled or read by SPA.",
       "acceptance_criteria": "Clear single-source forecast producer with zero orphaned JSONs.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-250",
@@ -3294,7 +3294,7 @@
       "description": "Wire all active deterministic verifiers (verify_payload_hygiene, verify_cogs_math, verify_asset_paths, verify_timezone_and_actuals) into test_staging_suite.sh.",
       "failure_mode": "Currently runs only 1 of 23 verifier scripts.",
       "acceptance_criteria": "test_staging_suite.sh runs the full active verifier suite and exits 0.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-330",
@@ -3304,7 +3304,7 @@
       "description": "Add sync_trigger syntax check and unit test to CI and verify_all scripts (read-only until approved).",
       "failure_mode": "sync_trigger is never checked in CI.",
       "acceptance_criteria": "node --check sync_trigger/src/index.js runs in CI.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-331",
@@ -3394,7 +3394,7 @@
       "description": "Expand test_secure_data_vault.py to assert tampered ciphertext rejection, tar-slip rejection, and archive/*.orig audit detection.",
       "failure_mode": "Current tests do not test tamper detection or path traversal.",
       "acceptance_criteria": "Tamper, tar-slip, and tracked-orig audit tests all pass.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-340",

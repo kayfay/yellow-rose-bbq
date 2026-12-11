@@ -81,12 +81,28 @@ def build_payloads():
                                 if isinstance(entry, dict):
                                     sanitized_daily[d_key] = {
                                         k: v for k, v in entry.items()
-                                        if k not in ("bakery_cost", "sides_cost", "packaging_cost", "spices_rubs_cost")
+                                        if k not in ("bakery_cost", "sides_cost", "packaging_cost", "spices_rubs_cost", "pit_consumables_cost")
                                     }
                                 else:
                                     sanitized_daily[d_key] = entry
                             data["daily"] = sanitized_daily
                         data.pop("non_meat_ratios_by_category", None)
+
+                    # Rolling-window slicing for payloads.js bundle (full archives remain in standalone JSONs)
+                    if filename == "daily_executive_brief" and isinstance(data, dict):
+                        data = dict(data)
+                        if isinstance(data.get("daily_briefs"), dict):
+                            keys_sorted = sorted(data["daily_briefs"].keys())[-14:]
+                            data["daily_briefs"] = {k: data["daily_briefs"][k] for k in keys_sorted}
+                    elif filename == "hourly_actuals" and isinstance(data, dict):
+                        data = dict(data)
+                        if isinstance(data.get("days"), dict):
+                            keys_sorted = sorted(data["days"].keys())[-35:]
+                            data["days"] = {k: data["days"][k] for k in keys_sorted}
+                    elif filename == "historical_payload" and isinstance(data, dict):
+                        data = dict(data)
+                        if isinstance(data.get("historical_records"), list):
+                            data["historical_records"] = data["historical_records"][-60:]
 
                     payloads[filename] = data
                 except json.JSONDecodeError:

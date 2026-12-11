@@ -1020,3 +1020,11 @@
   - `tests/e2e/full_cogs_card.spec.js`: added Closed Monday (`2026-11-30`) zero-NaN / zero-console-error test.
   - Moved `clover_api/test_web_security_and_payloads.py` into `clover_api/tests/`, archived `VERSION_PLAN.md` to `archive/plans_completed_milestones/`, removed `archive/legacy_v1/server.log`, and hardened `archive/legacy_v1/*.{csv,xlsx}` to `0600`.
 - **Verification:** `pre_commit_security_check.py` PASS (`payloads.js` 607.8 KB); `npm run check` PASS; `node --check sync_trigger/src/index.js` PASS; `access_agent` 8/8 PASS; 14 Python `unittest` suites 59/59 OK.
+
+## 2026-12-10 · Waves 62–63 (Rolling-Window Payload Slicing, Tampered-Ciphertext Vault Test & Staging Suite)
+- **Progress:** 293/500 tasks complete (+8 P1 tasks: `IMP-210`, `IMP-245`, `IMP-247`..`IMP-249`, `IMP-329`, `IMP-330`, `IMP-339`).
+- **Changes:**
+  - `clover_api/analytics/build_payloads.py`: added rolling-window slicing for `payloads.js` (`daily_executive_brief` trailing 14 days, `hourly_actuals` trailing 35 days, `historical_payload` trailing 60 days — full archives remain in standalone JSONs) and stripped `pit_consumables_cost` from public `full_cogs` bundle. Shrunk `payloads.js` from `607.8 KB` to `464.0 KB` (`-143.8 KB`).
+  - `clover_api/tests/test_secure_data_vault.py`: added `test_tampered_ciphertext_fails`.
+  - `scripts/test_staging_suite.sh`: wired `pre_commit_security_check.py`, `verify_payload_hygiene.py`, `verify_asset_paths.py`, `node --check sync_trigger/src/index.js`, and `(cd access_agent && npm test && npm run check)`.
+- **Verification:** `test_secure_data_vault.py` 5/5 OK; `pre_commit_security_check.py` PASS (`payloads.js` 464.0 KB); `npm run check` PASS; `node --check sync_trigger/src/index.js` PASS; `access_agent` 8/8 PASS.
