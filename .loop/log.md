@@ -1052,3 +1052,12 @@
   - Normalized `CNAME` to `0644`, shell scripts (`run_tests.sh`, `cron_smokehouse_pipeline.sh`, `setup_hourly_cron.sh`, `test_staging_suite.sh`) to `0755`, and workspace dirs (`scripts/`, `modules/`, `clover_api/`, `tests/`) from `0775` to `0755`.
   - Verified zero external CDN `<script>`/`<link>` tags in `index.html`, zero tracked `rclone` configs, and URL-encoded bypass assertions (`/%2eenv`, `/clover_api/analytics/plate_cost_explorer%2ejs%6fn`) in `test_public_bundle_zero_leak.py`.
 - **Verification:** `test_public_bundle_zero_leak.py` 3/3 OK; `pre_commit_security_check.py` PASS (`payloads.js` 463.9 KB).
+
+## 2026-12-10 · Wave 68 (Menu Mix Floor v3 Blowout Allowance, Whitespace-Safe Menu Map, Credit Memo Parser & Quick-Wind Baseline)
+- **Progress:** 324/500 tasks complete (+5 P2 tasks: `IMP-075`, `IMP-076`, `IMP-170`, `IMP-176`, `IMP-179`).
+- **Changes:**
+  - `clover_api/analytics/menu_mix.py`: synced `compute_sausage_batches()` to `UNIT_CONVERSIONS["sausage"]` with `blowout_links_range: [1, 3]`.
+  - `clover_api/menu_map.py`: normalized whitespace in `classify_item()`.
+  - `scripts/moxe_inventory_cogs_engine.py`: added parenthesized credit-memo (`($12.34)` -> `-12.34`) parsing to `parse_money()`.
+  - `scripts/hourly_quick_wind_detector.py`: replaced hardcoded `z_score: 0.05` / `variance_pct: "+2.1%"` nominal fallback with `0.0` / `"0.0%"`.
+- **Verification:** `test_menu_mix.py`, `test_menu_map.py`, `test_moxe_inventory_cogs.py`, `test_quick_wind_alerts.py` 16/16 OK.

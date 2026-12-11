@@ -149,15 +149,22 @@ def detect_likely_sellouts(last_sale_hour_by_item: dict[str, int], close_hour: i
 
 
 def compute_sausage_batches(links: int) -> dict:
-    """3.0 links/lb cooked (~85% smoke yield), 50 lb meat block (~60 lb stuffed)."""
-    cooked_lbs = round(links / 3.0, 1) if links > 0 else 0.0
-    stuffed_lbs = round(cooked_lbs / 0.85, 1) if cooked_lbs > 0 else 0.0
-    blocks = math.ceil(stuffed_lbs / 60.0) if stuffed_lbs > 0 else 0
+    """Floor v3: 3.0 links/lb (~85% smoke yield), ~60 lb stuffed batch (~177-178 net links after 1-3 blowouts)."""
+    from clover_api.analytics.unit_conversions import UNIT_CONVERSIONS
+    spec = UNIT_CONVERSIONS["sausage"]
+    links_per_lb = 1.0 / float(spec["raw_lbs_per_unit"])
+    smoke_yield = float(spec["cook_yield"])
+    batch_lbs = float(spec.get("batch_stuffed_lbs", 60.0))
+    blowout_range = list(spec.get("blowout_links_range", [1, 3]))
+    cooked_lbs = round(links / links_per_lb, 1) if links > 0 else 0.0
+    stuffed_lbs = round(cooked_lbs / smoke_yield, 1) if cooked_lbs > 0 else 0.0
+    blocks = math.ceil(stuffed_lbs / batch_lbs) if stuffed_lbs > 0 else 0
     return {
         "links": int(links),
         "cooked_lbs": cooked_lbs,
         "stuffed_lbs": stuffed_lbs,
         "meat_blocks_50lb": int(blocks),
+        "blowout_links_range": blowout_range,
     }
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

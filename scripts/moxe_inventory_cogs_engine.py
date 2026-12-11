@@ -93,14 +93,19 @@ PIT_CONSUMABLE_KEYWORDS = (
 
 
 def parse_money(val: Any) -> float:
-    """Safely parse dollar strings like '$1,234.56' or floats."""
+    """Safely parse dollar strings like '$1,234.56', credit memos '($12.34)', or floats."""
     if val is None or (isinstance(val, float) and pd.isna(val)):
         return 0.0
     s = str(val).replace("$", "").replace(",", "").strip()
     if not s:
         return 0.0
+    neg = False
+    if s.startswith("(") and s.endswith(")"):
+        neg = True
+        s = s[1:-1].strip()
     try:
-        return float(s)
+        num = float(s)
+        return -num if neg else num
     except ValueError:
         return 0.0
 

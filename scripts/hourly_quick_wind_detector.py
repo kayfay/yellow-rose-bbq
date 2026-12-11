@@ -341,8 +341,8 @@ def run_quick_wind_detection() -> dict:
             "causal_explanation": "Steady foot traffic without sudden catering spikes or line stalls.",
             "recommended_pit_action": "Maintain 140°F holding cabinet temperature; keep 2 briskets resting ahead of lunch rush; monitor post oak coal bed.",
             "velocity_metrics": {
-                "z_score": 0.05,
-                "variance_pct": "+2.1%"
+                "z_score": 0.0,
+                "variance_pct": "0.0%"
             },
             "terms": ["Prep Target", "Meat Used Per Hour", "Left After Meat Cost"]
         }

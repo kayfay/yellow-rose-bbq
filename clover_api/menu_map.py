@@ -28,8 +28,8 @@ def classify_item(name: str, mods: str = "") -> str:
     if not isinstance(name, str):
         return "other"
     
-    name_lower = name.lower()
-    mods_lower = mods.lower() if isinstance(mods, str) else ""
+    name_lower = " ".join(name.lower().split())
+    mods_lower = " ".join(mods.lower().split()) if isinstance(mods, str) else ""
     
     combined_string = f"{name_lower} {mods_lower}"
     

@@ -754,7 +754,7 @@
       "description": "Sync menu_mix.py Rosebud and meat portion constants to import from unit_conversions.py.",
       "failure_mode": "Duplicate inline constants in menu_mix.py drift from Floor v3.",
       "acceptance_criteria": "menu_mix.py imports all protein yields and Rosebud ratio from unit_conversions.py.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-076",
@@ -764,7 +764,7 @@
       "description": "Include 1-3 casing blowout allowance when translating sausage links to ~60 lb batches in menu_mix.py.",
       "failure_mode": "Computes exact batches without blowout buffer.",
       "acceptance_criteria": "Batch count formula accounts for Floor v3 1-3 blowouts per 60 lb batch.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-077",
@@ -1704,7 +1704,7 @@
       "description": "Add deterministic case-insensitive and whitespace-normalized matching in menu_map.py.",
       "failure_mode": "Trailing spaces or mixed case in Clover item names cause misses.",
       "acceptance_criteria": "All item names normalized via .strip().lower() before matching.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-171",
@@ -1764,7 +1764,7 @@
       "description": "Replace hardcoded nominal fallback (z_score: 0.05, variance_pct: '+2.1%') with actual measured pace.",
       "failure_mode": "Fabricates '+2.1%' even when sales are flat or slightly negative.",
       "acceptance_criteria": "Nominal status reports real measured variance_pct (or 'On Track' without fake numbers).",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-177",
@@ -1794,7 +1794,7 @@
       "description": "Parse US Foods currency strings ('($12.34)', '$1,234.56') safely for credit memos in moxe_inventory_cogs_engine.py.",
       "failure_mode": "Parenthesized credit memos fail float() or drop credits, overstating spend.",
       "acceptance_criteria": "Parser converts '($12.34)' -> -12.34 deterministically with unit test.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-180",
