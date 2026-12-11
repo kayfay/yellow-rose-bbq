@@ -131,7 +131,7 @@ def run_feature_pipeline():
     # Convert to Pandas purely for standard SQLite export, though Polars has connectorX
     df_pandas = df_features.to_pandas()
     
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(f"file:{Path(DB_PATH).resolve()}?mode=ro", uri=True)
     df_pandas.to_sql("weather_events", conn, if_exists="replace", index=False)
     conn.close()
     

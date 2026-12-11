@@ -176,7 +176,7 @@ def _query_clover_pos_tables() -> Tuple[List[List[Any]], List[List[Any]], List[L
     db_path = BASE_DIR / "data" / "clover_sales_master.db"
     if not db_path.exists():
         return [], [], []
-    conn = sqlite3.connect(str(db_path))
+    conn = sqlite3.connect(f"file:{Path(db_path).resolve()}?mode=ro", uri=True)
     cur = conn.cursor()
 
     # 1. All POS Items Summary

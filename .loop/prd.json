@@ -2514,7 +2514,7 @@
       "description": "Raise base body font-size in style.css to >= 16px globally (removing 12px/13px desktop/tablet overrides).",
       "failure_mode": "Kitchen iPads (768-1024px) receive 12px body text, violating AGENTS.md \u00a75 >=16px readability rule.",
       "acceptance_criteria": "Computed body font-size >= 16px at 390px, 768px, and 1440px in Playwright.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-252",
@@ -2524,7 +2524,7 @@
       "description": "Raise .compact-subtab-strip .preset-btn min-height from 36px to >= 48px on touch/tablet viewports (<= 1024px / pointer: coarse).",
       "failure_mode": "36px subtab buttons on iPad violate >=48px touch target invariant.",
       "acceptance_criteria": "Playwright asserts height >= 48px at 390x844 and 768x1024.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-253",
@@ -2534,7 +2534,7 @@
       "description": "Guard D3 peak label .attr('x') / .attr('y') with safeNum() helper against NaN.",
       "failure_mode": "Math.max(12, NaN) evaluates to NaN and triggers SVG console errors.",
       "acceptance_criteria": "safeNum(v, 0) prevents NaN SVG attributes; verified with synthetic NaN record test.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-254",
@@ -2574,7 +2574,7 @@
       "description": "Remove unused jsdom and puppeteer from package.json runtime dependencies.",
       "failure_mode": "Static vanilla JS app has zero imports of jsdom/puppeteer; puppeteer bloats npm ci with extra Chromium.",
       "acceptance_criteria": "grep confirms 0 imports; npm ci and npm test pass after removal.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-258",
@@ -2624,7 +2624,7 @@
       "description": "Export shared safeNum(), isContainerVisible(), and safeResizePlot() utilities from core_utils.js.",
       "failure_mode": "Chart safety helpers are re-implemented ad-hoc across app.js, d3_charts.js, and analytics_subtabs.js.",
       "acceptance_criteria": "All chart renderers call shared core_utils.js helpers.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-263",
@@ -3634,7 +3634,7 @@
       "description": "Add invariant test asserting zero Monday prep targets and $0 revenue in dashboard_payload.json.",
       "failure_mode": "Closed-day regression guard only exists in E2E, not fast Python unittest.",
       "acceptance_criteria": "Python unittest fails if Monday prep > 0.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-364",
@@ -3644,7 +3644,7 @@
       "description": "Add test cases for Two-Step Sandwich, Lean Sandwich, Moist Sandwich, Double Brisket, and Rosebuds in test_menu_map.py.",
       "failure_mode": "Missing menu items caused silent 'other' drop.",
       "acceptance_criteria": "All 5 items pass unit tests.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-365",
@@ -4554,7 +4554,7 @@
       "description": "Open SQLite in strict read-only URI mode (?mode=ro, uri=True) in arima_baseline.py.",
       "failure_mode": "Opens POS DB read-write unnecessarily.",
       "acceptance_criteria": "Uses shared open_sqlite_ro(db_path) helper.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-456",
@@ -4594,7 +4594,7 @@
       "description": "Open SQLite in strict read-only URI mode (?mode=ro, uri=True) in menu_mix.py.",
       "failure_mode": "Opens POS DB read-write unnecessarily.",
       "acceptance_criteria": "Uses shared open_sqlite_ro(db_path) helper.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-460",
@@ -4604,7 +4604,7 @@
       "description": "Open SQLite in strict read-only URI mode (?mode=ro, uri=True) in ml_features.py.",
       "failure_mode": "Opens POS DB read-write unnecessarily.",
       "acceptance_criteria": "Uses shared open_sqlite_ro(db_path) helper.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-461",
@@ -4624,7 +4624,7 @@
       "description": "Open SQLite in strict read-only URI mode (?mode=ro, uri=True) in portion_transformer.py.",
       "failure_mode": "Opens POS DB read-write unnecessarily.",
       "acceptance_criteria": "Uses shared open_sqlite_ro(db_path) helper.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-463",
@@ -4674,7 +4674,7 @@
       "description": "Open SQLite in strict read-only URI mode (?mode=ro, uri=True) in compile_gemini_notebook_bundle.py and diagnose_brisket_variance.py:51.",
       "failure_mode": "Read-only audit scripts open DB read-write.",
       "acceptance_criteria": "Both use ?mode=ro with uri=True.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-468",
@@ -4704,7 +4704,7 @@
       "description": "Open SQLite in strict read-only URI mode (?mode=ro, uri=True) in services/analytics/{hourly_velocity,meat_depletion_timer,margin_drift_detector}.py.",
       "failure_mode": "All 3 services open POS DB read-write.",
       "acceptance_criteria": "All 3 use ?mode=ro with uri=True.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-471",
@@ -4734,7 +4734,7 @@
       "description": "Verify <meta name='robots' content='noindex, nofollow'> and Referrer-Policy: no-referrer are present in index.html.",
       "failure_mode": "Search engines should never index internal staff dashboard.",
       "acceptance_criteria": "a11y.spec.js asserts noindex, nofollow and strict referrer policy.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-474",
@@ -4744,7 +4744,7 @@
       "description": "Add X-Content-Type-Options: nosniff, X-Frame-Options: DENY, and Referrer-Policy: no-referrer headers in nginx_staging.conf.",
       "failure_mode": "Defense-in-depth HTTP headers missing or incomplete on staging.",
       "acceptance_criteria": "Staging HTTP response includes all 3 security headers.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-475",
@@ -4754,7 +4754,7 @@
       "description": "Ensure local_server.py binds strictly to 127.0.0.1 (never 0.0.0.0) and sends X-Content-Type-Options: nosniff.",
       "failure_mode": "Binding all interfaces exposes local dev server to LAN.",
       "acceptance_criteria": "Server binds 127.0.0.1 only and emits nosniff header.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-476",

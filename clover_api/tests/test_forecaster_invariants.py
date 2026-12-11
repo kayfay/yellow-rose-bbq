@@ -59,6 +59,23 @@ class TestForecasterAndDstInvariants(unittest.TestCase):
         self.assertEqual(post_fall.hour, 1)
         self.assertIsNotNone(SHOP_TZ)
 
+    def test_monday_closed_zero_revenue_and_prep_in_dashboard(self):
+        import json
+        from pathlib import Path
+        dash_path = Path(__file__).resolve().parent.parent / "analytics" / "dashboard_payload.json"
+        if not dash_path.exists():
+            self.skipTest("dashboard_payload.json not generated")
+        dash = json.loads(dash_path.read_text(encoding="utf-8"))
+        mondays = [r for r in dash.get("forecast", {}).get("forecast_records", []) if r.get("day_name") == "Mon"]
+        self.assertGreater(len(mondays), 0)
+        for m in mondays:
+            self.assertTrue(m.get("is_closed"))
+            self.assertEqual(m.get("predicted_revenue"), 0.0)
+            self.assertEqual(m.get("brisket_raw_lbs"), 0.0)
+            self.assertEqual(m.get("pork_shoulder_raw_lbs"), 0.0)
+            self.assertEqual(m.get("turkey_cooked_lbs"), 0.0)
+            self.assertEqual(m.get("rosebuds_sold"), 0)
+
 
 if __name__ == "__main__":
     unittest.main()

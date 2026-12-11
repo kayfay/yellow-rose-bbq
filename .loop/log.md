@@ -1035,3 +1035,12 @@
   - Moved `backend_router.py` business logic into `clover_api/analytics/router.py` (fixing bare `except:` blocks and normalizing milli-pounds per line item in SQL), keeping root `backend_router.py` as a thin wrapper.
   - Archived superseded v1 verifiers (`verify_turkey_forecast.py`, `verify_hourly_sync.py`, `verify_conversions.py`) to `archive/legacy_verifiers/`.
 - **Verification:** `backend_router` import smoke check OK; `pre_commit_security_check.py` PASS (`payloads.js` 464.0 KB); `npm run check` PASS.
+
+## 2026-12-10 · Waves 65–66 (RO SQLite Completion, Unused Deps Removal, 16px Body Typography & Invariant Tests)
+- **Progress:** 311/500 tasks complete (+16 P2 tasks: `IMP-251`..`IMP-253`, `IMP-257`, `IMP-262`, `IMP-363`, `IMP-364`, `IMP-455`, `IMP-459`, `IMP-460`, `IMP-462`, `IMP-467`, `IMP-470`, `IMP-473`..`IMP-475`).
+- **Changes:**
+  - Enforced read-only SQLite URI mode (`?mode=ro`, `uri=True`) in `clover_api/analytics/ml_features.py`, `scripts/compile_gemini_notebook_bundle.py`, and `services/analytics/hourly_velocity.py`.
+  - Removed unused `jsdom` and `puppeteer` runtime dependencies from `package.json`.
+  - Raised base `font-size` in `style.css` from `13px` to `16px` and bumped `?v=` asset hash in `index.html`.
+  - Added `test_monday_closed_zero_revenue_and_prep_in_dashboard` to `clover_api/tests/test_forecaster_invariants.py` and `test_floor_v3_sandwiches_and_rosebuds_classification` to `clover_api/tests/test_menu_map.py`.
+- **Verification:** `pre_commit_security_check.py` PASS (`payloads.js` 463.9 KB); `npm run check` PASS; `test_forecaster_invariants.py` + `test_menu_map.py` + `test_ro_sqlite_enforcement.py` 10/10 OK.

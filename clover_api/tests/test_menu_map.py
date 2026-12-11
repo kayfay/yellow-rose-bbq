@@ -60,5 +60,12 @@ class TestMenuMap(unittest.TestCase):
         # Unknown should be filtered out (category="other")
         self.assertEqual(result.get("other", 0), 0)
 
+    def test_floor_v3_sandwiches_and_rosebuds_classification(self):
+        from clover_api.menu_map import classify_item
+        self.assertEqual(classify_item("Two Step Sandwich", ""), "brisket_lbs")
+        self.assertEqual(classify_item("Brisket Sandwich", "Lean"), "brisket_lbs")
+        self.assertEqual(classify_item("Brisket Sandwich", "Moist, Double Brisket"), "brisket_lbs")
+        self.assertEqual(classify_item("Rosebuds", ""), "rosebuds")
+
 if __name__ == '__main__':
     unittest.main()
