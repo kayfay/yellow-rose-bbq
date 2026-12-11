@@ -1028,3 +1028,10 @@
   - `clover_api/tests/test_secure_data_vault.py`: added `test_tampered_ciphertext_fails`.
   - `scripts/test_staging_suite.sh`: wired `pre_commit_security_check.py`, `verify_payload_hygiene.py`, `verify_asset_paths.py`, `node --check sync_trigger/src/index.js`, and `(cd access_agent && npm test && npm run check)`.
 - **Verification:** `test_secure_data_vault.py` 5/5 OK; `pre_commit_security_check.py` PASS (`payloads.js` 464.0 KB); `npm run check` PASS; `node --check sync_trigger/src/index.js` PASS; `access_agent` 8/8 PASS.
+
+## 2026-12-10 · Wave 64 (Thin Root Wrapper for backend_router.py & Legacy Verifier Archive)
+- **Progress:** 295/500 tasks complete (+2 P1 tasks: `IMP-207`, `IMP-353`).
+- **Changes:**
+  - Moved `backend_router.py` business logic into `clover_api/analytics/router.py` (fixing bare `except:` blocks and normalizing milli-pounds per line item in SQL), keeping root `backend_router.py` as a thin wrapper.
+  - Archived superseded v1 verifiers (`verify_turkey_forecast.py`, `verify_hourly_sync.py`, `verify_conversions.py`) to `archive/legacy_verifiers/`.
+- **Verification:** `backend_router` import smoke check OK; `pre_commit_security_check.py` PASS (`payloads.js` 464.0 KB); `npm run check` PASS.

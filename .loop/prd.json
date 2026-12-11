@@ -2074,7 +2074,7 @@
       "description": "Move backend_router.py business logic into clover_api/analytics/router.py, fix bare excepts, and keep root thin wrapper.",
       "failure_mode": "Root backend_router.py has 3 bare excepts, 1 silent pass, and returns 0 for all meats except rosebuds.",
       "acceptance_criteria": "Thin root wrapper delegates to clover_api module; zero bare excepts; all meats supported.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-208",
@@ -3534,7 +3534,7 @@
       "description": "Archive superseded v1 verifier scripts (verify_turkey_forecast.py, verify_hourly_sync.py, verify_conversions.py, verify_keypress_flow.py) to archive/legacy_v1/.",
       "failure_mode": "23 unorchestrated verify_*.py scripts create ambiguity over which checks are authoritative.",
       "acceptance_criteria": "Active verifiers listed in scripts/test_staging_suite.sh; legacy ones archived.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-354",
