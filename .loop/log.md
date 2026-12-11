@@ -1160,3 +1160,10 @@
   - `clover_api/analytics/food_cost_engine.py`: guarded `price <= 0` on vendor invoice rows so zero/missing rows never overwrite calibrated defaults.
   - Verified zero inline event handlers in `index.html`, zero `innerHTML` in `modules/forecaster/catering_calc.js`, and constant-time `timingSafeEqualStr()` in `access_agent/src/index.js`.
 - **Verification:** `test_calculations.py` 23/23 OK; `py_compile` PASS; `pre_commit_security_check.py` PASS (`463.8 KB`).
+
+## 2026-12-11 · Wave 83 (Sausage Calc Escaping & NaN Guard, Mobile StaticPlot & Admin Allowlist Audit)
+- **Progress:** 393/500 tasks complete (+4 P2 tasks: `IMP-270`, `IMP-278`, `IMP-478`, `IMP-483`).
+- **Changes:**
+  - `modules/recipes/sausage_calc.js`: escaped `r.icon` & `r.name` via `global.escapeHTML` and added `NaN` / zero-weight guard (`safeWeight`) on batch scaling; bumped `?v=` hash in `index.html`.
+  - Verified `core_utils.js:getPlotlyConfig()` enforces `staticPlot: mobile` (`<768px`) and `access_agent/src/index.js` fails closed when `TELEGRAM_ADMIN_IDS` is empty.
+- **Verification:** `pre_commit_security_check.py` PASS (`463.8 KB`); `npm run check` PASS.

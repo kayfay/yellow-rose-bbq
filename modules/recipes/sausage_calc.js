@@ -354,7 +354,8 @@
       pill.type = 'button';
       pill.className = `recipe-pill ${state.recipeId === key ? 'active' : ''}`;
       pill.setAttribute('data-recipe', key);
-      pill.innerHTML = `<span class="recipe-pill-icon">${r.icon}</span> <span>${r.name}</span>`;
+      const esc = (v) => (typeof global.escapeHTML === 'function' ? global.escapeHTML(String(v ?? '')) : String(v ?? ''));
+      pill.innerHTML = `<span class="recipe-pill-icon">${esc(r.icon)}</span> <span>${esc(r.name)}</span>`;
 
       pill.addEventListener('click', () => {
         state.recipeId = key;
@@ -420,8 +421,9 @@
     if (weightVal) weightVal.textContent = state.weight.toFixed(1);
     if (weightSlider) weightSlider.value = state.weight;
 
-    // Recipe Calculations (Base = 50 lbs)
-    const scale = state.weight / 50.0;
+    // Recipe Calculations (Base = 50 lbs) with NaN / zero-weight guard
+    const safeWeight = (Number.isFinite(Number(state.weight)) && Number(state.weight) > 0) ? Number(state.weight) : 50.0;
+    const scale = safeWeight / 50.0;
 
     // Render Dynamic Ingredients Grid
     if (ingredientsGrid) {

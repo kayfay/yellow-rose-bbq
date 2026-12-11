@@ -2704,7 +2704,7 @@
       "description": "Ensure Plotly mobile static mode (<768px) always sets staticPlot: true, pointer-events: none, touch-action: pan-y, and external Peak/Low/Now badges.",
       "failure_mode": "Hover traps break vertical scrolling on kitchen phones.",
       "acceptance_criteria": "Playwright mobile/landscape specs verify staticPlot and pan-y on every Plotly div.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-271",
@@ -2784,7 +2784,7 @@
       "description": "Add NaN and zero-weight guards to all batch scaling formulas in sausage_calc.js.",
       "failure_mode": "Clearing the weight slider/input can emit NaN grams.",
       "acceptance_criteria": "All rendered ingredient weights pass Number.isFinite() checks.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-279",
@@ -4784,7 +4784,7 @@
       "description": "Verify sausage_calc.js uses textContent (not innerHTML) or escaped templates for recipe steps and ingredient names.",
       "failure_mode": "Prevents DOM XSS if recipe metadata is extended dynamically.",
       "acceptance_criteria": "Zero unescaped innerHTML sinks in sausage_calc.js.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-479",
@@ -4834,7 +4834,7 @@
       "description": "Validate Telegram admin user ID allowlist is strictly parsed as integer set and fails closed if ADMIN_CHAT_IDS is empty.",
       "failure_mode": "Empty or malformed admin list could allow unintended callback handling.",
       "acceptance_criteria": "Unit test asserts empty ADMIN_CHAT_IDS rejects all approval callbacks.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-484",
