@@ -1183,3 +1183,11 @@
   - `clover_api/analytics/portion_transformer.py`: added explicit `"3 meat plate"`, `"family pack"`, and `"sampler"` Floor v3 entries to `PORTION_MAP`.
   - Verified `scripts/daily_insight_engine.py` Closed Monday (`$0 Closed`) & same-weekday typical day comparisons and `clover_api/analytics/shift_forecast.py` Closed Monday exclusion.
 - **Verification:** `py_compile` PASS; `test_calculations.py` 23/23 OK; `pre_commit_security_check.py` PASS (`463.8 KB`).
+
+## 2026-12-11 · Wave 86 (Weather Sample-Size Guard, Time-Series DOW Imputation & Turnover Verifier Wiring)
+- **Progress:** 407/500 tasks complete (+3 P2 tasks: `IMP-164`, `IMP-165`, `IMP-366`).
+- **Changes:**
+  - `clover_api/analytics/weather_impact.py`: added `min_sample_size: 5`, `rain_sample_n`, `heat_sample_n` and gated `rain_drop_pct`/`heat_drop_pct` when `N < 5`.
+  - `clover_api/analytics/time_series.py`: replaced naive `fillna(0)` on missing open days with DOW median imputation (keeping closed Mondays strictly `0.0`).
+  - `scripts/test_staging_suite.sh`: wired `scripts/verify_turnover_engine.py`.
+- **Verification:** `weather_impact.run_weather_impact_analysis()` isolated run OK; `py_compile` PASS.

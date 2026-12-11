@@ -1644,7 +1644,7 @@
       "description": "Add minimum sample-size threshold (N>=5) before reporting weather rain/heat percentage impact.",
       "failure_mode": "N=1 or N=2 rain days produce extreme noisy multipliers.",
       "acceptance_criteria": "Weather impact returns status='insufficient_data' when N<5.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-165",
@@ -1654,7 +1654,7 @@
       "description": "Replace naive fillna(0) on missing open days in time_series.py with DOW median imputation (keeping Mon=0).",
       "failure_mode": "Zero-filling missing open days due to Clover outage biases trend downward.",
       "acceptance_criteria": "Open-day gaps are flagged and imputed without distorting closed-Monday zeros.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-166",
@@ -3664,7 +3664,7 @@
       "description": "Wire verify_turnover_engine.py into test_staging_suite.sh.",
       "failure_mode": "Turnover engine verifier is manual-only.",
       "acceptance_criteria": "Runs automatically in staging suite and exits 0.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-367",

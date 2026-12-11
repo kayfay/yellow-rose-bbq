@@ -45,9 +45,21 @@ def generate_synthetic_bbq_sales(days: int = 180) -> pd.DataFrame:
     return df
 
 def resample_sales(df: pd.DataFrame, freq: str = 'D') -> pd.DataFrame:
-    """Resamples transaction time series into regular intervals (e.g., 'D' for daily, 'W' for weekly)."""
-    resampled = df.resample(freq).agg({'total_usd': 'sum'}).fillna(0)
-    return resampled
+    """Resamples transaction time series into regular intervals, imputing missing open days by DOW median (Mondays = 0.0)."""
+    resampled = df.resample(freq).agg({'total_usd': 'sum'})
+    if freq == 'D' and len(resampled) > 0:
+        dows = resampled.index.dayofweek
+        medians = {}
+        for d in range(1, 7):
+            vals = resampled.loc[(dows == d) & (resampled['total_usd'] > 0), 'total_usd']
+            medians[d] = float(vals.median()) if len(vals) > 0 else 0.0
+        for idx, row in resampled.iterrows():
+            dow = idx.dayofweek
+            if dow == 0:
+                resampled.at[idx, 'total_usd'] = 0.0
+            elif pd.isna(row['total_usd']) or row['total_usd'] == 0:
+                resampled.at[idx, 'total_usd'] = medians.get(dow, 0.0)
+    return resampled.fillna(0.0)
 
 def decompose_bbq_sales(df_daily: pd.DataFrame, period: int = 7):
     """

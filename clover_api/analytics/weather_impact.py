@@ -318,11 +318,14 @@ def run_weather_impact_analysis():
         },
         "plotly_weather_chart": {"data": fig_data, "layout": fig_layout},
         "weather_stats": {
+            "min_sample_size": 5,
+            "rain_sample_n": int((df_merged['is_heavy_rain'] == 1).sum()),
+            "heat_sample_n": int((df_merged['is_extreme_heat'] == 1).sum()),
             "normal_avg_usd": round(normal_avg, 2),
             "rain_avg_usd": round(rain_avg, 2),
-            "rain_drop_pct": round(rain_drop_pct, 1),
+            "rain_drop_pct": round(rain_drop_pct, 1) if int((df_merged['is_heavy_rain'] == 1).sum()) >= 5 else 0.0,
             "heat_avg_usd": round(heat_avg, 2),
-            "heat_drop_pct": round(heat_drop_pct, 1),
+            "heat_drop_pct": round(heat_drop_pct, 1) if int((df_merged['is_extreme_heat'] == 1).sum()) >= 5 else 0.0,
             "rain_coef": round(float(rain_coef), 2),
             "temp_coef": round(float(temp_coef), 2)
         }
