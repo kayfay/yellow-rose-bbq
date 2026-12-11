@@ -3814,7 +3814,7 @@
       "description": "Stage explicit allowlist of public payload files instead of wildcard *.json during automated git commits.",
       "failure_mode": "Wildcard git add risks committing future untracked sensitive JSONs.",
       "acceptance_criteria": "Explicit file allowlist staged in cron_smokehouse_pipeline.sh.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-382",
@@ -3854,7 +3854,7 @@
       "description": "Wire verify_date_predictions.py into staging suite and ensure it checks Monday=$0 Closed invariant.",
       "failure_mode": "Date prediction verifier is manual-only.",
       "acceptance_criteria": "Passes in staging suite with exit code 0.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-386",
@@ -3864,7 +3864,7 @@
       "description": "Wire verify_sales_actuals.py into staging suite with read-only DB connection.",
       "failure_mode": "Manual-only verifier opens DB read-write.",
       "acceptance_criteria": "Opens DB ?mode=ro and exits 0.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-387",
@@ -3924,7 +3924,7 @@
       "description": "Document purpose of analysis/ scripts in DATA_LOCATIONS.md and verify read-only DB usage.",
       "failure_mode": "Undocumented directory outside clover_api/ and scripts/.",
       "acceptance_criteria": "Documented and verified read-only.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-393",
@@ -4994,7 +4994,7 @@
       "description": "Clear decrypted Cost Explorer passphrase and plaintext object from memory on tab switch or 15-minute inactivity timeout.",
       "failure_mode": "Unlocked wholesale costs remain in DOM/memory indefinitely on shared kitchen tablet.",
       "acceptance_criteria": "Auto-locks vault on tab leave or inactivity timeout.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-500",

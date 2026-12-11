@@ -1208,3 +1208,12 @@
   - `clover_api/analytics/portion_transformer.py`: clamped negative-quantity refund/adjustment line items to `0.0` before daily summation.
   - `clover_api/analytics/cost_engine.py`: enforced `allow_nan=False` on `full_cogs.json` output; added `test_preopening_stockup_exclusion_documented` to `test_cost_engine.py`.
 - **Verification:** `test_payload_schemas.py` + `test_cost_engine.py` 6/6 OK; `pre_commit_security_check.py` PASS (`463.8 KB`).
+
+## 2026-12-11 · Waves 90–92 (Explicit Cron Allowlist, Vault Auto-Clear, Analysis Docs & Staging Verifiers)
+- **Progress:** 424/500 tasks complete (+5 tasks: `IMP-381`, `IMP-385`, `IMP-386`, `IMP-392`, `IMP-499`).
+- **Changes:**
+  - `scripts/cron_smokehouse_pipeline.sh`: replaced wildcard `git add -u clover_api/analytics/` with explicit public payload allowlist.
+  - `modules/forecaster/analytics_subtabs.js`: added `clearPlateVaultSession()` & 15-minute inactivity / `visibilitychange` auto-clear for decrypted Cost Explorer plaintext & passphrase input; bumped `?v=` hash in `index.html`.
+  - `scripts/test_staging_suite.sh`: wired `verify_date_predictions.py` and `verify_sales_actuals.py`.
+  - `DATA_LOCATIONS.md`: documented `analysis/` offline read-only audit scripts.
+- **Verification:** `bash -n scripts/cron_smokehouse_pipeline.sh` PASS; `pre_commit_security_check.py` PASS (`463.8 KB`); `npm run check` PASS.

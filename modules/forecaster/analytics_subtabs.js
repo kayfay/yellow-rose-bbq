@@ -2002,6 +2002,28 @@
   }
 
   let decryptedExplorerData = null;
+  let _plateVaultTimer = null;
+
+  function clearPlateVaultSession() {
+    decryptedExplorerData = null;
+    if (_plateVaultTimer) {
+      clearTimeout(_plateVaultTimer);
+      _plateVaultTimer = null;
+    }
+    const passEl = typeof document !== 'undefined' ? document.getElementById('plate-vault-passphrase') : null;
+    if (passEl) passEl.value = '';
+  }
+
+  function armPlateVaultAutoClear() {
+    if (_plateVaultTimer) clearTimeout(_plateVaultTimer);
+    _plateVaultTimer = setTimeout(clearPlateVaultSession, 15 * 60 * 1000);
+  }
+
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && decryptedExplorerData) clearPlateVaultSession();
+    });
+  }
 
   function b64ToBytes(b64) {
     const bin = atob(b64);
@@ -2422,6 +2444,7 @@
           if (!pass) return;
           try {
             decryptedExplorerData = await decryptPlateVault(pass);
+            armPlateVaultAutoClear();
             passInput.value = '';
             updateVaultGateVisibility(true);
             renderPlateCostExplorer();

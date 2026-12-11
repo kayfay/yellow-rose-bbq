@@ -118,7 +118,24 @@ if [ "$ACTIVE_BRANCH" != "master" ]; then
     echo "[GIT SYNC] Skipping auto-commit/push on non-production branch '${ACTIVE_BRANCH}'."
 else
     echo "--> [6/7] Publishing Fresh Payloads to GitHub Pages (origin/master)..."
-    git add -u clover_api/analytics/ analytics/ api/analytics/ WEBSITE_MENU.md 2>/dev/null || true
+    git add \
+      clover_api/analytics/payloads.js \
+      clover_api/analytics/sync_status.json \
+      clover_api/analytics/dashboard_payload.json \
+      clover_api/analytics/hourly_actuals.json \
+      clover_api/analytics/historical_payload.json \
+      clover_api/analytics/daily_executive_brief.json \
+      clover_api/analytics/quick_wind_alerts.json \
+      clover_api/analytics/weather_payload.json \
+      clover_api/analytics/event_payload.json \
+      clover_api/analytics/shift_payload.json \
+      clover_api/analytics/advanced_payload.json \
+      clover_api/analytics/predictive_payload.json \
+      clover_api/analytics/menu_mix.json \
+      clover_api/analytics/full_cogs.json \
+      analytics/sync_status.json \
+      index.html \
+      WEBSITE_MENU.md 2>/dev/null || true
     if ! git diff --staged --quiet; then
         git commit -m "chore(data): auto-update clover api analytics data (every 30 mins)" || true
         PUSH_OK=0

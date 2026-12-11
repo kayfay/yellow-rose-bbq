@@ -79,3 +79,8 @@ Active crontab jobs running on this host:
   `0 * * * * cd /home/atools/Documents/GitHub/yellow-rose-inventory && export PYTHONPATH="/home/atools/Documents/GitHub/yellow-rose-inventory/scripts:$PYTHONPATH" && /home/atools/Documents/GitHub/yellow-rose-inventory/.venv/bin/python /home/atools/Documents/GitHub/yellow-rose-inventory/scripts/poll_clover_sales.py >> /home/atools/Documents/GitHub/yellow-rose-inventory/data/poll_clover.log 2>&1`
 * **Nightly Encrypted Backup:**
   `systemd user timer: github-backup.timer` (executes daily at 2:00 AM via Restic to Google Drive).
+
+---
+
+## 7. Offline Audit & Reconciliation Scripts (`analysis/`)
+- `analysis/executive_compiler.py`, `analysis/invoice_auditor.py`, `analysis/pos_miner.py`, `analysis/reconciliation_engine.py`: offline reconciliation and executive audit utilities (read-only SQLite usage; blocked from HTTP/staging access via `nginx_staging.conf` and `shared_http_security.py`).

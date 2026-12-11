@@ -12,6 +12,8 @@ echo "=== 1b. Security, Payload Hygiene & Asset Path Verifiers ==="
 .venv/bin/python scripts/verify_asset_paths.py
 .venv/bin/python scripts/verify_bi_insight_engine.py
 .venv/bin/python scripts/verify_turnover_engine.py
+.venv/bin/python scripts/verify_date_predictions.py
+.venv/bin/python scripts/verify_sales_actuals.py
 
 echo "=== 2. Python Unit Tests ==="
 .venv/bin/python -m unittest discover -s clover_api/tests
