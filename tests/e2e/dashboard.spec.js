@@ -46,6 +46,16 @@ test.describe('Dashboard Verification', () => {
     expect(brisketVal).toBeLessThan(1000);
     expect(porkVal).toBeLessThan(1000);
 
+    // Verify Floor v3 KITCHEN_UNIT_SPECS yields on window
+    const yields = await page.evaluate(() => ({
+      brisket: window.KITCHEN_UNIT_SPECS?.brisket?.yieldRatio,
+      pork: window.KITCHEN_UNIT_SPECS?.pork?.yieldRatio,
+      turkey: window.KITCHEN_UNIT_SPECS?.turkey?.yieldRatio,
+    }));
+    expect(yields.brisket).toBe(0.4);
+    expect(yields.pork).toBe(0.6);
+    expect(yields.turkey).toBe(0.778);
+
     // Verify model evaluation banner container is rendered
     await expect(page.locator('#kpi-model-eval-banner')).toBeVisible();
     await expect(page.locator('#model-eval-status-pill')).toBeVisible();

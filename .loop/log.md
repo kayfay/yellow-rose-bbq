@@ -1257,3 +1257,11 @@
   - `scripts/export_cogs_sheets.py`: added deterministic Floor v3 override count summary line to stdout.
   - `scripts/calibrate_calendar_multipliers.py`: excluded Closed Mondays and partial-service (`<$500`) days before calibrating multipliers.
 - **Verification:** `py_compile` PASS; `test_moxe_inventory_cogs.py` 4/4 OK; `pre_commit_security_check.py` PASS (`463.8 KB`).
+
+## 2026-12-11 · Wave 99 (4-Bucket verify_cogs_math.py, Tablet Overflow & Floor v3 Dashboard E2E)
+- **Progress:** 446/500 tasks complete (+3 tasks: `IMP-359`, `IMP-362`, `IMP-383`).
+- **Changes:**
+  - `scripts/verify_cogs_math.py`: updated to validate Floor v3 yields (`0.40`/`0.60`/`0.778`) and 4-bucket `pit_consumables_cost` reconciliation (`14` days checked, 100% parity).
+  - `tests/e2e/mobile_overflow.spec.js`: added tablet `768x1024` viewport check.
+  - `tests/e2e/dashboard.spec.js`: added Floor v3 `KITCHEN_UNIT_SPECS` yield assertions (`0.40`, `0.60`, `0.778`).
+- **Verification:** `verify_cogs_math.py` PASS; `node --check` PASS; `pre_commit_security_check.py` PASS (`463.8 KB`).

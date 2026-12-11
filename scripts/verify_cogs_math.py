@@ -28,6 +28,13 @@ BANNED_JARGON = [
 
 
 def main() -> int:
+    # Verify Floor v3 protein yields SSoT
+    sys.path.insert(0, str(BASE_DIR))
+    from clover_api.analytics.unit_conversions import UNIT_CONVERSIONS
+    assert UNIT_CONVERSIONS["brisket"]["cook_yield"] == 0.40
+    assert UNIT_CONVERSIONS["pork_butt"]["cook_yield"] == 0.60
+    assert UNIT_CONVERSIONS["turkey"]["cook_yield"] == 0.778
+
     if not FULL_COGS_PATH.exists():
         print(f"[FAIL] Missing {FULL_COGS_PATH}")
         return 1
@@ -61,7 +68,8 @@ def main() -> int:
         full_pct = float(rec["cogs_pct"])
 
         spices_rubs = float(rec.get("spices_rubs_cost", 0.0))
-        assert abs((spices_rubs + bakery + sides + packaging) - non_meat) <= 0.01, f"{d_key}: non_meat mismatch"
+        pit_consumables = float(rec.get("pit_consumables_cost", 0.0))
+        assert abs((spices_rubs + bakery + sides + packaging + pit_consumables) - non_meat) <= 0.01, f"{d_key}: non_meat mismatch"
         assert abs((meat + non_meat) - total) <= 0.01, f"{d_key}: total_cogs mismatch"
         assert full_pct >= meat_pct, f"{d_key}: full_cogs_pct ({full_pct}) < meat_cost_pct ({meat_pct})"
 

@@ -3594,7 +3594,7 @@
       "description": "Extend mobile_overflow.spec.js to cover tablet 768x1024 and all 7 forecasting subtabs.",
       "failure_mode": "Only tests 390x844 and 360x740 on 3 views.",
       "acceptance_criteria": "Zero horizontal overflow across 360px, 390px, and 768px on all tabs/subtabs.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-360",
@@ -3624,7 +3624,7 @@
       "description": "Update Raw Meat Targets math verification in dashboard.spec.js to assert Floor v3 yields and unit weights.",
       "failure_mode": "E2E math test will fail or assert stale numbers after Floor v3 migration.",
       "acceptance_criteria": "dashboard.spec.js asserts Floor v3 brisket, pork, turkey, rib, and dino math.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-363",
@@ -3834,7 +3834,7 @@
       "description": "Update verify_cogs_math.py to validate Floor v3 yields and 4-bucket COGS reconciliation.",
       "failure_mode": "Verifier checks pre-Floor-v3 constants.",
       "acceptance_criteria": "verify_cogs_math.py exits 0 against Floor v3 baselines.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-384",
