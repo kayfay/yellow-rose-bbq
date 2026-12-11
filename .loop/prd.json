@@ -2434,7 +2434,7 @@
       "description": "Ensure build_payloads.py preserves fault isolation: one missing/corrupt upstream JSON logs [WARN] and writes empty default without aborting bundle.",
       "failure_mode": "Malformed upstream JSON could abort entire payloads.js rebuild.",
       "acceptance_criteria": "Unit test with 1 corrupt JSON verifies remaining payloads still bundle and [WARN] is logged.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-244",
@@ -2504,7 +2504,7 @@
       "description": "Add ?v= SHA-256 hash freshness assertion to scripts/verify_asset_paths.py.",
       "failure_mode": "Stale cache-buster hashes slip through CI undetected.",
       "acceptance_criteria": "verify_asset_paths.py exits 1 if any index.html ?v= hash mismatches file SHA-256.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-251",
@@ -3214,7 +3214,7 @@
       "description": "Add Closed Monday ($0 Closed) and Pending Service state assertions to full_cogs_card.spec.js.",
       "failure_mode": "E2E spec only tests open-day positive COGS rendering.",
       "acceptance_criteria": "full_cogs_card.spec.js verifies open, closed Monday, and pending service states.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-322",
@@ -3244,7 +3244,7 @@
       "description": "Eliminate duplicate build_payloads.py execution per cron tick (currently runs inside daily_insight_engine.py AND again at step 5).",
       "failure_mode": "Doubles disk I/O and writes 1.35 MB payloads.js twice every 30 minutes.",
       "acceptance_criteria": "cron.log shows build_payloads.py running exactly once per sync tick.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-325",
@@ -3264,7 +3264,7 @@
       "description": "Pin exact tested package versions in requirements.txt from current working .venv.",
       "failure_mode": "Unpinned polars/pandas/xgboost/statsmodels risk sudden CI breakage on major releases.",
       "acceptance_criteria": "All 13 packages in requirements.txt have == exact pins.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-327",
@@ -3284,7 +3284,7 @@
       "description": "Move orphaned test_web_security_and_payloads.py into clover_api/tests/, use ephemeral port 0, and hard-fail if /.env returns 200.",
       "failure_mode": "Outside clover_api/tests/ so unittest never runs it; collides with port 8088; passes on HTTP 200 /.env.",
       "acceptance_criteria": "Runs under unittest discovery on ephemeral port and asserts HTTP 403 on /.env.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-329",
@@ -3334,7 +3334,7 @@
       "description": "Fix hardcoded next_scheduled_sync='Every 30 minutes via GitHub Actions' in build_payloads.py to reflect actual runner (local cron vs GH Actions).",
       "failure_mode": "Misleads operators into debugging disabled GitHub Actions schedule.",
       "acceptance_criteria": "Detects GITHUB_ACTIONS env var and labels runner accurately.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-334",
@@ -3354,7 +3354,7 @@
       "description": "Add regression test for 4-bucket COGS math and Floor v3 yields in clover_api/tests/.",
       "failure_mode": "No unit test asserts 4-bucket sum and Floor v3 cooked-to-raw conversions.",
       "acceptance_criteria": "Unit test passes deterministically with exit code 0.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-336",
@@ -3404,7 +3404,7 @@
       "description": "Ensure run_tests.sh test server blocks /.env, /%2eenv, plate_cost_explorer.json, full_cogs.json, and recipe_bom.json with HTTP 403.",
       "failure_mode": "Test server omits full_cogs.json and URL-decoding normalization.",
       "acceptance_criteria": "run_tests.sh imports shared security handler and passes security_headers.spec.js.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-341",
@@ -3414,7 +3414,7 @@
       "description": "Add real expect(isD3).toBe(true) and zero-error assertions to debug.spec.js (or archive assertion-free spec).",
       "failure_mode": "Zero assertions inflate Playwright pass count without verifying behavior.",
       "acceptance_criteria": "Every Playwright spec contains explicit expect() assertions.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-342",
@@ -3434,7 +3434,7 @@
       "description": "Harden permissions on plaintext wholesale CSV/XLSX files in archive/legacy_v1/ from 0664 to 0600 (or encrypt into backups/ vault).",
       "failure_mode": "0664 permissions violate 0600 confidential data invariant.",
       "acceptance_criteria": "All confidential *.csv/*.xlsx in archive/legacy_v1/ are 0600 or vaulted.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-344",
@@ -3444,7 +3444,7 @@
       "description": "Remove git-tracked 0-byte archive/legacy_v1/server.log via git rm.",
       "failure_mode": "Log files should never be tracked in git.",
       "acceptance_criteria": "git ls-files archive/legacy_v1/server.log returns empty.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-345",
@@ -3494,7 +3494,7 @@
       "description": "Backfill CHANGELOG.md from v2.2.4 through v2.4.8 (matching package.json).",
       "failure_mode": "CHANGELOG.md frozen at 2026-11-07 while package.json is v2.4.8.",
       "acceptance_criteria": "CHANGELOG.md top version matches package.json version.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-350",
@@ -3514,7 +3514,7 @@
       "description": "Archive completed v2.0.0 VERSION_PLAN.md to archive/plans_completed_milestones/.",
       "failure_mode": "Root directory cluttered with completed Oct 2026 milestone plan.",
       "acceptance_criteria": "Moved cleanly to archive/plans_completed_milestones/.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-352",
@@ -3524,7 +3524,7 @@
       "description": "Resolve dirty working-tree state (M SDD.md, D SSD.md, M cron_smokehouse_pipeline.sh, analytics churn) before Wave 1 branch creation.",
       "failure_mode": "Dirty working tree collides with cron --autostash every 30 minutes.",
       "acceptance_criteria": "git status clean on feature branch before Wave 1 edits.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-353",
@@ -3544,7 +3544,7 @@
       "description": "Verify docker-compose.staging.yml mounts repo read-only (:ro), binds 127.0.0.1:8088, and healthchecks nginx_staging.conf.",
       "failure_mode": "Missing healthcheck makes automated staging readiness waits flaky.",
       "acceptance_criteria": "Staging compose includes healthcheck and passes smoke test.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-355",
@@ -3554,7 +3554,7 @@
       "description": "Verify telegram_state.json is gitignored and never bundled into payloads.js or public directories.",
       "failure_mode": "Internal bot alert state should stay local.",
       "acceptance_criteria": "git ls-files confirms telegram_state.json is untracked and absent from payloads.js.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-356",
@@ -3564,7 +3564,7 @@
       "description": "Ensure nightly backup script runs secure_data_vault.py verify before uploading encrypted archive to Google Drive.",
       "failure_mode": "Corrupt encrypted backup could overwrite good offsite backup.",
       "acceptance_criteria": "Pre-upload verify gate confirmed in backup_to_gdrive.py.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-357",

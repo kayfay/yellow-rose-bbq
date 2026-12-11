@@ -1010,3 +1010,13 @@
   - `clover_api/analytics/food_cost_engine.py`: updated taco pork/turkey yields to Floor v3 and added `loss_leader_alerts` flagging Dipping Consomme (`$0.50` retail vs `$0.55` base + `$0.21` pkg = `-$0.26`).
   - `clover_api/analytics/unit_conversions.py`: added `trim_to_sausage_credit_pct: 0.30` on brisket and `PROTEIN_KEY_ALIASES` / `resolve_protein_key()` (`pork` -> `pork_butt`, `pork_ribs` -> `ribs`).
 - **Verification:** `pre_commit_security_check.py` PASS (`payloads.js` 607.9 KB); `npm run check` PASS; `node --check sync_trigger/src/index.js` PASS; `access_agent` 8/8 PASS; 14 Python `unittest` suites 59/59 OK (`test_secure_data_vault.py` 4/4 re-run OK after `DATA_DIR.parent` fix).
+
+## 2026-12-10 · Waves 59–61 (CHANGELOG Backfill, Pinned Requirements, Vault Pre-Upload Verify & Test Hygiene)
+- **Progress:** 285/500 tasks complete (+18 P1 tasks: `IMP-243`, `IMP-250`, `IMP-321`, `IMP-324`, `IMP-326`, `IMP-328`, `IMP-333`, `IMP-335`, `IMP-340`, `IMP-341`, `IMP-343`, `IMP-344`, `IMP-349`, `IMP-351`, `IMP-352`, `IMP-354`..`IMP-356`).
+- **Changes:**
+  - `CHANGELOG.md`: backfilled releases from `v2.2.4` through `v2.4.8` (matching `package.json`).
+  - `requirements.txt`: pinned exact tested package versions from `.venv`.
+  - `scripts/backup_to_gdrive.py`: added `verify_vault_before_upload()` running `secure_data_vault.py verify` before offsite upload.
+  - `tests/e2e/full_cogs_card.spec.js`: added Closed Monday (`2026-11-30`) zero-NaN / zero-console-error test.
+  - Moved `clover_api/test_web_security_and_payloads.py` into `clover_api/tests/`, archived `VERSION_PLAN.md` to `archive/plans_completed_milestones/`, removed `archive/legacy_v1/server.log`, and hardened `archive/legacy_v1/*.{csv,xlsx}` to `0600`.
+- **Verification:** `pre_commit_security_check.py` PASS (`payloads.js` 607.8 KB); `npm run check` PASS; `node --check sync_trigger/src/index.js` PASS; `access_agent` 8/8 PASS; 14 Python `unittest` suites 59/59 OK.

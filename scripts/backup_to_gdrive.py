@@ -62,8 +62,26 @@ def check_rclone():
         sys.exit(1)
     return rclone_path
 
+def verify_vault_before_upload():
+    """Run secure_data_vault.py verify before uploading encrypted archives to Google Drive."""
+    repo_root = Path(__file__).resolve().parent.parent
+    vault_script = repo_root / "scripts" / "secure_data_vault.py"
+    backups_dir = repo_root / "backups"
+    if not vault_script.exists() or not backups_dir.exists():
+        return
+    enc_files = list(backups_dir.glob("*.enc"))
+    if not enc_files:
+        return
+    print("[VAULT] Verifying encrypted backup archive integrity before upload...")
+    res = subprocess.run([sys.executable, str(vault_script), "verify"], check=False)
+    if res.returncode != 0:
+        print("[ERROR] Vault archive verification failed; aborting offsite upload.", file=sys.stderr)
+        sys.exit(res.returncode)
+
+
 def run_backup(dry_run=False, remote=DEFAULT_REMOTE):
     rclone_bin = check_rclone()
+    verify_vault_before_upload()
     print("=" * 65)
     print(" Yellow Rose BBQ — Google Drive Offsite Backup")
     print("=" * 65)

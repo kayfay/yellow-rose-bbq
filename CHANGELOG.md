@@ -5,6 +5,33 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ---
 
+## [2.4.8] — 2026-12-10
+
+### Changed
+- **Floor Investigation v3 Single Source of Truth:** Reconciled brisket (`16.4 lb` raw, `30%` trim to sausage, `40%` post-trim yield), pork butt (`5.0 lb` raw, `60%` yield), spare ribs (`5.0 lb` rack, `10–12` clean bones / `11` default), turkey (`4.5 lb` raw, `77.8%` yield, `18.0 lb` case), dino ribs (`1.0 lb` chuck plate, `12/case`), and house sausage (`~60 lb` stuffed batch, `1–3` casing blowouts, `0.85` smoke yield) across Python analytics, `KITCHEN_UNIT_SPECS`, and calculators.
+- **Owner Service Policy Alignment:** Documented `6 oz` fill inside `8 oz` deli containers for sides and on-request-only `1.5 oz` BBQ/mustard sauce cups.
+- **4-Bucket Full COGS & SQLite Order Counts:** Added Bucket 4 Pit & Kitchen Consumables (`$0.64/plate`) to `cost_engine.py` and `plate_bom_line_item_report.py`; replaced static ticket-count proxy with locked SQLite order counts when available; sorted vendor CSVs by parsed max `Invoice Date`.
+- **Frontend Performance & Resilience:** Lazy-rendered forecasting subtabs on activation, replaced silent JS `catch` blocks with `safeResizePlot()` / `recordWarning()`, switched `app.js` date stepping to `ShopTime` (`America/New_York`), and hardened D3/Plotly `NaN` & container-visibility guards.
+
+### Security
+- **Vault & Plaintext Isolation:** Relocated plaintext `plate_cost_explorer.json` out of public analytics directories into gitignored `data/reports/` (`0600`), upgraded WebCrypto PBKDF2 to `600,000` iterations, stripped hardcoded wholesale cooked costs from `agent/yield_auditor.ts`, and added `.agents/hooks/pre_commit_security_check.py`.
+- **HTTP & CSP Hardening:** Shared `scripts/shared_http_security.py` handler for local/E2E servers, enforced CSP (`frame-ancestors 'none'`, `object-src 'none'`, `base-uri 'self'`) in `nginx_staging.conf` and `index.html`, and hardened DB/backup/archive permissions (`0600`/`0700`).
+
+### Fixed
+- Normalized Clover milli-pounds per line item in SQL before 90-day `SUM(quantity)` in `advanced_analytics.py`, converted unit-counted sandwiches to Floor v3 cooked lbs in `menu_map.py`, and isolated `test_pipeline.py` to `TemporaryDirectory()`.
+
+---
+
+## [2.3.0 – 2.4.7] — 2026-11-10 to 2026-12-09
+
+### Added
+- **Shop Reports & Executive Brief:** Consolidated Daily Executive Brief, Quick-Wind velocity alerts, and supplier info in `#subtab-view-reports`.
+- **Encrypted Plate Cost Explorer:** Client-side AES-256-GCM vault (`plate_cost_vault.enc.json`) unlocked with dedicated `PLATE_VAULT_PASSPHRASE`.
+- **Catering & Multi-Meat Calculators:** Added `modules/forecaster/catering_calc.js`, `modules/recipes/sausage_calc.js` blowout modeling, and `modules/shared/resilience.js` offline/storage resilience.
+- **Automated Pipeline & CI Hygiene:** Added `scripts/bump_asset_versions.py`, `scripts/verify_payload_hygiene.py`, `scripts/verify_asset_paths.py`, and `flock`-guarded `scripts/cron_smokehouse_pipeline.sh`.
+
+---
+
 ## [2.2.4] — 2026-11-07
 
 ### Changed

@@ -69,4 +69,29 @@ test.describe('Full COGS Card & Adjacent Layout', () => {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2);
     expect(overflow).toBe(false);
   });
+
+  test('renders Closed Monday ($0 Closed) cleanly with zero console errors', async ({ page }) => {
+    const consoleErrors = [];
+    page.on('console', msg => {
+      if (msg.type() === 'error') consoleErrors.push(msg.text());
+    });
+    page.on('pageerror', err => consoleErrors.push(err.message));
+
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/');
+    await page.click('.mobile-bottom-nav-btn[data-tab="forecasting-analytics"]');
+
+    const dateInput = page.locator('#forecast-date-picker');
+    if (await dateInput.count()) {
+      await dateInput.fill('2026-11-30'); // Closed Monday
+      await dateInput.dispatchEvent('change');
+      await page.waitForTimeout(300);
+    }
+
+    const fullCard = page.locator('#kpi-card-full-cogs-container');
+    await expect(fullCard).toBeVisible();
+    const text = await fullCard.innerText();
+    expect(text).not.toMatch(/NaN|Infinity/i);
+    expect(consoleErrors).toEqual([]);
+  });
 });
