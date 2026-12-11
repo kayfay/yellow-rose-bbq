@@ -9,9 +9,9 @@ test.describe('Payload Resilience, Offline & Security Hygiene', () => {
     expect(Date.now() - t0).toBeLessThan(2500);
 
     // ARIA tablist + arrow key navigation
-    const tablist = page.locator('.tab-nav-container[role="tablist"]');
-    await expect(tablist).toHaveCount(1);
-    await expect(page.locator('.mobile-bottom-nav-btn[data-tab="sausage-tracker"]')).toHaveAttribute('role', 'tab');
+    const primaryNav = page.locator('nav.mobile-bottom-nav[aria-label="Primary Navigation"]');
+    await expect(primaryNav).toHaveCount(1);
+    await expect(page.locator('.mobile-bottom-nav-btn[data-tab="sausage-tracker"]')).toHaveAttribute('aria-selected', 'true');
 
     // validatePayload warns cleanly on malformed payload without throwing
     const validation = await page.evaluate(() => window.YRB_RESILIENCE.validatePayload({}));

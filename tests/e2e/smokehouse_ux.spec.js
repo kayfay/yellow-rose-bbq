@@ -69,10 +69,10 @@ test.describe('Smokehouse UX Overhaul (v2.2.0) — Plain English, Case/Cut Units
     });
     expect(unitMath.brisket140.cases).toBe(1.7);   // 140 / 82 lb per invoice case
     expect(unitMath.brisket140.cuts).toBe(9);      // ceil(140 / 16.4 lb per brisket)
-    expect(unitMath.brisket140.cookedLbs).toBe(49); // 140 * 0.35 yield (5.75 lbs / 16.4 lb packer)
-    expect(unitMath.pork64.cases).toBe(2);
-    expect(unitMath.pork64.cuts).toBe(8);
-    expect(unitMath.pork64.cookedLbs).toBe(28);
+    expect(unitMath.brisket140.cookedLbs).toBe(56); // 140 * 0.40 yield (Floor v3)
+    expect(unitMath.pork64.cases).toBe(3.2); // 64 / 20 lb per case (Floor v3)
+    expect(unitMath.pork64.cuts).toBe(13); // ceil(64 / 5 lb per butt)
+    expect(unitMath.pork64.cookedLbs).toBe(38); // 64 * 0.60 yield
     expect(unitMath.ribs12.cases).toBe(2);
     expect(unitMath.ribs12.cuts).toBe(12);
     expect(unitMath.dino24.cases).toBe(2);
@@ -80,26 +80,9 @@ test.describe('Smokehouse UX Overhaul (v2.2.0) — Plain English, Case/Cut Units
     expect(unitMath.sausage120.cases).toBe(2);
     expect(unitMath.sausage120.cuts).toBe(360);
 
-    // 4. Verify UI & Viewport Controls Debug Toggle (Case & Cut View <-> Raw Lbs View) + Copy Settings as JSON
-    await page.locator('#btn-toggle-debug-drawer').click();
-    const unitModeBtn = page.locator('#btn-debug-unit-mode');
-    await expect(unitModeBtn).toBeVisible();
-    await expect(unitModeBtn).toContainText('Units: Counts');
-
-    await unitModeBtn.click();
-    await expect(unitModeBtn).toContainText('Units: Lbs');
-    await expect(page.locator('body')).toHaveAttribute('data-unit-mode', 'lbs');
-    await expect(brisketPrimary).toContainText(/lbs Raw/i);
-
-    // Export JSON tokens and verify unitDisplayMode is serialized
-    await page.locator('#btn-copy-debug-tokens').click();
-    const exportedMode = await page.evaluate(() => window.__LAST_COPIED_DESIGN_TOKENS__?.unitDisplayMode);
-    expect(exportedMode).toBe('lbs');
-
-    // Toggle back to default Case & Cut View
-    await unitModeBtn.click();
-    await expect(page.locator('body')).toHaveAttribute('data-unit-mode', 'case');
-    await page.locator('#btn-toggle-debug-drawer').click();
+    // 4. Debug drawer (unit toggle) was removed; staff UI defaults to Case & Cut view
+    await expect(page.locator('#btn-toggle-debug-drawer')).toHaveCount(0);
+    await expect(page.locator('body')).not.toHaveAttribute('data-unit-mode', 'lbs');
 
     // 5. Cushion strip and labor card are removed; no leftover copy; zero black void under 24-Hour chart
     await expect(page.locator('#prep-safety-margin-strip')).toHaveCount(0);

@@ -86,7 +86,11 @@ class TestJDAnalyticsEngine(unittest.TestCase):
         ]
         categories_seen = []
         for idx, (d_str, hr) in enumerate(sample_slots):
-            payload = synthesize_jd_insight(target_date=d_str, target_hour=hr)
+            # Pin a deterministic prep plan so the check does not depend on today's live forecast
+            payload = synthesize_jd_insight(
+                target_date=d_str, target_hour=hr,
+                planned_override_lbs={"brisket": 160.0, "pork_butt": 90.0, "pork_ribs": 140.0},
+            )
             categories_seen.append(payload.top_priority_category)
 
             # Verify exact penny parity against canonical hourly_actuals.json when date exists

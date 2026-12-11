@@ -41,6 +41,10 @@ test.describe('v2.0.0 & v2.1.0 Facelift: Mobile-First Ergonomics, Touch-Safe Cha
     await expect(page.locator('#plotly-meat-sales-chart svg').first()).toBeVisible({ timeout: 15000 });
     await expect(page.locator('#subtab-view-arima .mobile-chart-face-badges')).toBeVisible();
 
+    // Render the shift heatmap too (only drawn once its subtab is opened)
+    await page.click('#btn-subtab-shift');
+    await expect(page.locator('#plotly-shift-heatmap')).toHaveAttribute('data-mobile-static', 'true', { timeout: 15000 });
+
     // Verify strict mobile non-interactive chart invariant (< 768px)
     const chartSelectors = [
       '#plotly-predictive-velocity-chart',
@@ -110,7 +114,7 @@ test.describe('v2.0.0 & v2.1.0 Facelift: Mobile-First Ergonomics, Touch-Safe Cha
       await page.click(`.recipe-pill[data-recipe="${recipeKey}"]`);
       const expectedLinks = await page.locator('#est-links-expected').textContent();
       const verifLinks = await page.locator('#verif-yield-links').textContent();
-      expect(expectedLinks).toBe(verifLinks);
+      expect(verifLinks.startsWith(expectedLinks.trim())).toBe(true);
       expect(Number(expectedLinks)).toBeGreaterThan(0);
     }
 

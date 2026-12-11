@@ -2,6 +2,9 @@
 cat << 'PY_EOF' > /tmp/yrb_test_server.py
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 import sys
+import os
+sys.path.insert(0, os.path.join(os.environ.get('YRB_ROOT', os.getcwd()), 'scripts'))
+from shared_http_security import is_forbidden_path
 
 class NoCacheHandler(SimpleHTTPRequestHandler):
     BLOCKED_EXTENSIONS = (
@@ -12,14 +15,7 @@ class NoCacheHandler(SimpleHTTPRequestHandler):
     BLOCKED_FILES = {"plate_cost_explorer.json", "telegram_state.json"}
 
     def do_GET(self):
-        clean_path = self.path.split("?")[0]
-        parts = [seg for seg in clean_path.split("/") if seg]
-        if (
-            any(seg in self.BLOCKED_DIRS or seg.startswith(".") for seg in parts)
-            or (parts and parts[-1] in self.BLOCKED_FILES)
-            or clean_path.lower().endswith(self.BLOCKED_EXTENSIONS)
-            or clean_path.startswith("/clover_api/data/")
-        ):
+        if is_forbidden_path(self.path):
             self.send_response(403)
             self.end_headers()
             return

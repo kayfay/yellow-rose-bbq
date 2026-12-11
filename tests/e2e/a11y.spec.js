@@ -27,9 +27,8 @@ test.describe('Accessibility & Staff-Site Hygiene', () => {
       await expect(page.locator(`label[for="${id}"]`)).toHaveCount(1);
     }
 
-    // Verify debug drawer button has aria-expanded and aria-controls
-    await expect(page.locator('#btn-toggle-debug-drawer')).toHaveAttribute('aria-expanded', 'false');
-    await expect(page.locator('#btn-toggle-debug-drawer')).toHaveAttribute('aria-controls', 'design-debug-drawer');
+    // Debug drawer was removed from the staff UI
+    await expect(page.locator('#btn-toggle-debug-drawer')).toHaveCount(0);
 
     // Verify 200% zoom equivalent (640px width) keeps primary heading visible and unclipped
     await page.setViewportSize({ width: 640, height: 800 });
