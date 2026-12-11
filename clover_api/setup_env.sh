@@ -29,7 +29,8 @@ fi
 echo "[3/4] Installing Polars, XGBoost, Scikit-Learn, Plotly, and API clients..."
 source "$VENV_DIR/bin/activate"
 pip install --upgrade pip
-pip install polars pandas plotly statsmodels requests python-dotenv xgboost scikit-learn holidays openmeteo-requests requests-cache retry-requests
+pip install -r requirements.txt
+[ -f .env ] && chmod 0600 .env
 
 echo "[4/4] Environment Provisioning Complete!"
 echo "To activate the environment manually, run: source clover_api/.venv/bin/activate"

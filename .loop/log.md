@@ -1044,3 +1044,11 @@
   - Raised base `font-size` in `style.css` from `13px` to `16px` and bumped `?v=` asset hash in `index.html`.
   - Added `test_monday_closed_zero_revenue_and_prep_in_dashboard` to `clover_api/tests/test_forecaster_invariants.py` and `test_floor_v3_sandwiches_and_rosebuds_classification` to `clover_api/tests/test_menu_map.py`.
 - **Verification:** `pre_commit_security_check.py` PASS (`payloads.js` 463.9 KB); `npm run check` PASS; `test_forecaster_invariants.py` + `test_menu_map.py` + `test_ro_sqlite_enforcement.py` 10/10 OK.
+
+## 2026-12-10 · Wave 67 (Security P2/P3 Mode Normalization, setup_env.sh Hardening & Zero-CDN/Bypass Checks)
+- **Progress:** 319/500 tasks complete (+8 Security tasks: `IMP-481`, `IMP-484`, `IMP-485`, `IMP-487`..`IMP-489`, `IMP-493`, `IMP-495`).
+- **Changes:**
+  - `clover_api/setup_env.sh`: switched to `pip install -r requirements.txt` and added `[ -f .env ] && chmod 0600 .env`.
+  - Normalized `CNAME` to `0644`, shell scripts (`run_tests.sh`, `cron_smokehouse_pipeline.sh`, `setup_hourly_cron.sh`, `test_staging_suite.sh`) to `0755`, and workspace dirs (`scripts/`, `modules/`, `clover_api/`, `tests/`) from `0775` to `0755`.
+  - Verified zero external CDN `<script>`/`<link>` tags in `index.html`, zero tracked `rclone` configs, and URL-encoded bypass assertions (`/%2eenv`, `/clover_api/analytics/plate_cost_explorer%2ejs%6fn`) in `test_public_bundle_zero_leak.py`.
+- **Verification:** `test_public_bundle_zero_leak.py` 3/3 OK; `pre_commit_security_check.py` PASS (`payloads.js` 463.9 KB).

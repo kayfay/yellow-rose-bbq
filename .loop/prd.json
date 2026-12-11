@@ -4814,7 +4814,7 @@
       "description": "Verify clover_api/setup_env.sh sets chmod 0600 on created .env files immediately.",
       "failure_mode": "Default umask creates world-readable 0644 .env.",
       "acceptance_criteria": "Script runs umask 077 and chmod 0600 .env.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-482",
@@ -4844,7 +4844,7 @@
       "description": "Verify sync_trigger Worker never logs GITHUB_TOKEN or response bodies containing auth headers.",
       "failure_mode": "Cloudflare Worker logs could leak tokens on error.",
       "acceptance_criteria": "Logs only HTTP status code and workflow name.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-485",
@@ -4854,7 +4854,7 @@
       "description": "Verify rclone config path and OAuth tokens live outside repo (never committed) with mode 0600.",
       "failure_mode": "rclone.conf contains Google Drive OAuth refresh tokens.",
       "acceptance_criteria": "Confirmed outside repo and in .gitignore.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-486",
@@ -4874,7 +4874,7 @@
       "description": "Normalize CNAME file mode from 0755 to 0644.",
       "failure_mode": "Static text file should not have executable bit.",
       "acceptance_criteria": "stat -c '%a' CNAME == 644.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-488",
@@ -4884,7 +4884,7 @@
       "description": "Normalize shell script modes (run_tests.sh, cron_smokehouse_pipeline.sh, setup_hourly_cron.sh, test_staging_suite.sh) from 0664 to 0755.",
       "failure_mode": "Executable scripts deviate from 0755 repo convention.",
       "acceptance_criteria": "stat -c '%a' reports 755 for all 4 scripts.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-489",
@@ -4894,7 +4894,7 @@
       "description": "Normalize group-writable 0775 directories across workspace to 0755 (keeping backups/ 0700 and data/vendor_invoices/reports 0700).",
       "failure_mode": "0775 deviates from 0755 directory convention.",
       "acceptance_criteria": "All non-private directories are 0755; private dirs 0700.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-490",
@@ -4934,7 +4934,7 @@
       "description": "Ensure zero external CDN <script> or <link> tags load third-party JS/CSS without Subresource Integrity (SRI).",
       "failure_mode": "Third-party CDN compromise could inject JS into staff dashboard.",
       "acceptance_criteria": "All JS/CSS assets are self-hosted or carry SRI hashes.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-494",
@@ -4954,7 +4954,7 @@
       "description": "Add URL-encoded bypass test cases (/%2eenv, /clover_api/analytics/plate_cost_explorer%2ejs%6fn) to security test suite.",
       "failure_mode": "Existing test only checked plain /.env and ignored 200 status.",
       "acceptance_criteria": "All encoded/HEAD bypass attempts assert HTTP 403.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-496",
