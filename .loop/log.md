@@ -1226,3 +1226,11 @@
   - Added explicit `touch-action: pan-y;` on `#time-travel-slider, #weight-slider` in `style.css` and bumped `?v=` hash in `index.html`.
   - Verified pure `bucket_orders(rows)` helper in `clover_api/analytics/hourly_actuals.py` and declarative `MENU_GROUPS` in `clover_api/menu_map.py`.
 - **Verification:** `pre_commit_security_check.py` PASS (`463.8 KB`); `npm run check` PASS; `access_agent` 8/8 PASS + check PASS.
+
+## 2026-12-11 · Wave 95 (Floor v3 Pork Butt Backtest, Drift Test Log Isolation & Questionnaire Cross-Link)
+- **Progress:** 434/500 tasks complete (+4 tasks: `IMP-090`, `IMP-367`, `IMP-368`, `IMP-384`).
+- **Changes:**
+  - `scripts/verify_pork_butt_backtest.py`: updated assertions to Floor v3 `5.0 lb` raw, `0.60` yield, `3.0 lb` cooked/butt.
+  - `scripts/verify_all_forecasts.py`: set `log_to_stream=False` on synthetic drift test so it never pollutes `.loop/log.md`.
+  - `OPERATIONAL_QUESTIONNAIRE.md`: added Floor Investigation v3 SSoT resolution banner cross-linking `.loop/patterns.md` and `unit_conversions.py`.
+- **Verification:** `py_compile` PASS; `pre_commit_security_check.py` PASS (`463.8 KB`).

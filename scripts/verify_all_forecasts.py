@@ -87,7 +87,7 @@ def test_paired_drift_detection():
 
     # Case C: True operational breach (actual = 8.0, proj = 24.0; err = 200% > 25%, diff = 16.0 >= 2.0 deadband)
     res_breach = engine.evaluate_paired_drift(
-        "turkey", actual=8.0, projected=24.0, log_to_stream=True,
+        "turkey", actual=8.0, projected=24.0, log_to_stream=False,
         context_note="CoVe Tier 1 Simulated Operational Drift Breach"
     )
     assert res_breach["is_drift"] is True

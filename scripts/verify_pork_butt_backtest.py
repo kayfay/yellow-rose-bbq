@@ -25,9 +25,9 @@ BANNED_JARGON = ("z-score", "sigma", "variance", "dow base", "safety buffer", "m
 
 def main():
     spec = UNIT_CONVERSIONS["pork_butt"]
-    assert spec["raw_lbs_per_unit"] == 8.0, f"Expected 8.0 raw lbs, got {spec['raw_lbs_per_unit']}"
-    assert spec["cook_yield"] == 0.44, f"Expected 0.44 cook_yield, got {spec['cook_yield']}"
-    assert spec["lbs_per_unit"] == 3.52, f"Expected 3.52 cooked lbs/butt, got {spec['lbs_per_unit']}"
+    assert spec["raw_lbs_per_unit"] == 5.0, f"Expected 5.0 raw lbs (Floor v3), got {spec['raw_lbs_per_unit']}"
+    assert spec["cook_yield"] == 0.60, f"Expected 0.60 cook_yield (Floor v3), got {spec['cook_yield']}"
+    assert spec["lbs_per_unit"] == 3.0, f"Expected 3.0 cooked lbs/butt (Floor v3), got {spec['lbs_per_unit']}"
     assert spec["units_per_case"] == 4, f"Expected 4 butts/case, got {spec['units_per_case']}"
     assert spec["lbs_per_case"] == 32.0, f"Expected 32.0 lbs/case, got {spec['lbs_per_case']}"
 

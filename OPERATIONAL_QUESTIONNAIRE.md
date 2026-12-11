@@ -1,5 +1,7 @@
 # Texas BBQ Operations & Prep Questionnaire
 
+> **Status (2026-12-10 — Resolved by Floor Investigation v3 SSoT):** Yield, cut-weight, side container (`6 oz` fill in `8 oz` deli container), on-request-only `1.5 oz` sauce cup, and sausage batch (`~60 lb` stuffed, `1–3` blowouts) questions below are resolved in `.loop/patterns.md` and `clover_api/analytics/unit_conversions.py`.
+
 This document captures operational preferences, pitmaster shift schedules, menu cuts, and smoker constraints to fine-tune the prep target and forecasting algorithms for your Texas BBQ pit operations.
 
 ---

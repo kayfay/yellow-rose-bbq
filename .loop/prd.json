@@ -904,7 +904,7 @@
       "description": "Cross-link answered Floor v3 items in OPERATIONAL_QUESTIONNAIRE.md so resolved questions are marked closed.",
       "failure_mode": "Resolved operational questions remain open, risking duplicate floor audits.",
       "acceptance_criteria": "Answered items are tagged [RESOLVED - Floor v3] with references.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-091",
@@ -3674,7 +3674,7 @@
       "description": "Ensure verify_all_forecasts.py redirects drift alert tests to tempfile instead of .loop/log.md or logs/.",
       "failure_mode": "Repeated test runs pollute persistent log files.",
       "acceptance_criteria": "verify_all_forecasts.py writes test alerts to tempfile only.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-368",
@@ -3684,7 +3684,7 @@
       "description": "Ensure verify_ml_analytics.py uses read-only DB mode and exits 0 cleanly in CI without live DB.",
       "failure_mode": "Assumes local DB exists when run in CI.",
       "acceptance_criteria": "Degrades cleanly with synthetic fixture in CI.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-369",
@@ -3844,7 +3844,7 @@
       "description": "Update verify_pork_butt_backtest.py to Floor v3 5 lb raw -> 3 lb usable pork butt spec.",
       "failure_mode": "Backtest verifier still asserts legacy 8 lb / 0.44 pork butt spec.",
       "acceptance_criteria": "Exits 0 against Floor v3 pork butt spec.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-385",
