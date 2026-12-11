@@ -525,58 +525,8 @@
     ]
   },
   "2026-12-11": {
-    "captured_at": "2026-12-11T09:51:42.608543-05:00",
+    "captured_at": "2026-12-11T10:00:25.589146-05:00",
     "hourly_forecast": [
-      {
-        "hour": 0,
-        "predicted_orders": 0.0,
-        "predicted_revenue": 0.0
-      },
-      {
-        "hour": 1,
-        "predicted_orders": 0.0,
-        "predicted_revenue": 0.0
-      },
-      {
-        "hour": 2,
-        "predicted_orders": 0.0,
-        "predicted_revenue": 0.0
-      },
-      {
-        "hour": 3,
-        "predicted_orders": 0.0,
-        "predicted_revenue": 0.0
-      },
-      {
-        "hour": 4,
-        "predicted_orders": 0.0,
-        "predicted_revenue": 0.0
-      },
-      {
-        "hour": 5,
-        "predicted_orders": 0.0,
-        "predicted_revenue": 0.0
-      },
-      {
-        "hour": 6,
-        "predicted_orders": 0.0,
-        "predicted_revenue": 0.0
-      },
-      {
-        "hour": 7,
-        "predicted_orders": 0.1,
-        "predicted_revenue": 0.0
-      },
-      {
-        "hour": 8,
-        "predicted_orders": 0.0,
-        "predicted_revenue": 0.0
-      },
-      {
-        "hour": 9,
-        "predicted_orders": 0.0,
-        "predicted_revenue": 0.0
-      },
       {
         "hour": 10,
         "predicted_orders": 0.5,
@@ -639,6 +589,11 @@
       },
       {
         "hour": 22,
+        "predicted_orders": 0.0,
+        "predicted_revenue": 0.0
+      },
+      {
+        "hour": 23,
         "predicted_orders": 0.0,
         "predicted_revenue": 0.0
       }

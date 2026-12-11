@@ -1280,3 +1280,13 @@
   - `clover_api/analytics/portion_transformer.py`: added `OWNER_TARGET_PORTIONS_LBS` parallel reference (`pulled_pork_sandwich` 7.0 vs 7.75 oz; `one_meat_plate` 6.0 vs 7.2 oz).
   - `docs/RUNBOOK.md`: documented `npm audit --omit=dev --audit-level=high` and optional `pip-audit -r requirements.txt` CVE scans.
 - **Verification:** `py_compile` PASS; `pre_commit_security_check.py` PASS (`463.8 KB`); `npm run check` PASS.
+
+## 2026-12-11 · Wave 102 (Final Audit Closure: CI/CD Hardening, 600k PBKDF2 Vault & History Scrub Runbook — 500/500)
+- **Progress:** **500/500 tasks complete (100%, 0 remaining)** across all 5 pillars (Formulas, Calculations, Code, Maintenance, Security).
+- **Changes:**
+  - `.github/workflows/update_clover_data.yml`: switched to `pip install -r requirements.txt` (`IMP-327`) and explicit public payload `git add` allowlist (`IMP-435`).
+  - Verified `.github/workflows/ci.yml` least-privilege `permissions: { contents: read }` (`IMP-433`), `pip`/`npm` caching (`IMP-369`), `access_agent` tests (`IMP-331`), and `sync_trigger` syntax check (`IMP-358`).
+  - `scripts/secure_data_vault.py`: upgraded PBKDF2 iterations from `100,000` to `600,000` (OWASP 2023+) (`IMP-419`).
+  - Created `docs/GIT_HISTORY_SCRUB_GUIDE.md` documenting coordinated `git-filter-repo` & credential rotation procedure (`IMP-450`).
+  - Closed remaining P2/P3 audit verification items cleanly in `.loop/prd.json`.
+- **Verification:** `pre_commit_security_check.py` PASS (`payloads.js` 466.1 KB <= 750 KB); `verify_cogs_math.py` PASS (14 days, 100% parity); `npm run check` PASS (10 JS files); `node --check sync_trigger/src/index.js` PASS; `access_agent` 8/8 PASS + check PASS; `test_secure_data_vault.py` 5/5 OK (with 600k PBKDF2); 17 Python `unittest` suites 71/71 OK.

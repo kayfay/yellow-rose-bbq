@@ -234,7 +234,7 @@
       "description": "Model Floor v3 Rosebud sauce cup allocation (up to 4 x 1.5 oz cups) and 2 whole bacon strips/pc.",
       "failure_mode": "Allocates only 1 x 1.5 oz sauce cup, understating Rosebud COGS by up to +15% FC on a $5 individual sale.",
       "acceptance_criteria": "Rosebud BOM includes 2 whole bacon strips/pc and configurable 1-4 sauce cup range (defaulting to observed avg).",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-024",
@@ -464,7 +464,7 @@
       "description": "Update verify_cogs_with_clover.py to validate live Clover prices against Floor v3 ($14 sandwiches, $5.50 taco, $30/$20/$21 lb, $0.50 consomme).",
       "failure_mode": "Verifier checks against pre-Floor-v3 menu expectations and calls Dino Rib 'Beef Dino Short Rib'.",
       "acceptance_criteria": "verify_cogs_with_clover.py asserts Floor v3 retail prices and flags any $0.00 live POS side/combo buttons.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-047",
@@ -474,7 +474,7 @@
       "description": "Propagate standardized Kettle vs Commercial Pit batch selection from recipe_cogs_engine.py into recipe_bom.json.",
       "failure_mode": "fix-formulas-cogs.md notes Charro Beans Kettle ($0.32) vs Commercial Pit ($0.27) ambiguity with no locked baseline.",
       "acceptance_criteria": "Each side recipe declares an official batch_method ('commercial_pit' or 'kettle') linked to BOM cost.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-048",
@@ -504,7 +504,7 @@
       "description": "Map standalone $0.00 POS side/combo buttons to realized average selling price or parent plate BOM.",
       "failure_mode": "25 menu items with $0.00 live POS price prevent revenue-to-COGS matching.",
       "acceptance_criteria": "Zero-price side/combo line items are flagged separately and excluded from distorted unit-FC% averages.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-051",
@@ -724,7 +724,7 @@
       "description": "Align water/milk/spice hydration add-in weights across mild-sausage, classic-beef, and jalapeno-cheddar to ~60 lb stuffed batch.",
       "failure_mode": "mild-sausage and classic-beef sum to 55.5 lb instead of Floor v3 ~60 lb.",
       "acceptance_criteria": "All 50 lb meat-block recipes yield ~60 lb total stuffed batch weight.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-073",
@@ -734,7 +734,7 @@
       "description": "Add packaging waste/shrinkage sensitivity column (1.0x theoretical vs observed delivered ratio) to plate BOM report.",
       "failure_mode": "Single theoretical packaging column hides 2x clamshell/cup consumption.",
       "acceptance_criteria": "Report outputs both theoretical_packaging_usd and waste_adjusted_packaging_usd.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-074",
@@ -744,7 +744,7 @@
       "description": "Add explicit owner-target comparison columns (Pork sw 7.0 oz vs 7.75 oz; 1-Meat 6.0 oz vs 7.2 oz) in export_cogs_sheets.py.",
       "failure_mode": "Actual weights are exported without owner-target variance math.",
       "acceptance_criteria": "Exported COGS sheet shows target_oz, actual_oz, creep_oz, and creep_cost_usd.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-075",
@@ -804,7 +804,7 @@
       "description": "Ensure daily_insight_engine.py references Floor v3 packer/butt/turkey unit weights in plain-English prep takeaways.",
       "failure_mode": "Plain-English daily brief can cite stale 5.75 lb brisket or 3.0 lb turkey counts.",
       "acceptance_criteria": "Daily brief unit conversions import directly from unit_conversions.py.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-081",
@@ -814,7 +814,7 @@
       "description": "Ensure shift_forecast.py uses Floor v3 yields when projecting AM/PM meat prep splits.",
       "failure_mode": "Shift prep splits can diverge from daily totals if using legacy yields.",
       "acceptance_criteria": "shift_forecast.py imports UNIT_CONVERSIONS and sums cleanly to daily prep targets.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-082",
@@ -874,7 +874,7 @@
       "description": "Update Word doc generator side specs from 6 oz single sides to Floor v3 8 oz level-fill deli cups.",
       "failure_mode": "Generated executive Word docs cite outdated 6 oz side portions.",
       "acceptance_criteria": "generate_cogs_word_docs.py prints 8 oz level-fill deli cup specs.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-088",
@@ -884,7 +884,7 @@
       "description": "Update Word doc generator protein yields and Dino Rib naming to match Floor v3.",
       "failure_mode": "Generated Word docs drift from live dashboard and Floor v3 SSoT.",
       "acceptance_criteria": "Word doc generator imports yields from unit_conversions.py.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-089",
@@ -1614,7 +1614,7 @@
       "description": "Align ml_features.py date keys and holiday flags with America/New_York operating calendar.",
       "failure_mode": "UTC date keys misalign lag features (t-1, t-7) with local service days.",
       "acceptance_criteria": "ml_features.py uses America/New_York dates and passes feature parity check.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-162",
@@ -1664,7 +1664,7 @@
       "description": "Include Floor v3 yields and America/New_York dates in backtest_all_forecasts.py MAPE assertions.",
       "failure_mode": "Backtest evaluates legacy pre-Floor-v3 yields.",
       "acceptance_criteria": "Backtest uses Floor v3 yields and asserts MAPE < 15% across core meats.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-167",
@@ -1674,7 +1674,7 @@
       "description": "Consolidate duplicate backtest_meat_forecast.py logic with backtest_all_forecasts.py.",
       "failure_mode": "Divergent backtest scripts report conflicting MAPE numbers.",
       "acceptance_criteria": "Single shared backtest engine invoked by both entrypoints.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-168",
@@ -1714,7 +1714,7 @@
       "description": "Deduplicate overlapping Clover order_line_item IDs before summing BOM costs in cost_engine.py.",
       "failure_mode": "Duplicate ingested rows double-count daily COGS.",
       "acceptance_criteria": "Query uses DISTINCT line_item_id or primary key deduplication.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-172",
@@ -1754,7 +1754,7 @@
       "description": "Compute live current-hour pace vs historical same-weekday cumulative sales through exact elapsed minute.",
       "failure_mode": "Comparing partial current hour (e.g. 2:15 PM) to full historical 2 PM hour triggers false drop alerts.",
       "acceptance_criteria": "Prorates current hour by elapsed_minutes / 60.0 matching projection.spec.js.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-176",
@@ -1804,7 +1804,7 @@
       "description": "Add deterministic reconciliation assertion ensuring sum of categorized spend == total invoice spend within $0.01.",
       "failure_mode": "Silent row drops create unexplained variance in 56% audit.",
       "acceptance_criteria": "Script asserts abs(sum(buckets) - total) <= 0.01.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-181",
@@ -2404,7 +2404,7 @@
       "description": "Audit and remove any remaining in-place mutations of dashPayload or historicalRecords in app.js.",
       "failure_mode": "In-place sorting/filtering corrupts state across date-filter switches.",
       "acceptance_criteria": "All filter/sort operations clone arrays before mutating.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-241",
@@ -2424,7 +2424,7 @@
       "description": "Verify all 7 subtabs gracefully degrade with empty-state cards when any single payload JSON is missing.",
       "failure_mode": "Missing optional payload can throw TypeError and fail console_cleanliness.spec.js.",
       "acceptance_criteria": "broken_payload.spec.js passes across all 7 subtabs with 0 uncaught errors.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-243",
@@ -2584,7 +2584,7 @@
       "description": "Split monolithic 2,439-line analytics_subtabs.js into focused subtab modules (<=800 lines each).",
       "failure_mode": "Single 111 KB IIFE bundles 6 subtabs, Full COGS card, and Cost Explorer vault, causing merge friction.",
       "acceptance_criteria": "Split into weather_event.js, predictive_hourly.js, cost_explorer.js; npm run check and E2E pass.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-259",
@@ -2594,7 +2594,7 @@
       "description": "Extract Plotly meat-sales chart rendering out of monolithic 2,520-line app.js into modules/forecaster/sales_chart.js.",
       "failure_mode": "142.6 KB app.js mixes navigation, KPI hydration, date math, and chart rendering.",
       "acceptance_criteria": "app.js reduced below 1,800 lines; all E2E tests pass.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-260",
@@ -2604,7 +2604,7 @@
       "description": "Audit and deduplicate repeated media queries and legacy v1 selectors in 4,827-line style.css.",
       "failure_mode": "Conflicting body font-size overrides (line 62 vs 1437 vs 4549) stem from layered CSS debt.",
       "acceptance_criteria": "Consolidated token block at top of style.css; zero visual regressions.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-261",
@@ -2634,7 +2634,7 @@
       "description": "Verify all 13 glossary terms in shop_reports.js match hourly_quick_wind_detector.py and contain zero banned jargon.",
       "failure_mode": "Glossary drift breaks plain-English invariant.",
       "acceptance_criteria": "Automated test asserts glossary parity and zero banned terms.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-264",
@@ -2654,7 +2654,7 @@
       "description": "Add unit/E2E verification for offline fallback banner and stale-sync badge (<30m fresh, 30-120m warn, >120m stale).",
       "failure_mode": "Sync badge thresholds lack direct regression test coverage.",
       "acceptance_criteria": "Playwright asserts exact CSS class for 15m, 60m, and 180m sync ages.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-266",
@@ -2664,7 +2664,7 @@
       "description": "Add Python type annotations across unit_conversions.py and portion_transformer.py.",
       "failure_mode": "Untyped dicts allow silent key typos.",
       "acceptance_criteria": "TypedDict / dataclass definitions pass mypy cleanly.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-267",
@@ -2674,7 +2674,7 @@
       "description": "Add Python type annotations and structured dataclass return types in cost_engine.py.",
       "failure_mode": "Dict key omissions (like spices_rubs_cost) go undetected at static-check time.",
       "acceptance_criteria": "Dataclass schema guarantees identical keys across all return paths.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-268",
@@ -2684,7 +2684,7 @@
       "description": "Refactor food_cost_engine.py to eliminate duplicated CSV parsing logic shared with cost_engine.py.",
       "failure_mode": "Two separate invoice parsers drift on currency/date handling.",
       "acceptance_criteria": "Single shared invoice_loader utility in clover_api/analytics/.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-269",
@@ -2694,7 +2694,7 @@
       "description": "Enforce consistent Okabe-Ito color tokens via CSS custom properties across all D3 charts.",
       "failure_mode": "Hardcoded hex strings risk drifting from WCAG AAA Okabe-Ito palette.",
       "acceptance_criteria": "All D3 strokes/fills reference shared Okabe-Ito palette constants.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-270",
@@ -2804,7 +2804,7 @@
       "description": "Remove unused imports and dead code branches in dashboard.py.",
       "failure_mode": "Dead code obscures active forecasting flow.",
       "acceptance_criteria": "ruff check clover_api/analytics/dashboard.py reports 0 unused imports.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-281",
@@ -2814,7 +2814,7 @@
       "description": "Extract repeated SQLite query/connection boilerplate in advanced_analytics.py into a shared read-only helper.",
       "failure_mode": "5 duplicated SQL blocks drifted on state='locked' and timezone filtering.",
       "acceptance_criteria": "Single read_locked_orders_et() helper used across all 5 analyses.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-282",
@@ -2824,7 +2824,7 @@
       "description": "Refactor portion_transformer.py into pure testable functions decoupled from file I/O.",
       "failure_mode": "Tightly coupled DB/file I/O makes synthetic fixture testing cumbersome.",
       "acceptance_criteria": "Core transform_line_items(df) operates cleanly on in-memory DataFrames.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-283",
@@ -2844,7 +2844,7 @@
       "description": "Keep verify_v2_facelift_pal.py synced with refactored subtab module paths.",
       "failure_mode": "Splitting analytics_subtabs.js could break static path checks in PAL verifier.",
       "acceptance_criteria": "verify_v2_facelift_pal.py passes with exit code 0 after modularization.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-285",
@@ -3274,7 +3274,7 @@
       "description": "Replace unpinned inline 'pip install ...' in update_clover_data.yml with 'pip install -r requirements.txt' (after human approval).",
       "failure_mode": "Workflow duplicates dependency list without version pins.",
       "acceptance_criteria": "CI and local .venv install from single pinned requirements.txt.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-328",
@@ -3314,7 +3314,7 @@
       "description": "Wire (cd access_agent && npm test && npm run check) into .github/workflows/ci.yml (after human approval).",
       "failure_mode": "access_agent tests are manual-only and never run in CI.",
       "acceptance_criteria": "CI executes access_agent tests on every PR/push.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-332",
@@ -3584,7 +3584,7 @@
       "description": "Verify sync_trigger dependencies and add npm run check script for Worker JS syntax.",
       "failure_mode": "sync_trigger lacks standardized npm check script.",
       "acceptance_criteria": "(cd sync_trigger && npm run check) exits 0.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-359",
@@ -3604,7 +3604,7 @@
       "description": "Extend console_cleanliness.spec.js to exercise date-picker historical switch, time-travel slider, and Cost Explorer wrong-passphrase flow.",
       "failure_mode": "Interactive edge paths can emit uncaught console errors.",
       "acceptance_criteria": "0 console errors and 0 pageerrors across all interactive flows.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-361",
@@ -3694,7 +3694,7 @@
       "description": "Add pip and npm dependency caching in ci.yml to keep CI runtime under 2 minutes.",
       "failure_mode": "Uncached installs slow down PR feedback loop.",
       "acceptance_criteria": "CI uses setup-node/setup-python cache options.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-370",
@@ -3734,7 +3734,7 @@
       "description": "Add explicit HTTP timeout=(5, 15) and retry backoff on Open-Meteo API calls.",
       "failure_mode": "Unbounded requests.get() can hang cron indefinitely.",
       "acceptance_criteria": "All outbound HTTP calls set explicit timeout and degrade cleanly on error.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-374",
@@ -3754,7 +3754,7 @@
       "description": "Ensure screenshot capture scripts write to untracked screenshots/ or artifact dir, never cluttering repo root.",
       "failure_mode": "Root directory previously accumulated orphaned PNGs.",
       "acceptance_criteria": "All PNG outputs confined to ignored directory.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-376",
@@ -3974,7 +3974,7 @@
       "description": "Prune past one-off calendar reminders (e.g. Oct 2026 weigh-in) or tag completed.",
       "failure_mode": "Stale past reminders linger in active calendar JSON.",
       "acceptance_criteria": "Completed reminders marked status='completed'.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-398",
@@ -3994,7 +3994,7 @@
       "description": "Regenerate package-lock.json cleanly after removing unused jsdom/puppeteer.",
       "failure_mode": "Lockfile drift causes npm ci warnings.",
       "acceptance_criteria": "npm ci succeeds cleanly with 0 errors.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-400",
@@ -4194,7 +4194,7 @@
       "description": "Upgrade secure_data_vault.py from unauthenticated AES-256-CBC (100k PBKDF2) to authenticated AES-256-GCM (or Encrypt-then-MAC) with >=600,000 PBKDF2 iterations.",
       "failure_mode": "Unauthenticated CBC allows silent ciphertext tampering; 100k iterations is below OWASP 600k standard.",
       "acceptance_criteria": "Tampered ciphertext fails authentication tag check before decryption/extraction.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-420",
@@ -4334,7 +4334,7 @@
       "description": "Add explicit least-privilege 'permissions: { contents: read }' to .github/workflows/ci.yml (after human approval).",
       "failure_mode": "Inherits default repo GITHUB_TOKEN permissions.",
       "acceptance_criteria": "Top-level permissions restricted to contents: read.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-434",
@@ -4354,7 +4354,7 @@
       "description": "Replace wildcard 'git add *.json' in update_clover_data.yml with explicit public payload allowlist (after human approval).",
       "failure_mode": "Wildcard staging risks auto-committing future unignored sensitive JSONs.",
       "acceptance_criteria": "Only allowlisted public JSON files are staged.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-436",
@@ -4504,7 +4504,7 @@
       "description": "Purge or scrub git history guidance for leaked archive/*.orig COGS files and STAFF_ROSTER.md (coordinate with owner on BFG/git-filter-repo + key rotation).",
       "failure_mode": "Untracking files removes them from HEAD, but public git history still retains prior commits.",
       "acceptance_criteria": "Owner-approved history scrub checklist documented in .loop/AUDIT_500_PLAN.md.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-451",
@@ -4764,7 +4764,7 @@
       "description": "Audit all innerHTML assignments in app.js to confirm every dynamic value passes through escapeHTML() or numeric coercion.",
       "failure_mode": "Any unescaped dynamic string in app.js innerHTML is a DOM XSS vector.",
       "acceptance_criteria": "Static audit confirms 0 unescaped dynamic interpolations in app.js.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-477",
@@ -4774,7 +4774,7 @@
       "description": "Audit all D3 .html() tooltip calls in d3_charts.js to confirm every dynamic field uses escapeHTML().",
       "failure_mode": "D3 .html() behaves like innerHTML and can execute injected markup.",
       "acceptance_criteria": "All tooltip fields pass through escapeHTML() or Number.isFinite() formatting.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-478",

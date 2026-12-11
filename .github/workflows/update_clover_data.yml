@@ -32,7 +32,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install polars pandas plotly statsmodels requests python-dotenv xgboost scikit-learn holidays openmeteo-requests requests-cache retry-requests pyarrow
+          pip install -r requirements.txt
 
       - name: Auto-Detect Clover Environment
         env:
@@ -84,7 +84,24 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add clover_api/analytics/*.json analytics/*.json api/analytics/*.json clover_api/analytics/payloads.js WEBSITE_MENU.md
+          git add \
+            clover_api/analytics/payloads.js \
+            clover_api/analytics/sync_status.json \
+            clover_api/analytics/dashboard_payload.json \
+            clover_api/analytics/hourly_actuals.json \
+            clover_api/analytics/historical_payload.json \
+            clover_api/analytics/daily_executive_brief.json \
+            clover_api/analytics/quick_wind_alerts.json \
+            clover_api/analytics/weather_payload.json \
+            clover_api/analytics/event_payload.json \
+            clover_api/analytics/shift_payload.json \
+            clover_api/analytics/advanced_payload.json \
+            clover_api/analytics/predictive_payload.json \
+            clover_api/analytics/menu_mix.json \
+            clover_api/analytics/full_cogs.json \
+            analytics/sync_status.json \
+            index.html \
+            WEBSITE_MENU.md 2>/dev/null || true
           
           # Only commit if there are changes
           if git diff --staged --quiet; then
