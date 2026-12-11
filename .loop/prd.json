@@ -954,7 +954,7 @@
       "description": "Remove conflicting docstring yield percentages in scripts/meat_forecast.py.",
       "failure_mode": "Docstring claims 40% brisket while code runs 0.35.",
       "acceptance_criteria": "Docstring and code constants match Floor v3.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-096",
@@ -2924,7 +2924,7 @@
       "description": "Add JSDoc typedefs for DailyExecutiveBrief and QuickWindAlert consumed by shop_reports.js.",
       "failure_mode": "Implicit JSON shapes cause subtle key-mismatch bugs.",
       "acceptance_criteria": "JSDoc comments document exact consumed payload keys.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-293",

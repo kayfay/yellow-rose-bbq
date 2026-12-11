@@ -1108,3 +1108,10 @@
   - `scripts/encrypt_plate_vault.js`: added `format_version: 'v2-gcm-600k'` (`v: 2`).
   - `d3_charts.js`: added `_d3TransitionMs()` respecting `prefers-reduced-motion: reduce`; bumped `?v=` hash in `index.html`.
 - **Verification:** `unit_conversions.py --check-parity` PASS; `secure_data_vault.py audit --json` `{"violations": 0, "compliant": true}`; `pre_commit_security_check.py` PASS; `npm run check` PASS.
+
+## 2026-12-10 · Wave 75 (Floor v3 Meat Forecast Docstring & Shop Reports JSDoc Typedefs)
+- **Progress:** 367/500 tasks complete (+2 P3 tasks: `IMP-095`, `IMP-292`).
+- **Changes:**
+  - `scripts/meat_forecast.py`: updated docstring yield percentages to Floor v3 (`77.8%` turkey, `60%` pork butt, `40%` brisket post-trim, `~60 lb` sausage batch w/ `1–3` blowouts).
+  - `modules/reports/shop_reports.js`: added `@typedef` JSDoc definitions for `DailyExecutiveBrief` and `QuickWindAlert`; bumped `?v=` hash in `index.html`.
+- **Verification:** `pre_commit_security_check.py` PASS (`463.9 KB`); `npm run check` PASS.

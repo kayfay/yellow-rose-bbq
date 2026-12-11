@@ -3,6 +3,27 @@
  * Manages the Daily Executive Brief, Sales Breakdown Bridge, Stephen Few KPI
  * Bullet Bars & Tufte 7-Day Sparklines, 10 Pitmaster Watchlist Tips, Quick Wind
  * Scan Banner, and Plain-English Glossary & Term Explainer Drawer.
+ *
+ * @typedef {Object} DailyExecutiveBrief
+ * @property {string} date - YYYY-MM-DD in America/New_York
+ * @property {string} day_full_name - Full weekday name (e.g. "Tuesday")
+ * @property {number} expected_sales_usd - Projected or actual daily sales (USD)
+ * @property {number} typical_day_sales_usd - Same-weekday baseline sales (USD)
+ * @property {number} sales_diff_usd - Expected minus typical day sales (USD)
+ * @property {number} pct_vs_typical - Percent variance vs typical day
+ * @property {number} estimated_meat_cost_usd - Estimated meat/item cost (USD)
+ * @property {number} left_after_meat_cost_usd - Sales minus meat cost (USD)
+ * @property {string} the_action - Plain-English pitmaster action recommendation
+ *
+ * @typedef {Object} QuickWindAlert
+ * @property {string} alert_id - Stable alert identifier
+ * @property {string} date - YYYY-MM-DD in America/New_York
+ * @property {number} hour - 0-23 service hour
+ * @property {string} hour_formatted - 12-hour AM/PM EST/EDT display label
+ * @property {string} severity - "info" | "warning" | "critical"
+ * @property {string} severity_badge - Short UI badge label
+ * @property {string} headline - Plain-English alert headline
+ * @property {string} recommended_pit_action - Actionable pit guidance
  */
 (function (global) {
   'use strict';

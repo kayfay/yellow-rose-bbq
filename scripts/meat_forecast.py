@@ -9,11 +9,11 @@ Implements:
    - Beef Dino Ribs (Ribs/Racks)
    - House Smoked Sausage (Batches, Lbs & Links)
    - Composed Items: Tacos & Rosebuds
-2. Culinary Yield Invariants & Pack Sizes
-   - Turkey (No-Trim Spec): 100% prep yield, 70% nominal smoke render yield.
-   - Brisket: 40% net yield (60% trim & render).
-   - Pork: 44% net yield (56% trim & render).
-   - Sausage: 85% yield, 60 lbs stuffed/batch, 3 links/lb.
+2. Culinary Yield Invariants & Pack Sizes (Floor Investigation v3 SSoT)
+   - Turkey: 4.5 lb raw -> 3.5 lb cooked (77.8% net yield, 18 lb case).
+   - Brisket: 16.4 lb raw, 30% trim saved for sausage, 40% post-trim cooked yield (6-7 lb cooked).
+   - Pork Butt: 5.0 lb raw -> ~3.0 lb usable (60% net yield, 4/case).
+   - Sausage: 85% smoke yield, ~60 lb stuffed/batch (1-3 casing blowouts), 3 links/lb.
 3. Paired Drift Detection:
    Triggers alert when (|Projected - Actual| / Actual > 0.25 AND |Projected - Actual| >= Deadband)
    OR Tracking Signal outside [-4.0, 4.0].
