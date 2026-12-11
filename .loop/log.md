@@ -1217,3 +1217,12 @@
   - `scripts/test_staging_suite.sh`: wired `verify_date_predictions.py` and `verify_sales_actuals.py`.
   - `DATA_LOCATIONS.md`: documented `analysis/` offline read-only audit scripts.
 - **Verification:** `bash -n scripts/cron_smokehouse_pipeline.sh` PASS; `pre_commit_security_check.py` PASS (`463.8 KB`); `npm run check` PASS.
+
+## 2026-12-11 · Waves 93–94 (Vendored JS SHA-256 Manifest, Wrangler Pin, Touch-Safe Sliders & Pure Bucket Helper)
+- **Progress:** 430/500 tasks complete (+6 tasks: `IMP-272`, `IMP-276`, `IMP-283`, `IMP-357`, `IMP-398`, `IMP-492`).
+- **Changes:**
+  - Created `docs/VENDOR_INTEGRITY.md` recording SHA-256 digests of vendored `d3.v7.min.js` and `plotly-2.35.2.min.js`.
+  - Pinned `wrangler` to `"3.80.0"` in `access_agent/package.json`.
+  - Added explicit `touch-action: pan-y;` on `#time-travel-slider, #weight-slider` in `style.css` and bumped `?v=` hash in `index.html`.
+  - Verified pure `bucket_orders(rows)` helper in `clover_api/analytics/hourly_actuals.py` and declarative `MENU_GROUPS` in `clover_api/menu_map.py`.
+- **Verification:** `pre_commit_security_check.py` PASS (`463.8 KB`); `npm run check` PASS; `access_agent` 8/8 PASS + check PASS.

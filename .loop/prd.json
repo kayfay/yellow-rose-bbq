@@ -2724,7 +2724,7 @@
       "description": "Verify #time-travel-slider and #weight-slider enforce touch-action: pan-y and commit only on pointerup/change.",
       "failure_mode": "Firing heavy chart re-renders on touchmove causes mobile jank.",
       "acceptance_criteria": "Event listener audit confirms pointerup/change commit only.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-273",
@@ -2764,7 +2764,7 @@
       "description": "Move MENU_GROUPS and regex patterns into a declarative data structure testable without DB access.",
       "failure_mode": "Inline conditionals make menu mapping hard to audit.",
       "acceptance_criteria": "Declarative mapping table passes 100% of menu_map unit tests.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-277",
@@ -2834,7 +2834,7 @@
       "description": "Extract pure bucket_orders_to_24h(rows) helper in hourly_actuals.py for fast deterministic unit testing.",
       "failure_mode": "Requires full SQLite file setup for simple bucketing tests.",
       "acceptance_criteria": "Pure helper tested directly on UTC/DST edge cases.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-284",
@@ -3574,7 +3574,7 @@
       "description": "Pin exact wrangler version in access_agent/package.json and verify npm audit has 0 high/critical issues.",
       "failure_mode": "Caret range ^3.80.0 can pull breaking Wrangler CLI updates.",
       "acceptance_criteria": "Exact pin + clean npm audit in access_agent/.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-358",
@@ -3984,7 +3984,7 @@
       "description": "Standardize CLI exit codes and [PASS]/[FAIL] output prefix across all active scripts/verify_*.py.",
       "failure_mode": "Inconsistent output formats complicate automated Tier 2 scoring.",
       "acceptance_criteria": "All active verifiers print [PASS]/[FAIL] summary and exit 0/1.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-399",
@@ -4924,7 +4924,7 @@
       "description": "Verify integrity/provenance of vendored d3.v7.min.js and plotly-2.35.2.min.js against official SHA-256 hashes.",
       "failure_mode": "Vendored minified JS lacks recorded checksums.",
       "acceptance_criteria": "Checksums recorded in docs/VENDOR_CHECKSUMS.txt.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-493",

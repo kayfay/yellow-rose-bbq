@@ -4825,3 +4825,8 @@ h1, h2, h3, .section-title {
     padding: 10px 12px;
   }
 }
+
+/* Touch-safe range sliders: prevent vertical scroll trapping on mobile */
+#time-travel-slider, #weight-slider {
+  touch-action: pan-y;
+}
