@@ -159,7 +159,19 @@ else
 fi
 
 # 7. Telegram Autonomous Dispatch, Dr. Cox Jittered Recaps & Inbound Interactivity
-echo "--> [7/7] Checking Dr. Cox Jittered 2:00 PM / Close Recap Window & Telegram Dispatcher (${*:-'--auto'})..."
+echo "--> [7/7] Checking Sync Staleness Watchdog, Dr. Cox Jittered Recaps & Telegram Dispatcher (${*:-'--auto'})..."
+${PYTHON_BIN} -c "
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+p = Path('clover_api/analytics/sync_status.json')
+if p.exists():
+    ts = json.loads(p.read_text()).get('last_synced_at')
+    if ts:
+        age_min = (datetime.now(timezone.utc) - datetime.fromisoformat(ts).astimezone(timezone.utc)).total_seconds() / 60.0
+        if age_min > 90.0:
+            print(f'[STALENESS WATCHDOG WARN] sync_status.json is {age_min:.1f} min old (>90m threshold)')
+" || true
 ${PYTHON_BIN} scripts/dr_cox_pacing_recap.py --checkpoint auto --banner || true
 ${PYTHON_BIN} scripts/telegram_dispatcher.py "${@:---auto}" || true
 

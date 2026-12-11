@@ -334,7 +334,7 @@
       "description": "Track Double Brisket ($0.00 live Clover upcharge) modifier volume and margin-leak impact in portion_transformer.py.",
       "failure_mode": "_parse_combo_mods ignores Double Brisket upcharge revenue gap, masking margin erosion on 2-Meat plates.",
       "acceptance_criteria": "Pipeline emits daily double_brisket_mod_count and estimated margin leak metric.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-034",
@@ -824,7 +824,7 @@
       "description": "Replace 'PENDING AMOUNT' Double Brisket modifier placeholder with parameterized model ($2.50-$3.00 scenario) in bundle script.",
       "failure_mode": "Hardcoded text note cannot be audited programmatically.",
       "acceptance_criteria": "Bundle computes exact monthly revenue recovery under +$2.50 and +$3.00 Double Brisket scenarios.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-083",
@@ -3324,7 +3324,7 @@
       "description": "Add 30-min sync staleness watchdog alerting Telegram if sync_status.json last_sync_utc > 90 minutes during open hours.",
       "failure_mode": "Silent cron failure goes unnoticed until kitchen staff report stale numbers.",
       "acceptance_criteria": "Watchdog alerts once per outage window when open-day sync age > 90m.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-333",

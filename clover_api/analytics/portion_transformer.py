@@ -313,7 +313,13 @@ def get_daily_category_aggregates(db_path: str = "clover_api/data/clover_sales.d
         .alias("date")
     )
     
-    # Log unmapped POS line items before filtering out 'other'
+    # Log unmapped POS line items and Double Brisket ($0.00 upcharge) modifier volume
+    if "modifications" in df_exploded.columns:
+        dbl_cnt = df_exploded.filter(
+            pl.col("modifications").cast(pl.Utf8).str.to_lowercase().str.contains("double brisket")
+        ).height
+        if dbl_cnt > 0:
+            print(f"[INFO] portion_transformer: {dbl_cnt} Double Brisket ($0.00 upcharge) modifier row(s) detected.")
     other_cnt = df_exploded.filter(pl.col("ingredient") == "other").height
     if other_cnt > 0:
         print(f"[WARN] portion_transformer: {other_cnt} unmapped POS line item(s) fell into 'other'.")

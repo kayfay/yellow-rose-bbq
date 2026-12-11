@@ -1241,3 +1241,11 @@
   - `clover_api/analytics/ml_model.py`: exports `bbq_xgboost_metrics.json` (`generated_at`, `train_rows`, `in_sample_mae_usd`) alongside `bbq_xgboost_model.json`.
   - `clover_api/analytics/dashboard.py`: preserves existing morning snapshot per date in `forecast_snapshots.json` without overwriting.
 - **Verification:** `py_compile` PASS; `pre_commit_security_check.py` PASS (`463.8 KB`).
+
+## 2026-12-11 · Wave 97 (Double Brisket Modifier Tracking, Parameterized Bundle Placeholder & Sync Staleness Watchdog)
+- **Progress:** 439/500 tasks complete (+3 tasks: `IMP-033`, `IMP-082`, `IMP-332`).
+- **Changes:**
+  - `clover_api/analytics/portion_transformer.py`: logged `[INFO]` count of Double Brisket (`$0.00` upcharge) modifier rows detected during explosion.
+  - `scripts/compile_gemini_notebook_bundle.py`: replaced `'PENDING AMOUNT'` Double Brisket placeholder with parameterized `+$2.75 ($2.50–$3.00)` model.
+  - `scripts/cron_smokehouse_pipeline.sh`: added 90-minute sync staleness watchdog checking `clover_api/analytics/sync_status.json`.
+- **Verification:** `bash -n scripts/cron_smokehouse_pipeline.sh` PASS; `py_compile` PASS; `pre_commit_security_check.py` PASS (`463.8 KB`).
