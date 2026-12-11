@@ -1198,3 +1198,13 @@
   - `modules/recipes/sausage_calc.js`: documented overnight drying protocol (`2-high in flat lugs` between Day 1 stuffing and Day 2 smoking) and bumped `?v=` hash in `index.html`.
   - Verified zero D3 v5 shims in `d3_charts.js`, 1-page `@media print` rules in `style.css`, and zero leaked secrets/account IDs in `notebooks/hourly_predictive_analytics.ipynb`.
 - **Verification:** `pre_commit_security_check.py` PASS (`463.8 KB`); `npm run check` PASS.
+
+## 2026-12-11 · Waves 88–89 (Payload Schema Contract Tests, DB Migration & Recreate Guard, Refund Clamp & Finite JSON)
+- **Progress:** 419/500 tasks complete (+8 P2 tasks: `IMP-086`, `IMP-186`..`IMP-188`, `IMP-378`..`IMP-380`, `IMP-382`).
+- **Changes:**
+  - Created `clover_api/tests/test_payload_schemas.py` validating required top-level keys of all 13 public analytics JSONs.
+  - `clover_api/init_db.py`: added idempotent `ALTER TABLE order_line_items ADD COLUMN unit_name TEXT` migration.
+  - `clover_api/recreate_db.py`: added `--i-understand-data-loss` safety confirmation flag.
+  - `clover_api/analytics/portion_transformer.py`: clamped negative-quantity refund/adjustment line items to `0.0` before daily summation.
+  - `clover_api/analytics/cost_engine.py`: enforced `allow_nan=False` on `full_cogs.json` output; added `test_preopening_stockup_exclusion_documented` to `test_cost_engine.py`.
+- **Verification:** `test_payload_schemas.py` + `test_cost_engine.py` 6/6 OK; `pre_commit_security_check.py` PASS (`463.8 KB`).

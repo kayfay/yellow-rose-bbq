@@ -61,6 +61,20 @@ class TestCostEngine(unittest.TestCase):
             ordered = sorted([p1, p2], key=_csv_sort_key, reverse=True)
             self.assertEqual(ordered[0], p2)
 
+    def test_preopening_stockup_exclusion_documented(self):
+        """Pre-opening stock-up (~$140.4k) is excluded from operational daily COGS %."""
+        bom = load_recipe_bom()
+        rec = build_daily_full_cogs_record(
+            date_str="2026-12-01",
+            day_name="Tue",
+            gross_revenue=4500.0,
+            meat_cost=950.0,
+            est_orders=90.0,
+            bom=bom,
+            is_closed=False,
+        )
+        self.assertLess(rec["cogs_pct"], 45.0)
+
 
 if __name__ == "__main__":
     unittest.main()

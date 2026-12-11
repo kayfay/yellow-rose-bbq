@@ -319,8 +319,10 @@ def get_daily_category_aggregates(db_path: str = "clover_api/data/clover_sales.d
         print(f"[WARN] portion_transformer: {other_cnt} unmapped POS line item(s) fell into 'other'.")
     df_exploded = df_exploded.filter(pl.col("ingredient") != "other")
     
-    # Group by date and ingredient
-    daily_totals = df_exploded.group_by(["date", "ingredient"]).agg([
+    # Clamp negative-quantity refund/adjustment line items to 0.0 before daily summation
+    daily_totals = df_exploded.with_columns(
+        pl.when(pl.col("total_ingredient_qty") < 0).then(0.0).otherwise(pl.col("total_ingredient_qty")).alias("total_ingredient_qty")
+    ).group_by(["date", "ingredient"]).agg([
         pl.col("total_ingredient_qty").sum().alias("total_qty")
     ]).sort(["date", "ingredient"])
     

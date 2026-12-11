@@ -356,7 +356,7 @@ def export_full_cogs_payload(analytics_dir: Path = ANALYTICS_DIR) -> dict:
             target_dir.mkdir(parents=True, exist_ok=True)
             out_file = target_dir / "full_cogs.json"
             with open(out_file, "w", encoding="utf-8") as f:
-                json.dump(payload, f, indent=2)
+                json.dump(payload, f, indent=2, allow_nan=False)
         except Exception as e:
             print(f"[WARN] Failed to write full_cogs.json to {target_dir}: {e}")
 

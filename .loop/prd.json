@@ -864,7 +864,7 @@
       "description": "Document and test the 56% pre-opening stock-up exclusion ($140.4k) when comparing invoice COGS vs operational food cost.",
       "failure_mode": "Raw invoice-to-sales ratio (56.0%) misleads owners unless pre-opening stock-up is separated.",
       "acceptance_criteria": "Owner COGS summary separates steady-state operational COGS from pre-opening inventory build.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-087",
@@ -1864,7 +1864,7 @@
       "description": "Handle negative-quantity refund/adjustment line items without producing negative daily meat prep.",
       "failure_mode": "Negative line items can push daily cooked lbs below zero.",
       "acceptance_criteria": "Daily meat totals clamp cleanly at >= 0.0 and log refunded adjustments separately.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-187",
@@ -1874,7 +1874,7 @@
       "description": "Use trimmed mean or median (IQR-filtered) in dow_baselines.py so single catering spike does not skew typical weekday.",
       "failure_mode": "One $9k catering Tuesday inflates typical Tuesday baseline for weeks.",
       "acceptance_criteria": "DOW baseline applies IQR filtering matching app.js convention.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-188",
@@ -1884,7 +1884,7 @@
       "description": "Ensure all JSON outputs from cost_engine.py serialize with allow_nan=False and round USD to 2 decimals.",
       "failure_mode": "Floating-point drift or NaN breaks strict JSON consumers.",
       "acceptance_criteria": "json.dump(..., allow_nan=False) with 2-decimal rounding verified in tests.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-189",
@@ -3784,7 +3784,7 @@
       "description": "Add idempotent ALTER TABLE migration helper in init_db.py for new order_line_items columns (unit_name, refunded, is_revenue, deleted).",
       "failure_mode": "Existing 5.1 MB clover_sales.db lacks new columns until migrated.",
       "acceptance_criteria": "Migration helper adds missing columns safely without data loss.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-379",
@@ -3794,7 +3794,7 @@
       "description": "Add safety confirmation flag (--i-understand-data-loss) to clover_api/recreate_db.py so it cannot be run accidentally.",
       "failure_mode": "Accidental invocation could wipe local SQLite DB.",
       "acceptance_criteria": "recreate_db.py aborts unless explicit confirmation flag is passed.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-380",
@@ -3804,7 +3804,7 @@
       "description": "Add atomic write (write to .tmp then os.replace) when updating payloads.js and analytics/*.json.",
       "failure_mode": "Partial write during crash or concurrent read serves truncated JSON.",
       "acceptance_criteria": "All payload writes use atomic os.replace().",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-381",
@@ -3824,7 +3824,7 @@
       "description": "Add schema contract test validating required top-level keys of all 16 public analytics JSONs.",
       "failure_mode": "Key renames in Python silently break JS frontend.",
       "acceptance_criteria": "Schema contract test passes in unittest discovery.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-383",

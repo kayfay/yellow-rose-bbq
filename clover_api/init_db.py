@@ -46,6 +46,11 @@ def init_schema():
         result TEXT
     )''')
 
+    # Idempotent migration: ensure unit_name column exists on order_line_items
+    existing_cols = {row[1] for row in cur.execute("PRAGMA table_info(order_line_items)").fetchall()}
+    if "unit_name" not in existing_cols:
+        cur.execute("ALTER TABLE order_line_items ADD COLUMN unit_name TEXT")
+
     # Also pos_items, etc., but they don't grow infinitely like orders. We can just replace those or add simple PKs.
 
     conn.commit()
