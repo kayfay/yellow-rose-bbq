@@ -7,12 +7,11 @@ Design & Sanity Invariants:
   - Zero double-counting: components already priced into Core Portion (e.g., brioche buns,
     tortillas, pickles/slaw on sandwiches, PET drink cups, deli tubs on bottled sauces) are
     listed explicitly for inventory tracking at $0.00 incremental add-on cost.
-  - Balanced, clean formatting: no yellow highlighting or special sauce-cup columns/badges;
-    House BBQ Sauce (choice of OG, Spicy, or Mustard, 1.5 oz portion cup + lid) appears as a
-    standard inventory line item only on BBQ items that include sauce.
-  - Emits clover_api/analytics/plate_cost_explorer.json for the mobile-first interactive
-    Plate & Recipe Costs subtab (plain-English copy, zero banned UI jargon, zero raw
-    vendor invoice filenames).
+  - Floor Investigation v3 SSoT Reconciliation: sides are 6 oz fill inside 8 oz deli containers;
+    1.5 oz OG/Spicy BBQ or Mustard sauce cups are given only if asked; smoked meat items include
+    $0.64/plate Bucket 4 Pit & Kitchen Consumables overhead.
+  - Emits plaintext plate_cost_explorer.json ONLY to gitignored data/reports/ (mode 0600);
+    client-side Plate & Recipe Costs subtab reads encrypted clover_api/analytics/plate_cost_vault.enc.json.
 
 Outputs (private under data/vendor_invoices/reports/, mode 0600):
   1. YRBBQ_Plate_Line_Item_BOM_and_ToGo_Packaging_2026-11-19.csv

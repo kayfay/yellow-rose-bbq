@@ -1167,3 +1167,12 @@
   - `modules/recipes/sausage_calc.js`: escaped `r.icon` & `r.name` via `global.escapeHTML` and added `NaN` / zero-weight guard (`safeWeight`) on batch scaling; bumped `?v=` hash in `index.html`.
   - Verified `core_utils.js:getPlotlyConfig()` enforces `staticPlot: mobile` (`<768px`) and `access_agent/src/index.js` fails closed when `TELEGRAM_ADMIN_IDS` is empty.
 - **Verification:** `pre_commit_security_check.py` PASS (`463.8 KB`); `npm run check` PASS.
+
+## 2026-12-11 · Wave 84 (400/500 Milestone: Unmapped POS Warning, Plate BOM Floor v3 Header & BI Verifier Wiring)
+- **Progress:** 400/500 tasks complete (+7 tasks: `IMP-097`, `IMP-169`, `IMP-177`, `IMP-182`, `IMP-183`, `IMP-271`, `IMP-365`).
+- **Changes:**
+  - `clover_api/analytics/portion_transformer.py`: logged `[WARN]` count of unmapped POS line items before filtering `'other'`.
+  - `scripts/plate_bom_line_item_report.py`: updated header block with Floor Investigation v3 SSoT reconciliation notes (`6 oz` in `8 oz` deli containers, on-request-only `1.5 oz` sauce cups, `$0.64/plate` pit consumables, `data/reports/plate_cost_explorer.json` `0600`).
+  - `scripts/test_staging_suite.sh`: wired `scripts/verify_bi_insight_engine.py`.
+  - Verified 24 hourly buckets across all 98 days in `hourly_actuals.json`, distinct-ticket attachment rates in `menu_mix.py`, and null/closed-day Full COGS rendering.
+- **Verification:** `py_compile` PASS; 98-day 24-bucket check PASS; `pre_commit_security_check.py` PASS (`463.8 KB`).

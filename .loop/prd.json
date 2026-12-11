@@ -974,7 +974,7 @@
       "description": "Add Floor v3 reconciliation header block to generated plate BOM reports.",
       "failure_mode": "Printed reports lack version stamp for audit traceability.",
       "acceptance_criteria": "Generated report header includes Floor v3 spec version and timestamp.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-098",
@@ -1694,7 +1694,7 @@
       "description": "Log [WARN] count of unmapped POS line items (>0) in portion_transformer.py instead of silently dropping them.",
       "failure_mode": "New Clover menu items silently vanish into unmapped bucket.",
       "acceptance_criteria": "portion_transformer logs top 5 unmapped item names when unmapped count > 0.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-170",
@@ -1774,7 +1774,7 @@
       "description": "Validate every date in hourly_actuals.json has exactly 24 zero-filled buckets (hours 0-23) with finite floats.",
       "failure_mode": "Missing hour keys or NaN values break D3/Plotly hourly overlay.",
       "acceptance_criteria": "Unit test asserts len(buckets)==24 and all math.isfinite(v) for every date.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-178",
@@ -1824,7 +1824,7 @@
       "description": "Handle null/closed-day meat_cost_pct and full_cogs gracefully in Full COGS card without showing 'NaN%' or '$NaN'.",
       "failure_mode": "Closed Monday or missing daily key can render NaN strings.",
       "acceptance_criteria": "Closed/missing days display 'Closed' or 'Pending Service' with zero NaN.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-183",
@@ -1834,7 +1834,7 @@
       "description": "Compute item attachment rates (e.g., sides/drinks/rosebuds per ticket) using distinct locked order_id denominator.",
       "failure_mode": "Using line-item count as denominator understates attachment rates.",
       "acceptance_criteria": "Attachment rate = distinct_orders_with_item / total_locked_orders.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-184",
@@ -2714,7 +2714,7 @@
       "description": "Verify Peak/Low/Now badge strips sit beside (never inside) Plotly chart containers.",
       "failure_mode": "Placing badges inside Plotly divs breaks Plotly autosize.",
       "acceptance_criteria": "DOM structure test confirms badges are sibling elements.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-272",
@@ -3654,7 +3654,7 @@
       "description": "Wire verify_bi_insight_engine.py into test_staging_suite.sh and assert zero banned jargon in daily_executive_brief.json.",
       "failure_mode": "Daily brief jargon check not run in CI.",
       "acceptance_criteria": "Exits 0 with zero banned jargon found.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-366",

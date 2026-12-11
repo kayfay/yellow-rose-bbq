@@ -296,7 +296,10 @@ def get_daily_category_aggregates(db_path: str = "clover_api/data/clover_sales.d
         .alias("date")
     )
     
-    # Filter out 'other'
+    # Log unmapped POS line items before filtering out 'other'
+    other_cnt = df_exploded.filter(pl.col("ingredient") == "other").height
+    if other_cnt > 0:
+        print(f"[WARN] portion_transformer: {other_cnt} unmapped POS line item(s) fell into 'other'.")
     df_exploded = df_exploded.filter(pl.col("ingredient") != "other")
     
     # Group by date and ingredient
