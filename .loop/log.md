@@ -1136,3 +1136,11 @@
   - `clover_api/analytics/build_payloads.py`: added `_round_floats_2dp()` compaction pass on `predictive_payload` inside `payloads.js` (`463.9 KB` total, well below `750 KB` budget).
   - Verified `.loop/prd.json` tracks only the 500 active audit items (legacy 1..302 already cleared) and `.loop/log.md` has zero synthetic drift alerts appended by tests.
 - **Verification:** `build_payloads.py` PASS (`463.9 KB`, 0 warnings); `pre_commit_security_check.py` PASS.
+
+## 2026-12-10 · Wave 79 (Dine-In/To-Go Packaging Shrinkage, 4-Bucket Full COGS %, Deferred payloads.js)
+- **Progress:** 379/500 tasks complete (+4 tasks: `IMP-032`, `IMP-041`, `IMP-211`, `IMP-291`).
+- **Changes:**
+  - `clover_api/analytics/cost_engine.py`: applied dine-in vs to-go order-type split (`togo_order_share: 0.45`) and packaging shrinkage buffer (`packaging_shrinkage_mult: 1.08`) to `packaging_cost`.
+  - `clover_api/analytics/food_cost_engine.py`: exposed optional 4-bucket `full_cogs_pct(batch_cost_usd, non_meat_cost_usd, revenue_usd)`.
+  - `index.html`: added `defer` attribute to `payloads.js` script tag so all 10 scripts load deferred in exact deterministic order without parser blocking.
+- **Verification:** `test_cost_engine.py` + `test_calculations.py` 27/27 OK; `pre_commit_security_check.py` PASS (`463.9 KB`).

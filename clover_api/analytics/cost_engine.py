@@ -229,7 +229,12 @@ def build_daily_full_cogs_record(
     spices_rubs_cost = round(orders * float(ratios.get("spices_rubs_per_order", 0.48)), 2)
     bakery_cost = round(orders * float(ratios.get("bakery_per_order", 0.72)), 2)
     sides_cost = round(orders * float(ratios.get("sides_per_order", 1.48)), 2)
-    packaging_cost = round(orders * float(ratios.get("packaging_per_order", 1.05)), 2)
+    togo_share = float(ratios.get("togo_order_share", 0.45))
+    pkg_shrink = float(ratios.get("packaging_shrinkage_mult", 1.08))
+    base_pkg = float(ratios.get("packaging_per_order", 1.05))
+    # Dine-in orders use ~45% of full to-go packaging; apply observed shrinkage buffer
+    effective_pkg_rate = base_pkg * (togo_share + (1.0 - togo_share) * 0.45) * pkg_shrink
+    packaging_cost = round(orders * effective_pkg_rate, 2)
     pit_consumables_cost = round(orders * float(ratios.get("pit_consumables_per_plate", 0.64)), 2)
 
     meat_cost_clean = round(max(0.0, float(meat_cost or 0.0)), 2)

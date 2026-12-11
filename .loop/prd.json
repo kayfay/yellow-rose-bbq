@@ -324,7 +324,7 @@
       "description": "Apply dine-in vs to-go order-type split and packaging shrinkage buffer to packaging_cost in cost_engine.py.",
       "failure_mode": "Applies flat $1.05/order to all orders with zero buffer for observed +96% to +114% clamshell/deli-cup variance.",
       "acceptance_criteria": "Packaging cost uses order_type split (or calibrated 55/45 fallback) plus documented waste multiplier.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-033",
@@ -414,7 +414,7 @@
       "description": "Expose optional 4-bucket full_cogs_pct alongside Bucket-1-only batch_meat_cost in food_cost_engine.py.",
       "failure_mode": "batch_meat_cost covers proteins only, causing confusion when compared against full-shop COGS targets.",
       "acceptance_criteria": "food_cost_engine clearly labels protein_only_cost vs full_4bucket_cost.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-042",
@@ -2114,7 +2114,7 @@
       "description": "Add defer attribute to payloads.js script tag (or coordinate deferred init) to eliminate parser-blocking 1.32 MB load.",
       "failure_mode": "Synchronous <script src='payloads.js'> blocks HTML parsing and degrades mobile LCP.",
       "acceptance_criteria": "Page loads with deferred payload script and passes all Playwright E2E specs with 0 console errors.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-212",
@@ -2914,7 +2914,7 @@
       "description": "Verify deterministic <script defer> load order in index.html (core_utils -> tz_utils -> resilience -> modules -> app).",
       "failure_mode": "Misordered scripts caused isMobileViewport collision.",
       "acceptance_criteria": "core_utils.js loads first before d3_charts.js and all subtab modules.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-292",

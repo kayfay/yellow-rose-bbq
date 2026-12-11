@@ -222,6 +222,18 @@ def meat_cost_pct(batch_cost_usd, revenue_usd):
     return round(cost / revenue * 100.0, 1)
 
 
+def full_cogs_pct(batch_cost_usd, non_meat_cost_usd, revenue_usd):
+    """Optional 4-bucket Full COGS % = (meat + non-meat/packaging/pit consumables) / revenue x 100."""
+    try:
+        revenue = float(revenue_usd)
+        total = float(batch_cost_usd) + float(non_meat_cost_usd or 0.0)
+    except (TypeError, ValueError):
+        return None
+    if revenue < 500.0:
+        return None
+    return round(total / revenue * 100.0, 1)
+
+
 def record_batch_cost(rec):
     """Batch meat cost for a dashboard/historical day record; uses the stored value when present."""
     if rec.get("estimated_cogs_usd") is not None:
