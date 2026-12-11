@@ -42,14 +42,14 @@ export interface ServiceReconciliationResult {
   formattedMessage: string;
 }
 
-export const YIELD_BENCHMARKS: Record<string, { benchmarkPct: number; defaultRawLbs: number; label: string; wholesaleCookedCostPerLb: number }> = {
-  brisket: { benchmarkPct: 41.1, defaultRawLbs: 14.0, label: 'Brisket', wholesaleCookedCostPerLb: 12.70 }, // 41.1% yield (5.75 lbs cooked / 14.0 lb raw packer verified on cutting board)
-  pork: { benchmarkPct: 44.0, defaultRawLbs: 8.0, label: 'Pork Butt (Shoulder)', wholesaleCookedCostPerLb: 4.14 },
-  butt: { benchmarkPct: 44.0, defaultRawLbs: 8.0, label: 'Pork Butt (Shoulder)', wholesaleCookedCostPerLb: 4.14 },
-  shoulder: { benchmarkPct: 44.0, defaultRawLbs: 8.0, label: 'Pork Butt (Shoulder)', wholesaleCookedCostPerLb: 4.14 },
-  ribs: { benchmarkPct: 60.0, defaultRawLbs: 5.6, label: 'Pork Spare Ribs', wholesaleCookedCostPerLb: 4.00 }, // 5.6 lb rack (invoice)
-  rib: { benchmarkPct: 60.0, defaultRawLbs: 5.6, label: 'Pork Spare Ribs', wholesaleCookedCostPerLb: 4.00 },
-  turkey: { benchmarkPct: 70.0, defaultRawLbs: 20.0, label: 'Smoked Turkey', wholesaleCookedCostPerLb: 5.11 }
+export const YIELD_BENCHMARKS: Record<string, { benchmarkPct: number; defaultRawLbs: number; label: string }> = {
+  brisket: { benchmarkPct: 40.0, defaultRawLbs: 16.4, label: 'Brisket' }, // Floor v3: 30% trim -> sausage, 40% post-trim cooked yield (6-7 lb cooked)
+  pork: { benchmarkPct: 60.0, defaultRawLbs: 5.0, label: 'Pork Butt (Shoulder)' },
+  butt: { benchmarkPct: 60.0, defaultRawLbs: 5.0, label: 'Pork Butt (Shoulder)' },
+  shoulder: { benchmarkPct: 60.0, defaultRawLbs: 5.0, label: 'Pork Butt (Shoulder)' },
+  ribs: { benchmarkPct: 60.0, defaultRawLbs: 5.0, label: 'Pork Spare Ribs' },
+  rib: { benchmarkPct: 60.0, defaultRawLbs: 5.0, label: 'Pork Spare Ribs' },
+  turkey: { benchmarkPct: 77.8, defaultRawLbs: 4.5, label: 'Smoked Turkey' }
 };
 
 export class YieldAuditor {
@@ -175,18 +175,16 @@ export class YieldAuditor {
     else if (diffPct > 0.5) status = 'above_benchmark';
 
     // Dollar trim/render loss calculation per case
-    let dollarLossPerCase = 0;
-    const unitsPerCase = meatKey.includes('brisket') ? 5 : meatKey.includes('pork') ? 4 : meatKey.includes('rib') ? 6 : 1;
-
-    if (diffCookedLbsPerPacker < 0) {
-      const lossPerUnit = Math.abs(diffCookedLbsPerPacker) * config.wholesaleCookedCostPerLb;
-      dollarLossPerCase = Math.round(lossPerUnit * unitsPerCase * 100) / 100;
-    }
+    const dollarLossPerCase = 0;
+    const unitsPerCase = meatKey.includes('brisket') ? 5 : meatKey.includes('pork') ? 4 : meatKey.includes('rib') ? 6 : 4;
+    const lbsLossPerCase = diffCookedLbsPerPacker < 0
+      ? Math.round(Math.abs(diffCookedLbsPerPacker) * unitsPerCase * 10) / 10
+      : 0;
 
     const sign = diffPct >= 0 ? '+' : '';
     let takeaway = '';
     if (status === 'drift_warning') {
-      takeaway = `${config.label} rolling yield is ${rollingYieldPct}% (${sign}${diffPct}% vs ${benchmarkPct}% standard). Cooked yield is ${actualCookedLbs} lbs/cut (${diffCookedLbsPerPacker} lbs vs ${standardCookedLbs} lb standard), costing ~$${dollarLossPerCase.toFixed(2)} extra trim/render loss per case.`;
+      takeaway = `${config.label} rolling yield is ${rollingYieldPct}% (${sign}${diffPct}% vs ${benchmarkPct}% standard). Cooked yield is ${actualCookedLbs} lbs/cut (${diffCookedLbsPerPacker} lbs vs ${standardCookedLbs} lb standard), ~${lbsLossPerCase.toFixed(1)} lbs extra trim/render loss per case.`;
     } else if (status === 'above_benchmark') {
       takeaway = `${config.label} rolling yield is ${rollingYieldPct}% (+${diffPct}% vs standard). Yielding ${actualCookedLbs} lbs cooked per cut (+${Math.abs(diffCookedLbsPerPacker)} lbs over standard).`;
     } else {
@@ -198,7 +196,7 @@ export class YieldAuditor {
       `• Rolling Net Yield: ${rollingYieldPct}% (Standard Benchmark: ${benchmarkPct}%)\n` +
       `• Cooked Weight per Cut: ${actualCookedLbs} lbs (Standard: ${standardCookedLbs} lbs; Difference: ${sign}${diffCookedLbsPerPacker} lbs)\n` +
       `• Status: ${status === 'drift_warning' ? '⚠️ YIELD DRIFT ALERT' : status === 'above_benchmark' ? '✅ EXCELLENT YIELD' : '🎯 ON TARGET'}\n` +
-      (dollarLossPerCase > 0 ? `• Estimated Trim/Cook Loss: ~$${dollarLossPerCase.toFixed(2)} / case (${unitsPerCase} cuts/case @ $${config.wholesaleCookedCostPerLb}/lb cooked)\n` : '') +
+      (lbsLossPerCase > 0 ? `• Estimated Trim/Cook Variance: ~${lbsLossPerCase.toFixed(1)} lbs / case (${unitsPerCase} cuts/case)\n` : '') +
       `• 1-Line Takeaway: ${takeaway}\n` +
       (status === 'drift_warning' ? `• Pit Action: Check trimmer deckle fat depth (maintain 1/4" fat cap) and verify smoker pit chamber draft dampers.` : '');
 

@@ -315,7 +315,10 @@ def compute_plate_cost_explorer_data() -> dict:
         veggies_bakery_inc = round(sum(c for lc, _, _, c, _ in addons if lc in ("Fresh Veggies", "Bakery")), 2)
         sauce_inc = round(sum(c for lc, _, _, c, _ in addons if lc == "Sauces"), 2)
         pkg_inc = round(sum(c for lc, _, _, c, _ in addons if lc == "Packaging"), 2)
-        addon_total = round(veggies_bakery_inc + sauce_inc + pkg_inc, 2)
+        smoked_text = f"{cat} {name}".lower()
+        is_smoked_meat = any(k in smoked_text for k in ("brisket", "pork", "rib", "turkey", "sausage", "plate", "platter", "trinity", "bevo", "pitmaster", "wings"))
+        pit_consumables_inc = 0.64 if is_smoked_meat else 0.0
+        addon_total = round(veggies_bakery_inc + sauce_inc + pkg_inc + pit_consumables_inc, 2)
         full_cost = round(base_cost + addon_total, 2)
 
         if retail_price > 0:

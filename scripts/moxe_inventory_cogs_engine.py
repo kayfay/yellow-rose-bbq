@@ -282,6 +282,8 @@ def compute_pos_supply_depletion(df_usage: pd.DataFrame) -> List[Dict[str, Any]]
         FROM order_line_items l
         INNER JOIN orders o ON l.order_id = o.order_id
         WHERE lower(COALESCE(o.state,'')) = 'locked'
+          AND lower(COALESCE(l.item_name,'')) NOT LIKE '%failed%'
+          AND lower(COALESCE(l.item_name,'')) NOT LIKE '%void%'
     """)
     raw_rows = cur.fetchall()
     conn.close()

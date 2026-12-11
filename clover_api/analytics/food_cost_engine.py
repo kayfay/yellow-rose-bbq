@@ -154,8 +154,8 @@ def compute_effective_meat_costs(raw=None):
             "brisket_burnt_ends_8oz": round((brisket_raw / 0.35) * 0.5 + 0.45, 2),
             "wings_catering_40ct": 17.30,
             "crispy_quesa_taco_barbacoa": 2.39,
-            "crispy_quesa_taco_pork": round((pork_raw / 0.44) * (2.0 / 16.0) + 0.45, 2),
-            "crispy_quesa_taco_turkey": round((turkey_raw / 0.70) * (2.0 / 16.0) + 0.45, 2),
+            "crispy_quesa_taco_pork": round((pork_raw / YIELD_RANGES["pork_butt"]["nominal_yield"]) * (2.0 / 16.0) + 0.45, 2),
+            "crispy_quesa_taco_turkey": round((turkey_raw / YIELD_RANGES["turkey"]["nominal_yield"]) * (2.0 / 16.0) + 0.45, 2),
             "street_taco_barbacoa": 1.84,
             "guisada_taco": 1.70,
             "taco_plate_2tacos": 4.95,
@@ -173,7 +173,16 @@ def compute_effective_meat_costs(raw=None):
             "texas_frito_pie": 2.90,
             "texas_red_bowl_chili": 2.70,
             "side_catering_tray_half_pan": 14.50
-        }
+        },
+        "loss_leader_alerts": {
+            "dipping_consomme_8oz": {
+                "clover_retail_usd": 0.50,
+                "base_cost_usd": 0.55,
+                "packaging_usd": 0.21,
+                "net_margin_usd": -0.26,
+                "is_loss_leader": True,
+            }
+        },
     }
     return cooked_costs
 

@@ -295,21 +295,36 @@ def audit_repository_security() -> int:
     else:
         print("[INFO] No .env file present.")
 
-    # 4. Check permissions on sensitive data files in data/
+    # 4. Check permissions on sensitive data files in data/, clover_api/data/, backup_db/, root DBs
     sensitive_patterns = ["*.csv", "*.xlsx", "*.db", "*.sqlite", "*.enc"]
     unlocked_files = []
-    for pattern in sensitive_patterns:
-        for p in DATA_DIR.rglob(pattern):
-            mode = stat.S_IMODE(p.stat().st_mode)
-            if mode & (stat.S_IRGRP | stat.S_IWGRP | stat.S_IROTH | stat.S_IWOTH):
-                unlocked_files.append(p)
-                enforce_strict_permissions(p, is_dir=False)
+    repo_root = DATA_DIR.parent
+    scan_dirs = [DATA_DIR, repo_root / "clover_api" / "data", repo_root / "backup_db"]
+    for scan_dir in scan_dirs:
+        if not scan_dir.exists():
+            continue
+        for pattern in sensitive_patterns:
+            for p in scan_dir.rglob(pattern):
+                mode = stat.S_IMODE(p.stat().st_mode)
+                if mode & (stat.S_IRGRP | stat.S_IWGRP | stat.S_IROTH | stat.S_IWOTH):
+                    unlocked_files.append(p)
+                    enforce_strict_permissions(p, is_dir=False)
+
+    for p in repo_root.glob("*.db"):
+        mode = stat.S_IMODE(p.stat().st_mode)
+        if mode & (stat.S_IRGRP | stat.S_IWGRP | stat.S_IROTH | stat.S_IWOTH):
+            unlocked_files.append(p)
+            enforce_strict_permissions(p, is_dir=False)
 
     for p in BACKUPS_DIR.rglob("*.enc"):
         mode = stat.S_IMODE(p.stat().st_mode)
         if mode & (stat.S_IRGRP | stat.S_IWGRP | stat.S_IROTH | stat.S_IWOTH):
             unlocked_files.append(p)
             enforce_strict_permissions(p, is_dir=False)
+
+    orig_in_archive = list((repo_root / "archive").glob("*.orig")) if (repo_root / "archive").exists() else []
+    if orig_in_archive:
+        print(f"[WARN] Found {len(orig_in_archive)} .orig file(s) in archive/; ensure none contain wholesale COGS.")
 
     if unlocked_files:
         print(
@@ -318,10 +333,10 @@ def audit_repository_security() -> int:
     else:
         print("[PASS] File permissions on sensitive data verified (0600).")
 
-    # 5. Check backups directory permissions
+    # 5. Check backups directory permissions (strict 0700: no group or world bits)
     if BACKUPS_DIR.exists():
         mode = stat.S_IMODE(BACKUPS_DIR.stat().st_mode)
-        if mode & (stat.S_IROTH | stat.S_IWOTH):
+        if mode & (stat.S_IRGRP | stat.S_IWGRP | stat.S_IXGRP | stat.S_IROTH | stat.S_IWOTH | stat.S_IXOTH):
             print(
                 f"[WARN] backups/ directory permissions {oct(mode)} are too open. Hardening to 0700..."
             )

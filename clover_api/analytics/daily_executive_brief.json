@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T16:30:21-05:00",
+  "generated_at": "2026-12-10T19:00:21-05:00",
   "timezone": "America/New_York",
   "today_date": "2026-12-10",
   "active_service_brief": {
@@ -14,13 +14,13 @@
     "expected_sales_usd": 3590,
     "typical_day_sales_usd": 3798,
     "sales_diff_usd": -208,
-    "estimated_meat_cost_usd": 834,
-    "left_after_meat_cost_usd": 2756,
-    "meat_cost_pct": 23.2,
-    "leftover_pct": 76.8,
+    "estimated_meat_cost_usd": 808,
+    "left_after_meat_cost_usd": 2782,
+    "meat_cost_pct": 22.5,
+    "leftover_pct": 77.5,
     "primary_driver": "",
     "peak_rush_window": "12:00 PM \u2013 2:00 PM Lunch & Early Dinner",
-    "the_insight": "Thursday sales ($3,590) are tracking 5.5% ($208) below a typical Thursday ($3,798). That leaves ~$2,756 for the shop after ~$834 in estimated meat cost.",
+    "the_insight": "Thursday sales ($3,590) are tracking 5.5% ($208) below a typical Thursday ($3,798). That leaves ~$2,782 for the shop after ~$808 in estimated meat cost.",
     "the_action": "Prep 7 Briskets, 3 Pork Butts, 9 racks of spare ribs, 5 Turkey Breasts, and 71 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:00 PM Lunch & Early Dinner.",
     "sales_bridge": {
       "typical_day_label": "Typical Thursday",
@@ -30,8 +30,8 @@
       "weather_event_delta_label": "Weather & Local Crowd",
       "weather_event_delta_usd": -79,
       "expected_sales_usd": 3590,
-      "estimated_meat_cost_usd": 834,
-      "left_after_meat_cost_usd": 2756
+      "estimated_meat_cost_usd": 808,
+      "left_after_meat_cost_usd": 2782
     }
   },
   "dow_baselines": {
@@ -47,56 +47,56 @@
     "Tue": {
       "typical_sales_usd": 3628.53,
       "std_sales_usd": 863.59,
-      "typical_brisket_raw_lbs": 71.0,
-      "typical_pork_raw_lbs": 24.0,
+      "typical_brisket_raw_lbs": 72.6,
+      "typical_pork_raw_lbs": 25.9,
       "typical_ribs_racks": 6,
-      "typical_sausage_lbs": 36.3,
-      "typical_turkey_cooked_lbs": 9.1
+      "typical_sausage_lbs": 31.2,
+      "typical_turkey_cooked_lbs": 8.3
     },
     "Wed": {
       "typical_sales_usd": 3262.15,
       "std_sales_usd": 1053.26,
-      "typical_brisket_raw_lbs": 67.6,
-      "typical_pork_raw_lbs": 24.0,
+      "typical_brisket_raw_lbs": 70.6,
+      "typical_pork_raw_lbs": 24.9,
       "typical_ribs_racks": 4,
-      "typical_sausage_lbs": 32.6,
-      "typical_turkey_cooked_lbs": 10.5
+      "typical_sausage_lbs": 27.6,
+      "typical_turkey_cooked_lbs": 9.6
     },
     "Thu": {
       "typical_sales_usd": 3798.47,
       "std_sales_usd": 1194.29,
-      "typical_brisket_raw_lbs": 75.8,
-      "typical_pork_raw_lbs": 24.0,
+      "typical_brisket_raw_lbs": 76.9,
+      "typical_pork_raw_lbs": 27.9,
       "typical_ribs_racks": 6,
-      "typical_sausage_lbs": 38.0,
-      "typical_turkey_cooked_lbs": 13.1
+      "typical_sausage_lbs": 20.0,
+      "typical_turkey_cooked_lbs": 11.8
     },
     "Fri": {
       "typical_sales_usd": 4967.45,
       "std_sales_usd": 698.74,
-      "typical_brisket_raw_lbs": 102.9,
-      "typical_pork_raw_lbs": 28.8,
+      "typical_brisket_raw_lbs": 110.2,
+      "typical_pork_raw_lbs": 37.1,
       "typical_ribs_racks": 6,
-      "typical_sausage_lbs": 49.7,
-      "typical_turkey_cooked_lbs": 14.6
+      "typical_sausage_lbs": 43.0,
+      "typical_turkey_cooked_lbs": 13.3
     },
     "Sat": {
       "typical_sales_usd": 6777.44,
       "std_sales_usd": 1593.62,
-      "typical_brisket_raw_lbs": 110.5,
-      "typical_pork_raw_lbs": 34.0,
+      "typical_brisket_raw_lbs": 126.5,
+      "typical_pork_raw_lbs": 48.9,
       "typical_ribs_racks": 9,
-      "typical_sausage_lbs": 67.8,
-      "typical_turkey_cooked_lbs": 17.9
+      "typical_sausage_lbs": 20.0,
+      "typical_turkey_cooked_lbs": 16.3
     },
     "Sun": {
       "typical_sales_usd": 4803.46,
       "std_sales_usd": 1367.32,
-      "typical_brisket_raw_lbs": 83.0,
-      "typical_pork_raw_lbs": 26.1,
+      "typical_brisket_raw_lbs": 87.7,
+      "typical_pork_raw_lbs": 32.2,
       "typical_ribs_racks": 8,
-      "typical_sausage_lbs": 48.0,
-      "typical_turkey_cooked_lbs": 10.6
+      "typical_sausage_lbs": 31.3,
+      "typical_turkey_cooked_lbs": 9.7
     }
   },
   "sparklines_7d": {
@@ -119,31 +119,31 @@
       3590
     ],
     "meat_cost_usd": [
-      834,
-      1216,
-      1492,
-      1144,
-      813,
-      754,
-      822
+      808,
+      1179,
+      1451,
+      1105,
+      787,
+      731,
+      796
     ],
     "left_after_meat_usd": [
-      2756,
-      3692,
-      4688,
-      2946,
-      2686,
-      2563,
-      2769
+      2782,
+      3729,
+      4729,
+      2985,
+      2712,
+      2586,
+      2794
     ],
     "brisket_raw_lbs": [
-      104.3,
-      161.9,
-      175.8,
-      136.1,
-      106.3,
-      99.3,
-      104.1
+      100.5,
+      156.0,
+      169.2,
+      129.4,
+      102.2,
+      95.8,
+      100.1
     ],
     "pork_raw_lbs": [
       16.7,
@@ -173,13 +173,13 @@
       0.39
     ],
     "turkey_cooked_lbs": [
-      13.9,
-      15.5,
-      19.0,
-      11.3,
-      9.7,
-      11.2,
-      12.2
+      12.6,
+      14.1,
+      17.3,
+      10.3,
+      8.8,
+      10.2,
+      11.1
     ]
   },
   "by_day_name": {
@@ -195,13 +195,13 @@
       "expected_sales_usd": 3590,
       "typical_day_sales_usd": 3798,
       "sales_diff_usd": -208,
-      "estimated_meat_cost_usd": 834,
-      "left_after_meat_cost_usd": 2756,
-      "meat_cost_pct": 23.2,
-      "leftover_pct": 76.8,
+      "estimated_meat_cost_usd": 808,
+      "left_after_meat_cost_usd": 2782,
+      "meat_cost_pct": 22.5,
+      "leftover_pct": 77.5,
       "primary_driver": "",
       "peak_rush_window": "12:00 PM \u2013 2:00 PM Lunch & Early Dinner",
-      "the_insight": "Thursday sales ($3,590) are tracking 5.5% ($208) below a typical Thursday ($3,798). That leaves ~$2,756 for the shop after ~$834 in estimated meat cost.",
+      "the_insight": "Thursday sales ($3,590) are tracking 5.5% ($208) below a typical Thursday ($3,798). That leaves ~$2,782 for the shop after ~$808 in estimated meat cost.",
       "the_action": "Prep 7 Briskets, 3 Pork Butts, 9 racks of spare ribs, 5 Turkey Breasts, and 71 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:00 PM Lunch & Early Dinner.",
       "sales_bridge": {
         "typical_day_label": "Typical Thursday",
@@ -211,8 +211,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": -79,
         "expected_sales_usd": 3590,
-        "estimated_meat_cost_usd": 834,
-        "left_after_meat_cost_usd": 2756
+        "estimated_meat_cost_usd": 808,
+        "left_after_meat_cost_usd": 2782
       }
     },
     "Fri": {
@@ -227,14 +227,14 @@
       "expected_sales_usd": 4908,
       "typical_day_sales_usd": 4967,
       "sales_diff_usd": -59,
-      "estimated_meat_cost_usd": 1216,
-      "left_after_meat_cost_usd": 3692,
-      "meat_cost_pct": 24.8,
-      "leftover_pct": 75.2,
+      "estimated_meat_cost_usd": 1179,
+      "left_after_meat_cost_usd": 3729,
+      "meat_cost_pct": 24.0,
+      "leftover_pct": 76.0,
       "primary_driver": "",
       "peak_rush_window": "12:00 PM \u2013 2:00 PM Lunch & 6:00 PM \u2013 8:00 PM Dinner Rush",
-      "the_insight": "Friday sales ($4,908) are tracking 1.2% ($59) below a typical Friday ($4,967). That leaves ~$3,692 for the shop after ~$1,216 in estimated meat cost.",
-      "the_action": "Prep 10 Briskets, 4 Pork Butts, 13 racks of spare ribs, 6 Turkey Breasts, and 88 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:00 PM Lunch & 6:00 PM \u2013 8:00 PM Dinner Rush.",
+      "the_insight": "Friday sales ($4,908) are tracking 1.2% ($59) below a typical Friday ($4,967). That leaves ~$3,729 for the shop after ~$1,179 in estimated meat cost.",
+      "the_action": "Prep 10 Briskets, 4 Pork Butts, 13 racks of spare ribs, 5 Turkey Breasts, and 88 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:00 PM Lunch & 6:00 PM \u2013 8:00 PM Dinner Rush.",
       "sales_bridge": {
         "typical_day_label": "Typical Friday",
         "typical_day_usd": 4967,
@@ -243,8 +243,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": -22,
         "expected_sales_usd": 4908,
-        "estimated_meat_cost_usd": 1216,
-        "left_after_meat_cost_usd": 3692
+        "estimated_meat_cost_usd": 1179,
+        "left_after_meat_cost_usd": 3729
       }
     },
     "Sat": {
@@ -259,14 +259,14 @@
       "expected_sales_usd": 6181,
       "typical_day_sales_usd": 6777,
       "sales_diff_usd": -596,
-      "estimated_meat_cost_usd": 1492,
-      "left_after_meat_cost_usd": 4689,
-      "meat_cost_pct": 24.1,
-      "leftover_pct": 75.9,
+      "estimated_meat_cost_usd": 1451,
+      "left_after_meat_cost_usd": 4730,
+      "meat_cost_pct": 23.5,
+      "leftover_pct": 76.5,
       "primary_driver": "",
       "peak_rush_window": "12:00 PM \u2013 3:00 PM Weekend Peak Block & 6:00 PM Dinner",
-      "the_insight": "Saturday sales ($6,181) are tracking 8.8% ($596) below a typical Saturday ($6,777). That leaves ~$4,689 for the shop after ~$1,492 in estimated meat cost.",
-      "the_action": "Prep 11 Briskets, 5 Pork Butts, 17 racks of spare ribs, 7 Turkey Breasts, and 118 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 3:00 PM Weekend Peak Block & 6:00 PM Dinner.",
+      "the_insight": "Saturday sales ($6,181) are tracking 8.8% ($596) below a typical Saturday ($6,777). That leaves ~$4,730 for the shop after ~$1,451 in estimated meat cost.",
+      "the_action": "Prep 11 Briskets, 5 Pork Butts, 17 racks of spare ribs, 6 Turkey Breasts, and 118 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 3:00 PM Weekend Peak Block & 6:00 PM Dinner.",
       "sales_bridge": {
         "typical_day_label": "Typical Saturday",
         "typical_day_usd": 6777,
@@ -275,8 +275,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": -226,
         "expected_sales_usd": 6181,
-        "estimated_meat_cost_usd": 1492,
-        "left_after_meat_cost_usd": 4689
+        "estimated_meat_cost_usd": 1451,
+        "left_after_meat_cost_usd": 4730
       }
     },
     "Sun": {
@@ -291,14 +291,14 @@
       "expected_sales_usd": 4090,
       "typical_day_sales_usd": 4803,
       "sales_diff_usd": -713,
-      "estimated_meat_cost_usd": 1144,
-      "left_after_meat_cost_usd": 2946,
-      "meat_cost_pct": 28.0,
-      "leftover_pct": 72.0,
+      "estimated_meat_cost_usd": 1105,
+      "left_after_meat_cost_usd": 2985,
+      "meat_cost_pct": 27.0,
+      "leftover_pct": 73.0,
       "primary_driver": "",
       "peak_rush_window": "12:00 PM \u2013 2:30 PM Sunday Family Platter Rush",
-      "the_insight": "Sunday sales ($4,090) are tracking 14.9% ($713) below a typical Sunday ($4,803). That leaves ~$2,946 for the shop after ~$1,144 in estimated meat cost.",
-      "the_action": "Prep 9 Briskets, 3 Pork Butts, 13 racks of spare ribs, 4 Turkey Breasts, and 94 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:30 PM Sunday Family Platter Rush.",
+      "the_insight": "Sunday sales ($4,090) are tracking 14.9% ($713) below a typical Sunday ($4,803). That leaves ~$2,985 for the shop after ~$1,105 in estimated meat cost.",
+      "the_action": "Prep 8 Briskets, 3 Pork Butts, 13 racks of spare ribs, 4 Turkey Breasts, and 94 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:30 PM Sunday Family Platter Rush.",
       "sales_bridge": {
         "typical_day_label": "Typical Sunday",
         "typical_day_usd": 4803,
@@ -307,8 +307,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": -271,
         "expected_sales_usd": 4090,
-        "estimated_meat_cost_usd": 1144,
-        "left_after_meat_cost_usd": 2946
+        "estimated_meat_cost_usd": 1105,
+        "left_after_meat_cost_usd": 2985
       }
     },
     "Mon": {
@@ -355,14 +355,14 @@
       "expected_sales_usd": 3499,
       "typical_day_sales_usd": 3629,
       "sales_diff_usd": -130,
-      "estimated_meat_cost_usd": 813,
-      "left_after_meat_cost_usd": 2686,
-      "meat_cost_pct": 23.2,
-      "leftover_pct": 76.8,
+      "estimated_meat_cost_usd": 787,
+      "left_after_meat_cost_usd": 2712,
+      "meat_cost_pct": 22.5,
+      "leftover_pct": 77.5,
       "primary_driver": "",
       "peak_rush_window": "12:00 PM \u2013 1:30 PM Lunch Counter Rush",
-      "the_insight": "Tuesday sales ($3,499) are tracking 3.6% ($130) below a typical Tuesday ($3,629). That leaves ~$2,686 for the shop after ~$813 in estimated meat cost.",
-      "the_action": "Prep 7 Briskets, 2 Pork Butts, 8 racks of spare ribs, 4 Turkey Breasts, and 61 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Lunch Counter Rush.",
+      "the_insight": "Tuesday sales ($3,499) are tracking 3.6% ($130) below a typical Tuesday ($3,629). That leaves ~$2,712 for the shop after ~$787 in estimated meat cost.",
+      "the_action": "Prep 7 Briskets, 2 Pork Butts, 8 racks of spare ribs, 3 Turkey Breasts, and 61 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Lunch Counter Rush.",
       "sales_bridge": {
         "typical_day_label": "Typical Tuesday",
         "typical_day_usd": 3629,
@@ -371,8 +371,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": -49,
         "expected_sales_usd": 3499,
-        "estimated_meat_cost_usd": 813,
-        "left_after_meat_cost_usd": 2686
+        "estimated_meat_cost_usd": 787,
+        "left_after_meat_cost_usd": 2712
       }
     },
     "Wed": {
@@ -387,14 +387,14 @@
       "expected_sales_usd": 3317,
       "typical_day_sales_usd": 3262,
       "sales_diff_usd": 55,
-      "estimated_meat_cost_usd": 754,
-      "left_after_meat_cost_usd": 2563,
-      "meat_cost_pct": 22.7,
-      "leftover_pct": 77.3,
+      "estimated_meat_cost_usd": 731,
+      "left_after_meat_cost_usd": 2586,
+      "meat_cost_pct": 22.0,
+      "leftover_pct": 78.0,
       "primary_driver": "",
       "peak_rush_window": "12:00 PM \u2013 1:30 PM Midweek Lunch Rush",
-      "the_insight": "Wednesday sales ($3,317) are tracking 1.7% ($55) above a typical Wednesday ($3,262). That leaves ~$2,563 for the shop after ~$754 in estimated meat cost.",
-      "the_action": "Prep 7 Briskets, 2 Pork Butts, 7 racks of spare ribs, 4 Turkey Breasts, and 51 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Midweek Lunch Rush.",
+      "the_insight": "Wednesday sales ($3,317) are tracking 1.7% ($55) above a typical Wednesday ($3,262). That leaves ~$2,586 for the shop after ~$731 in estimated meat cost.",
+      "the_action": "Prep 6 Briskets, 2 Pork Butts, 7 racks of spare ribs, 4 Turkey Breasts, and 51 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Midweek Lunch Rush.",
       "sales_bridge": {
         "typical_day_label": "Typical Wednesday",
         "typical_day_usd": 3262,
@@ -403,8 +403,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": 21,
         "expected_sales_usd": 3317,
-        "estimated_meat_cost_usd": 754,
-        "left_after_meat_cost_usd": 2563
+        "estimated_meat_cost_usd": 731,
+        "left_after_meat_cost_usd": 2586
       }
     }
   },
@@ -421,13 +421,13 @@
       "expected_sales_usd": 3590,
       "typical_day_sales_usd": 3798,
       "sales_diff_usd": -208,
-      "estimated_meat_cost_usd": 834,
-      "left_after_meat_cost_usd": 2756,
-      "meat_cost_pct": 23.2,
-      "leftover_pct": 76.8,
+      "estimated_meat_cost_usd": 808,
+      "left_after_meat_cost_usd": 2782,
+      "meat_cost_pct": 22.5,
+      "leftover_pct": 77.5,
       "primary_driver": "",
       "peak_rush_window": "12:00 PM \u2013 2:00 PM Lunch & Early Dinner",
-      "the_insight": "Thursday sales ($3,590) are tracking 5.5% ($208) below a typical Thursday ($3,798). That leaves ~$2,756 for the shop after ~$834 in estimated meat cost.",
+      "the_insight": "Thursday sales ($3,590) are tracking 5.5% ($208) below a typical Thursday ($3,798). That leaves ~$2,782 for the shop after ~$808 in estimated meat cost.",
       "the_action": "Prep 7 Briskets, 3 Pork Butts, 9 racks of spare ribs, 5 Turkey Breasts, and 71 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:00 PM Lunch & Early Dinner.",
       "sales_bridge": {
         "typical_day_label": "Typical Thursday",
@@ -437,8 +437,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": -79,
         "expected_sales_usd": 3590,
-        "estimated_meat_cost_usd": 834,
-        "left_after_meat_cost_usd": 2756
+        "estimated_meat_cost_usd": 808,
+        "left_after_meat_cost_usd": 2782
       }
     },
     "2026-12-11": {
@@ -453,14 +453,14 @@
       "expected_sales_usd": 4908,
       "typical_day_sales_usd": 4967,
       "sales_diff_usd": -59,
-      "estimated_meat_cost_usd": 1216,
-      "left_after_meat_cost_usd": 3692,
-      "meat_cost_pct": 24.8,
-      "leftover_pct": 75.2,
+      "estimated_meat_cost_usd": 1179,
+      "left_after_meat_cost_usd": 3729,
+      "meat_cost_pct": 24.0,
+      "leftover_pct": 76.0,
       "primary_driver": "",
       "peak_rush_window": "12:00 PM \u2013 2:00 PM Lunch & 6:00 PM \u2013 8:00 PM Dinner Rush",
-      "the_insight": "Friday sales ($4,908) are tracking 1.2% ($59) below a typical Friday ($4,967). That leaves ~$3,692 for the shop after ~$1,216 in estimated meat cost.",
-      "the_action": "Prep 10 Briskets, 4 Pork Butts, 13 racks of spare ribs, 6 Turkey Breasts, and 88 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:00 PM Lunch & 6:00 PM \u2013 8:00 PM Dinner Rush.",
+      "the_insight": "Friday sales ($4,908) are tracking 1.2% ($59) below a typical Friday ($4,967). That leaves ~$3,729 for the shop after ~$1,179 in estimated meat cost.",
+      "the_action": "Prep 10 Briskets, 4 Pork Butts, 13 racks of spare ribs, 5 Turkey Breasts, and 88 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:00 PM Lunch & 6:00 PM \u2013 8:00 PM Dinner Rush.",
       "sales_bridge": {
         "typical_day_label": "Typical Friday",
         "typical_day_usd": 4967,
@@ -469,8 +469,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": -22,
         "expected_sales_usd": 4908,
-        "estimated_meat_cost_usd": 1216,
-        "left_after_meat_cost_usd": 3692
+        "estimated_meat_cost_usd": 1179,
+        "left_after_meat_cost_usd": 3729
       }
     },
     "2026-12-12": {
@@ -485,14 +485,14 @@
       "expected_sales_usd": 6181,
       "typical_day_sales_usd": 6777,
       "sales_diff_usd": -596,
-      "estimated_meat_cost_usd": 1492,
-      "left_after_meat_cost_usd": 4689,
-      "meat_cost_pct": 24.1,
-      "leftover_pct": 75.9,
+      "estimated_meat_cost_usd": 1451,
+      "left_after_meat_cost_usd": 4730,
+      "meat_cost_pct": 23.5,
+      "leftover_pct": 76.5,
       "primary_driver": "",
       "peak_rush_window": "12:00 PM \u2013 3:00 PM Weekend Peak Block & 6:00 PM Dinner",
-      "the_insight": "Saturday sales ($6,181) are tracking 8.8% ($596) below a typical Saturday ($6,777). That leaves ~$4,689 for the shop after ~$1,492 in estimated meat cost.",
-      "the_action": "Prep 11 Briskets, 5 Pork Butts, 17 racks of spare ribs, 7 Turkey Breasts, and 118 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 3:00 PM Weekend Peak Block & 6:00 PM Dinner.",
+      "the_insight": "Saturday sales ($6,181) are tracking 8.8% ($596) below a typical Saturday ($6,777). That leaves ~$4,730 for the shop after ~$1,451 in estimated meat cost.",
+      "the_action": "Prep 11 Briskets, 5 Pork Butts, 17 racks of spare ribs, 6 Turkey Breasts, and 118 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 3:00 PM Weekend Peak Block & 6:00 PM Dinner.",
       "sales_bridge": {
         "typical_day_label": "Typical Saturday",
         "typical_day_usd": 6777,
@@ -501,8 +501,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": -226,
         "expected_sales_usd": 6181,
-        "estimated_meat_cost_usd": 1492,
-        "left_after_meat_cost_usd": 4689
+        "estimated_meat_cost_usd": 1451,
+        "left_after_meat_cost_usd": 4730
       }
     },
     "2026-12-13": {
@@ -517,14 +517,14 @@
       "expected_sales_usd": 4090,
       "typical_day_sales_usd": 4803,
       "sales_diff_usd": -713,
-      "estimated_meat_cost_usd": 1144,
-      "left_after_meat_cost_usd": 2946,
-      "meat_cost_pct": 28.0,
-      "leftover_pct": 72.0,
+      "estimated_meat_cost_usd": 1105,
+      "left_after_meat_cost_usd": 2985,
+      "meat_cost_pct": 27.0,
+      "leftover_pct": 73.0,
       "primary_driver": "",
       "peak_rush_window": "12:00 PM \u2013 2:30 PM Sunday Family Platter Rush",
-      "the_insight": "Sunday sales ($4,090) are tracking 14.9% ($713) below a typical Sunday ($4,803). That leaves ~$2,946 for the shop after ~$1,144 in estimated meat cost.",
-      "the_action": "Prep 9 Briskets, 3 Pork Butts, 13 racks of spare ribs, 4 Turkey Breasts, and 94 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:30 PM Sunday Family Platter Rush.",
+      "the_insight": "Sunday sales ($4,090) are tracking 14.9% ($713) below a typical Sunday ($4,803). That leaves ~$2,985 for the shop after ~$1,105 in estimated meat cost.",
+      "the_action": "Prep 8 Briskets, 3 Pork Butts, 13 racks of spare ribs, 4 Turkey Breasts, and 94 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:30 PM Sunday Family Platter Rush.",
       "sales_bridge": {
         "typical_day_label": "Typical Sunday",
         "typical_day_usd": 4803,
@@ -533,8 +533,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": -271,
         "expected_sales_usd": 4090,
-        "estimated_meat_cost_usd": 1144,
-        "left_after_meat_cost_usd": 2946
+        "estimated_meat_cost_usd": 1105,
+        "left_after_meat_cost_usd": 2985
       }
     },
     "2026-12-14": {
@@ -581,14 +581,14 @@
       "expected_sales_usd": 3499,
       "typical_day_sales_usd": 3629,
       "sales_diff_usd": -130,
-      "estimated_meat_cost_usd": 813,
-      "left_after_meat_cost_usd": 2686,
-      "meat_cost_pct": 23.2,
-      "leftover_pct": 76.8,
+      "estimated_meat_cost_usd": 787,
+      "left_after_meat_cost_usd": 2712,
+      "meat_cost_pct": 22.5,
+      "leftover_pct": 77.5,
       "primary_driver": "",
       "peak_rush_window": "12:00 PM \u2013 1:30 PM Lunch Counter Rush",
-      "the_insight": "Tuesday sales ($3,499) are tracking 3.6% ($130) below a typical Tuesday ($3,629). That leaves ~$2,686 for the shop after ~$813 in estimated meat cost.",
-      "the_action": "Prep 7 Briskets, 2 Pork Butts, 8 racks of spare ribs, 4 Turkey Breasts, and 61 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Lunch Counter Rush.",
+      "the_insight": "Tuesday sales ($3,499) are tracking 3.6% ($130) below a typical Tuesday ($3,629). That leaves ~$2,712 for the shop after ~$787 in estimated meat cost.",
+      "the_action": "Prep 7 Briskets, 2 Pork Butts, 8 racks of spare ribs, 3 Turkey Breasts, and 61 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Lunch Counter Rush.",
       "sales_bridge": {
         "typical_day_label": "Typical Tuesday",
         "typical_day_usd": 3629,
@@ -597,8 +597,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": -49,
         "expected_sales_usd": 3499,
-        "estimated_meat_cost_usd": 813,
-        "left_after_meat_cost_usd": 2686
+        "estimated_meat_cost_usd": 787,
+        "left_after_meat_cost_usd": 2712
       }
     },
     "2026-12-16": {
@@ -613,14 +613,14 @@
       "expected_sales_usd": 3317,
       "typical_day_sales_usd": 3262,
       "sales_diff_usd": 55,
-      "estimated_meat_cost_usd": 754,
-      "left_after_meat_cost_usd": 2563,
-      "meat_cost_pct": 22.7,
-      "leftover_pct": 77.3,
+      "estimated_meat_cost_usd": 731,
+      "left_after_meat_cost_usd": 2586,
+      "meat_cost_pct": 22.0,
+      "leftover_pct": 78.0,
       "primary_driver": "",
       "peak_rush_window": "12:00 PM \u2013 1:30 PM Midweek Lunch Rush",
-      "the_insight": "Wednesday sales ($3,317) are tracking 1.7% ($55) above a typical Wednesday ($3,262). That leaves ~$2,563 for the shop after ~$754 in estimated meat cost.",
-      "the_action": "Prep 7 Briskets, 2 Pork Butts, 7 racks of spare ribs, 4 Turkey Breasts, and 51 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Midweek Lunch Rush.",
+      "the_insight": "Wednesday sales ($3,317) are tracking 1.7% ($55) above a typical Wednesday ($3,262). That leaves ~$2,586 for the shop after ~$731 in estimated meat cost.",
+      "the_action": "Prep 6 Briskets, 2 Pork Butts, 7 racks of spare ribs, 4 Turkey Breasts, and 51 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Midweek Lunch Rush.",
       "sales_bridge": {
         "typical_day_label": "Typical Wednesday",
         "typical_day_usd": 3262,
@@ -629,8 +629,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": 21,
         "expected_sales_usd": 3317,
-        "estimated_meat_cost_usd": 754,
-        "left_after_meat_cost_usd": 2563
+        "estimated_meat_cost_usd": 731,
+        "left_after_meat_cost_usd": 2586
       }
     },
     "2026-12-17": {
@@ -645,13 +645,13 @@
       "expected_sales_usd": 3590,
       "typical_day_sales_usd": 3798,
       "sales_diff_usd": -208,
-      "estimated_meat_cost_usd": 822,
-      "left_after_meat_cost_usd": 2768,
-      "meat_cost_pct": 22.9,
-      "leftover_pct": 77.1,
+      "estimated_meat_cost_usd": 796,
+      "left_after_meat_cost_usd": 2794,
+      "meat_cost_pct": 22.2,
+      "leftover_pct": 77.8,
       "primary_driver": "",
       "peak_rush_window": "12:00 PM \u2013 2:00 PM Lunch & Early Dinner",
-      "the_insight": "Thursday sales ($3,590) are tracking 5.5% ($208) below a typical Thursday ($3,798). That leaves ~$2,768 for the shop after ~$822 in estimated meat cost.",
+      "the_insight": "Thursday sales ($3,590) are tracking 5.5% ($208) below a typical Thursday ($3,798). That leaves ~$2,794 for the shop after ~$796 in estimated meat cost.",
       "the_action": "Prep 7 Briskets, 2 Pork Butts, 9 racks of spare ribs, 4 Turkey Breasts, and 70 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:00 PM Lunch & Early Dinner.",
       "sales_bridge": {
         "typical_day_label": "Typical Thursday",
@@ -661,8 +661,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": -79,
         "expected_sales_usd": 3590,
-        "estimated_meat_cost_usd": 822,
-        "left_after_meat_cost_usd": 2768
+        "estimated_meat_cost_usd": 796,
+        "left_after_meat_cost_usd": 2794
       }
     },
     "2026-12-18": {
@@ -677,14 +677,14 @@
       "expected_sales_usd": 4908,
       "typical_day_sales_usd": 4967,
       "sales_diff_usd": -59,
-      "estimated_meat_cost_usd": 1226,
-      "left_after_meat_cost_usd": 3682,
-      "meat_cost_pct": 25.0,
-      "leftover_pct": 75.0,
+      "estimated_meat_cost_usd": 1183,
+      "left_after_meat_cost_usd": 3725,
+      "meat_cost_pct": 24.1,
+      "leftover_pct": 75.9,
       "primary_driver": "",
       "peak_rush_window": "12:00 PM \u2013 2:00 PM Lunch & 6:00 PM \u2013 8:00 PM Dinner Rush",
-      "the_insight": "Friday sales ($4,908) are tracking 1.2% ($59) below a typical Friday ($4,967). That leaves ~$3,682 for the shop after ~$1,226 in estimated meat cost.",
-      "the_action": "Prep 10 Briskets, 3 Pork Butts, 13 racks of spare ribs, 6 Turkey Breasts, and 87 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:00 PM Lunch & 6:00 PM \u2013 8:00 PM Dinner Rush.",
+      "the_insight": "Friday sales ($4,908) are tracking 1.2% ($59) below a typical Friday ($4,967). That leaves ~$3,725 for the shop after ~$1,183 in estimated meat cost.",
+      "the_action": "Prep 10 Briskets, 3 Pork Butts, 13 racks of spare ribs, 5 Turkey Breasts, and 87 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:00 PM Lunch & 6:00 PM \u2013 8:00 PM Dinner Rush.",
       "sales_bridge": {
         "typical_day_label": "Typical Friday",
         "typical_day_usd": 4967,
@@ -693,8 +693,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": -22,
         "expected_sales_usd": 4908,
-        "estimated_meat_cost_usd": 1226,
-        "left_after_meat_cost_usd": 3682
+        "estimated_meat_cost_usd": 1183,
+        "left_after_meat_cost_usd": 3725
       }
     },
     "2026-12-19": {
@@ -709,13 +709,13 @@
       "expected_sales_usd": 6181,
       "typical_day_sales_usd": 6777,
       "sales_diff_usd": -596,
-      "estimated_meat_cost_usd": 1486,
-      "left_after_meat_cost_usd": 4695,
-      "meat_cost_pct": 24.0,
-      "leftover_pct": 76.0,
+      "estimated_meat_cost_usd": 1443,
+      "left_after_meat_cost_usd": 4738,
+      "meat_cost_pct": 23.3,
+      "leftover_pct": 76.7,
       "primary_driver": "",
       "peak_rush_window": "12:00 PM \u2013 3:00 PM Weekend Peak Block & 6:00 PM Dinner",
-      "the_insight": "Saturday sales ($6,181) are tracking 8.8% ($596) below a typical Saturday ($6,777). That leaves ~$4,695 for the shop after ~$1,486 in estimated meat cost.",
+      "the_insight": "Saturday sales ($6,181) are tracking 8.8% ($596) below a typical Saturday ($6,777). That leaves ~$4,738 for the shop after ~$1,443 in estimated meat cost.",
       "the_action": "Prep 11 Briskets, 5 Pork Butts, 17 racks of spare ribs, 6 Turkey Breasts, and 117 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 3:00 PM Weekend Peak Block & 6:00 PM Dinner.",
       "sales_bridge": {
         "typical_day_label": "Typical Saturday",
@@ -725,8 +725,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": -226,
         "expected_sales_usd": 6181,
-        "estimated_meat_cost_usd": 1486,
-        "left_after_meat_cost_usd": 4695
+        "estimated_meat_cost_usd": 1443,
+        "left_after_meat_cost_usd": 4738
       }
     },
     "2026-12-20": {
@@ -741,14 +741,14 @@
       "expected_sales_usd": 4090,
       "typical_day_sales_usd": 4803,
       "sales_diff_usd": -713,
-      "estimated_meat_cost_usd": 1145,
-      "left_after_meat_cost_usd": 2945,
-      "meat_cost_pct": 28.0,
-      "leftover_pct": 72.0,
+      "estimated_meat_cost_usd": 1106,
+      "left_after_meat_cost_usd": 2984,
+      "meat_cost_pct": 27.0,
+      "leftover_pct": 73.0,
       "primary_driver": "",
       "peak_rush_window": "12:00 PM \u2013 2:30 PM Sunday Family Platter Rush",
-      "the_insight": "Sunday sales ($4,090) are tracking 14.9% ($713) below a typical Sunday ($4,803). That leaves ~$2,945 for the shop after ~$1,145 in estimated meat cost.",
-      "the_action": "Prep 9 Briskets, 3 Pork Butts, 13 racks of spare ribs, 4 Turkey Breasts, and 94 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:30 PM Sunday Family Platter Rush.",
+      "the_insight": "Sunday sales ($4,090) are tracking 14.9% ($713) below a typical Sunday ($4,803). That leaves ~$2,984 for the shop after ~$1,106 in estimated meat cost.",
+      "the_action": "Prep 8 Briskets, 3 Pork Butts, 13 racks of spare ribs, 4 Turkey Breasts, and 94 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:30 PM Sunday Family Platter Rush.",
       "sales_bridge": {
         "typical_day_label": "Typical Sunday",
         "typical_day_usd": 4803,
@@ -757,8 +757,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": -271,
         "expected_sales_usd": 4090,
-        "estimated_meat_cost_usd": 1145,
-        "left_after_meat_cost_usd": 2945
+        "estimated_meat_cost_usd": 1106,
+        "left_after_meat_cost_usd": 2984
       }
     },
     "2026-12-21": {
@@ -805,14 +805,14 @@
       "expected_sales_usd": 3499,
       "typical_day_sales_usd": 3629,
       "sales_diff_usd": -130,
-      "estimated_meat_cost_usd": 816,
-      "left_after_meat_cost_usd": 2683,
-      "meat_cost_pct": 23.3,
-      "leftover_pct": 76.7,
+      "estimated_meat_cost_usd": 788,
+      "left_after_meat_cost_usd": 2711,
+      "meat_cost_pct": 22.5,
+      "leftover_pct": 77.5,
       "primary_driver": "",
       "peak_rush_window": "12:00 PM \u2013 1:30 PM Lunch Counter Rush",
-      "the_insight": "Tuesday sales ($3,499) are tracking 3.6% ($130) below a typical Tuesday ($3,629). That leaves ~$2,683 for the shop after ~$816 in estimated meat cost.",
-      "the_action": "Prep 7 Briskets, 2 Pork Butts, 8 racks of spare ribs, 4 Turkey Breasts, and 60 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Lunch Counter Rush.",
+      "the_insight": "Tuesday sales ($3,499) are tracking 3.6% ($130) below a typical Tuesday ($3,629). That leaves ~$2,711 for the shop after ~$788 in estimated meat cost.",
+      "the_action": "Prep 7 Briskets, 2 Pork Butts, 8 racks of spare ribs, 3 Turkey Breasts, and 60 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Lunch Counter Rush.",
       "sales_bridge": {
         "typical_day_label": "Typical Tuesday",
         "typical_day_usd": 3629,
@@ -821,8 +821,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": -49,
         "expected_sales_usd": 3499,
-        "estimated_meat_cost_usd": 816,
-        "left_after_meat_cost_usd": 2683
+        "estimated_meat_cost_usd": 788,
+        "left_after_meat_cost_usd": 2711
       }
     },
     "2026-12-23": {
@@ -837,14 +837,14 @@
       "expected_sales_usd": 3317,
       "typical_day_sales_usd": 3262,
       "sales_diff_usd": 55,
-      "estimated_meat_cost_usd": 750,
-      "left_after_meat_cost_usd": 2567,
-      "meat_cost_pct": 22.6,
-      "leftover_pct": 77.4,
+      "estimated_meat_cost_usd": 726,
+      "left_after_meat_cost_usd": 2591,
+      "meat_cost_pct": 21.9,
+      "leftover_pct": 78.1,
       "primary_driver": "",
       "peak_rush_window": "12:00 PM \u2013 1:30 PM Midweek Lunch Rush",
-      "the_insight": "Wednesday sales ($3,317) are tracking 1.7% ($55) above a typical Wednesday ($3,262). That leaves ~$2,567 for the shop after ~$750 in estimated meat cost.",
-      "the_action": "Prep 7 Briskets, 2 Pork Butts, 7 racks of spare ribs, 4 Turkey Breasts, and 50 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Midweek Lunch Rush.",
+      "the_insight": "Wednesday sales ($3,317) are tracking 1.7% ($55) above a typical Wednesday ($3,262). That leaves ~$2,591 for the shop after ~$726 in estimated meat cost.",
+      "the_action": "Prep 6 Briskets, 2 Pork Butts, 7 racks of spare ribs, 4 Turkey Breasts, and 50 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Midweek Lunch Rush.",
       "sales_bridge": {
         "typical_day_label": "Typical Wednesday",
         "typical_day_usd": 3262,
@@ -853,8 +853,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": 21,
         "expected_sales_usd": 3317,
-        "estimated_meat_cost_usd": 750,
-        "left_after_meat_cost_usd": 2567
+        "estimated_meat_cost_usd": 726,
+        "left_after_meat_cost_usd": 2591
       }
     },
     "2026-11-10": {
@@ -869,14 +869,14 @@
       "expected_sales_usd": 3296,
       "typical_day_sales_usd": 3629,
       "sales_diff_usd": -333,
-      "estimated_meat_cost_usd": 561,
-      "left_after_meat_cost_usd": 2735,
-      "meat_cost_pct": 17.0,
-      "leftover_pct": 83.0,
-      "primary_driver": "Brisket down 11.8% vs a typical Tuesday",
+      "estimated_meat_cost_usd": 603,
+      "left_after_meat_cost_usd": 2693,
+      "meat_cost_pct": 18.3,
+      "leftover_pct": 81.7,
+      "primary_driver": "Sausage down 35.9% vs a typical Tuesday",
       "peak_rush_window": "12:00 PM \u2013 1:30 PM Lunch Counter Rush",
-      "the_insight": "Tuesday sales ($3,296) are tracking 9.2% ($333) below a typical Tuesday ($3,629); meat movement: Brisket down 11.8% vs a typical Tuesday. That leaves ~$2,735 for the shop after ~$561 in estimated meat cost.",
-      "the_action": "Prep 4 Briskets, 3 Pork Butts, 6 racks of spare ribs, 0 Turkey Breasts, and 99 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Lunch Counter Rush.",
+      "the_insight": "Tuesday sales ($3,296) are tracking 9.2% ($333) below a typical Tuesday ($3,629); meat movement: Sausage down 35.9% vs a typical Tuesday. That leaves ~$2,693 for the shop after ~$603 in estimated meat cost.",
+      "the_action": "Prep 5 Briskets, 3 Pork Butts, 6 racks of spare ribs, 3 Turkey Breasts, and 60 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Lunch Counter Rush.",
       "sales_bridge": {
         "typical_day_label": "Typical Tuesday",
         "typical_day_usd": 3629,
@@ -885,8 +885,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": -127,
         "expected_sales_usd": 3296,
-        "estimated_meat_cost_usd": 561,
-        "left_after_meat_cost_usd": 2735
+        "estimated_meat_cost_usd": 603,
+        "left_after_meat_cost_usd": 2693
       }
     },
     "2026-11-12": {
@@ -901,14 +901,14 @@
       "expected_sales_usd": 6013,
       "typical_day_sales_usd": 3798,
       "sales_diff_usd": 2215,
-      "estimated_meat_cost_usd": 981,
-      "left_after_meat_cost_usd": 5032,
+      "estimated_meat_cost_usd": 979,
+      "left_after_meat_cost_usd": 5034,
       "meat_cost_pct": 16.3,
       "leftover_pct": 83.7,
-      "primary_driver": "Pulled Pork up 70% and Spare Ribs up 70% vs a typical Thursday",
+      "primary_driver": "Pulled Pork up 93.5% and Spare Ribs up 71.7% vs a typical Thursday",
       "peak_rush_window": "12:00 PM \u2013 2:00 PM Lunch & Early Dinner",
-      "the_insight": "Thursday sales ($6,013) are tracking 58.3% ($2,215) above a typical Thursday ($3,798); meat movement: Pulled Pork up 70% and Spare Ribs up 70% vs a typical Thursday. That leaves ~$5,032 for the shop after ~$981 in estimated meat cost.",
-      "the_action": "Prep 7 Briskets, 6 Pork Butts, 10 racks of spare ribs, 0 Turkey Breasts, and 180 Sausage Links (~2 batches); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:00 PM Lunch & Early Dinner.",
+      "the_insight": "Thursday sales ($6,013) are tracking 58.3% ($2,215) above a typical Thursday ($3,798); meat movement: Pulled Pork up 93.5% and Spare Ribs up 71.7% vs a typical Thursday. That leaves ~$5,034 for the shop after ~$979 in estimated meat cost.",
+      "the_action": "Prep 8 Briskets, 7 Pork Butts, 10 racks of spare ribs, 7 Turkey Breasts, and 60 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:00 PM Lunch & Early Dinner.",
       "sales_bridge": {
         "typical_day_label": "Typical Thursday",
         "typical_day_usd": 3798,
@@ -917,8 +917,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": 842,
         "expected_sales_usd": 6013,
-        "estimated_meat_cost_usd": 981,
-        "left_after_meat_cost_usd": 5032
+        "estimated_meat_cost_usd": 979,
+        "left_after_meat_cost_usd": 5034
       }
     },
     "2026-11-13": {
@@ -933,14 +933,14 @@
       "expected_sales_usd": 5922,
       "typical_day_sales_usd": 4967,
       "sales_diff_usd": 955,
-      "estimated_meat_cost_usd": 1196,
-      "left_after_meat_cost_usd": 4726,
-      "meat_cost_pct": 20.2,
-      "leftover_pct": 79.8,
-      "primary_driver": "Brisket up 61.1% and Pulled Pork up 24.7% vs a typical Friday",
+      "estimated_meat_cost_usd": 1132,
+      "left_after_meat_cost_usd": 4790,
+      "meat_cost_pct": 19.1,
+      "leftover_pct": 80.9,
+      "primary_driver": "Sausage down 53.5% and Brisket up 51% vs a typical Friday",
       "peak_rush_window": "12:00 PM \u2013 2:00 PM Lunch & 6:00 PM \u2013 8:00 PM Dinner Rush",
-      "the_insight": "Friday sales ($5,922) are tracking 19.2% ($955) above a typical Friday ($4,967); meat movement: Brisket up 61.1% and Pulled Pork up 24.7% vs a typical Friday. That leaves ~$4,726 for the shop after ~$1,196 in estimated meat cost.",
-      "the_action": "Prep 11 Briskets, 5 Pork Butts, 6 racks of spare ribs, 0 Turkey Breasts, and 178 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:00 PM Lunch & 6:00 PM \u2013 8:00 PM Dinner Rush.",
+      "the_insight": "Friday sales ($5,922) are tracking 19.2% ($955) above a typical Friday ($4,967); meat movement: Sausage down 53.5% and Brisket up 51% vs a typical Friday. That leaves ~$4,790 for the shop after ~$1,132 in estimated meat cost.",
+      "the_action": "Prep 11 Briskets, 5 Pork Butts, 6 racks of spare ribs, 6 Turkey Breasts, and 60 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:00 PM Lunch & 6:00 PM \u2013 8:00 PM Dinner Rush.",
       "sales_bridge": {
         "typical_day_label": "Typical Friday",
         "typical_day_usd": 4967,
@@ -949,8 +949,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": 363,
         "expected_sales_usd": 5922,
-        "estimated_meat_cost_usd": 1196,
-        "left_after_meat_cost_usd": 4726
+        "estimated_meat_cost_usd": 1132,
+        "left_after_meat_cost_usd": 4790
       }
     },
     "2026-11-14": {
@@ -965,14 +965,14 @@
       "expected_sales_usd": 6838,
       "typical_day_sales_usd": 6777,
       "sales_diff_usd": 61,
-      "estimated_meat_cost_usd": 1284,
-      "left_after_meat_cost_usd": 5554,
-      "meat_cost_pct": 18.8,
-      "leftover_pct": 81.2,
-      "primary_driver": "Spare Ribs up 64.4% and Pulled Pork up 30% vs a typical Saturday",
+      "estimated_meat_cost_usd": 1248,
+      "left_after_meat_cost_usd": 5590,
+      "meat_cost_pct": 18.3,
+      "leftover_pct": 81.7,
+      "primary_driver": "Spare Ribs up 64.4% and Pulled Pork up 21.9% vs a typical Saturday",
       "peak_rush_window": "12:00 PM \u2013 3:00 PM Weekend Peak Block & 6:00 PM Dinner",
-      "the_insight": "Saturday sales ($6,838) are tracking 0.9% ($61) above a typical Saturday ($6,777); meat movement: Spare Ribs up 64.4% and Pulled Pork up 30% vs a typical Saturday. That leaves ~$5,554 for the shop after ~$1,284 in estimated meat cost.",
-      "the_action": "Prep 8 Briskets, 6 Pork Butts, 15 racks of spare ribs, 0 Turkey Breasts, and 205 Sausage Links (~2 batches); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 3:00 PM Weekend Peak Block & 6:00 PM Dinner.",
+      "the_insight": "Saturday sales ($6,838) are tracking 0.9% ($61) above a typical Saturday ($6,777); meat movement: Spare Ribs up 64.4% and Pulled Pork up 21.9% vs a typical Saturday. That leaves ~$5,590 for the shop after ~$1,248 in estimated meat cost.",
+      "the_action": "Prep 9 Briskets, 8 Pork Butts, 15 racks of spare ribs, 4 Turkey Breasts, and 60 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 3:00 PM Weekend Peak Block & 6:00 PM Dinner.",
       "sales_bridge": {
         "typical_day_label": "Typical Saturday",
         "typical_day_usd": 6777,
@@ -981,8 +981,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": 23,
         "expected_sales_usd": 6838,
-        "estimated_meat_cost_usd": 1284,
-        "left_after_meat_cost_usd": 5554
+        "estimated_meat_cost_usd": 1248,
+        "left_after_meat_cost_usd": 5590
       }
     },
     "2026-11-15": {
@@ -997,14 +997,14 @@
       "expected_sales_usd": 6698,
       "typical_day_sales_usd": 4803,
       "sales_diff_usd": 1895,
-      "estimated_meat_cost_usd": 1147,
-      "left_after_meat_cost_usd": 5551,
-      "meat_cost_pct": 17.1,
-      "leftover_pct": 82.9,
-      "primary_driver": "Spare Ribs up 52.5% and Sausage up 39.6% vs a typical Sunday",
+      "estimated_meat_cost_usd": 1240,
+      "left_after_meat_cost_usd": 5458,
+      "meat_cost_pct": 18.5,
+      "leftover_pct": 81.5,
+      "primary_driver": "Sausage up 114.1% and Spare Ribs up 53.8% vs a typical Sunday",
       "peak_rush_window": "12:00 PM \u2013 2:30 PM Sunday Family Platter Rush",
-      "the_insight": "Sunday sales ($6,698) are tracking 39.4% ($1,895) above a typical Sunday ($4,803); meat movement: Spare Ribs up 52.5% and Sausage up 39.6% vs a typical Sunday. That leaves ~$5,551 for the shop after ~$1,147 in estimated meat cost.",
-      "the_action": "Prep 8 Briskets, 4 Pork Butts, 12 racks of spare ribs, 0 Turkey Breasts, and 201 Sausage Links (~2 batches); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:30 PM Sunday Family Platter Rush.",
+      "the_insight": "Sunday sales ($6,698) are tracking 39.4% ($1,895) above a typical Sunday ($4,803); meat movement: Sausage up 114.1% and Spare Ribs up 53.8% vs a typical Sunday. That leaves ~$5,458 for the shop after ~$1,240 in estimated meat cost.",
+      "the_action": "Prep 8 Briskets, 5 Pork Butts, 12 racks of spare ribs, 5 Turkey Breasts, and 201 Sausage Links (~2 batches); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:30 PM Sunday Family Platter Rush.",
       "sales_bridge": {
         "typical_day_label": "Typical Sunday",
         "typical_day_usd": 4803,
@@ -1013,8 +1013,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": 720,
         "expected_sales_usd": 6698,
-        "estimated_meat_cost_usd": 1147,
-        "left_after_meat_cost_usd": 5551
+        "estimated_meat_cost_usd": 1240,
+        "left_after_meat_cost_usd": 5458
       }
     },
     "2026-11-16": {
@@ -1061,14 +1061,14 @@
       "expected_sales_usd": 3833,
       "typical_day_sales_usd": 3629,
       "sales_diff_usd": 204,
-      "estimated_meat_cost_usd": 655,
-      "left_after_meat_cost_usd": 3178,
-      "meat_cost_pct": 17.1,
-      "leftover_pct": 82.9,
-      "primary_driver": "Spare Ribs down 30% and Brisket up 15.6% vs a typical Tuesday",
+      "estimated_meat_cost_usd": 716,
+      "left_after_meat_cost_usd": 3117,
+      "meat_cost_pct": 18.7,
+      "leftover_pct": 81.3,
+      "primary_driver": "Spare Ribs down 30% and Sausage up 22.8% vs a typical Tuesday",
       "peak_rush_window": "12:00 PM \u2013 1:30 PM Lunch Counter Rush",
-      "the_insight": "Tuesday sales ($3,833) are tracking 5.6% ($204) above a typical Tuesday ($3,629); meat movement: Spare Ribs down 30% and Brisket up 15.6% vs a typical Tuesday. That leaves ~$3,178 for the shop after ~$655 in estimated meat cost.",
-      "the_action": "Prep 5 Briskets, 3 Pork Butts, 4 racks of spare ribs, 0 Turkey Breasts, and 115 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Lunch Counter Rush.",
+      "the_insight": "Tuesday sales ($3,833) are tracking 5.6% ($204) above a typical Tuesday ($3,629); meat movement: Spare Ribs down 30% and Sausage up 22.8% vs a typical Tuesday. That leaves ~$3,117 for the shop after ~$716 in estimated meat cost.",
+      "the_action": "Prep 6 Briskets, 4 Pork Butts, 4 racks of spare ribs, 3 Turkey Breasts, and 115 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Lunch Counter Rush.",
       "sales_bridge": {
         "typical_day_label": "Typical Tuesday",
         "typical_day_usd": 3629,
@@ -1077,8 +1077,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": 78,
         "expected_sales_usd": 3833,
-        "estimated_meat_cost_usd": 655,
-        "left_after_meat_cost_usd": 3178
+        "estimated_meat_cost_usd": 716,
+        "left_after_meat_cost_usd": 3117
       }
     },
     "2026-11-18": {
@@ -1093,14 +1093,14 @@
       "expected_sales_usd": 2619,
       "typical_day_sales_usd": 3262,
       "sales_diff_usd": -643,
-      "estimated_meat_cost_usd": 492,
-      "left_after_meat_cost_usd": 2127,
-      "meat_cost_pct": 18.8,
-      "leftover_pct": 81.2,
-      "primary_driver": "Spare Ribs down 42.5% and Sausage down 19.6% vs a typical Wednesday",
+      "estimated_meat_cost_usd": 568,
+      "left_after_meat_cost_usd": 2051,
+      "meat_cost_pct": 21.7,
+      "leftover_pct": 78.3,
+      "primary_driver": "Spare Ribs down 42.5% vs a typical Wednesday",
       "peak_rush_window": "12:00 PM \u2013 1:30 PM Midweek Lunch Rush",
-      "the_insight": "Wednesday sales ($2,619) are tracking 19.7% ($643) below a typical Wednesday ($3,262); meat movement: Spare Ribs down 42.5% and Sausage down 19.6% vs a typical Wednesday. That leaves ~$2,127 for the shop after ~$492 in estimated meat cost.",
-      "the_action": "Prep 4 Briskets, 3 Pork Butts, 2 racks of spare ribs, 0 Turkey Breasts, and 79 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Midweek Lunch Rush.",
+      "the_insight": "Wednesday sales ($2,619) are tracking 19.7% ($643) below a typical Wednesday ($3,262); meat movement: Spare Ribs down 42.5% vs a typical Wednesday. That leaves ~$2,051 for the shop after ~$568 in estimated meat cost.",
+      "the_action": "Prep 5 Briskets, 3 Pork Butts, 2 racks of spare ribs, 3 Turkey Breasts, and 79 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Midweek Lunch Rush.",
       "sales_bridge": {
         "typical_day_label": "Typical Wednesday",
         "typical_day_usd": 3262,
@@ -1109,8 +1109,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": -244,
         "expected_sales_usd": 2619,
-        "estimated_meat_cost_usd": 492,
-        "left_after_meat_cost_usd": 2127
+        "estimated_meat_cost_usd": 568,
+        "left_after_meat_cost_usd": 2051
       }
     },
     "2026-11-19": {
@@ -1125,14 +1125,14 @@
       "expected_sales_usd": 3408,
       "typical_day_sales_usd": 3798,
       "sales_diff_usd": -390,
-      "estimated_meat_cost_usd": 663,
-      "left_after_meat_cost_usd": 2745,
-      "meat_cost_pct": 19.5,
-      "leftover_pct": 80.5,
-      "primary_driver": "Spare Ribs up 11.7% and Sausage down 10.3% vs a typical Thursday",
+      "estimated_meat_cost_usd": 625,
+      "left_after_meat_cost_usd": 2783,
+      "meat_cost_pct": 18.3,
+      "leftover_pct": 81.7,
+      "primary_driver": "Pulled Pork down 14% and Spare Ribs up 11.7% vs a typical Thursday",
       "peak_rush_window": "12:00 PM \u2013 2:00 PM Lunch & Early Dinner",
-      "the_insight": "Thursday sales ($3,408) are tracking 10.3% ($390) below a typical Thursday ($3,798); meat movement: Spare Ribs up 11.7% and Sausage down 10.3% vs a typical Thursday. That leaves ~$2,745 for the shop after ~$663 in estimated meat cost.",
-      "the_action": "Prep 5 Briskets, 3 Pork Butts, 7 racks of spare ribs, 0 Turkey Breasts, and 102 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:00 PM Lunch & Early Dinner.",
+      "the_insight": "Thursday sales ($3,408) are tracking 10.3% ($390) below a typical Thursday ($3,798); meat movement: Pulled Pork down 14% and Spare Ribs up 11.7% vs a typical Thursday. That leaves ~$2,783 for the shop after ~$625 in estimated meat cost.",
+      "the_action": "Prep 5 Briskets, 3 Pork Butts, 7 racks of spare ribs, 3 Turkey Breasts, and 60 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:00 PM Lunch & Early Dinner.",
       "sales_bridge": {
         "typical_day_label": "Typical Thursday",
         "typical_day_usd": 3798,
@@ -1141,8 +1141,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": -148,
         "expected_sales_usd": 3408,
-        "estimated_meat_cost_usd": 663,
-        "left_after_meat_cost_usd": 2745
+        "estimated_meat_cost_usd": 625,
+        "left_after_meat_cost_usd": 2783
       }
     },
     "2026-11-20": {
@@ -1157,14 +1157,14 @@
       "expected_sales_usd": 4637,
       "typical_day_sales_usd": 4967,
       "sales_diff_usd": -330,
-      "estimated_meat_cost_usd": 803,
-      "left_after_meat_cost_usd": 3834,
-      "meat_cost_pct": 17.3,
-      "leftover_pct": 82.7,
+      "estimated_meat_cost_usd": 895,
+      "left_after_meat_cost_usd": 3742,
+      "meat_cost_pct": 19.3,
+      "leftover_pct": 80.7,
       "primary_driver": "Spare Ribs down 21.7% vs a typical Friday",
       "peak_rush_window": "12:00 PM \u2013 2:00 PM Lunch & 6:00 PM \u2013 8:00 PM Dinner Rush",
-      "the_insight": "Friday sales ($4,637) are tracking 6.7% ($330) below a typical Friday ($4,967); meat movement: Spare Ribs down 21.7% vs a typical Friday. That leaves ~$3,834 for the shop after ~$803 in estimated meat cost.",
-      "the_action": "Prep 7 Briskets, 4 Pork Butts, 5 racks of spare ribs, 0 Turkey Breasts, and 139 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:00 PM Lunch & 6:00 PM \u2013 8:00 PM Dinner Rush.",
+      "the_insight": "Friday sales ($4,637) are tracking 6.7% ($330) below a typical Friday ($4,967); meat movement: Spare Ribs down 21.7% vs a typical Friday. That leaves ~$3,742 for the shop after ~$895 in estimated meat cost.",
+      "the_action": "Prep 7 Briskets, 5 Pork Butts, 5 racks of spare ribs, 4 Turkey Breasts, and 139 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:00 PM Lunch & 6:00 PM \u2013 8:00 PM Dinner Rush.",
       "sales_bridge": {
         "typical_day_label": "Typical Friday",
         "typical_day_usd": 4967,
@@ -1173,8 +1173,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": -125,
         "expected_sales_usd": 4637,
-        "estimated_meat_cost_usd": 803,
-        "left_after_meat_cost_usd": 3834
+        "estimated_meat_cost_usd": 895,
+        "left_after_meat_cost_usd": 3742
       }
     },
     "2026-11-21": {
@@ -1189,14 +1189,14 @@
       "expected_sales_usd": 6261,
       "typical_day_sales_usd": 6777,
       "sales_diff_usd": -516,
-      "estimated_meat_cost_usd": 1094,
-      "left_after_meat_cost_usd": 5167,
-      "meat_cost_pct": 17.5,
-      "leftover_pct": 82.5,
-      "primary_driver": "order volume close to a typical Saturday across all meats",
+      "estimated_meat_cost_usd": 1005,
+      "left_after_meat_cost_usd": 5256,
+      "meat_cost_pct": 16.1,
+      "leftover_pct": 83.9,
+      "primary_driver": "Pulled Pork down 18.8% and Brisket down 14% vs a typical Saturday",
       "peak_rush_window": "12:00 PM \u2013 3:00 PM Weekend Peak Block & 6:00 PM Dinner",
-      "the_insight": "Saturday sales ($6,261) are tracking 7.6% ($516) below a typical Saturday ($6,777); meat movement: order volume close to a typical Saturday across all meats. That leaves ~$5,167 for the shop after ~$1,094 in estimated meat cost.",
-      "the_action": "Prep 7 Briskets, 5 Pork Butts, 9 racks of spare ribs, 0 Turkey Breasts, and 188 Sausage Links (~2 batches); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 3:00 PM Weekend Peak Block & 6:00 PM Dinner.",
+      "the_insight": "Saturday sales ($6,261) are tracking 7.6% ($516) below a typical Saturday ($6,777); meat movement: Pulled Pork down 18.8% and Brisket down 14% vs a typical Saturday. That leaves ~$5,256 for the shop after ~$1,005 in estimated meat cost.",
+      "the_action": "Prep 7 Briskets, 5 Pork Butts, 9 racks of spare ribs, 5 Turkey Breasts, and 60 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 3:00 PM Weekend Peak Block & 6:00 PM Dinner.",
       "sales_bridge": {
         "typical_day_label": "Typical Saturday",
         "typical_day_usd": 6777,
@@ -1205,8 +1205,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": -196,
         "expected_sales_usd": 6261,
-        "estimated_meat_cost_usd": 1094,
-        "left_after_meat_cost_usd": 5167
+        "estimated_meat_cost_usd": 1005,
+        "left_after_meat_cost_usd": 5256
       }
     },
     "2026-11-22": {
@@ -1221,14 +1221,14 @@
       "expected_sales_usd": 6090,
       "typical_day_sales_usd": 4803,
       "sales_diff_usd": 1287,
-      "estimated_meat_cost_usd": 980,
-      "left_after_meat_cost_usd": 5110,
-      "meat_cost_pct": 16.1,
-      "leftover_pct": 83.9,
-      "primary_driver": "Sausage up 26.9% and Brisket up 21% vs a typical Sunday",
+      "estimated_meat_cost_usd": 1053,
+      "left_after_meat_cost_usd": 5037,
+      "meat_cost_pct": 17.3,
+      "leftover_pct": 82.7,
+      "primary_driver": "Brisket up 48.2% and Sausage down 36.1% vs a typical Sunday",
       "peak_rush_window": "12:00 PM \u2013 2:30 PM Sunday Family Platter Rush",
-      "the_insight": "Sunday sales ($6,090) are tracking 26.8% ($1,287) above a typical Sunday ($4,803); meat movement: Sausage up 26.9% and Brisket up 21% vs a typical Sunday. That leaves ~$5,110 for the shop after ~$980 in estimated meat cost.",
-      "the_action": "Prep 7 Briskets, 4 Pork Butts, 8 racks of spare ribs, 0 Turkey Breasts, and 183 Sausage Links (~2 batches); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:30 PM Sunday Family Platter Rush.",
+      "the_insight": "Sunday sales ($6,090) are tracking 26.8% ($1,287) above a typical Sunday ($4,803); meat movement: Brisket up 48.2% and Sausage down 36.1% vs a typical Sunday. That leaves ~$5,037 for the shop after ~$1,053 in estimated meat cost.",
+      "the_action": "Prep 8 Briskets, 5 Pork Butts, 8 racks of spare ribs, 5 Turkey Breasts, and 60 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:30 PM Sunday Family Platter Rush.",
       "sales_bridge": {
         "typical_day_label": "Typical Sunday",
         "typical_day_usd": 4803,
@@ -1237,8 +1237,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": 489,
         "expected_sales_usd": 6090,
-        "estimated_meat_cost_usd": 980,
-        "left_after_meat_cost_usd": 5110
+        "estimated_meat_cost_usd": 1053,
+        "left_after_meat_cost_usd": 5037
       }
     },
     "2026-11-23": {
@@ -1285,14 +1285,14 @@
       "expected_sales_usd": 5465,
       "typical_day_sales_usd": 3629,
       "sales_diff_usd": 1836,
-      "estimated_meat_cost_usd": 842,
-      "left_after_meat_cost_usd": 4623,
-      "meat_cost_pct": 15.4,
-      "leftover_pct": 84.6,
-      "primary_driver": "Sausage up 50.7% and Brisket up 39.2% vs a typical Tuesday",
+      "estimated_meat_cost_usd": 858,
+      "left_after_meat_cost_usd": 4607,
+      "meat_cost_pct": 15.7,
+      "leftover_pct": 84.3,
+      "primary_driver": "Brisket up 52.6% and Pulled Pork up 48.6% vs a typical Tuesday",
       "peak_rush_window": "12:00 PM \u2013 1:30 PM Lunch Counter Rush",
-      "the_insight": "Tuesday sales ($5,465) are tracking 50.6% ($1,836) above a typical Tuesday ($3,629); meat movement: Sausage up 50.7% and Brisket up 39.2% vs a typical Tuesday. That leaves ~$4,623 for the shop after ~$842 in estimated meat cost.",
-      "the_action": "Prep 7 Briskets, 4 Pork Butts, 7 racks of spare ribs, 0 Turkey Breasts, and 164 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Lunch Counter Rush.",
+      "the_insight": "Tuesday sales ($5,465) are tracking 50.6% ($1,836) above a typical Tuesday ($3,629); meat movement: Brisket up 52.6% and Pulled Pork up 48.6% vs a typical Tuesday. That leaves ~$4,607 for the shop after ~$858 in estimated meat cost.",
+      "the_action": "Prep 7 Briskets, 5 Pork Butts, 7 racks of spare ribs, 5 Turkey Breasts, and 60 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Lunch Counter Rush.",
       "sales_bridge": {
         "typical_day_label": "Typical Tuesday",
         "typical_day_usd": 3629,
@@ -1301,8 +1301,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": 698,
         "expected_sales_usd": 5465,
-        "estimated_meat_cost_usd": 842,
-        "left_after_meat_cost_usd": 4623
+        "estimated_meat_cost_usd": 858,
+        "left_after_meat_cost_usd": 4607
       }
     },
     "2026-11-25": {
@@ -1317,14 +1317,14 @@
       "expected_sales_usd": 6234,
       "typical_day_sales_usd": 3262,
       "sales_diff_usd": 2972,
-      "estimated_meat_cost_usd": 849,
-      "left_after_meat_cost_usd": 5385,
-      "meat_cost_pct": 13.6,
-      "leftover_pct": 86.4,
-      "primary_driver": "Sausage up 91.1% and Spare Ribs up 75% vs a typical Wednesday",
+      "estimated_meat_cost_usd": 1247,
+      "left_after_meat_cost_usd": 4987,
+      "meat_cost_pct": 20.0,
+      "leftover_pct": 80.0,
+      "primary_driver": "Brisket up 110.9% and Spare Ribs up 75% vs a typical Wednesday",
       "peak_rush_window": "12:00 PM \u2013 1:30 PM Midweek Lunch Rush",
-      "the_insight": "Wednesday sales ($6,234) are tracking 91.1% ($2,972) above a typical Wednesday ($3,262); meat movement: Sausage up 91.1% and Spare Ribs up 75% vs a typical Wednesday. That leaves ~$5,385 for the shop after ~$849 in estimated meat cost.",
-      "the_action": "Prep 6 Briskets, 3 Pork Butts, 7 racks of spare ribs, 0 Turkey Breasts, and 187 Sausage Links (~2 batches); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Midweek Lunch Rush.",
+      "the_insight": "Wednesday sales ($6,234) are tracking 91.1% ($2,972) above a typical Wednesday ($3,262); meat movement: Brisket up 110.9% and Spare Ribs up 75% vs a typical Wednesday. That leaves ~$4,987 for the shop after ~$1,247 in estimated meat cost.",
+      "the_action": "Prep 10 Briskets, 3 Pork Butts, 7 racks of spare ribs, 21 Turkey Breasts, and 60 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Midweek Lunch Rush.",
       "sales_bridge": {
         "typical_day_label": "Typical Wednesday",
         "typical_day_usd": 3262,
@@ -1333,8 +1333,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": 1129,
         "expected_sales_usd": 6234,
-        "estimated_meat_cost_usd": 849,
-        "left_after_meat_cost_usd": 5385
+        "estimated_meat_cost_usd": 1247,
+        "left_after_meat_cost_usd": 4987
       }
     },
     "2026-11-26": {
@@ -1351,11 +1351,11 @@
       "sales_diff_usd": -3709,
       "estimated_meat_cost_usd": 0,
       "left_after_meat_cost_usd": 89,
-      "meat_cost_pct": 0.0,
-      "leftover_pct": 100.0,
-      "primary_driver": "Spare Ribs down 100% and Sausage down 47.4% vs a typical Thursday",
+      "meat_cost_pct": null,
+      "leftover_pct": null,
+      "primary_driver": "Spare Ribs down 100% and Brisket down 48% vs a typical Thursday",
       "peak_rush_window": "12:00 PM \u2013 2:00 PM Lunch & Early Dinner",
-      "the_insight": "Thursday sales ($89) are tracking 97.7% ($3,709) below a typical Thursday ($3,798); meat movement: Spare Ribs down 100% and Sausage down 47.4% vs a typical Thursday. That leaves ~$89 for the shop after ~$0 in estimated meat cost.",
+      "the_insight": "Thursday sales ($89) are tracking 97.7% ($3,709) below a typical Thursday ($3,798); meat movement: Spare Ribs down 100% and Brisket down 48% vs a typical Thursday. That leaves ~$89 for the shop after ~$0 in estimated meat cost.",
       "the_action": "Prep 3 Briskets, 3 Pork Butts, 0 racks of spare ribs, 0 Turkey Breasts, and 60 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:00 PM Lunch & Early Dinner.",
       "sales_bridge": {
         "typical_day_label": "Typical Thursday",
@@ -1381,14 +1381,14 @@
       "expected_sales_usd": 4114,
       "typical_day_sales_usd": 4967,
       "sales_diff_usd": -853,
-      "estimated_meat_cost_usd": 641,
-      "left_after_meat_cost_usd": 3473,
-      "meat_cost_pct": 15.6,
-      "leftover_pct": 84.4,
-      "primary_driver": "Spare Ribs up 95% and Brisket down 42% vs a typical Friday",
+      "estimated_meat_cost_usd": 702,
+      "left_after_meat_cost_usd": 3412,
+      "meat_cost_pct": 17.1,
+      "leftover_pct": 82.9,
+      "primary_driver": "Spare Ribs up 95% and Brisket down 40.3% vs a typical Friday",
       "peak_rush_window": "12:00 PM \u2013 2:00 PM Lunch & 6:00 PM \u2013 8:00 PM Dinner Rush",
-      "the_insight": "Friday sales ($4,114) are tracking 17.2% ($853) below a typical Friday ($4,967); meat movement: Spare Ribs up 95% and Brisket down 42% vs a typical Friday. That leaves ~$3,473 for the shop after ~$641 in estimated meat cost.",
-      "the_action": "Prep 4 Briskets, 3 Pork Butts, 12 racks of spare ribs, 0 Turkey Breasts, and 123 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:00 PM Lunch & 6:00 PM \u2013 8:00 PM Dinner Rush.",
+      "the_insight": "Friday sales ($4,114) are tracking 17.2% ($853) below a typical Friday ($4,967); meat movement: Spare Ribs up 95% and Brisket down 40.3% vs a typical Friday. That leaves ~$3,412 for the shop after ~$702 in estimated meat cost.",
+      "the_action": "Prep 5 Briskets, 4 Pork Butts, 12 racks of spare ribs, 2 Turkey Breasts, and 123 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:00 PM Lunch & 6:00 PM \u2013 8:00 PM Dinner Rush.",
       "sales_bridge": {
         "typical_day_label": "Typical Friday",
         "typical_day_usd": 4967,
@@ -1397,8 +1397,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": -324,
         "expected_sales_usd": 4114,
-        "estimated_meat_cost_usd": 641,
-        "left_after_meat_cost_usd": 3473
+        "estimated_meat_cost_usd": 702,
+        "left_after_meat_cost_usd": 3412
       }
     },
     "2026-11-28": {
@@ -1413,14 +1413,14 @@
       "expected_sales_usd": 4034,
       "typical_day_sales_usd": 6777,
       "sales_diff_usd": -2743,
-      "estimated_meat_cost_usd": 686,
-      "left_after_meat_cost_usd": 3348,
-      "meat_cost_pct": 17.0,
-      "leftover_pct": 83.0,
-      "primary_driver": "Sausage down 40.6% and Brisket down 28.4% vs a typical Saturday",
+      "estimated_meat_cost_usd": 725,
+      "left_after_meat_cost_usd": 3309,
+      "meat_cost_pct": 18.0,
+      "leftover_pct": 82.0,
+      "primary_driver": "Sausage up 101.5% and Brisket down 37.9% vs a typical Saturday",
       "peak_rush_window": "12:00 PM \u2013 3:00 PM Weekend Peak Block & 6:00 PM Dinner",
-      "the_insight": "Saturday sales ($4,034) are tracking 40.5% ($2,743) below a typical Saturday ($6,777); meat movement: Sausage down 40.6% and Brisket down 28.4% vs a typical Saturday. That leaves ~$3,348 for the shop after ~$686 in estimated meat cost.",
-      "the_action": "Prep 5 Briskets, 4 Pork Butts, 7 racks of spare ribs, 0 Turkey Breasts, and 121 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 3:00 PM Weekend Peak Block & 6:00 PM Dinner.",
+      "the_insight": "Saturday sales ($4,034) are tracking 40.5% ($2,743) below a typical Saturday ($6,777); meat movement: Sausage up 101.5% and Brisket down 37.9% vs a typical Saturday. That leaves ~$3,309 for the shop after ~$725 in estimated meat cost.",
+      "the_action": "Prep 5 Briskets, 5 Pork Butts, 7 racks of spare ribs, 2 Turkey Breasts, and 121 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 3:00 PM Weekend Peak Block & 6:00 PM Dinner.",
       "sales_bridge": {
         "typical_day_label": "Typical Saturday",
         "typical_day_usd": 6777,
@@ -1429,8 +1429,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": -1042,
         "expected_sales_usd": 4034,
-        "estimated_meat_cost_usd": 686,
-        "left_after_meat_cost_usd": 3348
+        "estimated_meat_cost_usd": 725,
+        "left_after_meat_cost_usd": 3309
       }
     },
     "2026-11-29": {
@@ -1445,14 +1445,14 @@
       "expected_sales_usd": 4273,
       "typical_day_sales_usd": 4803,
       "sales_diff_usd": -530,
-      "estimated_meat_cost_usd": 783,
-      "left_after_meat_cost_usd": 3490,
-      "meat_cost_pct": 18.3,
-      "leftover_pct": 81.7,
-      "primary_driver": "Spare Ribs down 56.2% and Sausage down 11% vs a typical Sunday",
+      "estimated_meat_cost_usd": 839,
+      "left_after_meat_cost_usd": 3434,
+      "meat_cost_pct": 19.6,
+      "leftover_pct": 80.4,
+      "primary_driver": "Spare Ribs down 56.2% and Sausage up 36.4% vs a typical Sunday",
       "peak_rush_window": "12:00 PM \u2013 2:30 PM Sunday Family Platter Rush",
-      "the_insight": "Sunday sales ($4,273) are tracking 11.0% ($530) below a typical Sunday ($4,803); meat movement: Spare Ribs down 56.2% and Sausage down 11% vs a typical Sunday. That leaves ~$3,490 for the shop after ~$783 in estimated meat cost.",
-      "the_action": "Prep 6 Briskets, 3 Pork Butts, 4 racks of spare ribs, 0 Turkey Breasts, and 128 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:30 PM Sunday Family Platter Rush.",
+      "the_insight": "Sunday sales ($4,273) are tracking 11.0% ($530) below a typical Sunday ($4,803); meat movement: Spare Ribs down 56.2% and Sausage up 36.4% vs a typical Sunday. That leaves ~$3,434 for the shop after ~$839 in estimated meat cost.",
+      "the_action": "Prep 6 Briskets, 4 Pork Butts, 4 racks of spare ribs, 3 Turkey Breasts, and 128 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:30 PM Sunday Family Platter Rush.",
       "sales_bridge": {
         "typical_day_label": "Typical Sunday",
         "typical_day_usd": 4803,
@@ -1461,8 +1461,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": -201,
         "expected_sales_usd": 4273,
-        "estimated_meat_cost_usd": 783,
-        "left_after_meat_cost_usd": 3490
+        "estimated_meat_cost_usd": 839,
+        "left_after_meat_cost_usd": 3434
       }
     },
     "2026-11-30": {
@@ -1509,14 +1509,14 @@
       "expected_sales_usd": 3115,
       "typical_day_sales_usd": 3629,
       "sales_diff_usd": -514,
-      "estimated_meat_cost_usd": 563,
-      "left_after_meat_cost_usd": 2552,
-      "meat_cost_pct": 18.1,
-      "leftover_pct": 81.9,
-      "primary_driver": "Spare Ribs down 40% and Sausage down 14% vs a typical Tuesday",
+      "estimated_meat_cost_usd": 602,
+      "left_after_meat_cost_usd": 2513,
+      "meat_cost_pct": 19.3,
+      "leftover_pct": 80.7,
+      "primary_driver": "Spare Ribs down 40% and Brisket down 11.3% vs a typical Tuesday",
       "peak_rush_window": "12:00 PM \u2013 1:30 PM Lunch Counter Rush",
-      "the_insight": "Tuesday sales ($3,115) are tracking 14.1% ($514) below a typical Tuesday ($3,629); meat movement: Spare Ribs down 40% and Sausage down 14% vs a typical Tuesday. That leaves ~$2,552 for the shop after ~$563 in estimated meat cost.",
-      "the_action": "Prep 4 Briskets, 3 Pork Butts, 4 racks of spare ribs, 0 Turkey Breasts, and 94 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Lunch Counter Rush.",
+      "the_insight": "Tuesday sales ($3,115) are tracking 14.1% ($514) below a typical Tuesday ($3,629); meat movement: Spare Ribs down 40% and Brisket down 11.3% vs a typical Tuesday. That leaves ~$2,513 for the shop after ~$602 in estimated meat cost.",
+      "the_action": "Prep 4 Briskets, 3 Pork Butts, 4 racks of spare ribs, 2 Turkey Breasts, and 94 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Lunch Counter Rush.",
       "sales_bridge": {
         "typical_day_label": "Typical Tuesday",
         "typical_day_usd": 3629,
@@ -1525,8 +1525,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": -195,
         "expected_sales_usd": 3115,
-        "estimated_meat_cost_usd": 563,
-        "left_after_meat_cost_usd": 2552
+        "estimated_meat_cost_usd": 602,
+        "left_after_meat_cost_usd": 2513
       }
     },
     "2026-12-02": {
@@ -1541,14 +1541,14 @@
       "expected_sales_usd": 2297,
       "typical_day_sales_usd": 3262,
       "sales_diff_usd": -965,
-      "estimated_meat_cost_usd": 449,
-      "left_after_meat_cost_usd": 1848,
-      "meat_cost_pct": 19.5,
-      "leftover_pct": 80.5,
-      "primary_driver": "Spare Ribs down 67.5% and Brisket down 32.7% vs a typical Wednesday",
+      "estimated_meat_cost_usd": 450,
+      "left_after_meat_cost_usd": 1847,
+      "meat_cost_pct": 19.6,
+      "leftover_pct": 80.4,
+      "primary_driver": "Spare Ribs down 67.5% and Brisket down 40.1% vs a typical Wednesday",
       "peak_rush_window": "12:00 PM \u2013 1:30 PM Midweek Lunch Rush",
-      "the_insight": "Wednesday sales ($2,297) are tracking 29.6% ($965) below a typical Wednesday ($3,262); meat movement: Spare Ribs down 67.5% and Brisket down 32.7% vs a typical Wednesday. That leaves ~$1,848 for the shop after ~$449 in estimated meat cost.",
-      "the_action": "Prep 3 Briskets, 3 Pork Butts, 1 racks of spare ribs, 0 Turkey Breasts, and 69 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Midweek Lunch Rush.",
+      "the_insight": "Wednesday sales ($2,297) are tracking 29.6% ($965) below a typical Wednesday ($3,262); meat movement: Spare Ribs down 67.5% and Brisket down 40.1% vs a typical Wednesday. That leaves ~$1,847 for the shop after ~$450 in estimated meat cost.",
+      "the_action": "Prep 3 Briskets, 3 Pork Butts, 1 racks of spare ribs, 2 Turkey Breasts, and 69 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Midweek Lunch Rush.",
       "sales_bridge": {
         "typical_day_label": "Typical Wednesday",
         "typical_day_usd": 3262,
@@ -1557,8 +1557,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": -367,
         "expected_sales_usd": 2297,
-        "estimated_meat_cost_usd": 449,
-        "left_after_meat_cost_usd": 1848
+        "estimated_meat_cost_usd": 450,
+        "left_after_meat_cost_usd": 1847
       }
     },
     "2026-12-03": {
@@ -1573,14 +1573,14 @@
       "expected_sales_usd": 3497,
       "typical_day_sales_usd": 3798,
       "sales_diff_usd": -301,
-      "estimated_meat_cost_usd": 580,
-      "left_after_meat_cost_usd": 2917,
-      "meat_cost_pct": 16.6,
-      "leftover_pct": 83.4,
-      "primary_driver": "Spare Ribs down 16.7% and Brisket down 14.1% vs a typical Thursday",
+      "estimated_meat_cost_usd": 574,
+      "left_after_meat_cost_usd": 2923,
+      "meat_cost_pct": 16.4,
+      "leftover_pct": 83.6,
+      "primary_driver": "Spare Ribs down 18.3% and Brisket down 12.7% vs a typical Thursday",
       "peak_rush_window": "12:00 PM \u2013 2:00 PM Lunch & Early Dinner",
-      "the_insight": "Thursday sales ($3,497) are tracking 7.9% ($301) below a typical Thursday ($3,798); meat movement: Spare Ribs down 16.7% and Brisket down 14.1% vs a typical Thursday. That leaves ~$2,917 for the shop after ~$580 in estimated meat cost.",
-      "the_action": "Prep 4 Briskets, 3 Pork Butts, 5 racks of spare ribs, 0 Turkey Breasts, and 105 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:00 PM Lunch & Early Dinner.",
+      "the_insight": "Thursday sales ($3,497) are tracking 7.9% ($301) below a typical Thursday ($3,798); meat movement: Spare Ribs down 18.3% and Brisket down 12.7% vs a typical Thursday. That leaves ~$2,923 for the shop after ~$574 in estimated meat cost.",
+      "the_action": "Prep 5 Briskets, 4 Pork Butts, 5 racks of spare ribs, 3 Turkey Breasts, and 60 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:00 PM Lunch & Early Dinner.",
       "sales_bridge": {
         "typical_day_label": "Typical Thursday",
         "typical_day_usd": 3798,
@@ -1589,8 +1589,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": -114,
         "expected_sales_usd": 3497,
-        "estimated_meat_cost_usd": 580,
-        "left_after_meat_cost_usd": 2917
+        "estimated_meat_cost_usd": 574,
+        "left_after_meat_cost_usd": 2923
       }
     },
     "2026-12-04": {
@@ -1605,14 +1605,14 @@
       "expected_sales_usd": 4667,
       "typical_day_sales_usd": 4967,
       "sales_diff_usd": -300,
-      "estimated_meat_cost_usd": 748,
-      "left_after_meat_cost_usd": 3919,
-      "meat_cost_pct": 16.0,
-      "leftover_pct": 84.0,
-      "primary_driver": "Spare Ribs down 63.3% and Pulled Pork down 16.7% vs a typical Friday",
+      "estimated_meat_cost_usd": 823,
+      "left_after_meat_cost_usd": 3844,
+      "meat_cost_pct": 17.6,
+      "leftover_pct": 82.4,
+      "primary_driver": "Spare Ribs down 63.3% and Sausage down 53.5% vs a typical Friday",
       "peak_rush_window": "12:00 PM \u2013 2:00 PM Lunch & 6:00 PM \u2013 8:00 PM Dinner Rush",
-      "the_insight": "Friday sales ($4,667) are tracking 6.0% ($300) below a typical Friday ($4,967); meat movement: Spare Ribs down 63.3% and Pulled Pork down 16.7% vs a typical Friday. That leaves ~$3,919 for the shop after ~$748 in estimated meat cost.",
-      "the_action": "Prep 6 Briskets, 3 Pork Butts, 2 racks of spare ribs, 0 Turkey Breasts, and 140 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:00 PM Lunch & 6:00 PM \u2013 8:00 PM Dinner Rush.",
+      "the_insight": "Friday sales ($4,667) are tracking 6.0% ($300) below a typical Friday ($4,967); meat movement: Spare Ribs down 63.3% and Sausage down 53.5% vs a typical Friday. That leaves ~$3,844 for the shop after ~$823 in estimated meat cost.",
+      "the_action": "Prep 7 Briskets, 5 Pork Butts, 2 racks of spare ribs, 6 Turkey Breasts, and 60 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:00 PM Lunch & 6:00 PM \u2013 8:00 PM Dinner Rush.",
       "sales_bridge": {
         "typical_day_label": "Typical Friday",
         "typical_day_usd": 4967,
@@ -1621,8 +1621,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": -114,
         "expected_sales_usd": 4667,
-        "estimated_meat_cost_usd": 748,
-        "left_after_meat_cost_usd": 3919
+        "estimated_meat_cost_usd": 823,
+        "left_after_meat_cost_usd": 3844
       }
     },
     "2026-12-05": {
@@ -1637,14 +1637,14 @@
       "expected_sales_usd": 5393,
       "typical_day_sales_usd": 6777,
       "sales_diff_usd": -1384,
-      "estimated_meat_cost_usd": 994,
-      "left_after_meat_cost_usd": 4399,
+      "estimated_meat_cost_usd": 990,
+      "left_after_meat_cost_usd": 4403,
       "meat_cost_pct": 18.4,
       "leftover_pct": 81.6,
-      "primary_driver": "Sausage down 20.5% and Pulled Pork down 17.4% vs a typical Saturday",
+      "primary_driver": "Pulled Pork down 24.9% vs a typical Saturday",
       "peak_rush_window": "12:00 PM \u2013 3:00 PM Weekend Peak Block & 6:00 PM Dinner",
-      "the_insight": "Saturday sales ($5,393) are tracking 20.4% ($1,384) below a typical Saturday ($6,777); meat movement: Sausage down 20.5% and Pulled Pork down 17.4% vs a typical Saturday. That leaves ~$4,399 for the shop after ~$994 in estimated meat cost.",
-      "the_action": "Prep 7 Briskets, 4 Pork Butts, 10 racks of spare ribs, 0 Turkey Breasts, and 162 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 3:00 PM Weekend Peak Block & 6:00 PM Dinner.",
+      "the_insight": "Saturday sales ($5,393) are tracking 20.4% ($1,384) below a typical Saturday ($6,777); meat movement: Pulled Pork down 24.9% vs a typical Saturday. That leaves ~$4,403 for the shop after ~$990 in estimated meat cost.",
+      "the_action": "Prep 8 Briskets, 5 Pork Butts, 10 racks of spare ribs, 4 Turkey Breasts, and 60 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 3:00 PM Weekend Peak Block & 6:00 PM Dinner.",
       "sales_bridge": {
         "typical_day_label": "Typical Saturday",
         "typical_day_usd": 6777,
@@ -1653,8 +1653,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": -526,
         "expected_sales_usd": 5393,
-        "estimated_meat_cost_usd": 994,
-        "left_after_meat_cost_usd": 4399
+        "estimated_meat_cost_usd": 990,
+        "left_after_meat_cost_usd": 4403
       }
     },
     "2026-12-06": {
@@ -1669,14 +1669,14 @@
       "expected_sales_usd": 4685,
       "typical_day_sales_usd": 4803,
       "sales_diff_usd": -118,
-      "estimated_meat_cost_usd": 789,
-      "left_after_meat_cost_usd": 3896,
-      "meat_cost_pct": 16.8,
-      "leftover_pct": 83.2,
-      "primary_driver": "Spare Ribs down 22.5% vs a typical Sunday",
+      "estimated_meat_cost_usd": 878,
+      "left_after_meat_cost_usd": 3807,
+      "meat_cost_pct": 18.7,
+      "leftover_pct": 81.3,
+      "primary_driver": "Sausage up 49.8% and Pulled Pork down 25.5% vs a typical Sunday",
       "peak_rush_window": "12:00 PM \u2013 2:30 PM Sunday Family Platter Rush",
-      "the_insight": "Sunday sales ($4,685) are tracking 2.5% ($118) below a typical Sunday ($4,803); meat movement: Spare Ribs down 22.5% vs a typical Sunday. That leaves ~$3,896 for the shop after ~$789 in estimated meat cost.",
-      "the_action": "Prep 5 Briskets, 3 Pork Butts, 6 racks of spare ribs, 0 Turkey Breasts, and 141 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:30 PM Sunday Family Platter Rush.",
+      "the_insight": "Sunday sales ($4,685) are tracking 2.5% ($118) below a typical Sunday ($4,803); meat movement: Sausage up 49.8% and Pulled Pork down 25.5% vs a typical Sunday. That leaves ~$3,807 for the shop after ~$878 in estimated meat cost.",
+      "the_action": "Prep 6 Briskets, 3 Pork Butts, 6 racks of spare ribs, 3 Turkey Breasts, and 141 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 2:30 PM Sunday Family Platter Rush.",
       "sales_bridge": {
         "typical_day_label": "Typical Sunday",
         "typical_day_usd": 4803,
@@ -1685,8 +1685,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": -45,
         "expected_sales_usd": 4685,
-        "estimated_meat_cost_usd": 789,
-        "left_after_meat_cost_usd": 3896
+        "estimated_meat_cost_usd": 878,
+        "left_after_meat_cost_usd": 3807
       }
     },
     "2026-12-07": {
@@ -1733,14 +1733,14 @@
       "expected_sales_usd": 3716,
       "typical_day_sales_usd": 3629,
       "sales_diff_usd": 87,
-      "estimated_meat_cost_usd": 668,
-      "left_after_meat_cost_usd": 3048,
-      "meat_cost_pct": 18.0,
-      "leftover_pct": 82.0,
-      "primary_driver": "Spare Ribs up 55% vs a typical Tuesday",
+      "estimated_meat_cost_usd": 688,
+      "left_after_meat_cost_usd": 3028,
+      "meat_cost_pct": 18.5,
+      "leftover_pct": 81.5,
+      "primary_driver": "Spare Ribs up 55% and Sausage down 35.9% vs a typical Tuesday",
       "peak_rush_window": "12:00 PM \u2013 1:30 PM Lunch Counter Rush",
-      "the_insight": "Tuesday sales ($3,716) are tracking 2.4% ($87) above a typical Tuesday ($3,629); meat movement: Spare Ribs up 55% vs a typical Tuesday. That leaves ~$3,048 for the shop after ~$668 in estimated meat cost.",
-      "the_action": "Prep 4 Briskets, 3 Pork Butts, 9 racks of spare ribs, 0 Turkey Breasts, and 112 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Lunch Counter Rush.",
+      "the_insight": "Tuesday sales ($3,716) are tracking 2.4% ($87) above a typical Tuesday ($3,629); meat movement: Spare Ribs up 55% and Sausage down 35.9% vs a typical Tuesday. That leaves ~$3,028 for the shop after ~$688 in estimated meat cost.",
+      "the_action": "Prep 5 Briskets, 3 Pork Butts, 9 racks of spare ribs, 2 Turkey Breasts, and 60 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Lunch Counter Rush.",
       "sales_bridge": {
         "typical_day_label": "Typical Tuesday",
         "typical_day_usd": 3629,
@@ -1749,8 +1749,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": 33,
         "expected_sales_usd": 3716,
-        "estimated_meat_cost_usd": 668,
-        "left_after_meat_cost_usd": 3048
+        "estimated_meat_cost_usd": 688,
+        "left_after_meat_cost_usd": 3028
       }
     },
     "2026-12-09": {
@@ -1765,14 +1765,14 @@
       "expected_sales_usd": 4012,
       "typical_day_sales_usd": 3262,
       "sales_diff_usd": 750,
-      "estimated_meat_cost_usd": 757,
-      "left_after_meat_cost_usd": 3255,
-      "meat_cost_pct": 18.9,
-      "leftover_pct": 81.1,
-      "primary_driver": "Brisket up 38.5% and Sausage up 23% vs a typical Wednesday",
+      "estimated_meat_cost_usd": 772,
+      "left_after_meat_cost_usd": 3240,
+      "meat_cost_pct": 19.2,
+      "leftover_pct": 80.8,
+      "primary_driver": "Sausage up 45.3% and Brisket up 25.9% vs a typical Wednesday",
       "peak_rush_window": "12:00 PM \u2013 1:30 PM Midweek Lunch Rush",
-      "the_insight": "Wednesday sales ($4,012) are tracking 23.0% ($750) above a typical Wednesday ($3,262); meat movement: Brisket up 38.5% and Sausage up 23% vs a typical Wednesday. That leaves ~$3,255 for the shop after ~$757 in estimated meat cost.",
-      "the_action": "Prep 6 Briskets, 4 Pork Butts, 5 racks of spare ribs, 0 Turkey Breasts, and 120 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Midweek Lunch Rush.",
+      "the_insight": "Wednesday sales ($4,012) are tracking 23.0% ($750) above a typical Wednesday ($3,262); meat movement: Sausage up 45.3% and Brisket up 25.9% vs a typical Wednesday. That leaves ~$3,240 for the shop after ~$772 in estimated meat cost.",
+      "the_action": "Prep 6 Briskets, 4 Pork Butts, 5 racks of spare ribs, 3 Turkey Breasts, and 120 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Midweek Lunch Rush.",
       "sales_bridge": {
         "typical_day_label": "Typical Wednesday",
         "typical_day_usd": 3262,
@@ -1781,8 +1781,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": 285,
         "expected_sales_usd": 4012,
-        "estimated_meat_cost_usd": 757,
-        "left_after_meat_cost_usd": 3255
+        "estimated_meat_cost_usd": 772,
+        "left_after_meat_cost_usd": 3240
       }
     }
   }

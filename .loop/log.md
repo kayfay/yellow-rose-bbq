@@ -999,3 +999,14 @@
   - Removed duplicate unreferenced `api/analytics/predictive_hourly.json` (`318 KB`).
   - Bumped `?v=` asset hashes in `index.html`.
 - **Verification:** `pre_commit_security_check.py` PASS (`payloads.js` 603.0 KB); `npm run check` PASS (10 JS files); `node --check sync_trigger/src/index.js` PASS; `access_agent` 8/8 PASS + check PASS; 14 Python `unittest` suites 59/59 OK.
+
+## 2026-12-10 · Waves 56–58 (Security P1s, MOXE Void Filter, Plate Pit Consumables & Unit Aliases)
+- **Progress:** 267/500 tasks complete (+9 P1 tasks: `IMP-031`, `IMP-034`, `IMP-037`, `IMP-044`, `IMP-145`, `IMP-146`, `IMP-415`, `IMP-430`, `IMP-431`).
+- **Changes:**
+  - `agent/yield_auditor.ts`: removed hardcoded `wholesaleCookedCostPerLb` constants from tracked TS and aligned yield benchmarks to Floor v3 (`40%` brisket, `60%` pork/ribs, `77.8%` turkey).
+  - `scripts/secure_data_vault.py`: expanded `audit_repository_security()` to scan `clover_api/data/`, `backup_db/`, root `*.db`, `archive/*.orig`, and group bits on `backups/`.
+  - `scripts/moxe_inventory_cogs_engine.py`: excluded failed/voided line items in `compute_pos_supply_depletion()`.
+  - `scripts/plate_bom_line_item_report.py`: added `$0.64/plate` Pit Consumables overhead on smoked meat items.
+  - `clover_api/analytics/food_cost_engine.py`: updated taco pork/turkey yields to Floor v3 and added `loss_leader_alerts` flagging Dipping Consomme (`$0.50` retail vs `$0.55` base + `$0.21` pkg = `-$0.26`).
+  - `clover_api/analytics/unit_conversions.py`: added `trim_to_sausage_credit_pct: 0.30` on brisket and `PROTEIN_KEY_ALIASES` / `resolve_protein_key()` (`pork` -> `pork_butt`, `pork_ribs` -> `ribs`).
+- **Verification:** `pre_commit_security_check.py` PASS (`payloads.js` 607.9 KB); `npm run check` PASS; `node --check sync_trigger/src/index.js` PASS; `access_agent` 8/8 PASS; 14 Python `unittest` suites 59/59 OK (`test_secure_data_vault.py` 4/4 re-run OK after `DATA_DIR.parent` fix).

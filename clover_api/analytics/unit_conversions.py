@@ -16,6 +16,7 @@ UNIT_CONVERSIONS = {
         "raw_lbs_per_unit": 16.4,
         "units_per_case": 5,
         "cook_yield": 0.40,  # Floor v3: 30% trim loss (saved to sausage), 40% post-trim yield (6-7 lb cooked)
+        "trim_to_sausage_credit_pct": 0.30,
         "owner_reported_cooked_lbs_per_unit": 6.5,
         "clover_retail_per_lb": 30.00,
         "source": "Floor Investigation v3 SSoT (30% trim -> sausage, 40% post-trim yield, 6-7 lb cooked)",
@@ -78,7 +79,19 @@ for _spec in UNIT_CONVERSIONS.values():
         )
 
 
+PROTEIN_KEY_ALIASES = {
+    "pork": "pork_butt",
+    "pork_ribs": "ribs",
+}
+
+
+def resolve_protein_key(meat_key: str) -> str:
+    """Resolve JS/Python protein key aliases (pork -> pork_butt, pork_ribs -> ribs)."""
+    return PROTEIN_KEY_ALIASES.get(meat_key, meat_key)
+
+
 def units_for_raw_lbs(meat_key, raw_lbs):
     """Whole pieces needed for a raw-lb target, rounded up (you can't cook 0.4 of a brisket)."""
     import math
-    return int(math.ceil(float(raw_lbs) / UNIT_CONVERSIONS[meat_key]["raw_lbs_per_unit"]))
+    canonical = resolve_protein_key(meat_key)
+    return int(math.ceil(float(raw_lbs) / UNIT_CONVERSIONS[canonical]["raw_lbs_per_unit"]))

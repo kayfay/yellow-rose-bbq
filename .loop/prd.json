@@ -314,7 +314,7 @@
       "description": "Include Pit Consumables overhead ($0.64/plate) on smoked meat items in plate_bom_line_item_report.py.",
       "failure_mode": "Sums only Core Portion + Veggies/Bakery + Sauces + Packaging, omitting charcoal/wood overhead.",
       "acceptance_criteria": "Smoked meat plate BOMs include pit_overhead_usd and reconcile with 4-bucket COGS.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-032",
@@ -344,7 +344,7 @@
       "description": "Bind Dipping Consomme to live Clover $0.50 price (vs $0.55 base + $0.21 pkg) and flag negative-margin loss leader.",
       "failure_mode": "Hardcodes $0.55 cost with no live retail link; export_cogs_sheets.py still shows stale $3.50 retail.",
       "acceptance_criteria": "Consomme entry carries live_pos_price=0.50 and triggers loss-leader flag when FC > 100%.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-035",
@@ -374,7 +374,7 @@
       "description": "Model brisket trimmings-to-sausage credit (30% trim saved for house sausage) in protein cost accounting.",
       "failure_mode": "Treating 30% brisket trim as 100% waste overstates net brisket cost while understating sausage meat transfer value.",
       "acceptance_criteria": "Optional trim-credit parameter separates gross raw brisket cost from net cost after sausage trim recovery.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-038",
@@ -444,7 +444,7 @@
       "description": "Standardize key names across unit_conversions.py and KITCHEN_UNIT_SPECS (resolve pork_butt/pork and ribs/pork_ribs).",
       "failure_mode": "Divergent keys caused catering_calc.js lookup bug and ad-hoc test mapping.",
       "acceptance_criteria": "Canonical key aliases or unified keys eliminate silent fallback misses across Python and JS.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-045",
@@ -1454,7 +1454,7 @@
       "description": "Prevent dashboard.py from multiplying open-day baseline by an ARIMA index normalized over closed Mondays.",
       "failure_mode": "Closed $0 Mondays deflate ARIMA mean and artificially inflate open-day demand_index by ~16.7%.",
       "acceptance_criteria": "Both ARIMA index and baseline revenue are computed strictly over open Tue-Sun days.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-146",
@@ -1464,7 +1464,7 @@
       "description": "Exclude failed/voided payment summary rows ($3,945.20 failed; $508k unmapped tender summary) from daily COGS tracker math.",
       "failure_mode": "fix-formulas-cogs.md identifies macro tender summary rows with $0 COGS skewing daily averages.",
       "acceptance_criteria": "Daily COGS tracker filters out aggregate tender summary rows and failed payments.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-147",
@@ -4154,7 +4154,7 @@
       "description": "Remove hardcoded wholesale cooked cost/lb constant from tracked agent/yield_auditor.ts.",
       "failure_mode": "Leaks wholesale cost constant in public repo.",
       "acceptance_criteria": "Reads cost constant from local config/env, not hardcoded literal.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-416",
@@ -4304,7 +4304,7 @@
       "description": "Expand audit_repository_security() to check clover_api/data/*.db, backup_db/*.db, root DBs, archive/*.orig, and group bits on backups/.",
       "failure_mode": "Audit currently reports COMPLIANT while 5 DBs are 0644 and 4 archive/*.orig COGS files are tracked in git.",
       "acceptance_criteria": "audit_repository_security() catches all 5 blind spots and exits non-zero on violation.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-431",
@@ -4314,7 +4314,7 @@
       "description": "Deprecate insecure --key CLI argument in secure_data_vault.py (leaks key in ps aux / shell history); require DATA_VAULT_KEY env or getpass.",
       "failure_mode": "Passing vault key on CLI exposes secret to local process table and bash history.",
       "acceptance_criteria": "CLI rejects/warns on --key and reads DATA_VAULT_KEY from env/.env or interactive prompt.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-432",
