@@ -2084,7 +2084,7 @@
       "description": "Refactor generate_historical_payload.py into clover_api/analytics/historical_builder.py with root thin wrapper.",
       "failure_mode": "Root script duplicates DOW baselines and hardcoded yields outside clover_api/.",
       "acceptance_criteria": "Root wrapper calls clover_api/analytics/historical_builder.py importing UNIT_CONVERSIONS and dow_baselines.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-209",
@@ -3234,7 +3234,7 @@
       "description": "Extract shared scripts/run_analytics_pipeline.sh invoked by both local cron and update_clover_data.yml.",
       "failure_mode": "Pipeline stage list is duplicated between cron_smokehouse_pipeline.sh and update_clover_data.yml, causing drift.",
       "acceptance_criteria": "Both cron and workflow_dispatch call one canonical pipeline runner.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-324",
@@ -3724,7 +3724,7 @@
       "description": "Add timeout wrapper (e.g. 120s per analytics script) inside cron_smokehouse_pipeline.sh to prevent hung Open-Meteo/Clover calls from stalling sync.",
       "failure_mode": "Single hung HTTP call can hold cron lock indefinitely.",
       "acceptance_criteria": "Each network-calling stage has bounded timeout and logs [WARN] on timeout.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-373",

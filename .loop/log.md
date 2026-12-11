@@ -1122,3 +1122,10 @@
   - `README.md`: updated to `v2.4.8` with Floor v3 yields, `modules/` & `docs/` layout, local staging Docker command, and verification gates.
   - Verified `clover_api/analytics/anomaly_detector.py` emits plain-English `anomaly_type` labels.
 - **Verification:** `pre_commit_security_check.py` PASS (`463.9 KB`).
+
+## 2026-12-10 · Wave 77 (historical_builder Thin Wrapper & Shared Timeout-Guarded Analytics Pipeline)
+- **Progress:** 372/500 tasks complete (+3 tasks: `IMP-208`, `IMP-323`, `IMP-372`).
+- **Changes:**
+  - Moved `generate_historical_payload.py` logic into `clover_api/analytics/historical_builder.py`, keeping root `generate_historical_payload.py` as a thin `runpy` wrapper.
+  - Created shared `scripts/run_analytics_pipeline.sh` (`0755`) running all 14 fault-isolated stages with `timeout 120` before `build_payloads.py`.
+- **Verification:** `bash -n scripts/run_analytics_pipeline.sh` PASS; `py_compile` PASS; `pre_commit_security_check.py` PASS (`463.9 KB`).
