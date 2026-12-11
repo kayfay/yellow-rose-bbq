@@ -1115,3 +1115,10 @@
   - `scripts/meat_forecast.py`: updated docstring yield percentages to Floor v3 (`77.8%` turkey, `60%` pork butt, `40%` brisket post-trim, `~60 lb` sausage batch w/ `1–3` blowouts).
   - `modules/reports/shop_reports.js`: added `@typedef` JSDoc definitions for `DailyExecutiveBrief` and `QuickWindAlert`; bumped `?v=` hash in `index.html`.
 - **Verification:** `pre_commit_security_check.py` PASS (`463.9 KB`); `npm run check` PASS.
+
+## 2026-12-10 · Wave 76 (README v2.4.8 Update & Anomaly Detector Plain-English Verification)
+- **Progress:** 369/500 tasks complete (+2 tasks: `IMP-196`, `IMP-377`).
+- **Changes:**
+  - `README.md`: updated to `v2.4.8` with Floor v3 yields, `modules/` & `docs/` layout, local staging Docker command, and verification gates.
+  - Verified `clover_api/analytics/anomaly_detector.py` emits plain-English `anomaly_type` labels.
+- **Verification:** `pre_commit_security_check.py` PASS (`463.9 KB`).

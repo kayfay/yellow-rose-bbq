@@ -1964,7 +1964,7 @@
       "description": "Rename UI-facing anomaly label from 'revenue_zscore' to plain-English 'pace_deviation_label'.",
       "failure_mode": "Exposes statistical jargon to downstream UI consumers.",
       "acceptance_criteria": "UI-facing field uses plain-English kitchen label.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-197",
@@ -3774,7 +3774,7 @@
       "description": "Update README.md with accurate v2.4.8+ architecture, local staging commands, and verification commands.",
       "failure_mode": "README drifts from current modular layout.",
       "acceptance_criteria": "All commands in README.md tested and accurate.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-378",
