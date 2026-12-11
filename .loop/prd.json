@@ -2944,7 +2944,7 @@
       "description": "Add CLI --check-parity flag to unit_conversions.py to compare against core_utils.js on demand.",
       "failure_mode": "Quick local parity verification requires running full unittest discovery.",
       "acceptance_criteria": "python clover_api/analytics/unit_conversions.py --check-parity exits 0.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-295",
@@ -2954,7 +2954,7 @@
       "description": "Add --port and --bind CLI flags (default 127.0.0.1:8000) to preview_server.py.",
       "failure_mode": "Hardcoded bind makes parallel local previews collide.",
       "acceptance_criteria": "preview_server.py binds 127.0.0.1 by default and accepts --port.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-296",
@@ -2964,7 +2964,7 @@
       "description": "Ensure all D3 transitions respect prefers-reduced-motion media query.",
       "failure_mode": "Animations ignore OS reduced-motion accessibility setting.",
       "acceptance_criteria": "Transition duration sets to 0ms when prefers-reduced-motion: reduce.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-297",
@@ -3944,7 +3944,7 @@
       "description": "Verify PWA manifest.json version, icons, and start_url match sausage.allen.tools deployment.",
       "failure_mode": "Stale manifest metadata affects Add-to-Home-Screen on kitchen iPads.",
       "acceptance_criteria": "All manifest icon paths resolve with HTTP 200.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-395",
@@ -4964,7 +4964,7 @@
       "description": "Add --json flag to secure_data_vault.py audit for machine-readable Tier 2 scoring.",
       "failure_mode": "Human text output is harder to parse in automated gates.",
       "acceptance_criteria": "audit --json emits structured violation count and exits 0/1.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-497",
@@ -4984,7 +4984,7 @@
       "description": "Add vault format version field (e.g. 'v2-gcm-600k') to plate_cost_vault.enc.json for clean crypto upgrades.",
       "failure_mode": "Unversioned ciphertext makes KDF iteration upgrades brittle.",
       "acceptance_criteria": "Vault JSON includes version, kdf_iterations, iv, and salt metadata.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-499",

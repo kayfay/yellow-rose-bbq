@@ -97,3 +97,26 @@ def units_for_raw_lbs(meat_key, raw_lbs):
     import math
     canonical = resolve_protein_key(meat_key)
     return int(math.ceil(float(raw_lbs) / UNIT_CONVERSIONS[canonical]["raw_lbs_per_unit"]))
+
+
+if __name__ == "__main__":
+    import re
+    import sys
+    from pathlib import Path
+
+    if "--check-parity" in sys.argv:
+        js_path = Path(__file__).resolve().parent.parent.parent / "modules" / "shared" / "core_utils.js"
+        js = js_path.read_text(encoding="utf-8")
+        for js_key, py_key, field, py_field in (
+            ("brisket", "brisket", "lbsPerCut", "raw_lbs_per_unit"),
+            ("pork", "pork_butt", "lbsPerCut", "raw_lbs_per_unit"),
+            ("pork_ribs", "ribs", "lbsPerRack", "raw_lbs_per_unit"),
+            ("turkey", "turkey", "lbsPerCut", "raw_lbs_per_unit"),
+            ("dino_ribs", "dino_ribs", "lbsPerRib", "raw_lbs_per_unit"),
+        ):
+            start = js.index(f"    {js_key}: {{")
+            block = js[start:js.index("\n    }", start)]
+            val = float(re.search(rf"{field}:\s*([0-9.]+)", block).group(1))
+            expected = float(UNIT_CONVERSIONS[py_key][py_field])
+            assert abs(val - expected) < 1e-6, f"Parity mismatch for {js_key}.{field}: {val} != {expected}"
+        print("[PASS] Python UNIT_CONVERSIONS <-> JS KITCHEN_UNIT_SPECS parity verified.")

@@ -387,14 +387,19 @@ def main() -> int:
     ver_parser.add_argument("--key", help="Vault encryption key (overrides .env)")
 
     # audit
-    subparsers.add_parser(
+    aud_parser = subparsers.add_parser(
         "audit", help="Audit repository file privacy and permissions"
     )
+    aud_parser.add_argument("--json", action="store_true", help="Output machine-readable JSON summary")
 
     args = parser.parse_args()
 
     if args.command == "audit":
-        return audit_repository_security()
+        violations = audit_repository_security()
+        if getattr(args, "json", False):
+            import json as _json
+            print(_json.dumps({"violations": violations, "compliant": violations == 0}))
+        return violations
 
     if getattr(args, "key", None):
         print("[WARN] Passing --key on CLI exposes secrets in process listings; prefer DATA_VAULT_KEY in .env.", file=sys.stderr)

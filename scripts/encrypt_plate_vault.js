@@ -64,7 +64,8 @@ function main() {
   const combined = Buffer.concat([encBuf, authTag]);
 
   const payload = {
-    v: 1,
+    v: 2,
+    format_version: 'v2-gcm-600k',
     alg: 'AES-256-GCM',
     kdf: 'PBKDF2-SHA256',
     iterations,

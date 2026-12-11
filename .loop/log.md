@@ -1099,3 +1099,12 @@
   - Created `archive/README.md` and `docs/RUNBOOK.md`.
   - `scripts/test_staging_suite.sh`: added `${SECONDS}s` duration summary line.
 - **Verification:** `build_payloads.py` PASS (`463.9 KB`, 0 warnings); `pre_commit_security_check.py` PASS.
+
+## 2026-12-10 · Wave 74 (Parity CLI, Vault Audit JSON, Vault v2 Format, Reduced-Motion Helper)
+- **Progress:** 365/500 tasks complete (+6 P3 tasks: `IMP-294`..`IMP-296`, `IMP-394`, `IMP-496`, `IMP-498`).
+- **Changes:**
+  - `clover_api/analytics/unit_conversions.py`: added `--check-parity` CLI flag verifying Python/JS parity against `modules/shared/core_utils.js`.
+  - `scripts/secure_data_vault.py`: added `--json` flag to `audit` subcommand (`{"violations": 0, "compliant": true}`).
+  - `scripts/encrypt_plate_vault.js`: added `format_version: 'v2-gcm-600k'` (`v: 2`).
+  - `d3_charts.js`: added `_d3TransitionMs()` respecting `prefers-reduced-motion: reduce`; bumped `?v=` hash in `index.html`.
+- **Verification:** `unit_conversions.py --check-parity` PASS; `secure_data_vault.py audit --json` `{"violations": 0, "compliant": true}`; `pre_commit_security_check.py` PASS; `npm run check` PASS.

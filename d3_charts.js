@@ -21,6 +21,13 @@ function _d3IsMobileViewport() {
     return typeof window !== 'undefined' && window.innerWidth < 768;
 }
 
+function _d3TransitionMs(ms) {
+    if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return 0;
+    }
+    return ms;
+}
+
 function enforceMobileTouchSafety(container, svgNode) {
     const mobile = _d3IsMobileViewport();
     if (container) {
