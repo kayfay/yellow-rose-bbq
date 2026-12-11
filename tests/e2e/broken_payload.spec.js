@@ -11,9 +11,9 @@ test.describe('Broken Payload Resilience', () => {
 
     await page.goto('/');
     await expect(page.locator('header.app-header')).toBeVisible();
-    await expect(page.locator('#tab-btn-forecasting')).toBeVisible();
+    await expect(page.locator('.mobile-bottom-nav-btn[data-tab="forecasting-analytics"]')).toBeVisible();
 
-    await page.click('#tab-btn-forecasting');
+    await page.click('.mobile-bottom-nav-btn[data-tab="forecasting-analytics"]');
     await page.click('#btn-subtab-catering');
     await expect(page.locator('#subtab-view-catering')).toBeVisible();
     expect(pageErrors).toEqual([]);

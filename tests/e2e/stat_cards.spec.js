@@ -7,7 +7,7 @@ test.describe('Subtab summary cards use live data', () => {
     page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
     await page.goto('/');
     await page.waitForLoadState('networkidle');
-    await page.locator('#tab-btn-forecasting').click();
+    await page.locator('.mobile-bottom-nav-btn[data-tab="forecasting-analytics"]').click();
     await page.waitForTimeout(500);
 
     const cards = await page.evaluate(() => [...document.querySelectorAll('[data-stat]')].map(el => ({

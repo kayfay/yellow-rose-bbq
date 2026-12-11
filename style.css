@@ -3843,11 +3843,16 @@ body:not([data-unit-mode="lbs"]) .est-card:has(.kitchen-qty-counts) [id$="-cases
   font-weight: 700;
   padding: 4px 8px;
   border-radius: 4px;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  min-width: 0;
   display: inline-flex;
   align-items: center;
   gap: 4px;
 }
+.sync-status-container { flex-wrap: wrap; max-width: 100%; min-width: 0; }
+html, body { max-width: 100%; overflow-x: hidden; }
 
 .sync-state-fresh {
   color: #34d399;

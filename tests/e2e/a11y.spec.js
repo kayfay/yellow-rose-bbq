@@ -21,7 +21,7 @@ test.describe('Accessibility & Staff-Site Hygiene', () => {
     await expect(page.locator('h1')).toHaveCount(1);
 
     // Verify Catering Prep inputs have explicit labels
-    await page.click('#tab-btn-forecasting');
+    await page.click('.mobile-bottom-nav-btn[data-tab="forecasting-analytics"]');
     await page.click('#btn-subtab-catering');
     for (const id of ['catering-guests', 'catering-lb-per-guest', 'catering-side-count', 'catering-side-oz', 'catering-pickup-date', 'catering-pickup-time']) {
       await expect(page.locator(`label[for="${id}"]`)).toHaveCount(1);

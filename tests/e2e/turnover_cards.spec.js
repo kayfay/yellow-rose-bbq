@@ -17,7 +17,7 @@ test.describe('Real-Time Predictive-to-Historical POS Turnover & Simulation Suit
     await page.waitForLoadState('networkidle');
 
     // 1. Navigate to Forecasting Analytics tab
-    const forecastTabBtn = page.locator('#tab-btn-forecasting');
+    const forecastTabBtn = page.locator('.mobile-bottom-nav-btn[data-tab="forecasting-analytics"]');
     await expect(forecastTabBtn).toBeVisible();
     await forecastTabBtn.click();
     await page.waitForTimeout(300);

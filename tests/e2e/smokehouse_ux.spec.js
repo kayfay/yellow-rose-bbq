@@ -12,7 +12,7 @@ test.describe('Smokehouse UX Overhaul (v2.2.0) — Plain English, Case/Cut Units
     await page.goto('/?debug=1');
 
     // Switch to POS Analytics & Forecasting tab
-    await page.locator('#tab-btn-forecasting').click();
+    await page.locator('.mobile-bottom-nav-btn[data-tab="forecasting-analytics"]').click();
     await expect(page.locator('#tab-forecasting-analytics')).toBeVisible();
 
     // Select an active open operating day (Saturday) so meat prep targets are > 0

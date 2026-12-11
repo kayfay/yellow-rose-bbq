@@ -16,7 +16,7 @@ test.describe('Dashboard Verification', () => {
     const footer = page.locator('.sticky-footer');
     
     // Go to Analytics tab
-    await page.click('#tab-btn-forecasting');
+    await page.click('.mobile-bottom-nav-btn[data-tab="forecasting-analytics"]');
     
     // Verify .hide-footer class is applied to body
     await expect(page.locator('body')).toHaveClass(/hide-footer/);
@@ -24,7 +24,7 @@ test.describe('Dashboard Verification', () => {
 
   test('Data Integrity: Raw Meat Targets math verification', async ({ page }) => {
     await page.goto('/');
-    await page.click('#tab-btn-forecasting');
+    await page.click('.mobile-bottom-nav-btn[data-tab="forecasting-analytics"]');
     
     // Wait for the JSON data to load and populate the dashboard (it populates from "--")
     await expect(page.locator('#kpi-brisket-lbs')).not.toHaveText('--', { timeout: 10000 });
@@ -63,7 +63,7 @@ test.describe('Dashboard Verification', () => {
 
   test('Prediction Verification: Analytics charts render', async ({ page }) => {
     await page.goto('/');
-    await page.click('#tab-btn-forecasting');
+    await page.click('.mobile-bottom-nav-btn[data-tab="forecasting-analytics"]');
     await page.click('#btn-subtab-arima');
     
     // Assuming a plotly chart container is visible
@@ -80,7 +80,7 @@ test.describe('Dashboard Verification', () => {
 
   test('Operational Horizon Presets: Weekend vs Single Day Targets', async ({ page }) => {
     await page.goto('/');
-    await page.click('#tab-btn-forecasting');
+    await page.click('.mobile-bottom-nav-btn[data-tab="forecasting-analytics"]');
     await expect(page.locator('#kpi-brisket-lbs')).not.toHaveText('--', { timeout: 10000 });
 
     // Click Weekend (Fri-Sun)
@@ -112,7 +112,7 @@ test.describe('Dashboard Verification', () => {
     page.on('pageerror', err => errors.push(err.message));
 
     await page.goto('/');
-    await page.click('#tab-btn-forecasting');
+    await page.click('.mobile-bottom-nav-btn[data-tab="forecasting-analytics"]');
     await page.click('#btn-subtab-arima');
 
     await expect(page.locator('#plotly-meat-sales-chart')).toBeVisible();
@@ -135,7 +135,7 @@ test.describe('Dashboard Verification', () => {
     page.on('pageerror', err => errors.push(err.message));
 
     await page.goto('/');
-    await page.click('#tab-btn-forecasting');
+    await page.click('.mobile-bottom-nav-btn[data-tab="forecasting-analytics"]');
 
     // Input historical date 2026-06-11
     await page.fill('#forecast-start-date', '2026-06-11');
@@ -157,7 +157,7 @@ test.describe('Dashboard Verification', () => {
 
   test('Closed Day Handling: Monday displays Closed status and 0 prep targets', async ({ page }) => {
     await page.goto('/');
-    await page.click('#tab-btn-forecasting');
+    await page.click('.mobile-bottom-nav-btn[data-tab="forecasting-analytics"]');
 
     // Input Monday 2026-09-14
     await page.fill('#forecast-start-date', '2026-09-14');

@@ -25,7 +25,7 @@ test.describe('Console & UI Cleanliness Audit', () => {
     await page.waitForLoadState('networkidle');
 
     // 1. Check Sausage Tracker Interactions
-    await page.click('#tab-btn-sausage');
+    await page.click('.mobile-bottom-nav-btn[data-tab="sausage-tracker"]');
     await page.waitForTimeout(200);
 
     // Click recipe pills if present
@@ -36,7 +36,7 @@ test.describe('Console & UI Cleanliness Audit', () => {
     }
 
     // 2. Switch to Forecasting Analytics Tab
-    await page.click('#tab-btn-forecasting');
+    await page.click('.mobile-bottom-nav-btn[data-tab="forecasting-analytics"]');
     await page.waitForTimeout(300);
 
     // 3. Cycle through all forecasting subtabs

@@ -18,8 +18,12 @@ for (const vp of [
     };
 
     await checkNoOverflow('Sausage Prep');
-    await page.click('#tab-btn-forecasting');
+    await page.click('.mobile-bottom-nav-btn[data-tab="forecasting-analytics"]');
     await checkNoOverflow('Forecasting');
+    const pill = await page.locator('#data-last-pulled').boundingBox();
+    if (pill) {
+      expect(pill.x + pill.width, `sync pill clipped at ${vp.name}`).toBeLessThanOrEqual(vp.width + 0.5);
+    }
     await page.click('#btn-subtab-catering');
     await checkNoOverflow('Catering Prep');
   });

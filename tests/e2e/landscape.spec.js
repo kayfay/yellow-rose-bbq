@@ -10,7 +10,7 @@ test.describe('Landscape phone', () => {
     page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
     await page.goto('/');
     await page.waitForLoadState('networkidle');
-    await page.locator('#tab-btn-forecasting').click();
+    await page.locator('.mobile-bottom-nav-btn[data-tab="forecasting-analytics"]').click();
     await page.waitForTimeout(600);
 
     expect(await page.evaluate(() => window.isLandscapePhone())).toBe(true);
@@ -41,7 +41,7 @@ test.describe('Landscape phone', () => {
 
     const sideways = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(sideways).toBeLessThanOrEqual(1);
-    for (const sel of ['#tab-btn-sausage', '#tab-btn-forecasting']) {
+    for (const sel of ['.mobile-bottom-nav-btn[data-tab="sausage-tracker"]', '.mobile-bottom-nav-btn[data-tab="forecasting-analytics"]']) {
       const box = await page.locator(sel).boundingBox();
       expect(box.height, sel + ' tap target').toBeGreaterThanOrEqual(48);
     }

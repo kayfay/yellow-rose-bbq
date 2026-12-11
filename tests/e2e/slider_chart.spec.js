@@ -3,7 +3,7 @@ const { test, expect } = require('@playwright/test');
 async function openForecasting(page) {
   await page.goto('/');
   await page.waitForLoadState('networkidle');
-  await page.locator('#tab-btn-forecasting').click();
+  await page.locator('.mobile-bottom-nav-btn[data-tab="forecasting-analytics"]').click();
   await page.waitForTimeout(300);
 }
 

@@ -11,7 +11,7 @@ test.describe('Payload Resilience, Offline & Security Hygiene', () => {
     // ARIA tablist + arrow key navigation
     const tablist = page.locator('.tab-nav-container[role="tablist"]');
     await expect(tablist).toHaveCount(1);
-    await expect(page.locator('#tab-btn-sausage')).toHaveAttribute('role', 'tab');
+    await expect(page.locator('.mobile-bottom-nav-btn[data-tab="sausage-tracker"]')).toHaveAttribute('role', 'tab');
 
     // validatePayload warns cleanly on malformed payload without throwing
     const validation = await page.evaluate(() => window.YRB_RESILIENCE.validatePayload({}));
