@@ -854,7 +854,7 @@
       "description": "Handle 3-Meat Plate and Family Pack / Sampler combos explicitly in portion_transformer.py.",
       "failure_mode": "Multi-meat combos outside 1-Meat/2-Meat risk falling back to generic single-meat weights.",
       "acceptance_criteria": "All combo plate SKUs in Clover DB map to explicit Floor v3 meat ounce allocations.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-086",
@@ -1624,7 +1624,7 @@
       "description": "Ensure shift_forecast.py excludes closed Mondays and handles open-3 PM EST (55.8% sales) split cleanly.",
       "failure_mode": "Shift heatmap undercounts revenue 1.1-2.4x when used as revenue proxy.",
       "acceptance_criteria": "shift_forecast.py documents ratio-only usage and never substitutes for hourly_actuals revenue.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-163",
@@ -1734,7 +1734,7 @@
       "description": "Ensure daily_insight_engine.py computes 'Sales vs. Typical Day' strictly against same-weekday open-day average.",
       "failure_mode": "Comparing Tuesday against 6-day average always looks artificially low.",
       "acceptance_criteria": "Daily brief compares against dow_baselines[weekday] with unit test.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-174",
@@ -1744,7 +1744,7 @@
       "description": "Verify daily_insight_engine.py emits clean closed-day brief ($0 Closed, zero prep) on Mondays.",
       "failure_mode": "Monday brief could emit drop alarm if not explicitly short-circuited.",
       "acceptance_criteria": "Monday brief returns is_closed=True, zero prep, and zero drop alarms.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-175",

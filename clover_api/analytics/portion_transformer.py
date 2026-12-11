@@ -37,6 +37,23 @@ PORTION_MAP = {
         "sausage_links": 2.0,
         "pork_ribs_racks": 0.5
     },
+    "3 meat plate": {
+        "brisket_lbs": 0.344,   # Floor v3: 5.5 oz
+        "pulled_pork_lbs": 0.344,
+        "sausage_links": 1.0
+    },
+    "family pack": {
+        "brisket_lbs": 1.0,
+        "pulled_pork_lbs": 1.0,
+        "sausage_links": 2.0,
+        "pork_ribs_racks": 0.5
+    },
+    "sampler": {
+        "brisket_lbs": 0.5,
+        "pulled_pork_lbs": 0.5,
+        "sausage_links": 1.0,
+        "pork_ribs_racks": 0.25
+    },
     "brisket": {
         "brisket_lbs": 1.0  # assuming unit 1 = 1 lb, handled in processing
     },

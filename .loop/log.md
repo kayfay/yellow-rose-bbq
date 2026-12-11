@@ -1176,3 +1176,10 @@
   - `scripts/test_staging_suite.sh`: wired `scripts/verify_bi_insight_engine.py`.
   - Verified 24 hourly buckets across all 98 days in `hourly_actuals.json`, distinct-ticket attachment rates in `menu_mix.py`, and null/closed-day Full COGS rendering.
 - **Verification:** `py_compile` PASS; 98-day 24-bucket check PASS; `pre_commit_security_check.py` PASS (`463.8 KB`).
+
+## 2026-12-11 · Wave 85 (3-Meat Plate/Family Pack/Sampler PORTION_MAP & Closed-Monday Brief/Shift Checks)
+- **Progress:** 404/500 tasks complete (+4 P2 tasks: `IMP-085`, `IMP-162`, `IMP-173`, `IMP-174`).
+- **Changes:**
+  - `clover_api/analytics/portion_transformer.py`: added explicit `"3 meat plate"`, `"family pack"`, and `"sampler"` Floor v3 entries to `PORTION_MAP`.
+  - Verified `scripts/daily_insight_engine.py` Closed Monday (`$0 Closed`) & same-weekday typical day comparisons and `clover_api/analytics/shift_forecast.py` Closed Monday exclusion.
+- **Verification:** `py_compile` PASS; `test_calculations.py` 23/23 OK; `pre_commit_security_check.py` PASS (`463.8 KB`).
