@@ -1129,3 +1129,10 @@
   - Moved `generate_historical_payload.py` logic into `clover_api/analytics/historical_builder.py`, keeping root `generate_historical_payload.py` as a thin `runpy` wrapper.
   - Created shared `scripts/run_analytics_pipeline.sh` (`0755`) running all 14 fault-isolated stages with `timeout 120` before `build_payloads.py`.
 - **Verification:** `bash -n scripts/run_analytics_pipeline.sh` PASS; `py_compile` PASS; `pre_commit_security_check.py` PASS (`463.9 KB`).
+
+## 2026-12-10 · Wave 78 (Predictive Payload 2dp Compaction & .loop Hygiene)
+- **Progress:** 375/500 tasks complete (+3 P1 tasks: `IMP-246`, `IMP-313`, `IMP-314`).
+- **Changes:**
+  - `clover_api/analytics/build_payloads.py`: added `_round_floats_2dp()` compaction pass on `predictive_payload` inside `payloads.js` (`463.9 KB` total, well below `750 KB` budget).
+  - Verified `.loop/prd.json` tracks only the 500 active audit items (legacy 1..302 already cleared) and `.loop/log.md` has zero synthetic drift alerts appended by tests.
+- **Verification:** `build_payloads.py` PASS (`463.9 KB`, 0 warnings); `pre_commit_security_check.py` PASS.

@@ -26,6 +26,16 @@ PAYLOAD_MANIFEST = {
 }
 
 
+def _round_floats_2dp(obj):
+    if isinstance(obj, float):
+        return round(obj, 2)
+    if isinstance(obj, dict):
+        return {k: _round_floats_2dp(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_round_floats_2dp(v) for v in obj]
+    return obj
+
+
 def build_payloads():
     analytics_dir = Path(__file__).parent
 
@@ -122,6 +132,8 @@ def build_payloads():
                         data = dict(data)
                         if isinstance(data.get("historical_records"), list):
                             data["historical_records"] = data["historical_records"][-60:]
+                    elif filename == "predictive_payload" and isinstance(data, dict):
+                        data = _round_floats_2dp(data)
 
                     payloads[filename] = data
                 except json.JSONDecodeError:

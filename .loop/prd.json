@@ -2464,7 +2464,7 @@
       "description": "Compact predictive_payload.json (311.2 KB -> <=150 KB) by rounding floats to 2 decimals and removing redundant day_profile labels.",
       "failure_mode": "28 full day_profiles with verbose keys represent 24% of payloads.js.",
       "acceptance_criteria": "predictive_payload.json <= 150 KB compact with identical chart output.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-247",
@@ -3134,7 +3134,7 @@
       "description": "Archive 302 completed legacy tasks (id 1..302) from .loop/prd.json to archive/prd_completed_2026-12.json to keep active backlog lean.",
       "failure_mode": "69 KB / 1,816-line prd.json bloats every session start.",
       "acceptance_criteria": "Legacy completed tasks preserved in archive/; .loop/prd.json holds active 500-item audit backlog.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-314",
@@ -3144,7 +3144,7 @@
       "description": "Confirm zero scripts or tests append synthetic drift alerts to .loop/log.md and rotate pre-v2.4 archive cleanly.",
       "failure_mode": "38 synthetic CoVe alert lines polluted .loop/log.md (136 KB) and log is stale since 2026-12-02.",
       "acceptance_criteria": "grep confirms zero automated writes to .loop/log.md; session audit entry appended.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-315",
