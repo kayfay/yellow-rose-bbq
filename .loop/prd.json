@@ -964,7 +964,7 @@
       "description": "Document overnight drying protocol (2-high in flat lugs) in Sausage Calculator Day 1/Day 2 instructions.",
       "failure_mode": "Operational Floor v3 detail missing from in-app recipe steps.",
       "acceptance_criteria": "Day 1/Day 2 steps mention overnight drying 2-high in flat lugs.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-097",
@@ -2854,7 +2854,7 @@
       "description": "Remove unused legacy D3 v5 compatibility shims if present in d3_charts.js.",
       "failure_mode": "Repo vendors D3 v7; legacy shims add dead code.",
       "acceptance_criteria": "d3_charts.js targets D3 v7 cleanly with 0 console warnings.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-286",
@@ -2994,7 +2994,7 @@
       "description": "Verify @media print rules for #btn-print-daily-brief render cleanly on 1 page without clipped bullet bars or dark backgrounds.",
       "failure_mode": "Print CSS regressions waste ink or split the kitchen sheet across 2 pages.",
       "acceptance_criteria": "Print emulation check confirms clean single-page daylight layout.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-300",
@@ -3914,7 +3914,7 @@
       "description": "Audit notebooks/ directory for any committed output cells containing raw prices or DB paths.",
       "failure_mode": "Jupyter outputs can accidentally capture sensitive prints.",
       "acceptance_criteria": "Zero raw prices or secrets in tracked .ipynb files.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-392",

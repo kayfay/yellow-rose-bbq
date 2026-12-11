@@ -1,8 +1,8 @@
 /**
  * Yellow Rose BBQ — Sausage Formulation & Mobile Kitchen Prep Module
- * Manages all 10 custom 50 lb sausage formulations, batch weight scaling,
- * 3.0 links/lb yield math, interactive Day 1 / Day 2 mobile kitchen checklist,
- * and localStorage persistence.
+ * Manages all 10 custom 50 lb meat-block (~60 lb stuffed batch) formulations,
+ * 3.0 links/lb yield math (1-3 casing blowouts), overnight drying protocol
+ * (2-high in flat lugs between Day 1 stuffing and Day 2 smoking), and localStorage persistence.
  */
 (function (global) {
   'use strict';

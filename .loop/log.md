@@ -1191,3 +1191,10 @@
   - `clover_api/analytics/time_series.py`: replaced naive `fillna(0)` on missing open days with DOW median imputation (keeping closed Mondays strictly `0.0`).
   - `scripts/test_staging_suite.sh`: wired `scripts/verify_turnover_engine.py`.
 - **Verification:** `weather_impact.run_weather_impact_analysis()` isolated run OK; `py_compile` PASS.
+
+## 2026-12-11 · Wave 87 (Sausage Overnight Drying Protocol, D3 v5 Shim, Print CSS & Notebooks Audit)
+- **Progress:** 411/500 tasks complete (+4 P3 tasks: `IMP-096`, `IMP-285`, `IMP-299`, `IMP-391`).
+- **Changes:**
+  - `modules/recipes/sausage_calc.js`: documented overnight drying protocol (`2-high in flat lugs` between Day 1 stuffing and Day 2 smoking) and bumped `?v=` hash in `index.html`.
+  - Verified zero D3 v5 shims in `d3_charts.js`, 1-page `@media print` rules in `style.css`, and zero leaked secrets/account IDs in `notebooks/hourly_predictive_analytics.ipynb`.
+- **Verification:** `pre_commit_security_check.py` PASS (`463.8 KB`); `npm run check` PASS.
