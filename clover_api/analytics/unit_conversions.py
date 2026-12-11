@@ -1,11 +1,13 @@
 """
-Yellow Rose BBQ - physical kitchen unit conversions (single source of truth).
+Yellow Rose BBQ - physical kitchen unit conversions (Floor Investigation v3 SSoT, effective 2026-12-10).
 
 Maps weights to the things the line actually handles: whole briskets, pork butts, racks, links.
-`raw_lbs_per_unit` and `units_per_case` come from the US Foods invoice of 2026-09-03 where one exists.
+Floor v3 anchors: Brisket 16.4 lb raw (30% trim -> sausage, 40% post-trim yield), Pork Butt 5.0 lb raw (60% yield),
+Spare Ribs 5.0 lb rack (10-12 clean bones, default 11), Turkey 4.5 lb raw (77.8% yield, 18 lb case),
+Dino Ribs 1.0 lb chuck plate (12/case), House Sausage ~60 lb stuffed batch (1-3 blowouts, 85% smoke yield).
 `lbs_per_unit` is COOKED lbs per unit (= raw_lbs_per_unit x cook_yield).
 
-modules/shared/core_utils.js mirrors the brisket/pork/rib numbers in KITCHEN_UNIT_SPECS;
+modules/shared/core_utils.js mirrors these numbers in KITCHEN_UNIT_SPECS;
 clover_api/tests/test_calculations.py fails if the two drift apart.
 """
 

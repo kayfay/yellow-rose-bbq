@@ -924,7 +924,7 @@
       "description": "Add Floor v3 citation docstring and effective date to unit_conversions.py.",
       "failure_mode": "Lacks explicit provenance linking constants to Floor Investigation v3.",
       "acceptance_criteria": "Module docstring cites Floor v3 SSoT and effective date.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-093",
@@ -1914,7 +1914,7 @@
       "description": "Add explicit helper now_et() and utc_ms_to_et_date_hour() in clover_api/tz_utils.py for all analytics scripts.",
       "failure_mode": "Each script re-implements UTC->ET conversion differently (or forgets it).",
       "acceptance_criteria": "Shared tz_utils helpers used uniformly across ingest and analytics.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-192",
@@ -1994,7 +1994,7 @@
       "description": "Archive or update legacy standalone backtest_turkey.py to reference Floor v3 77.8% turkey yield.",
       "failure_mode": "Standalone turkey backtest still tests 70% yield.",
       "acceptance_criteria": "Updated to Floor v3 77.8% yield or archived in archive/legacy_v1/.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-200",
@@ -2004,7 +2004,7 @@
       "description": "Replace 'Stadium Lift' internal label with plain-English 'Jaguars Game Day' in event_payload.json.",
       "failure_mode": "'Stadium Lift' is on the banned UI jargon list in .loop/patterns.md.",
       "acceptance_criteria": "Zero occurrences of 'Stadium Lift' in event_payload.json.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-201",
@@ -3764,7 +3764,7 @@
       "description": "Audit docs/ directory and create docs/INDEX.md separating public architecture docs from private operational procedures.",
       "failure_mode": "Internal MOXE workflow doc with customer account ID was placed in public docs/.",
       "acceptance_criteria": "Public docs/ contains zero internal account numbers or private ops details.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-377",

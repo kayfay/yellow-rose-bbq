@@ -30,3 +30,14 @@ def utc_to_et_date_str(ts_val) -> str:
 def utc_to_et_hour(ts_val) -> int:
     """Return 0-23 integer hour in America/New_York for a naive-UTC timestamp."""
     return utc_naive_to_local(ts_val).hour
+
+
+def now_et() -> datetime:
+    """Return current timezone-aware datetime in America/New_York."""
+    return datetime.now(SHOP_TZ)
+
+
+def utc_ms_to_et_date_hour(ts_ms: int | float) -> tuple[str, int]:
+    """Convert Unix epoch milliseconds (UTC) to (YYYY-MM-DD, 0-23 hour) in America/New_York."""
+    dt = datetime.fromtimestamp(float(ts_ms) / 1000.0, tz=timezone.utc).astimezone(SHOP_TZ)
+    return dt.strftime("%Y-%m-%d"), dt.hour

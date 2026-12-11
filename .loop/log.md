@@ -1082,3 +1082,12 @@
   - Added per-section KB breakdown printout (`Top sections: predictive_payload:204.3KB, historical_payload:66.9KB, daily_executive_brief:65.4KB, hourly_actuals:36.9KB, ...`) to `clover_api/analytics/build_payloads.py`.
   - Verified Floor v3 `.loop/patterns.md` (<=40 lines), `fix-formulas-cogs.md` banner, `recipe_bom.json` metadata, `allow_nan=False` finite JSON guard, frozen `KITCHEN_UNIT_SPECS`, and 12-hour AM/PM EST formatting in `hourly_quick_wind_detector.py`.
 - **Verification:** `build_payloads.py` PASS (`463.9 KB`, 0 warnings); `pre_commit_security_check.py` PASS; `npm run check` PASS.
+
+## 2026-12-10 · Wave 72 (Floor v3 Docstring, tz_utils Helpers, Docs Index & Legacy Backtest Archive)
+- **Progress:** 350/500 tasks complete (+5 P2/P3 tasks: `IMP-092`, `IMP-191`, `IMP-199`, `IMP-200`, `IMP-376`).
+- **Changes:**
+  - `clover_api/analytics/unit_conversions.py`: added Floor Investigation v3 SSoT citation & effective date (`2026-12-10`) docstring.
+  - `clover_api/tz_utils.py`: added `now_et()` and `utc_ms_to_et_date_hour()` helpers.
+  - Created `docs/INDEX.md` separating public architecture docs from private operational/vendor docs.
+  - Archived legacy `scripts/backtest_turkey.py` to `archive/legacy_verifiers/backtest_turkey.py` and verified zero `'Stadium Lift'` strings in `event_impact.py`.
+- **Verification:** `test_est_rollover.py` + `test_calculations.py` 24/24 OK; `pre_commit_security_check.py` PASS (`463.9 KB`).
