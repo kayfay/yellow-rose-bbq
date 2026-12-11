@@ -1265,3 +1265,11 @@
   - `tests/e2e/mobile_overflow.spec.js`: added tablet `768x1024` viewport check.
   - `tests/e2e/dashboard.spec.js`: added Floor v3 `KITCHEN_UNIT_SPECS` yield assertions (`0.40`, `0.60`, `0.778`).
 - **Verification:** `verify_cogs_math.py` PASS; `node --check` PASS; `pre_commit_security_check.py` PASS (`463.8 KB`).
+
+## 2026-12-11 · Wave 100 (DST Spring-Forward/Fall-Back Verifiers & Floor v3 Consomme/Turkey/Double Brisket Overrides)
+- **Progress:** 449/500 tasks complete (+3 tasks: `IMP-035`, `IMP-197`, `IMP-361`).
+- **Changes:**
+  - `scripts/export_cogs_sheets.py`: added `Dipping Consomme (8 oz)` (`$0.50` live loss leader), `Turkey Bacon Ranch Sandwich` (`6.5–7.0 oz`, `$14.00`), and `Double Brisket Modifier` (`$0.00`) to `FLOOR_V3_OVERRIDES`.
+  - `scripts/verify_timezone_and_actuals.py`: added spring-forward (`2026-03-08`) and fall-back (`2026-11-01`) DST assertions (`28/28` checks passed).
+  - `tests/e2e/projection.spec.js`: added DST transition day test for `ShopTime.createShopInstant`.
+- **Verification:** `verify_timezone_and_actuals.py` 28/28 PASS; `node --check tests/e2e/projection.spec.js` PASS; `py_compile` PASS; `pre_commit_security_check.py` PASS (`463.8 KB`).

@@ -724,6 +724,24 @@ def load_base_61_items() -> List[Dict[str, Any]]:
 
 # Floor Investigation v3 (2026-11-30) + Owner Alignment Overrides
 FLOOR_V3_OVERRIDES: Dict[str, Dict[str, Any]] = {
+    "Dipping Consomme (8 oz)": {
+        "spec": "6 oz fill in 8 oz deli container (Floor v3; negative-margin loss leader at $0.50 Clover)",
+        "math": "$0.55 consomme base + $0.21 deli cup/lid = $0.76 vs $0.50 retail",
+        "cogs": 0.76,
+        "retail": 0.50,
+    },
+    "Turkey Bacon Ranch Sandwich": {
+        "spec": "6.5–7.0 oz (2–3 slices) smoked turkey + 2 strips bacon + ranch + brioche bun (Floor v3)",
+        "math": "$1.94 turkey (6.75 oz @ 77.8% yield) + $0.55 bacon/ranch + $0.35 bun",
+        "cogs": 2.84,
+        "retail": 14.00,
+    },
+    "Double Brisket Modifier": {
+        "spec": "+4.0 oz extra cooked brisket (Clover $0.00 live upcharge; $2.50–$3.00 recommended)",
+        "math": "$3.18 extra brisket vs $0.00 upcharge",
+        "cogs": 3.18,
+        "retail": 0.00,
+    },
     "Brisket Sandwich (Chopped / Moist / Lean)": {
         "spec": "6.5 oz weighed cooked brisket (lean or moist, floor v3 scale) + brioche bun & pickles",
         "math": "$5.16 meat (6.5 oz) + $0.35 bun",

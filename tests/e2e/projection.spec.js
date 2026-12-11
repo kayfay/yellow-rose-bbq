@@ -201,4 +201,23 @@ test.describe('Projected Day Total and sales pace', () => {
     expect(Math.abs(res.livePacingPct)).toBeLessThan(200);
     expect(res.liveBrisket).toBeLessThan(100);
   });
+
+  test('DST transition days (spring-forward 2026-03-08 & fall-back 2026-11-01) resolve exact shop hour', async ({ page }) => {
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    const dst = await page.evaluate(() => {
+      const sfNoon = window.ShopTime.createShopInstant('2026-03-08', 12);
+      const fbNoon = window.ShopTime.createShopInstant('2026-11-01', 12);
+      return {
+        sfDate: window.ShopTime.shopDateStr(sfNoon),
+        sfHour: window.ShopTime.shopHour(sfNoon),
+        fbDate: window.ShopTime.shopDateStr(fbNoon),
+        fbHour: window.ShopTime.shopHour(fbNoon),
+      };
+    });
+    expect(dst.sfDate).toBe('2026-03-08');
+    expect(dst.sfHour).toBe(12);
+    expect(dst.fbDate).toBe('2026-11-01');
+    expect(dst.fbHour).toBe(12);
+  });
 });

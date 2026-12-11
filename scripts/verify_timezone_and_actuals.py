@@ -193,6 +193,15 @@ def main():
     syn = subprocess.run(["node", "--check", "app.js", "d3_charts.js", "tz_utils.js"], cwd=ROOT, capture_output=True, text=True)
     check("JS syntax check (app.js, d3_charts.js, tz_utils.js)", syn.returncode == 0, syn.stderr.strip())
 
+    # DST transition assertions (spring-forward & fall-back in America/New_York)
+    from clover_api.tz_utils import utc_naive_to_local
+    sf_pre = utc_naive_to_local("2026-03-08 06:30:00")
+    sf_post = utc_naive_to_local("2026-03-08 07:30:00")
+    fb_pre = utc_naive_to_local("2026-11-01 05:30:00")
+    fb_post = utc_naive_to_local("2026-11-01 06:30:00")
+    check("DST spring-forward 2026-03-08 (01:30 EST -> 03:30 EDT)", sf_pre.hour == 1 and sf_post.hour == 3)
+    check("DST fall-back 2026-11-01 (01:30 EDT -> 01:30 EST)", fb_pre.hour == 1 and fb_post.hour == 1)
+
     failed = [n for n, ok in RESULTS if not ok]
     print(f"\n{len(RESULTS) - len(failed)}/{len(RESULTS)} checks passed")
     return 1 if failed else 0

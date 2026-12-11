@@ -354,7 +354,7 @@
       "description": "Add Dipping Consomme ($0.50 live), Turkey Bacon Ranch (6.5-7.0 oz, $14), and Double Brisket $0.00 modifier to FLOOR_V3_OVERRIDES.",
       "failure_mode": "FLOOR_V3_OVERRIDES omits Consomme and Turkey Bacon Ranch, leaving stale $3.50 / 5 oz values.",
       "acceptance_criteria": "All Floor v3 items are covered by FLOOR_V3_OVERRIDES with deterministic parity check.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-036",
@@ -1974,7 +1974,7 @@
       "description": "Add spring-forward (2:00 AM -> 3:00 AM) and fall-back (1:00 AM repeated) assertions to verify_timezone_and_actuals.py.",
       "failure_mode": "DST edge cases in tz_utils.js/py lack explicit regression coverage.",
       "acceptance_criteria": "Both DST transition dates pass deterministically.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-198",
@@ -3614,7 +3614,7 @@
       "description": "Add DST transition day case to projection.spec.js.",
       "failure_mode": "DST hours in browser ShopTime lack E2E projection coverage.",
       "acceptance_criteria": "DST day projection passes deterministically.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-362",
