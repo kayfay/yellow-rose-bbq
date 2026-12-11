@@ -49,6 +49,8 @@ def parse_us_foods_invoices():
                 price_str = (row.get('PRICE') or '').replace('$', '').strip()
                 try:
                     price = float(price_str)
+                    if price <= 0:
+                        continue
                     if "beef, brisket" in desc and "raw" in desc:
                         costs["raw_beef_brisket_per_lb"] = price
                     elif "pork, boston butt" in desc:
@@ -73,6 +75,8 @@ def parse_us_foods_invoices():
                 cs_str = (row.get('CS PRICE') or '').replace('$', '').strip()
                 try:
                     price = float(cs_str)
+                    if price <= 0:
+                        continue
                     if "turkey, roast breast" in desc:
                         costs["raw_turkey_breast_per_lb"] = price
                 except ValueError:

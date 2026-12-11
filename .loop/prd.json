@@ -604,7 +604,7 @@
       "description": "Reconcile sausage portion_unit label ('~4 oz') vs 177-178 net links per 60 lb batch (5.33 oz/link) in recipe_cogs_engine.py.",
       "failure_mode": "60 lb / 178 links = 5.39 oz, contradicting '~4 oz' label.",
       "acceptance_criteria": "Portion unit label matches 60 lb batch / net link count math deterministically.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-061",
@@ -664,7 +664,7 @@
       "description": "Update Turkey Bacon Ranch Sandwich turkey portion from 5 oz to Floor v3 6.5-7.0 oz (2-3 slices, $14.00) in export_cogs_sheets.py.",
       "failure_mode": "Understates turkey portion by 1.5-2.0 oz per sandwich.",
       "acceptance_criteria": "Turkey Bacon Ranch uses 6.75 oz midpoint (6.5-7.0 oz) and $14.00 retail.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-067",
@@ -1724,7 +1724,7 @@
       "description": "Handle missing or zero-weight vendor invoice rows gracefully in food_cost_engine.py.",
       "failure_mode": "Zero case weight causes ZeroDivisionError on per-lb price derivation.",
       "acceptance_criteria": "Rows with weight <= 0 are skipped with [WARN] log.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-173",
@@ -2614,7 +2614,7 @@
       "description": "Audit index.html for any remaining banned UI jargon or inline event handlers.",
       "failure_mode": "Inline handlers weaken CSP and drift from module event delegation.",
       "acceptance_criteria": "Zero inline onclick= handlers and zero banned jargon terms in index.html.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-262",
@@ -4794,7 +4794,7 @@
       "description": "Verify saved catering order notes/names loaded from localStorage are escaped via escapeHTML() before rendering.",
       "failure_mode": "Stored XSS vector via tampered localStorage catering order name.",
       "acceptance_criteria": "Order name/notes rendered via textContent or escapeHTML().",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-480",
@@ -4824,7 +4824,7 @@
       "description": "Verify timingSafeEqualStr() in access_agent handles unequal-length strings without early-return timing leak.",
       "failure_mode": "Early length return can leak secret length.",
       "acceptance_criteria": "Uses constant-time HMAC or fixed-length comparison in unit tests.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-483",

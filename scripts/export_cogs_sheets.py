@@ -83,9 +83,9 @@ ADDITIONAL_MENU_ITEMS: List[Dict[str, Any]] = [
     {
         "Category": "🥪 TEXAS BBQ SANDWICHES & TACOS",
         "Menu Item": "Turkey Bacon Ranch Sandwich",
-        "Portion Specification": "5 oz smoked turkey + 2 strips bacon + ranch + brioche bun",
-        "Wholesale Component Math": "$1.60 turkey + $0.55 bacon/ranch + $0.35 bun",
-        "Portion COGS ($)": 2.50,
+        "Portion Specification": "6.5–7.0 oz (2–3 slices) smoked turkey + 2 strips bacon + ranch + brioche bun (Floor v3)",
+        "Wholesale Component Math": "$1.94 turkey (6.75 oz @ 77.8% yield) + $0.55 bacon/ranch + $0.35 bun",
+        "Portion COGS ($)": 2.84,
         "Retail Price ($)": 14.00,
     },
     {

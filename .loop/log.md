@@ -1151,3 +1151,12 @@
   - `clover_api/ingest.py`: persisted `li.get("unitName")` as `unit_name` in parsed line items and added `max_pages=500` safety cap to `paginated_fetch()`.
   - Verified `clover_api/test_credentials.py` masks `CLOVER_API_KEY` and `get_secure_credentials()` fails cleanly without env dumps.
 - **Verification:** `py_compile clover_api/ingest.py` PASS; `pre_commit_security_check.py` PASS (`463.9 KB`).
+
+## 2026-12-10 · Waves 81–82 (Security Audits, Sausage 5.33oz Label, Turkey Bacon Ranch Floor v3 & Zero-Price Invoice Guard)
+- **Progress:** 389/500 tasks complete (+6 P2 tasks: `IMP-060`, `IMP-066`, `IMP-172`, `IMP-261`, `IMP-479`, `IMP-482`).
+- **Changes:**
+  - `scripts/recipe_cogs_engine.py`: reconciled sausage `portion_unit` label to `~5.33 oz @ 3.0 links/lb; ~177 net links / 60 lb batch`.
+  - `scripts/export_cogs_sheets.py`: updated Turkey Bacon Ranch Sandwich to Floor v3 `6.5–7.0 oz (2–3 slices)` smoked turkey (`$14.00` retail).
+  - `clover_api/analytics/food_cost_engine.py`: guarded `price <= 0` on vendor invoice rows so zero/missing rows never overwrite calibrated defaults.
+  - Verified zero inline event handlers in `index.html`, zero `innerHTML` in `modules/forecaster/catering_calc.js`, and constant-time `timingSafeEqualStr()` in `access_agent/src/index.js`.
+- **Verification:** `test_calculations.py` 23/23 OK; `py_compile` PASS; `pre_commit_security_check.py` PASS (`463.8 KB`).
