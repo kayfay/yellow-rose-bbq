@@ -1074,3 +1074,11 @@
   - `tests/e2e/a11y.spec.js`: added `'COGS'` to banned UI jargon assertions.
   - `playwright.config.js`: added `screenshot: 'only-on-failure'`.
 - **Verification:** `build_payloads.py` PASS (`463.9 KB`, 0 warnings); `pre_commit_security_check.py` PASS; `npm run check` PASS.
+
+## 2026-12-10 · Wave 71 (Strict Mode, Payload Section Breakdown & P3 Invariant Verification)
+- **Progress:** 345/500 tasks complete (+10 P3 tasks: `IMP-089`, `IMP-091`, `IMP-094`, `IMP-098`, `IMP-099`, `IMP-195`, `IMP-198`, `IMP-286`, `IMP-287`, `IMP-290`).
+- **Changes:**
+  - Added `'use strict';` to `app.js` (now enabled across `app.js`, `d3_charts.js`, and `tz_utils.js`).
+  - Added per-section KB breakdown printout (`Top sections: predictive_payload:204.3KB, historical_payload:66.9KB, daily_executive_brief:65.4KB, hourly_actuals:36.9KB, ...`) to `clover_api/analytics/build_payloads.py`.
+  - Verified Floor v3 `.loop/patterns.md` (<=40 lines), `fix-formulas-cogs.md` banner, `recipe_bom.json` metadata, `allow_nan=False` finite JSON guard, frozen `KITCHEN_UNIT_SPECS`, and 12-hour AM/PM EST formatting in `hourly_quick_wind_detector.py`.
+- **Verification:** `build_payloads.py` PASS (`463.9 KB`, 0 warnings); `pre_commit_security_check.py` PASS; `npm run check` PASS.

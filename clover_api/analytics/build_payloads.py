@@ -152,6 +152,13 @@ def build_payloads():
     os.replace(tmp_path, outpath)
 
     print(f"[PAYLOADS] Built {len(payloads)} sections ({warn_count} warnings, {outpath.stat().st_size / 1024:.1f} KB) -> {outpath}")
+    section_sizes = sorted(
+        ((k, len(json.dumps(v, separators=(",", ":"))) / 1024.0) for k, v in payloads.items()),
+        key=lambda kv: kv[1],
+        reverse=True,
+    )
+    top_summary = ", ".join(f"{k}:{sz:.1f}KB" for k, sz in section_sizes[:6])
+    print(f"[PAYLOADS] Top sections: {top_summary}")
 
     # Sync ?v= cache-buster hash in index.html
     try:

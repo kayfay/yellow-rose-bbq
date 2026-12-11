@@ -894,7 +894,7 @@
       "description": "Keep .loop/patterns.md Section 1 locked to Floor v3 SSoT and under 40 lines.",
       "failure_mode": "Previous patterns.md retained pre-Floor-v3 yields (0.35 brisket, 0.44 pork, 0.70 turkey).",
       "acceptance_criteria": ".loop/patterns.md <= 40 lines and 100% aligned to Floor v3.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-090",
@@ -914,7 +914,7 @@
       "description": "Add header banner in fix-formulas-cogs.md noting Floor Investigation v3 supersedes legacy retail/yield numbers.",
       "failure_mode": "Future readers may treat stale $13/$17 sandwich prices in fix-formulas-cogs.md as current.",
       "acceptance_criteria": "Top banner explicitly cites Floor v3 SSoT override rule.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-092",
@@ -944,7 +944,7 @@
       "description": "Add schema_version and floor_spec_version ('v3') metadata fields to recipe_bom.json.",
       "failure_mode": "No version stamp exists to detect stale BOM files.",
       "acceptance_criteria": "recipe_bom.json includes schema_version and floor_spec_version='v3'.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-095",
@@ -984,7 +984,7 @@
       "description": "Add explicit Floor v3 golden-value assertions for all 6 proteins in test_calculations.py.",
       "failure_mode": "Parity test only verifies Python == JS, not that both equal Floor v3.",
       "acceptance_criteria": "Golden assertions fail if any protein deviates from Floor v3.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-099",
@@ -994,7 +994,7 @@
       "description": "Remove dead legacy pre-v3 yield comments in food_cost_engine.py.",
       "failure_mode": "Stale comments create confusion during code review.",
       "acceptance_criteria": "All yield comments match Floor v3 values.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-100",
@@ -1954,7 +1954,7 @@
       "description": "Ensure quick_wind_alerts.json uses 12-hour AM/PM EST/EDT display strings (never 24-hour '14:00').",
       "failure_mode": "Violates .loop/patterns.md time display standard.",
       "acceptance_criteria": "All displayed alert times match /\\d{1,2}:\\d{2} (AM|PM) E[SD]T/.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-196",
@@ -1984,7 +1984,7 @@
       "description": "Validate all numeric values in assembled payloads.js are finite (no NaN/Infinity) before writing.",
       "failure_mode": "A single NaN in any upstream JSON breaks JS parsing of payloads.js.",
       "acceptance_criteria": "build_payloads.py uses allow_nan=False and fails fast on non-finite values.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-199",
@@ -2864,7 +2864,7 @@
       "description": "Freeze exported KITCHEN_UNIT_SPECS object via Object.freeze() to prevent accidental runtime mutation.",
       "failure_mode": "Accidental mutation in one subtab would corrupt math in another.",
       "acceptance_criteria": "KITCHEN_UNIT_SPECS is deeply frozen in core_utils.js.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-287",
@@ -2874,7 +2874,7 @@
       "description": "Add 'use strict'; directive at top of app.js, d3_charts.js, and tz_utils.js.",
       "failure_mode": "Sloppy-mode JS allows accidental implicit globals.",
       "acceptance_criteria": "All root JS files run in strict mode and pass npm run check + E2E.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-288",
@@ -2904,7 +2904,7 @@
       "description": "Print per-payload KB breakdown summary table during build_payloads.py execution.",
       "failure_mode": "Payload bloat went unnoticed until payloads.js reached 1.32 MB.",
       "acceptance_criteria": "build_payloads.py logs top 5 largest payloads and total KB.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-291",
