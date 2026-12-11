@@ -23,7 +23,12 @@ SKIP = {"operational"}  # not demand events
 def main(write=False):
     cal = json.loads(CAL.read_text())
     hist = json.loads(HIST.read_text()).get("historical_records", [])
-    daily = {r["date"]: float(r.get("actual_revenue") or 0) for r in hist}
+    # Exclude closed Mondays and partial-service (<$500) days before calibrating multipliers
+    daily = {
+        r["date"]: float(r.get("actual_revenue") or 0)
+        for r in hist
+        if r.get("day_name") != "Mon" and float(r.get("actual_revenue") or 0) >= 500.0
+    }
     cats = {}
     for e in cal:
         if e["category"] not in SKIP:

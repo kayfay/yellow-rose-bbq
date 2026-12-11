@@ -999,6 +999,7 @@ def main() -> None:
     print(f"Successfully generated COGS sheets:")
     print(f" - Menu COGS: {COGS_CSV} ({len(menu_items)} items)")
     print(f" - Complete Master Model: {COMPLETE_MODEL_CSV} ({len(menu_items)} items)")
+    print(f" - Floor v3 Overrides Applied: {len(FLOOR_V3_OVERRIDES) if 'FLOOR_V3_OVERRIDES' in globals() else 0} items")
 
 
 if __name__ == "__main__":

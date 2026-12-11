@@ -404,7 +404,7 @@
       "description": "Export sanitized aggregate-only 4-bucket COGS percentages (zero raw unit prices) for owner BI alignment.",
       "failure_mode": "4-bucket MOXE calculations are trapped in private offline reports and disconnected from production full_cogs.",
       "acceptance_criteria": "Aggregate 4-bucket shares feed owner BI without exposing any US Foods item or unit price.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-041",
@@ -494,7 +494,7 @@
       "description": "Quantify and export packaging recovery rate (deli cups +114%, lids +109%, clamshells +98%, bags +96%) into weekly owner report.",
       "failure_mode": "High-variance packaging shrinkage is documented in markdown but not tracked week-over-week.",
       "acceptance_criteria": "Weekly MOXE audit computes rolling 4-week theoretical-vs-delivered ratio for top 5 packaging SKUs.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-050",
@@ -1004,7 +1004,7 @@
       "description": "Add deterministic summary stdout block listing count of Floor v3 overrides applied during export.",
       "failure_mode": "Silent override application makes it hard to verify full coverage.",
       "acceptance_criteria": "Script prints exact count of applied Floor v3 overrides and exits 0.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-101",
@@ -1684,7 +1684,7 @@
       "description": "Guard calendar multiplier calibration against small sample sizes and closed Mondays.",
       "failure_mode": "Outlier holiday days skew calendar multipliers.",
       "acceptance_criteria": "Calibrator clamps multipliers to [0.70, 1.45] and excludes closed Mondays.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-169",

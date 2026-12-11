@@ -1249,3 +1249,11 @@
   - `scripts/compile_gemini_notebook_bundle.py`: replaced `'PENDING AMOUNT'` Double Brisket placeholder with parameterized `+$2.75 ($2.50–$3.00)` model.
   - `scripts/cron_smokehouse_pipeline.sh`: added 90-minute sync staleness watchdog checking `clover_api/analytics/sync_status.json`.
 - **Verification:** `bash -n scripts/cron_smokehouse_pipeline.sh` PASS; `py_compile` PASS; `pre_commit_security_check.py` PASS (`463.8 KB`).
+
+## 2026-12-11 · Wave 98 (Sanitized 4-Bucket & Packaging Recovery Summary, Floor v3 Override Count & Calendar Guard)
+- **Progress:** 443/500 tasks complete (+4 tasks: `IMP-040`, `IMP-049`, `IMP-100`, `IMP-168`).
+- **Changes:**
+  - `scripts/moxe_inventory_cogs_engine.py`: added `packaging_recovery_summary` (deli cups, lids, clamshells, bags) alongside sanitized aggregate-only `buckets_non_price` (zero raw unit prices).
+  - `scripts/export_cogs_sheets.py`: added deterministic Floor v3 override count summary line to stdout.
+  - `scripts/calibrate_calendar_multipliers.py`: excluded Closed Mondays and partial-service (`<$500`) days before calibrating multipliers.
+- **Verification:** `py_compile` PASS; `test_moxe_inventory_cogs.py` 4/4 OK; `pre_commit_security_check.py` PASS (`463.8 KB`).

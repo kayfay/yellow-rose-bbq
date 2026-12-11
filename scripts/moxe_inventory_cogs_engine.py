@@ -635,6 +635,14 @@ def run_engine() -> Dict[str, Any]:
             for k, v in cogs_rep["buckets"].items()
         },
         "shrinkage_alerts_count": len(cogs_rep["shrinkage_alerts"]),
+        "packaging_recovery_summary": [
+            {
+                "item": r.get("Item_Name"),
+                "variance_pct": r.get("Variance_Pct"),
+            }
+            for r in dep_rows
+            if any(k in str(r.get("Item_Name", "")).lower() for k in ("deli", "lid", "clamshell", "bag"))
+        ],
         "paths": paths,
     }
 
