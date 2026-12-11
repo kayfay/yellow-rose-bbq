@@ -1234,3 +1234,10 @@
   - `scripts/verify_all_forecasts.py`: set `log_to_stream=False` on synthetic drift test so it never pollutes `.loop/log.md`.
   - `OPERATIONAL_QUESTIONNAIRE.md`: added Floor Investigation v3 SSoT resolution banner cross-linking `.loop/patterns.md` and `unit_conversions.py`.
 - **Verification:** `py_compile` PASS; `pre_commit_security_check.py` PASS (`463.8 KB`).
+
+## 2026-12-11 · Wave 96 (XGBoost Metrics Export & Morning Forecast Snapshot Preservation)
+- **Progress:** 436/500 tasks complete (+2 P2 tasks: `IMP-184`, `IMP-185`).
+- **Changes:**
+  - `clover_api/analytics/ml_model.py`: exports `bbq_xgboost_metrics.json` (`generated_at`, `train_rows`, `in_sample_mae_usd`) alongside `bbq_xgboost_model.json`.
+  - `clover_api/analytics/dashboard.py`: preserves existing morning snapshot per date in `forecast_snapshots.json` without overwriting.
+- **Verification:** `py_compile` PASS; `pre_commit_security_check.py` PASS (`463.8 KB`).

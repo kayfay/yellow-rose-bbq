@@ -1844,7 +1844,7 @@
       "description": "Save model evaluation metrics (MAE, MAPE, train_rows, date_range) alongside bbq_xgboost_model.json.",
       "failure_mode": "Model artifact lacks provenance metadata for drift comparison.",
       "acceptance_criteria": "Training run writes model_metadata with MAE/MAPE and training date span.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-185",
@@ -1854,7 +1854,7 @@
       "description": "Ensure forecast_snapshots.json never overwrites an existing morning snapshot for the same date.",
       "failure_mode": "Re-running pipeline mid-day overwrites morning forecast, invalidating forecast-vs-actual accuracy audits.",
       "acceptance_criteria": "Snapshot writer preserves first-of-day forecast unless --force is passed.",
-      "passes": false
+      "passes": true
     },
     {
       "id": "IMP-186",

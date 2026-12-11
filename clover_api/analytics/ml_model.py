@@ -109,9 +109,25 @@ def train_and_evaluate_model():
     # Retrain on full dataset
     model.fit(X, y)
     
-    # Save model artifact
+    # Save model artifact and evaluation metrics
     model_path = ANALYTICS_DIR / "bbq_xgboost_model.json"
     model.save_model(model_path)
+    try:
+        import json as _json
+        from datetime import datetime as _dt
+        from zoneinfo import ZoneInfo as _ZI
+        preds = model.predict(X)
+        mae = float(np.mean(np.abs(y - preds))) if len(y) > 0 else 0.0
+        metrics = {
+            "generated_at": _dt.now(_ZI("America/New_York")).isoformat(),
+            "train_rows": int(len(X)),
+            "in_sample_mae_usd": round(mae, 2),
+        }
+        metrics_path = ANALYTICS_DIR / "bbq_xgboost_metrics.json"
+        with open(metrics_path, "w", encoding="utf-8") as mf:
+            _json.dump(metrics, mf, indent=2)
+    except Exception as _exc:
+        print(f"[WARN] Could not save XGBoost metrics JSON: {_exc}")
     print(f"[SUCCESS] Trained XGBoost model exported to {model_path}")
     print("=== Training Pipeline Complete ===")
 

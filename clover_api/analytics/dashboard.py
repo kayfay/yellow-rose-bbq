@@ -348,6 +348,23 @@ def export_dashboard_data():
         json.dump({"forecast": forecast, "plotly_meat_chart": json.loads(chart_json)}, f, indent=2)
     print(f"[DASHBOARD] Saved interactive forecasting payload to {out_file}")
 
+    # Preserve morning forecast snapshot per date without overwriting existing snapshots
+    snap_file = ANALYTICS_DIR / "forecast_snapshots.json"
+    try:
+        snaps = json.loads(snap_file.read_text(encoding="utf-8")) if snap_file.exists() else {}
+        if isinstance(snaps, dict):
+            days_map = snaps.setdefault("days", {}) if "days" in snaps else snaps
+            changed = False
+            for rec in forecast.get("forecast_records", [])[:1]:
+                d_key = rec.get("date")
+                if d_key and d_key not in days_map:
+                    days_map[d_key] = rec
+                    changed = True
+            if changed:
+                snap_file.write_text(json.dumps(snaps, indent=2), encoding="utf-8")
+    except Exception as exc:
+        print(f"[WARN] Could not update forecast_snapshots.json: {exc}")
+
 if __name__ == "__main__":
     try:
         export_dashboard_data()
