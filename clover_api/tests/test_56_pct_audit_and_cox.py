@@ -207,6 +207,8 @@ class Test56PctAuditAndDrCox(unittest.TestCase):
         import scripts.dr_cox_pacing_recap as cox_mod
 
         synthetic_breakdown = {
+            "workbook_formula_trace": {"primary_marker": {"rounded_pct": 56.0, "numerator_usd": 100000.0, "denominator_usd": 178571.43}},
+            "us_foods_window_decomposition": {},
             "clover_pos_audit": {
                 "daypart_concentration": {"lunch_open_to_3pm_share_pct": 55.76},
                 "reconciliation": {"within_1_dollar_invariant": True, "reconciled_balance_diff_usd": 0.12},
@@ -220,7 +222,7 @@ class Test56PctAuditAndDrCox(unittest.TestCase):
             "orders_count": 44,
             "avg_ticket_usd": 42.27,
         }
-        with mock.patch.object(cox_mod, "load_breakdown", return_value=synthetic_breakdown, create=True), \
+        with mock.patch.object(cox_mod, "_load_breakdown", return_value=synthetic_breakdown), \
              mock.patch.object(cox_mod, "get_todays_pos_status", return_value=synthetic_pos, create=True):
             mon_dt = datetime(2026, 11, 30, 14, 0, tzinfo=NY_TZ)
             mon_payload = build_cox_recap_payload("2pm", now_dt=mon_dt, max_jitter_minutes=12)

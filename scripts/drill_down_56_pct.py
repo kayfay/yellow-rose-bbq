@@ -456,7 +456,7 @@ def run_drill_down() -> Dict[str, Any]:
 
     # Calculate active-window US Foods spend % vs actual POS gross orders in same period
     active_spend = float(window_split.get("active_window_spend_usd", 0.0))
-    raw_16w_itemized = float(xlsx_trace.get("primary_marker", {}).get("raw_16_71w_itemized_pos_usd", 385863.09))
+    raw_16w_itemized = float((xlsx_trace.get("primary_marker") or {}).get("raw_16_71w_itemized_pos_usd", 385863.09))
     gross_master_orders = float(pos_audit.get("reconciliation", {}).get("orders_gross_usd", 480244.47))
 
     classification = {
