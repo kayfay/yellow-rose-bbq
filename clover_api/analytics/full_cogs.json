@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T23:30:19.198598-05:00",
+  "generated_at": "2026-12-12T10:00:23.341644-05:00",
   "bom_version": "2.0.0",
   "target_bands": {
     "green_max_pct": 32.0,
@@ -13,24 +13,6 @@
     "pit_consumables_per_plate": 0.64
   },
   "daily": {
-    "2026-12-11": {
-      "date": "2026-12-11",
-      "day_name": "Fri",
-      "status": "ok",
-      "gross_revenue": 4271.83,
-      "meat_cost": 1112.04,
-      "spices_rubs_cost": 42.28,
-      "bakery_cost": 63.42,
-      "sides_cost": 130.36,
-      "packaging_cost": 69.67,
-      "pit_consumables_cost": 56.37,
-      "non_meat_cost": 362.1,
-      "total_cogs": 1474.14,
-      "meat_cost_pct": 26.0,
-      "cogs_pct": 34.5,
-      "pacing_band": "amber",
-      "pacing_label": "Watch (32\u201336%)"
-    },
     "2026-12-12": {
       "date": "2026-12-12",
       "day_name": "Sat",
@@ -260,6 +242,24 @@
       "total_cogs": 902.41,
       "meat_cost_pct": 24.6,
       "cogs_pct": 33.1,
+      "pacing_band": "amber",
+      "pacing_label": "Watch (32\u201336%)"
+    },
+    "2026-12-25": {
+      "date": "2026-12-25",
+      "day_name": "Fri",
+      "status": "ok",
+      "gross_revenue": 4680.83,
+      "meat_cost": 1109.73,
+      "spices_rubs_cost": 46.33,
+      "bakery_cost": 69.49,
+      "sides_cost": 142.84,
+      "packaging_cost": 76.34,
+      "pit_consumables_cost": 61.77,
+      "non_meat_cost": 396.77,
+      "total_cogs": 1506.5,
+      "meat_cost_pct": 23.7,
+      "cogs_pct": 32.2,
       "pacing_band": "amber",
       "pacing_label": "Watch (32\u201336%)"
     }
