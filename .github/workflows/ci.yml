@@ -46,7 +46,7 @@ jobs:
         run: python -m unittest discover -s clover_api/tests
 
       - name: Run Access Agent Tests
-        run: (cd access_agent && npm ci && npm test && npm run check)
+        run: (cd access_agent && npm install --no-audit --no-fund && npm test && npm run check)
 
       - name: Run Playwright E2E Suite
         run: npm test
