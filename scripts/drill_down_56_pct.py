@@ -450,9 +450,9 @@ def simulate_intraday_recovery(target_day_sales_usd: float = 3327.57, starting_p
 
 
 def run_drill_down() -> Dict[str, Any]:
-    xlsx_trace = scan_master_xlsx_for_56(MASTER_XLSX)
-    window_split = decompose_us_foods_window(DETAIL_CSV)
-    pos_audit = audit_clover_pos_and_dayparts(MASTER_DB, HOURLY_JSON)
+    xlsx_trace = scan_master_xlsx_for_56(MASTER_XLSX) or {}
+    window_split = decompose_us_foods_window(DETAIL_CSV) or {}
+    pos_audit = audit_clover_pos_and_dayparts(MASTER_DB, HOURLY_JSON) or {}
 
     # Calculate active-window US Foods spend % vs actual POS gross orders in same period
     active_spend = float(window_split.get("active_window_spend_usd", 0.0))

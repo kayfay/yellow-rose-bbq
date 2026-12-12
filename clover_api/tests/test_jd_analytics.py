@@ -4,12 +4,15 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from agents.jd.jd_voice_contract import validate_jd_voice
-from agents.jd.message_formatter import format_jd_message
-from services.analytics.hourly_velocity import DB_PATH, evaluate_hourly_velocity
-from services.analytics.insight_synthesizer import synthesize_jd_insight
-from services.analytics.meat_depletion_timer import project_runout_time_est
-from services.analytics.schemas import JDMessageContext
+try:
+    from agents.jd.jd_voice_contract import validate_jd_voice
+    from agents.jd.message_formatter import format_jd_message
+    from services.analytics.hourly_velocity import DB_PATH, evaluate_hourly_velocity
+    from services.analytics.insight_synthesizer import synthesize_jd_insight
+    from services.analytics.meat_depletion_timer import project_runout_time_est
+    from services.analytics.schemas import JDMessageContext
+except ModuleNotFoundError as _exc:  # agents/ and services/ are private (gitignored); absent in CI
+    raise unittest.SkipTest(f"private module unavailable: {_exc}")
 
 NY_TZ = ZoneInfo("America/New_York")
 HOURLY_ACTUALS_PATH = Path(__file__).resolve().parent.parent / "analytics" / "hourly_actuals.json"
