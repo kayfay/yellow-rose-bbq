@@ -1,145 +1,173 @@
 {
-  "generated_at": "2026-12-13T14:30:19.151235-05:00",
-  "total_alerts_detected": 4,
+  "generated_at": "2026-12-13T15:00:19.690941-05:00",
+  "total_alerts_detected": 8,
   "active_alert": {
-    "alert_id": "qw-aov-2026-12-08-17",
-    "date": "2026-12-08",
+    "alert_id": "qw-surge-2026-12-12-17",
+    "date": "2026-12-12",
     "hour": 17,
     "hour_formatted": "5:00 PM EST",
-    "event_type": "ticket_spike",
+    "event_type": "rush_acceleration",
     "severity": "surge",
-    "severity_badge": "\ud83e\udd69 High-Ticket Surge",
-    "headline": "Large Group / Catering Ticket Spike (Average Ticket $51.79 vs $40.35 Usual)",
-    "immediate_present_status": "Counter ticket size jumped to $51.79/order (+28% above normal). Multiple high-density platters (King of the Hill $145, Bevo $79, Pitmaster $54) or bulk meat pounds are clearing the cutting block.",
-    "causal_explanation": "Large office/family group orders concentrated in the 5:00 PM EST window. While ticket volume (10 orders) is steady, meat poundage per transaction has doubled, pulling multiple briskets from holding.",
-    "recommended_pit_action": "Carve whole briskets to order rather than pre-slicing to preserve moisture; alert the prep cook to replenish bulk pint containers of potato salad and mac & cheese.",
+    "severity_badge": "\ud83d\ude80 Rush Acceleration",
+    "headline": "Customer Rush Building (+79% More Orders Than Usual)",
+    "immediate_present_status": "The line is getting longer. Orders hit 24 tickets/hr (usual: 13.4), bringing in $1122.99/hr.",
+    "causal_explanation": "Peak lunch compression window coincided with favorable weather or regional foot traffic, so the counter line grew faster than on a typical day.",
+    "recommended_pit_action": "Open secondary carving station; stage next rested briskets from warming cabinet (140\u00b0F); deploy dedicated expediter to box sides and bag orders.",
     "velocity_metrics": {
-      "actual_sales": 517.93,
-      "expected_sales": 317.41,
-      "actual_orders": 10,
-      "expected_orders": 7.9,
-      "aov": 51.79,
-      "baseline_aov": 40.35,
-      "z_score": 0.93
+      "actual_sales": 1122.99,
+      "expected_sales": 637.4,
+      "actual_orders": 24,
+      "expected_orders": 13.4,
+      "aov": 46.79,
+      "baseline_aov": 47.43,
+      "z_score": 1.41
     },
     "terms": [
-      "Average Ticket",
-      "Meat Used Per Hour",
+      "Rush Signal",
       "Prep Target",
-      "Cooked Yield %"
+      "Meat Used Per Hour",
+      "Left After Meat Cost"
     ]
   },
   "recent_alerts": [
     {
-      "alert_id": "qw-aov-2026-12-04-11",
-      "date": "2026-12-04",
-      "hour": 11,
-      "hour_formatted": "11:00 AM EST",
-      "event_type": "ticket_spike",
-      "severity": "surge",
-      "severity_badge": "\ud83e\udd69 High-Ticket Surge",
-      "headline": "Large Group / Catering Ticket Spike (Average Ticket $107.91 vs $47.04 Usual)",
-      "immediate_present_status": "Counter ticket size jumped to $107.91/order (+129% above normal). Multiple high-density platters (King of the Hill $145, Bevo $79, Pitmaster $54) or bulk meat pounds are clearing the cutting block.",
-      "causal_explanation": "Large office/family group orders concentrated in the 11:00 AM EST window. While ticket volume (7 orders) is steady, meat poundage per transaction has doubled, pulling multiple briskets from holding.",
-      "recommended_pit_action": "Carve whole briskets to order rather than pre-slicing to preserve moisture; alert the prep cook to replenish bulk pint containers of potato salad and mac & cheese.",
-      "velocity_metrics": {
-        "actual_sales": 755.35,
-        "expected_sales": 680.46,
-        "actual_orders": 7,
-        "expected_orders": 14.5,
-        "aov": 107.91,
-        "baseline_aov": 47.04,
-        "z_score": 0.18
-      },
-      "terms": [
-        "Average Ticket",
-        "Meat Used Per Hour",
-        "Prep Target",
-        "Cooked Yield %"
-      ]
-    },
-    {
-      "alert_id": "qw-aov-2026-12-04-13",
-      "date": "2026-12-04",
-      "hour": 13,
-      "hour_formatted": "1:00 PM EST",
-      "event_type": "ticket_spike",
-      "severity": "surge",
-      "severity_badge": "\ud83e\udd69 High-Ticket Surge",
-      "headline": "Large Group / Catering Ticket Spike (Average Ticket $89.21 vs $38.72 Usual)",
-      "immediate_present_status": "Counter ticket size jumped to $89.21/order (+130% above normal). Multiple high-density platters (King of the Hill $145, Bevo $79, Pitmaster $54) or bulk meat pounds are clearing the cutting block.",
-      "causal_explanation": "Large office/family group orders concentrated in the 1:00 PM EST window. While ticket volume (11 orders) is steady, meat poundage per transaction has doubled, pulling multiple briskets from holding.",
-      "recommended_pit_action": "Carve whole briskets to order rather than pre-slicing to preserve moisture; alert the prep cook to replenish bulk pint containers of potato salad and mac & cheese.",
-      "velocity_metrics": {
-        "actual_sales": 981.28,
-        "expected_sales": 454.31,
-        "actual_orders": 11,
-        "expected_orders": 11.7,
-        "aov": 89.21,
-        "baseline_aov": 38.72,
-        "z_score": 2.02
-      },
-      "terms": [
-        "Average Ticket",
-        "Meat Used Per Hour",
-        "Prep Target",
-        "Cooked Yield %"
-      ]
-    },
-    {
-      "alert_id": "qw-aov-2026-12-08-16",
-      "date": "2026-12-08",
-      "hour": 16,
-      "hour_formatted": "4:00 PM EST",
-      "event_type": "ticket_spike",
-      "severity": "surge",
-      "severity_badge": "\ud83e\udd69 High-Ticket Surge",
-      "headline": "Large Group / Catering Ticket Spike (Average Ticket $59.09 vs $41.79 Usual)",
-      "immediate_present_status": "Counter ticket size jumped to $59.09/order (+41% above normal). Multiple high-density platters (King of the Hill $145, Bevo $79, Pitmaster $54) or bulk meat pounds are clearing the cutting block.",
-      "causal_explanation": "Large office/family group orders concentrated in the 4:00 PM EST window. While ticket volume (9 orders) is steady, meat poundage per transaction has doubled, pulling multiple briskets from holding.",
-      "recommended_pit_action": "Carve whole briskets to order rather than pre-slicing to preserve moisture; alert the prep cook to replenish bulk pint containers of potato salad and mac & cheese.",
-      "velocity_metrics": {
-        "actual_sales": 531.8,
-        "expected_sales": 169.96,
-        "actual_orders": 9,
-        "expected_orders": 4.1,
-        "aov": 59.09,
-        "baseline_aov": 41.79,
-        "z_score": 2.45
-      },
-      "terms": [
-        "Average Ticket",
-        "Meat Used Per Hour",
-        "Prep Target",
-        "Cooked Yield %"
-      ]
-    },
-    {
-      "alert_id": "qw-aov-2026-12-08-17",
-      "date": "2026-12-08",
+      "alert_id": "qw-aov-2026-12-10-17",
+      "date": "2026-12-10",
       "hour": 17,
       "hour_formatted": "5:00 PM EST",
       "event_type": "ticket_spike",
       "severity": "surge",
       "severity_badge": "\ud83e\udd69 High-Ticket Surge",
-      "headline": "Large Group / Catering Ticket Spike (Average Ticket $51.79 vs $40.35 Usual)",
-      "immediate_present_status": "Counter ticket size jumped to $51.79/order (+28% above normal). Multiple high-density platters (King of the Hill $145, Bevo $79, Pitmaster $54) or bulk meat pounds are clearing the cutting block.",
-      "causal_explanation": "Large office/family group orders concentrated in the 5:00 PM EST window. While ticket volume (10 orders) is steady, meat poundage per transaction has doubled, pulling multiple briskets from holding.",
+      "headline": "Large Group / Catering Ticket Spike (Average Ticket $74.31 vs $46.40 Usual)",
+      "immediate_present_status": "Counter ticket size jumped to $74.31/order (+60% above normal). Multiple high-density platters (King of the Hill $145, Bevo $79, Pitmaster $54) or bulk meat pounds are clearing the cutting block.",
+      "causal_explanation": "Large office/family group orders concentrated in the 5:00 PM EST window. While ticket volume (8 orders) is steady, meat poundage per transaction has doubled, pulling multiple briskets from holding.",
       "recommended_pit_action": "Carve whole briskets to order rather than pre-slicing to preserve moisture; alert the prep cook to replenish bulk pint containers of potato salad and mac & cheese.",
       "velocity_metrics": {
-        "actual_sales": 517.93,
-        "expected_sales": 317.41,
-        "actual_orders": 10,
-        "expected_orders": 7.9,
-        "aov": 51.79,
-        "baseline_aov": 40.35,
-        "z_score": 0.93
+        "actual_sales": 594.47,
+        "expected_sales": 318.61,
+        "actual_orders": 8,
+        "expected_orders": 6.9,
+        "aov": 74.31,
+        "baseline_aov": 46.4,
+        "z_score": 1.13
       },
       "terms": [
         "Average Ticket",
         "Meat Used Per Hour",
         "Prep Target",
         "Cooked Yield %"
+      ]
+    },
+    {
+      "alert_id": "qw-surge-2026-12-11-11",
+      "date": "2026-12-11",
+      "hour": 11,
+      "hour_formatted": "11:00 AM EST",
+      "event_type": "rush_acceleration",
+      "severity": "surge",
+      "severity_badge": "\ud83d\ude80 Rush Acceleration",
+      "headline": "Customer Rush Building (+66% More Orders Than Usual)",
+      "immediate_present_status": "The line is getting longer. Orders hit 25 tickets/hr (usual: 15.1), bringing in $1424.66/hr.",
+      "causal_explanation": "Peak lunch compression window coincided with favorable weather or regional foot traffic, so the counter line grew faster than on a typical day.",
+      "recommended_pit_action": "Open secondary carving station; stage next rested briskets from warming cabinet (140\u00b0F); deploy dedicated expediter to box sides and bag orders.",
+      "velocity_metrics": {
+        "actual_sales": 1424.66,
+        "expected_sales": 726.97,
+        "actual_orders": 25,
+        "expected_orders": 15.1,
+        "aov": 56.99,
+        "baseline_aov": 48.06,
+        "z_score": 1.56
+      },
+      "terms": [
+        "Rush Signal",
+        "Prep Target",
+        "Meat Used Per Hour",
+        "Left After Meat Cost"
+      ]
+    },
+    {
+      "alert_id": "qw-surge-2026-12-11-17",
+      "date": "2026-12-11",
+      "hour": 17,
+      "hour_formatted": "5:00 PM EST",
+      "event_type": "rush_acceleration",
+      "severity": "surge",
+      "severity_badge": "\ud83d\ude80 Rush Acceleration",
+      "headline": "Customer Rush Building (+60% More Orders Than Usual)",
+      "immediate_present_status": "The line is getting longer. Orders hit 17 tickets/hr (usual: 10.6), bringing in $975.56/hr.",
+      "causal_explanation": "Peak lunch compression window coincided with favorable weather or regional foot traffic, so the counter line grew faster than on a typical day.",
+      "recommended_pit_action": "Open secondary carving station; stage next rested briskets from warming cabinet (140\u00b0F); deploy dedicated expediter to box sides and bag orders.",
+      "velocity_metrics": {
+        "actual_sales": 975.56,
+        "expected_sales": 535.13,
+        "actual_orders": 17,
+        "expected_orders": 10.6,
+        "aov": 57.39,
+        "baseline_aov": 50.66,
+        "z_score": 1.84
+      },
+      "terms": [
+        "Rush Signal",
+        "Prep Target",
+        "Meat Used Per Hour",
+        "Left After Meat Cost"
+      ]
+    },
+    {
+      "alert_id": "qw-aov-2026-12-12-13",
+      "date": "2026-12-12",
+      "hour": 13,
+      "hour_formatted": "1:00 PM EST",
+      "event_type": "ticket_spike",
+      "severity": "surge",
+      "severity_badge": "\ud83e\udd69 High-Ticket Surge",
+      "headline": "Large Group / Catering Ticket Spike (Average Ticket $77.79 vs $51.97 Usual)",
+      "immediate_present_status": "Counter ticket size jumped to $77.79/order (+50% above normal). Multiple high-density platters (King of the Hill $145, Bevo $79, Pitmaster $54) or bulk meat pounds are clearing the cutting block.",
+      "causal_explanation": "Large office/family group orders concentrated in the 1:00 PM EST window. While ticket volume (21 orders) is steady, meat poundage per transaction has doubled, pulling multiple briskets from holding.",
+      "recommended_pit_action": "Carve whole briskets to order rather than pre-slicing to preserve moisture; alert the prep cook to replenish bulk pint containers of potato salad and mac & cheese.",
+      "velocity_metrics": {
+        "actual_sales": 1633.69,
+        "expected_sales": 893.25,
+        "actual_orders": 21,
+        "expected_orders": 17.2,
+        "aov": 77.79,
+        "baseline_aov": 51.97,
+        "z_score": 1.82
+      },
+      "terms": [
+        "Average Ticket",
+        "Meat Used Per Hour",
+        "Prep Target",
+        "Cooked Yield %"
+      ]
+    },
+    {
+      "alert_id": "qw-surge-2026-12-12-17",
+      "date": "2026-12-12",
+      "hour": 17,
+      "hour_formatted": "5:00 PM EST",
+      "event_type": "rush_acceleration",
+      "severity": "surge",
+      "severity_badge": "\ud83d\ude80 Rush Acceleration",
+      "headline": "Customer Rush Building (+79% More Orders Than Usual)",
+      "immediate_present_status": "The line is getting longer. Orders hit 24 tickets/hr (usual: 13.4), bringing in $1122.99/hr.",
+      "causal_explanation": "Peak lunch compression window coincided with favorable weather or regional foot traffic, so the counter line grew faster than on a typical day.",
+      "recommended_pit_action": "Open secondary carving station; stage next rested briskets from warming cabinet (140\u00b0F); deploy dedicated expediter to box sides and bag orders.",
+      "velocity_metrics": {
+        "actual_sales": 1122.99,
+        "expected_sales": 637.4,
+        "actual_orders": 24,
+        "expected_orders": 13.4,
+        "aov": 46.79,
+        "baseline_aov": 47.43,
+        "z_score": 1.41
+      },
+      "terms": [
+        "Rush Signal",
+        "Prep Target",
+        "Meat Used Per Hour",
+        "Left After Meat Cost"
       ]
     }
   ],
