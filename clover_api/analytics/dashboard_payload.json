@@ -2,7 +2,7 @@
   "forecast": {
     "generated_at": "2026-12-12T20:36:36-05:00",
     "days_count": 14,
-    "insight_string": "The forecast dictates prepping ~179.1 lbs raw brisket (~71.6 lbs cooked yield) and ~36.9 lbs raw pork shoulder (~22.1 lbs cooked yield) [~216.0 lbs total raw / ~93.7 lbs total cooked meat] for Saturday. Because brisket loses ~65% and pork loses ~56% of their weight during the 14-hour smoke, and composed items like Tacos (66 projected) and Rosebuds (32 projected) pull directly from this yield, prepping these exact amounts mathematically ensures hitting target sell-out right at 9:00 PM closing.",
+    "insight_string": "The forecast dictates prepping ~161.0 lbs raw brisket (~64.4 lbs cooked yield) and ~35.0 lbs raw pork shoulder (~21.0 lbs cooked yield) [~196.0 lbs total raw / ~85.4 lbs total cooked meat] for Saturday. Because brisket loses ~65% and pork loses ~56% of their weight during the 14-hour smoke, and composed items like Tacos (64 projected) and Rosebuds (34 projected) pull directly from this yield, prepping these exact amounts mathematically ensures hitting target sell-out right at 9:00 PM closing.",
     "forecast_records": [
       {
         "date": "2026-12-13",
@@ -281,19 +281,19 @@
         "date": "2026-12-26",
         "day_name": "Sat",
         "is_closed": false,
-        "predicted_revenue": 6161.22,
-        "estimated_cogs_usd": 1479.1,
-        "estimated_food_cost_pct": 24.0,
-        "brisket_raw_lbs": 179.8,
-        "pork_shoulder_raw_lbs": 36.7,
-        "sausage_lbs": 42.0,
-        "turkey_lbs": 11.4,
-        "turkey_cooked_lbs": 11.4,
-        "turkey_raw_lbs": 14.7,
-        "tacos_sold": 66,
-        "rosebuds_sold": 32,
+        "predicted_revenue": 5907.84,
+        "estimated_cogs_usd": 1390.87,
+        "estimated_food_cost_pct": 23.5,
+        "brisket_raw_lbs": 159.9,
+        "pork_shoulder_raw_lbs": 34.6,
+        "sausage_lbs": 38.5,
+        "turkey_lbs": 16.8,
+        "turkey_cooked_lbs": 16.8,
+        "turkey_raw_lbs": 21.6,
+        "tacos_sold": 64,
+        "rosebuds_sold": 34,
         "pork_ribs_racks": 17,
-        "beef_dino_ribs": 5,
+        "beef_dino_ribs": 6,
         "recommended_staff": 5,
         "pitmaster_hours": 42.5,
         "data_type": "PREDICTED"
@@ -320,20 +320,20 @@
           "2026-12-26 (Sat)"
         ],
         "y": [
-          128.3,
-          0.0,
-          121.3,
-          103.0,
-          106.8,
-          162.1,
-          179.1,
-          129.2,
-          0.0,
           122.1,
-          103.7,
-          107.6,
-          162.7,
-          179.8
+          0.0,
+          94.7,
+          88.4,
+          87.6,
+          148.3,
+          161.0,
+          121.1,
+          0.0,
+          93.9,
+          87.6,
+          85.8,
+          146.9,
+          159.9
         ],
         "name": "Raw Brisket Prep (lbs)",
         "type": "bar",
@@ -359,20 +359,20 @@
           "2026-12-26 (Sat)"
         ],
         "y": [
-          19.4,
+          19.1,
           0.0,
+          13.8,
+          13.2,
+          14.2,
+          23.0,
+          35.0,
           18.8,
-          12.9,
-          16.8,
-          25.4,
-          36.9,
-          19.1,
           0.0,
-          19.1,
-          12.7,
-          16.5,
-          25.4,
-          36.7
+          13.4,
+          12.8,
+          13.8,
+          22.6,
+          34.6
         ],
         "name": "Pork Shoulder (lbs)",
         "type": "bar",
@@ -398,7 +398,7 @@
           "2026-12-26 (Sat)"
         ],
         "y": [
-          30.7,
+          31.6,
           0.0,
           25.4,
           19.0,
@@ -407,11 +407,11 @@
           41.6,
           31.5,
           0.0,
-          26.0,
-          18.4,
-          23.8,
-          31.1,
-          42.0
+          21.9,
+          16.0,
+          18.5,
+          28.5,
+          38.5
         ],
         "name": "Sausage Sold (lbs)",
         "type": "scatter",
@@ -443,7 +443,7 @@
           "2026-12-26 (Sat)"
         ],
         "y": [
-          53,
+          48,
           0,
           52,
           42,
@@ -452,11 +452,11 @@
           66,
           53,
           0,
-          52,
-          42,
-          52,
-          60,
-          66
+          44,
+          38,
+          44,
+          59,
+          64
         ],
         "name": "Tacos Sold",
         "type": "scatter",
@@ -486,7 +486,7 @@
           "2026-12-26 (Sat)"
         ],
         "y": [
-          27,
+          31,
           0,
           20,
           19,
@@ -495,11 +495,11 @@
           32,
           29,
           0,
-          21,
-          18,
-          22,
-          33,
-          32
+          23,
+          19,
+          14,
+          32,
+          34
         ],
         "name": "Rosebuds Sold",
         "type": "scatter",
@@ -529,7 +529,7 @@
           "2026-12-26 (Sat)"
         ],
         "y": [
-          12,
+          13,
           0,
           10,
           7,
@@ -540,8 +540,8 @@
           0,
           10,
           7,
-          9,
-          14,
+          8,
+          13,
           17
         ],
         "name": "Pork Ribs (Racks)",
@@ -571,12 +571,6 @@
           "2026-12-26 (Sat)"
         ],
         "y": [
-          6,
-          0,
-          1,
-          1,
-          0,
-          0,
           5,
           6,
           0,
@@ -584,7 +578,7 @@
           1,
           0,
           0,
-          5
+          6
         ],
         "name": "Beef Dino Ribs",
         "type": "scatter",

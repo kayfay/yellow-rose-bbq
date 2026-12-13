@@ -5,7 +5,7 @@
     "wind": "mph"
   },
   "current": {
-    "timestamp_et": "2026-12-13T03:53:45.971038-05:00",
+    "timestamp_et": "2026-12-13T10:00:08.423694-05:00",
     "temp_f": null,
     "precip_in": 0.0,
     "wind_mph": 0.0,
@@ -458,7 +458,7 @@
               1.5,
               1.5,
               1.5,
-              1.5
+              4
             ],
             "color": [
               "white",
@@ -475,6 +475,35 @@
               "white",
               "white",
               "white",
+              "#39ff14"
+            ]
+          }
+        }
+      },
+      {
+        "x": [
+          92.3
+        ],
+        "y": [
+          6716.39
+        ],
+        "text": [
+          "<b>Saturday, 2026-09-12</b><br>Revenue: $6,716.39<br>Weather: 92.3\u00b0F, 0.0mm rain<br><br><i>Insight: Extreme heat (>90\u00b0F) kills patio seating.<br>Push curbside pickup and A/C indoor dining.</i>"
+        ],
+        "hovertemplate": "%{text}<extra></extra>",
+        "mode": "markers",
+        "name": "Extreme Heat (High Curbside Volume)",
+        "marker": {
+          "size": [
+            10
+          ],
+          "color": "#e67e22",
+          "opacity": 0.8,
+          "line": {
+            "width": [
+              1.5
+            ],
+            "color": [
               "white"
             ]
           }
@@ -556,8 +585,8 @@
           "xref": "paper",
           "x0": 0,
           "x1": 1,
-          "y0": 4697.955862068966,
-          "y1": 4697.955862068966,
+          "y0": 4608.748275862068,
+          "y1": 4608.748275862068,
           "line": {
             "color": "#94a3b8",
             "width": 2,
@@ -569,8 +598,8 @@
         {
           "xref": "paper",
           "x": 0.02,
-          "y": 4997.955862068966,
-          "text": "Baseline Target ($4,698)",
+          "y": 4908.748275862068,
+          "text": "Baseline Target ($4,609)",
           "showarrow": false,
           "font": {
             "color": "#94a3b8",
@@ -584,13 +613,13 @@
   "weather_stats": {
     "min_sample_size": 5,
     "rain_sample_n": 17,
-    "heat_sample_n": 0,
-    "normal_avg_usd": 4697.96,
+    "heat_sample_n": 2,
+    "normal_avg_usd": 4608.75,
     "rain_avg_usd": 4409.15,
-    "rain_drop_pct": -6.1,
-    "heat_avg_usd": 4076.59,
+    "rain_drop_pct": -4.3,
+    "heat_avg_usd": 5747.22,
     "heat_drop_pct": 0.0,
-    "rain_coef": -4.79,
-    "temp_coef": -0.87
+    "rain_coef": -3.73,
+    "temp_coef": 22.5
   }
 }
