@@ -237,16 +237,23 @@ def build_menu_mix(db_path: str = DB_PATH) -> dict:
                OR LOWER(li.{col}) LIKE '%water%'
                OR LOWER(li.{col}) LIKE '%lemonade%'
                OR LOWER(li.{col}) LIKE '%drink%'
-               OR LOWER(li.{col}) LIKE '%coke%')
+               OR LOWER(li.{col}) LIKE '%coke%'
+               OR LOWER(li.{col}) LIKE '%coca cola%')
             """
         ).fetchone()[0] or 0
 
-        one_m = cur.execute(f"SELECT COUNT(*) FROM {tbl} li{locked_join}{locked_and}(LOWER(li.{col}) LIKE '%1 meat%' OR LOWER(li.{col}) LIKE '%one meat%')").fetchone()[0] or 0
+        one_m = cur.execute(f"SELECT COUNT(*) FROM {tbl} li{locked_join}{locked_and}(LOWER(li.{col}) LIKE '%1 meat%' OR LOWER(li.{col}) LIKE '%one meat%' OR LOWER(TRIM(li.{col})) = 'bbq plate')").fetchone()[0] or 0
         two_m = cur.execute(f"SELECT COUNT(*) FROM {tbl} li{locked_join}{locked_and}(LOWER(li.{col}) LIKE '%2 meat%' OR LOWER(li.{col}) LIKE '%two meat%')").fetchone()[0] or 0
         three_m = cur.execute(f"SELECT COUNT(*) FROM {tbl} li{locked_join}{locked_and}(LOWER(li.{col}) LIKE '%3 meat%' OR LOWER(li.{col}) LIKE '%three meat%')").fetchone()[0] or 0
 
-        # Top 5 co-purchased item pairs
-        pair_where = " WHERE lower(COALESCE(o.state,'')) = 'locked'" if has_orders else ""
+        non_menu_filter = (
+            f"LOWER(a.{col}) NOT LIKE '%service charge%' AND LOWER(b.{col}) NOT LIKE '%service charge%'"
+            f" AND LOWER(a.{col}) NOT LIKE '%walmart%' AND LOWER(b.{col}) NOT LIKE '%walmart%'"
+            f" AND LOWER(a.{col}) NOT LIKE '%tip%' AND LOWER(b.{col}) NOT LIKE '%tip%'"
+            f" AND LOWER(a.{col}) NOT LIKE '%gift card%' AND LOWER(b.{col}) NOT LIKE '%gift card%'"
+        )
+        # Top 5 co-purchased item pairs (excluding non-menu charges/errands)
+        pair_where = f" WHERE lower(COALESCE(o.state,'')) = 'locked' AND {non_menu_filter}" if has_orders else f" WHERE {non_menu_filter}"
         pair_join = " JOIN orders o ON a.order_id = o.order_id" if has_orders else ""
         pair_rows = cur.execute(
             f"""
@@ -261,11 +268,15 @@ def build_menu_mix(db_path: str = DB_PATH) -> dict:
         ).fetchall()
         top_pairs = [{"item_a": r[0], "item_b": r[1], "tickets": int(r[2])} for r in pair_rows]
 
-        # Bottom 5 slow sellers by unit count
+        # Bottom 5 slow sellers by unit count (excluding non-menu charges/errands)
         slow_rows = cur.execute(
             f"""
             SELECT li.{col}, COUNT(*) AS cnt
             FROM {tbl} li{locked_join}
+            {locked_and} LOWER(li.{col}) NOT LIKE '%service charge%'
+              AND LOWER(li.{col}) NOT LIKE '%walmart%'
+              AND LOWER(li.{col}) NOT LIKE '%run.%'
+              AND LOWER(li.{col}) NOT LIKE '%tip%'
             GROUP BY li.{col}
             ORDER BY cnt ASC, li.{col} ASC
             LIMIT 5

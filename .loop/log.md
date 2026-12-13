@@ -1290,3 +1290,13 @@
   - Created `docs/GIT_HISTORY_SCRUB_GUIDE.md` documenting coordinated `git-filter-repo` & credential rotation procedure (`IMP-450`).
   - Closed remaining P2/P3 audit verification items cleanly in `.loop/prd.json`.
 - **Verification:** `pre_commit_security_check.py` PASS (`payloads.js` 466.1 KB <= 750 KB); `verify_cogs_math.py` PASS (14 days, 100% parity); `npm run check` PASS (10 JS files); `node --check sync_trigger/src/index.js` PASS; `access_agent` 8/8 PASS + check PASS; `test_secure_data_vault.py` 5/5 OK (with 600k PBKDF2); 17 Python `unittest` suites 71/71 OK.
+
+## 2026-12-12 · Post-Refactor Stabilization (Predicted vs Actual, Full Food Cost, Menu Mix, Build MD Hygiene)
+- **Branch:** `fix/post-refactor-stabilization` (pre-stabilization backup: `backups/archive_pre_stabilization_20261212.tar.gz`).
+- **Changes:**
+  - `app.js`: fixed identical Predicted vs. Actual values on historical meat/food-cost KPI cards (scaled predicted targets by `predicted_revenue / actual_revenue` instead of copying actuals, and stopped setting `pFoodCost = aFoodCost`); set `actual_revenue: null` on non-historical fallback dates; removed stacked `1.10x` buffer in `calcCalibratedTurkey` (Floor v3); added Full Food Cost (full cost of goods) alongside every Est. Meat Cost readout (KPI card, live blended pill, live narrative, live & historical eval stat boxes).
+  - `index.html`: updated Meat Cost labels to `Est. Meat & Full Food Cost` and bumped `?v=` cache-bust hashes.
+  - `modules/reports/shop_reports.js`: updated two stale `<18%` brisket trim loss strings to Floor v3 (`~30% trim loss, routed to house sausage`).
+  - `clover_api/analytics/menu_mix.py`: excluded `Service Charge` and internal errand items (`walmart`, `run.`, `tip`, `gift card`) from `top_pairs`/`slow_sellers`, mapped `BBQ plate` to `platter_mix.one_meat` (`2,447`), and added `coca cola` to `drink_attach_rate_pct` (`43.1%`); regenerated `menu_mix.json` and `payloads.js`.
+  - `.gitignore`: untracked (`git rm --cached`) and ignored local build/planning markdown files (`SDD.md`, `DESIGN.md`, `SPEC.md`, `PLAN.md`, `VIZ_PLAN.md`, `RECOMMENDATIONS_ROADMAP.md`, `fix-formulas-cogs.md`, `OPERATIONAL_QUESTIONNAIRE.md`, `.loop/AUDIT_500_PLAN.md`, `.loop/post_refactor_audit.md`, `archive/plans_completed_milestones/`).
+- **Verification:** `npm run check` PASS; `verify_payload_hygiene.py` PASS (`payloads.js` 465.5 KB <= 750 KB, 0 secret patterns); `verify_cogs_math.py` PASS (14 days, 100% parity); Python `unittest` 78/78 OK; Playwright E2E 47/47 passed.
