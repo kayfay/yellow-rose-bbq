@@ -41,6 +41,7 @@ This document is automatically generated from live POS API metadata.
 | **Lean sandwich** |  |
 | **Moist Sandwich** |  |
 | **Pitmaster Platter &3 Sm Sides** |  |
+| **Pork 'N Cheddar** |  |
 | **Pork Belly Ends** | Pound |
 | **Pork Belly** |  |
 | **Pulled Pork** | Pound |
@@ -51,6 +52,8 @@ This document is automatically generated from live POS API metadata.
 | **Sausage Sandwich** |  |
 | **Sausage** | Pound |
 | **Single Bone Pork Rib** |  |
+| **Sliced Pork Sando** |  |
+| **Sliced Pork** | LB |
 | **Street Taco Barbacoa** |  |
 | **Taco Plate W/2 Sides** |  |
 | **Turkey sandwich** |  |
