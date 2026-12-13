@@ -336,7 +336,7 @@
         cat_label: 'Day Dynamics',
         importance: 'Morning Line Handover',
         title: 'Morning Prep Handover: Pit Fire (2:30 AM), Day Relief (8:00 AM) & Line Open (8:30 AM)',
-        desc: 'Morning Pitmaster fires the pits at 2:30 AM and trims briskets (<18% loss). Day Pitmaster arrives at 8:00 AM to control dampers and wrapping. Kitchen Opener starts the line sharp at 8:30 AM, with Lunch Expo portioning hot fries and mac & cheese and Prep Lead opening the dish pit for washdown.',
+        desc: 'Morning Pitmaster fires the pits at 2:30 AM and trims briskets (~30% trim loss, routed to house sausage). Day Pitmaster arrives at 8:00 AM to control dampers and wrapping. Kitchen Opener starts the line sharp at 8:30 AM, with Lunch Expo portioning hot fries and mac & cheese and Prep Lead opening the dish pit for washdown.',
         pit_check: 'Pit Check: Pit and kitchen leads confirm 145°F holding cabinet temps and hot side pans 30 minutes before 11:00 AM doors open.'
       },
       {
@@ -390,7 +390,7 @@
         cat_label: 'Inventory Guard',
         importance: 'Food Cost Margin',
         title: 'Meat Cost Guardrail & Scale Tare Integrity',
-        desc: 'Keeping wholesale meat cost in check requires rigorous scale accuracy and clean trimming practices (<18% raw brisket trim loss).',
+        desc: 'Keeping wholesale meat cost in check requires rigorous scale accuracy and clean trimming practices (~30% Floor v3 raw brisket trim loss, with trimmings routed to house sausage).',
         pit_check: 'Pit Check: Zero and test counter scales with standard test weights every morning; ensure butcher paper tare is active on POS scales.'
       }
     ];

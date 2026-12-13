@@ -76,3 +76,16 @@ archive/*.xlsx*
 STAFF_ROSTER.md
 logs/
 rclone.conf
+
+# Local build / planning markdown files (do not upload to GitHub)
+SDD.md
+DESIGN.md
+SPEC.md
+PLAN.md
+VIZ_PLAN.md
+RECOMMENDATIONS_ROADMAP.md
+fix-formulas-cogs.md
+OPERATIONAL_QUESTIONNAIRE.md
+.loop/AUDIT_500_PLAN.md
+.loop/post_refactor_audit.md
+archive/plans_completed_milestones/

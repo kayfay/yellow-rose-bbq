@@ -1,42 +1,42 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-13T04:30:05.189856+00:00",
+  "generated_at": "2026-12-13T04:43:29.580430+00:00",
   "status": "ok",
   "insufficient_data": false,
   "ticket_count": 10326,
   "basis": "Based on 10,326 POS tickets",
   "addon_rate_pct": 22.0,
-  "drink_attach_rate_pct": 1.3,
+  "drink_attach_rate_pct": 43.1,
   "platter_mix": {
-    "one_meat": 0,
+    "one_meat": 2447,
     "two_meat": 2830,
     "three_meat": 0
   },
   "top_pairs": [
-    {
-      "item_a": "Coca Cola Products",
-      "item_b": "Service Charge",
-      "tickets": 3907
-    },
-    {
-      "item_a": "2 meat plate",
-      "item_b": "Service Charge",
-      "tickets": 2115
-    },
-    {
-      "item_a": "BBQ plate",
-      "item_b": "Service Charge",
-      "tickets": 1667
-    },
     {
       "item_a": "2 meat plate",
       "item_b": "Coca Cola Products",
       "tickets": 1504
     },
     {
-      "item_a": "Rosebud",
-      "item_b": "Service Charge",
-      "tickets": 1409
+      "item_a": "BBQ plate",
+      "item_b": "Coca Cola Products",
+      "tickets": 1247
+    },
+    {
+      "item_a": "Coca Cola Products",
+      "item_b": "Rosebud",
+      "tickets": 810
+    },
+    {
+      "item_a": "Coca Cola Products",
+      "item_b": "Taco Plate W/2 Sides",
+      "tickets": 515
+    },
+    {
+      "item_a": "Coca Cola Products",
+      "item_b": "Pitmaster Platter &3 Sm Sides",
+      "tickets": 417
     }
   ],
   "top_sides": [
@@ -60,11 +60,11 @@
       "units": 1
     },
     {
-      "item": "Brian Walmart run. tortillas bread",
+      "item": "Caesar Salad Catering Tray",
       "units": 1
     },
     {
-      "item": "Caesar Salad Catering Tray",
+      "item": "Canned water",
       "units": 1
     }
   ]
