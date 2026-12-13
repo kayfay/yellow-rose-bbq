@@ -1,8 +1,8 @@
 {
-  "last_synced_at": "2026-12-13T11:30:19.558136-05:00",
+  "last_synced_at": "2026-12-13T12:00:19.193269-05:00",
   "status": "success",
-  "message": "Est. Meat Cost: $1,018.24 (28.0% of sales)",
+  "message": "Est. Meat Cost: $901.87 (29.0% of sales)",
   "next_scheduled_sync": "Every 30 minutes via local cron",
   "schema_version": "2.4",
-  "git_sha": "5e8ad55"
+  "git_sha": "beff4f9"
 }
