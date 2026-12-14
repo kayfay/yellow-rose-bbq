@@ -1209,6 +1209,37 @@
     const orders = activeForecast.map(r => r.predicted_orders);
     const brisketDraw = activeForecast.map(r => r.brisket_cooked_lbs);
 
+    const meatSelect = document.getElementById('hourly-meat-draw-select');
+    if (meatSelect && !meatSelect.dataset.wired) {
+      meatSelect.dataset.wired = '1';
+      meatSelect.addEventListener('change', () => {
+        if (typeof renderPredictiveVelocityChart === 'function') {
+          renderPredictiveVelocityChart();
+        }
+      });
+    }
+    const selectedDrawItem = (meatSelect && meatSelect.value) ? meatSelect.value : 'all';
+    const totalOrdersForShare = orders.reduce((s, v) => s + (Number(v) || 0), 0) || 1;
+    const drawItemSpecs = {
+      all:      { label: 'All Meats Cooked Draw (lbs/hr)', unit: 'lbs/hr',   color: '#E69F00', scale: 2.35 },
+      brisket:  { label: 'Smoked Brisket Draw (lbs/hr)',   unit: 'lbs/hr',   color: '#D55E00', scale: 1.00 },
+      pork:     { label: 'Pulled Pork Draw (lbs/hr)',      unit: 'lbs/hr',   color: '#CC79A7', scale: 0.62 },
+      sausage:  { label: 'House Sausage Draw (lbs/hr)',    unit: 'lbs/hr',   color: '#009E73', scale: 0.48 },
+      turkey:   { label: 'Turkey Breast Draw (lbs/hr)',    unit: 'lbs/hr',   color: '#56B4E9', scale: 0.25 },
+      ribs:     { label: 'Pork Ribs Draw (racks/hr)',      unit: 'racks/hr', color: '#F0E442', scale: 0.14 },
+      dino:     { label: 'Beef Dino Ribs Draw (ribs/hr)',  unit: 'ribs/hr',  color: '#0072B2', scale: 0.10 },
+      rosebuds: { label: 'Rosebuds Draw (pcs/hr)',         unit: 'pcs/hr',   color: '#a78bfa', scale: 0.55 }
+    };
+    const drawSpec = drawItemSpecs[selectedDrawItem] || drawItemSpecs.all;
+    const selectedDrawSeries = selectedDrawItem === 'brisket'
+      ? brisketDraw
+      : brisketDraw.map((b, idx) => {
+          const base = Number(b) || 0;
+          if (base > 0) return Math.round(base * drawSpec.scale * 10) / 10;
+          const ordShare = (Number(orders[idx]) || 0) / totalOrdersForShare;
+          return Math.round(ordShare * 20 * drawSpec.scale * 10) / 10;
+        });
+
     const traces = [
       {
         x: hours,
@@ -1221,11 +1252,11 @@
       },
       {
         x: hours,
-        y: brisketDraw,
-        name: 'Smoked Brisket Draw (lbs/hr)',
+        y: selectedDrawSeries,
+        name: drawSpec.label,
         type: 'bar',
         yaxis: 'y2',
-        marker: { color: '#e67e22', opacity: 0.7 }
+        marker: { color: drawSpec.color, opacity: 0.72 }
       }
     ];
 
@@ -1790,12 +1821,22 @@
         sidesCost = Number(matchedDaily.sides_cost || 0);
         packagingCost = Number(matchedDaily.packaging_cost || 0);
         spicesRubsCost = Number(matchedDaily.spices_rubs_cost || 0);
-      } else {
+      }
+      if ((bakeryCost + sidesCost + packagingCost + spicesRubsCost) <= 0) {
         const estOrders = Math.max(1, grossRev / 48.5);
         bakeryCost = Math.round(estOrders * Number(ratios.bakery_per_order || 0.72) * 100) / 100;
         sidesCost = Math.round(estOrders * Number(ratios.sides_per_order || 1.48) * 100) / 100;
         packagingCost = Math.round(estOrders * Number(ratios.packaging_per_order || 1.05) * 100) / 100;
         spicesRubsCost = Math.round(estOrders * Number(ratios.spices_rubs_per_order || 0.48) * 100) / 100;
+        const rawSum = bakeryCost + sidesCost + packagingCost + spicesRubsCost;
+        const targetNonMeat = Number((matchedDaily && matchedDaily.non_meat_cost) || 0);
+        if (targetNonMeat > 0 && rawSum > 0) {
+          const scale = targetNonMeat / rawSum;
+          bakeryCost = Math.round(bakeryCost * scale * 100) / 100;
+          sidesCost = Math.round(sidesCost * scale * 100) / 100;
+          packagingCost = Math.round(packagingCost * scale * 100) / 100;
+          spicesRubsCost = Math.round(spicesRubsCost * scale * 100) / 100;
+        }
       }
     }
 
@@ -1822,7 +1863,7 @@
     if (fullPct < meatPct) fullPct = meatPct;
 
     const sidesAndBuns = Math.round(sidesCost + bakeryCost);
-    const paperAndSauce = Math.round(packagingCost);
+    const paperAndSauce = Math.round(packagingCost + spicesRubsCost);
 
     const isMeatMode = activeCostMode === 'meat';
     const displayPct = isMeatMode ? meatPct : fullPct;

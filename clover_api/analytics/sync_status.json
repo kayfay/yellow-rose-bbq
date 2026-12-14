@@ -1,8 +1,8 @@
 {
-  "last_synced_at": "2026-12-13T23:00:25.195236-05:00",
+  "last_synced_at": "2026-12-13T23:02:49.513506-05:00",
   "status": "success",
   "message": "Live POS & Analytics Data Synchronized",
   "next_scheduled_sync": "Every 30 minutes via local cron",
   "schema_version": "2.4",
-  "git_sha": "08c46ec"
+  "git_sha": "05de4a2"
 }
