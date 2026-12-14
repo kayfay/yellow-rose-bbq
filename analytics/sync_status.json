@@ -1,8 +1,8 @@
 {
-  "last_synced_at": "2026-12-13T23:30:23.641660-05:00",
+  "last_synced_at": "2026-12-14T10:32:11.008723-05:00",
   "status": "success",
-  "message": "Live POS & Analytics Data Synchronized",
-  "next_scheduled_sync": "Every 30 minutes via local cron",
+  "message": "Est. Meat Cost: $0.98 (--% of sales)",
+  "next_scheduled_sync": "Every 30 minutes via GitHub Actions",
   "schema_version": "2.4",
-  "git_sha": "d53a716"
+  "git_sha": "061c96fe"
 }
