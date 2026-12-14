@@ -1666,6 +1666,14 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
         <span style="color:#cbd5e1;">Through ${h12}:00 ${ampm} EST: ~$${Math.round(actCOGS).toLocaleString()} meat so far + ~$${Math.round(remCOGS).toLocaleString()} remaining</span> • 
         <span style="color:#10b981; font-weight:700;">${blendedFullCogsPct} full cost</span>
       `);
+      if (typeof window.renderFullCogsCard === 'function') {
+        window.renderFullCogsCard({
+          isClosed: false,
+          grossRevenue: Number(costRevBase) || 0,
+          meatCost: Number(blendedCOGS) || 0,
+          dateKey: !isRangeSelected && matchedRecord ? matchedRecord.date : null
+        });
+      }
 
       // 12. Average Ticket Revenue
       const liveAOV = bSum.actualOrdersSoFar > 0 ? (actSalesSoFar / bSum.actualOrdersSoFar).toFixed(2) : '48.50';
