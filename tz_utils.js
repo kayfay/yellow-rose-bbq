@@ -311,8 +311,8 @@
     let fallbackBuckets = null;
     const hasRealActuals = resolved.hasRealActuals;
     const liveFrac = (isInProgressDay && hasRealActuals && !isSimulating()) ? resolved.effMinute / 60 : 1;
-    // Monday is closed: with no real POS rows for that date, do not invent "actuals" from weekday history.
-    if (!hasRealActuals && actuals && actuals.weekday_baseline && weekdayIndexMon0(targetDate) !== 0) {
+    // Never fabricate "actuals" from weekday history in live mode; only allow fallback buckets if explicitly simulating.
+    if (isSimulating() && !hasRealActuals && actuals && actuals.weekday_baseline && weekdayIndexMon0(targetDate) !== 0) {
       const dowIdx = String(weekdayIndexMon0(targetDate));
       const base = actuals.weekday_baseline[dowIdx];
       if (base && base.n > 0) {
