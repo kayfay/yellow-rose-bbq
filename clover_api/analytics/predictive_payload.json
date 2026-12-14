@@ -1,32 +1,19 @@
 {
-  "generated_at": "2026-12-13T19:47:15.281159-05:00",
+  "generated_at": "2026-12-13T20:00:19.126867-05:00",
   "summary_kpis": {
-    "projected_24h_revenue_usd": 105.4,
-    "estimated_24h_cogs_usd": 48.77,
+    "projected_24h_revenue_usd": -5.49,
+    "estimated_24h_cogs_usd": 1.71,
     "estimated_food_cost_pct": null,
     "average_ticket_usd": 48.5,
     "recommended_staff": 2,
     "pitmaster_hours": 17.0,
-    "peak_rush_window": "7:00 PM EST (Sun)",
-    "current_sales_velocity": "3.4 orders/hr",
-    "pacing_status": "Normal Pacing",
-    "total_brisket_draw_lbs": 2.4,
-    "total_pork_draw_lbs": 0.7
+    "peak_rush_window": "8:00 PM EST (Sun)",
+    "current_sales_velocity": "0.1 orders/hr",
+    "pacing_status": "Slow Period",
+    "total_brisket_draw_lbs": 0.0,
+    "total_pork_draw_lbs": 0.0
   },
   "hourly_forecast": [
-    {
-      "timestamp": "2026-12-13T19:00:00",
-      "hour_display": "7:00 PM EST",
-      "day_name": "Sun",
-      "hour": 19,
-      "predicted_orders": 3.4,
-      "predicted_revenue": 110.89,
-      "estimated_cogs_usd": 47.06,
-      "brisket_cooked_lbs": 2.4,
-      "pork_cooked_lbs": 0.7,
-      "pacing_status": "Normal Pacing",
-      "is_peak": false
-    },
     {
       "timestamp": "2026-12-13T20:00:00",
       "hour_display": "8:00 PM EST",
@@ -325,11 +312,24 @@
       "pork_cooked_lbs": 0.0,
       "pacing_status": "Slow Period",
       "is_peak": false
+    },
+    {
+      "timestamp": "2026-12-14T19:00:00",
+      "hour_display": "7:00 PM EST",
+      "day_name": "Mon",
+      "hour": 19,
+      "predicted_orders": 0.0,
+      "predicted_revenue": 0.0,
+      "estimated_cogs_usd": 0.0,
+      "brisket_cooked_lbs": 0.0,
+      "pork_cooked_lbs": 0.0,
+      "pacing_status": "Slow Period",
+      "is_peak": false
     }
   ],
   "operational_directives": [
-    "Peak Window: 7:00 PM EST (Sun) (~3.4 orders/hr).",
-    "24h Meat Draw: ~2.4 lbs cooked brisket & ~0.7 lbs pulled pork.",
+    "Peak Window: 8:00 PM EST (Sun) (~0.1 orders/hr).",
+    "24h Meat Draw: ~0.0 lbs cooked brisket & ~0.0 lbs pulled pork.",
     "Rain / Humidity (>85%): Stage +20% takeout packaging as dine-in shifts to family packs.",
     "Smoker Pacing: Pull Batch 2 ribs by 4:00 PM for a 45-min rest before the 5:00 PM rush."
   ],
