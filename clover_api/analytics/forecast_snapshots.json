@@ -533,5 +533,15 @@
         "predicted_revenue": 0.0
       }
     ]
+  },
+  "2026-12-13": {
+    "captured_at": "2026-12-13T23:30:23.535305-05:00",
+    "hourly_forecast": [
+      {
+        "hour": 23,
+        "predicted_orders": 0.0,
+        "predicted_revenue": 0.0
+      }
+    ]
   }
 }

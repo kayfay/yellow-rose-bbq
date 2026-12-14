@@ -413,8 +413,14 @@
       
       <!-- KPI Summary Cards with Case Counts -->
       <section class="estimator-section">
-        <h2 class="section-title">Projected Prep Targets & Supplier Case Orders <span class="kpi-compare-header-badge">Predictions vs. Measured Yields</span></h2>
-        <div class="estimator-grid forecasting-kpi-grid">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
+          <h2 class="section-title" style="margin:0;">Projected Prep Targets &amp; Supplier Case Orders <span class="kpi-compare-header-badge">Predictions vs. Measured Yields</span></h2>
+          <button type="button" id="btn-toggle-kpi-rollup" class="preset-btn" aria-expanded="true" aria-controls="forecasting-kpi-grid-wrap" style="min-height:48px; padding:8px 14px; font-size:15px;">
+            <span id="kpi-rollup-btn-label">Roll Up Cards ▲</span>
+          </button>
+        </div>
+        <div id="kpi-rollup-compact-bar" style="display:none; padding:12px 16px; margin-bottom:12px; border-radius:10px; background:var(--surface-elevated, #1e293b); border:1px solid var(--border-subtle, #334155); font-size:15px; color:var(--text-primary, #f8fafc);"></div>
+        <div id="forecasting-kpi-grid-wrap" class="estimator-grid forecasting-kpi-grid">
           <div class="est-card kpi-card-gold" id="kpi-card-revenue-container">
             <div class="est-metric">
               <span id="kpi-projected-revenue" class="est-number">$0</span>
@@ -623,6 +629,7 @@
               <span>Draw Item:</span>
               <select id="hourly-meat-draw-select" aria-label="Select meat or item for 24-hour draw chart" style="min-height:48px; padding:6px 12px; font-size:16px; border-radius:8px; background:var(--surface-elevated, #1e293b); color:var(--text-primary, #f8fafc); border:1px solid var(--border-subtle, #334155);">
                 <option value="all" selected>All Meats (Total Cooked lbs/hr)</option>
+                <option value="cogs">Hourly Full Food Cost ($/hr)</option>
                 <option value="brisket">Smoked Brisket (lbs/hr)</option>
                 <option value="pork">Pulled Pork (lbs/hr)</option>
                 <option value="sausage">House Sausage (lbs/hr)</option>
@@ -633,6 +640,7 @@
               </select>
             </label>
           </div>
+          <div id="hourly-draw-item-summary" style="margin-bottom:8px; font-size:14px; color:var(--text-secondary);"></div>
           <div class="chart-card">
             <div id="plotly-predictive-velocity-chart"></div>
             <div id="hourly-actuals-summary" style="display: none; margin-top: 8px; font-size: 12px; color: var(--text-secondary);"></div>
@@ -958,11 +966,11 @@
             <span class="rollup-chevron" aria-hidden="true">▼</span>
           </button>
           <div class="rollup-body">
-            <ul class="insight-content" style="line-height: 1.5; color: #cbd5e1; padding: 6px 0 6px 18px; margin: 0;">
-              <li><strong>1. Stock Depletion:</strong> Quesa Taco Brisket accelerates after 2 PM; Spare Ribs concentrate 4:00–8:30 PM with zero premature 86s.</li>
-              <li><strong>2. Menu Cannibalization:</strong> <span id="live-dino-line">Loading sales history…</span></li>
+            <ul class="insight-content" id="exec-insights-list" style="line-height: 1.5; color: #cbd5e1; padding: 6px 0 6px 18px; margin: 0;">
+              <li><strong>1. Peak Demand &amp; Menu Velocity:</strong> <span id="live-stock-line">Loading sales history…</span></li>
+              <li><strong>2. Rib Pairing &amp; Weekend Lift:</strong> <span id="live-dino-line">Loading sales history…</span></li>
               <li><strong>3. Order Channel Mix:</strong> <span id="live-channel-line">Loading sales history…</span></li>
-              <li><strong>4. Weather &amp; Stadium:</strong> <span id="live-weather-stadium-line">Loading sales history…</span></li>
+              <li><strong>4. Weather &amp; Jaguars Game Days:</strong> <span id="live-weather-stadium-line">Loading sales history…</span></li>
               <li><strong>5. Payday Stability:</strong> <span id="live-payday-line">Loading sales history…</span></li>
             </ul>
           </div>
@@ -1019,9 +1027,9 @@
             <span class="subtab-stat-sub" id="stat-meat-left-pct">Left after meat cost: --</span>
           </div>
           <div class="subtab-stat-card">
-            <span class="subtab-stat-kicker">Daily Pit Watchlist</span>
-            <strong class="subtab-stat-val">10 Line Checks</strong>
-            <span class="subtab-stat-sub">Weather, Day &amp; Smoker rules</span>
+            <span class="subtab-stat-kicker">Service Hours</span>
+            <strong class="subtab-stat-val">11 AM – 9 PM</strong>
+            <span class="subtab-stat-sub">Tue–Sun EST (Closed Mon)</span>
           </div>
           <div class="subtab-stat-card">
             <span class="subtab-stat-kicker">Supplier Cutoffs</span>
@@ -1160,8 +1168,8 @@
               </div>
             </div>
 
-            <!-- Bottom: 10 Key Things to Watch Today (Weather, Day Dynamics, Pit Line) -->
-            <div id="daily-ten-tips-section" class="ten-tips-section">
+            <!-- Bottom: 10 Key Things to Watch Today (hidden — replaced by concise Daily Operations & P&L Report) -->
+            <div id="daily-ten-tips-section" class="ten-tips-section" hidden style="display:none;">
               <div class="ten-tips-header">
                 <div class="ten-tips-title-group">
                   <span class="ten-tips-kicker">👁️ 10 THINGS TO KEEP AN EYE ON TODAY</span>
@@ -1464,9 +1472,9 @@
   <script src="d3_charts.js?v=3a300c90" defer></script>
   <script src="modules/recipes/sausage_calc.js?v=3eb9f94a" defer></script>
   <script src="modules/reports/shop_reports.js?v=3592b1b8" defer></script>
-  <script src="modules/forecaster/analytics_subtabs.js?v=74e302f9" defer></script>
+  <script src="modules/forecaster/analytics_subtabs.js?v=20261214b" defer></script>
   <script src="modules/forecaster/catering_calc.js?v=afc2c296" defer></script>
-  <script src="app.js?v=a0985001" defer></script>
+  <script src="app.js?v=20261214b" defer></script>
 </body>
 </html>
 

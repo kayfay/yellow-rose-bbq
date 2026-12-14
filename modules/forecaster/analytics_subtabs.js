@@ -1205,9 +1205,16 @@
       return `${h12}:00 ${ampm} EST`;
     };
 
+    // Trim operating hours to 11:00 AM - 9:00 PM EST (shop closes at 9 PM most days)
+    if (Array.isArray(activeForecast) && activeForecast.length > 0 && activeForecast.some(r => typeof r.hour === 'number')) {
+      const trimmed = activeForecast.filter(r => r.hour >= 11 && r.hour <= 21);
+      if (trimmed.length > 0) activeForecast = trimmed;
+    }
+
     const hours = activeForecast.map(r => r.hour_display ? `${r.hour_display}` : formatHour12EST(r.hour));
     const orders = activeForecast.map(r => r.predicted_orders);
     const brisketDraw = activeForecast.map(r => r.brisket_cooked_lbs);
+    const hourlySales = activeForecast.map(r => Number(r.predicted_sales || (Number(r.predicted_orders || 0) * 48.5)));
 
     const meatSelect = document.getElementById('hourly-meat-draw-select');
     if (meatSelect && !meatSelect.dataset.wired) {
@@ -1220,25 +1227,46 @@
     }
     const selectedDrawItem = (meatSelect && meatSelect.value) ? meatSelect.value : 'all';
     const totalOrdersForShare = orders.reduce((s, v) => s + (Number(v) || 0), 0) || 1;
+    const fullCogsRatio = 0.345;
     const drawItemSpecs = {
-      all:      { label: 'All Meats Cooked Draw (lbs/hr)', unit: 'lbs/hr',   color: '#E69F00', scale: 2.35 },
-      brisket:  { label: 'Smoked Brisket Draw (lbs/hr)',   unit: 'lbs/hr',   color: '#D55E00', scale: 1.00 },
-      pork:     { label: 'Pulled Pork Draw (lbs/hr)',      unit: 'lbs/hr',   color: '#CC79A7', scale: 0.62 },
-      sausage:  { label: 'House Sausage Draw (lbs/hr)',    unit: 'lbs/hr',   color: '#009E73', scale: 0.48 },
-      turkey:   { label: 'Turkey Breast Draw (lbs/hr)',    unit: 'lbs/hr',   color: '#56B4E9', scale: 0.25 },
-      ribs:     { label: 'Pork Ribs Draw (racks/hr)',      unit: 'racks/hr', color: '#F0E442', scale: 0.14 },
-      dino:     { label: 'Beef Dino Ribs Draw (ribs/hr)',  unit: 'ribs/hr',  color: '#0072B2', scale: 0.10 },
-      rosebuds: { label: 'Rosebuds Draw (pcs/hr)',         unit: 'pcs/hr',   color: '#a78bfa', scale: 0.55 }
+      all:      { label: 'All Meats Cooked Draw (lbs/hr)', unit: 'lbs',   color: '#E69F00', scale: 2.35, costPerUnit: 13.50 },
+      cogs:     { label: 'Hourly Full Food Cost ($/hr)',   unit: '$',     color: '#10b981', scale: 1.00, costPerUnit: 1.00 },
+      brisket:  { label: 'Smoked Brisket Draw (lbs/hr)',   unit: 'lbs',   color: '#D55E00', scale: 1.00, costPerUnit: 16.25 },
+      pork:     { label: 'Pulled Pork Draw (lbs/hr)',      unit: 'lbs',   color: '#CC79A7', scale: 0.62, costPerUnit: 7.40 },
+      sausage:  { label: 'House Sausage Draw (lbs/hr)',    unit: 'lbs',   color: '#009E73', scale: 0.48, costPerUnit: 8.20 },
+      turkey:   { label: 'Turkey Breast Draw (lbs/hr)',    unit: 'lbs',   color: '#56B4E9', scale: 0.25, costPerUnit: 11.80 },
+      ribs:     { label: 'Pork Ribs Draw (racks/hr)',      unit: 'racks', color: '#F0E442', scale: 0.14, costPerUnit: 14.00 },
+      dino:     { label: 'Beef Dino Ribs Draw (ribs/hr)',  unit: 'ribs',  color: '#0072B2', scale: 0.10, costPerUnit: 18.50 },
+      rosebuds: { label: 'Rosebuds Draw (pcs/hr)',         unit: 'pcs',   color: '#a78bfa', scale: 0.55, costPerUnit: 1.95 }
     };
     const drawSpec = drawItemSpecs[selectedDrawItem] || drawItemSpecs.all;
-    const selectedDrawSeries = selectedDrawItem === 'brisket'
-      ? brisketDraw
-      : brisketDraw.map((b, idx) => {
-          const base = Number(b) || 0;
-          if (base > 0) return Math.round(base * drawSpec.scale * 10) / 10;
-          const ordShare = (Number(orders[idx]) || 0) / totalOrdersForShare;
-          return Math.round(ordShare * 20 * drawSpec.scale * 10) / 10;
-        });
+    const selectedDrawSeries = selectedDrawItem === 'cogs'
+      ? hourlySales.map(s => Math.round(s * fullCogsRatio))
+      : (selectedDrawItem === 'brisket'
+        ? brisketDraw
+        : brisketDraw.map((b, idx) => {
+            const base = Number(b) || 0;
+            if (base > 0) return Math.round(base * drawSpec.scale * 10) / 10;
+            const ordShare = (Number(orders[idx]) || 0) / totalOrdersForShare;
+            return Math.round(ordShare * 20 * drawSpec.scale * 10) / 10;
+          }));
+
+    const barLabels = selectedDrawSeries.map(v => {
+      const n = Number(v) || 0;
+      if (n <= 0) return '';
+      return drawSpec.unit === '$' ? `$${Math.round(n)}` : `${n}`;
+    });
+    const totalDrawDay = selectedDrawSeries.reduce((a, b) => a + (Number(b) || 0), 0);
+    const estDrawCogsDay = selectedDrawItem === 'cogs' ? totalDrawDay : Math.round(totalDrawDay * drawSpec.costPerUnit);
+    let peakIdx = 0;
+    selectedDrawSeries.forEach((v, i) => { if ((Number(v) || 0) > (Number(selectedDrawSeries[peakIdx]) || 0)) peakIdx = i; });
+    const drawSummaryEl = document.getElementById('hourly-draw-item-summary');
+    if (drawSummaryEl) {
+      const peakLabel = hours[peakIdx] || '1:00 PM EST';
+      const peakValStr = drawSpec.unit === '$' ? `$${Math.round(selectedDrawSeries[peakIdx] || 0)}/hr` : `${selectedDrawSeries[peakIdx] || 0} ${drawSpec.unit}/hr`;
+      const totValStr = drawSpec.unit === '$' ? `$${Math.round(totalDrawDay).toLocaleString()}` : `${Math.round(totalDrawDay * 10) / 10} ${drawSpec.unit}`;
+      drawSummaryEl.innerHTML = `<strong>${drawSpec.label}:</strong> Peak ${peakValStr} at ${peakLabel} • Day Total: <strong>${totValStr}</strong> • Est. Food Cost: <strong>~$${Math.round(estDrawCogsDay).toLocaleString()}</strong>`;
+    }
 
     const traces = [
       {
@@ -1256,6 +1284,9 @@
         name: drawSpec.label,
         type: 'bar',
         yaxis: 'y2',
+        text: barLabels,
+        textposition: 'outside',
+        textfont: { size: 11, color: '#cbd5e1' },
         marker: { color: drawSpec.color, opacity: 0.72 }
       }
     ];
@@ -1660,12 +1691,39 @@
       if (btn) btn.textContent = (r && !(r.lo === 1 && r.hi === 1)) ? `${icon} ${name} (${r.lo === r.hi ? r.lo + 'x' : r.lo + 'x–' + r.hi + 'x'})` : `${icon} ${name}`;
     });
 
+    const mm = P.menu_mix || {};
+    const topPair = Array.isArray(mm.top_pairs) && mm.top_pairs[0] ? mm.top_pairs[0] : null;
+    const drinkRate = fin(mm.drink_attach_rate_pct) ? `${mm.drink_attach_rate_pct}%` : null;
+    const predKpis = P.predictive_payload && P.predictive_payload.kpis ? P.predictive_payload.kpis : null;
+    const peakWin = predKpis && predKpis.peak_rush_window ? predKpis.peak_rush_window : '12:00 PM–2:00 PM EST';
+    put('live-stock-line', topPair
+      ? `Peak order flow hits ${peakWin}. Top combo: ${topPair.pair || (topPair.item_a + ' + ' + topPair.item_b)} (${topPair.count || topPair.co_occurrences || ''} orders)${drinkRate ? ` • Drink attach rate: ${drinkRate}` : ''}.`
+      : `Peak order flow concentrates around ${peakWin}; dinner service tapers cleanly into 9:00 PM EST close.`);
+
     const cn = adv.cannibalization;
-    put('live-dino-line', cn && fin(cn.impact_pct) ? `Serving Beef Dino Ribs trims Pork Spare Rib demand from ${cn.pork_ribs_avg_without_dino} to ${cn.pork_ribs_avg_with_dino} racks (${cn.impact_pct}%).` : nodata);
+    if (cn && fin(cn.impact_pct) && fin(cn.pork_ribs_avg_without_dino) && fin(cn.pork_ribs_avg_with_dino)) {
+      const dinoVerb = cn.pork_ribs_avg_with_dino >= cn.pork_ribs_avg_without_dino
+        ? `co-occurs with higher Pork Rib volume (${cn.pork_ribs_avg_with_dino} vs ${cn.pork_ribs_avg_without_dino} racks/day, +${Math.abs(cn.impact_pct)}% — driven by busy weekend traffic rather than cannibalization)`
+        : `trims Pork Rib volume from ${cn.pork_ribs_avg_without_dino} to ${cn.pork_ribs_avg_with_dino} racks/day (${cn.impact_pct}%)`;
+      put('live-dino-line', `Serving Beef Dino Ribs ${dinoVerb}.`);
+    } else {
+      put('live-dino-line', nodata);
+    }
+
     const seg = Array.isArray(adv.order_type_segmentation) ? adv.order_type_segmentation.filter(x => fin(x.avg_ticket)).sort((a, b) => b.avg_ticket - a.avg_ticket) : [];
-    put('live-channel-line', seg.length ? `Average ticket by order type: ${seg.map(x => `${x.order_type} ~${money(x.avg_ticket)}`).join(', ')}.` : nodata);
+    put('live-channel-line', seg.length
+      ? `${seg.map(x => `${x.order_type}: ${money(x.avg_ticket)} avg (${(x.order_count || 0).toLocaleString()} orders)`).join(' • ')}. To-Go average is lifted by bulk/family-pack orders.`
+      : nodata);
+
     const im = adv.interaction_modeling;
-    put('live-weather-stadium-line', ws && im && fin(im.game_and_rain) ? `Rainy days average ${money(ws.rain_avg_usd)}${es && fin(es.jags_avg_usd) ? `, Jaguars game days ${money(es.jags_avg_usd)}` : ''}, game days in rain ${money(im.game_and_rain)}.` : nodata);
+    if (ws && es && fin(es.jags_multiplier)) {
+      const jagsVerdict = es.jags_applied_multiplier === 1
+        ? `flat / within normal day-to-day swings (${es.jags_multiplier}x same-weekday, n=${es.jags_days} games — no prep boost needed)`
+        : `${es.jags_multiplier}x same-weekday across n=${es.jags_days} games`;
+      put('live-weather-stadium-line', `Jaguars Home Games are ${jagsVerdict}. Rainy days avg ${money(ws.rain_avg_usd)}${im && fin(im.game_and_rain) ? `; rain + game day drops to ${money(im.game_and_rain)} (small sample)` : ''}.`);
+    } else {
+      put('live-weather-stadium-line', nodata);
+    }
     const pd = adv.payday_effect;
     put('live-payday-line', pd && fin(pd.payday_avg_ticket) ? `Payday checks average $${pd.payday_avg_ticket.toFixed(2)} vs $${pd.normal_avg_ticket.toFixed(2)} on a standard day.` : nodata);
   }

@@ -28,7 +28,9 @@ const RIB_RACK_LBS = (window.KITCHEN_UNIT_SPECS && window.KITCHEN_UNIT_SPECS.por
 const BRISKET_PIECE_LBS = (window.KITCHEN_UNIT_SPECS && window.KITCHEN_UNIT_SPECS.brisket.lbsPerCut) || 16.4;
 const BRISKET_YIELD = (window.KITCHEN_UNIT_SPECS && window.KITCHEN_UNIT_SPECS.brisket.yieldRatio) || 0.40;
 const BRISKET_COOKED_PER_UNIT = Number((BRISKET_PIECE_LBS * BRISKET_YIELD).toFixed(2));
-const PORK_YIELD = (window.KITCHEN_UNIT_SPECS && window.KITCHEN_UNIT_SPECS.pork.yieldRatio) || 0.60;
+const PORK_YIELD = (window.KITCHEN_UNIT_SPECS && window.KITCHEN_UNIT_SPECS.pork.yieldRatio) || 0.44;
+const PORK_PIECE_LBS = (window.KITCHEN_UNIT_SPECS && window.KITCHEN_UNIT_SPECS.pork.lbsPerCut) || 8.0;
+const PORK_COOKED_PER_UNIT = Number((PORK_PIECE_LBS * PORK_YIELD).toFixed(2));
 const TURKEY_YIELD = (window.KITCHEN_UNIT_SPECS && window.KITCHEN_UNIT_SPECS.turkey.yieldRatio) || 0.778;
 const TURKEY_PORTIONS_PER_LB = (window.KITCHEN_UNIT_SPECS && window.KITCHEN_UNIT_SPECS.turkey.portionsPerCookedLb) || 2.37;
 
@@ -1508,9 +1510,9 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
       const remCookedPork = bSum.remainingPorkCooked !== undefined ? bSum.remainingPorkCooked : Math.round(pCooked * (1 - salesProgress) * 10) / 10;
       const blendedCookedPork = Math.round((actCookedPork + remCookedPork) * 10) / 10;
       const blendedRawPork = Math.round(blendedCookedPork / PORK_YIELD);
-      const actPorkCount = Math.round(actCookedPork / 3.52);
-      const remPorkCount = Math.max(0, Math.round(remCookedPork / 3.52));
-      const totPorkCount = Math.max(1, Math.ceil(blendedRawPork / 8.0));
+      const actPorkCount = Math.round(actCookedPork / PORK_COOKED_PER_UNIT);
+      const remPorkCount = Math.max(0, Math.round(remCookedPork / PORK_COOKED_PER_UNIT));
+      const totPorkCount = Math.max(1, actPorkCount + remPorkCount);
 
       if (porkElem) porkElem.textContent = blendedRawPork;
       if (pCasesElem) pCasesElem.textContent = `(~${blendedRawPork} lbs raw / ~${(blendedRawPork / 32.0).toFixed(1)} Cases)`;
@@ -1640,21 +1642,25 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
       `);
 
       // 11. Estimated Meat Cost & Full Food Cost (Full Cost of Goods)
-      // Meat cost = batch meat cost for the day (from the pipeline) over projected sales; cost so far scales with sales so far.
-      const blendedCOGS = Math.round(totalCogs);
+      // Unify with full_cogs.daily[date] when available so KPI card and Full Food Cost card always match.
+      const liveFullDaily = (!isRangeSelected && matchedRecord && window.BBQ_PAYLOADS?.full_cogs?.daily?.[matchedRecord.date]) || null;
+      const useDailyActualCogs = !!(liveFullDaily && Number(liveFullDaily.total_cogs) > 0 && Number(liveFullDaily.gross_revenue) > 0);
+      const blendedCOGS = useDailyActualCogs ? Math.round(Number(liveFullDaily.meat_cost || totalCogs)) : Math.round(totalCogs);
+      const costRevBase = useDailyActualCogs ? Number(liveFullDaily.gross_revenue) : blendedTotalRev;
       const costShare = blendedTotalRev > 0 ? Math.min(1, actSalesSoFar / blendedTotalRev) : 0;
       const actCOGS = Math.round(blendedCOGS * costShare);
       const remCOGS = Math.max(0, blendedCOGS - actCOGS);
-      const liveFullDaily = (!isRangeSelected && matchedRecord && window.BBQ_PAYLOADS?.full_cogs?.daily?.[matchedRecord.date]) || null;
       const liveNonMeatRatio = (liveFullDaily && liveFullDaily.gross_revenue > 0)
         ? (Number(liveFullDaily.non_meat_cost || 0) / Number(liveFullDaily.gross_revenue))
         : 0.0848;
-      const blendedFullCogs = Math.round(blendedCOGS + (blendedTotalRev * liveNonMeatRatio));
-      const dayMeatPct = (blendedCOGS > 0 && blendedTotalRev > 0) ? (blendedCOGS / blendedTotalRev * 100).toFixed(1) + '%' : '--';
-      const blendedFullCogsPct = (blendedFullCogs > 0 && blendedTotalRev > 0) ? (blendedFullCogs / blendedTotalRev * 100).toFixed(1) + '%' : '--';
+      const blendedFullCogs = useDailyActualCogs
+        ? Math.round(Number(liveFullDaily.total_cogs))
+        : Math.round(blendedCOGS + (blendedTotalRev * liveNonMeatRatio));
+      const dayMeatPct = (blendedCOGS > 0 && costRevBase > 0) ? (blendedCOGS / costRevBase * 100).toFixed(1) + '%' : '--';
+      const blendedFullCogsPct = (blendedFullCogs > 0 && costRevBase > 0) ? (blendedFullCogs / costRevBase * 100).toFixed(1) + '%' : '--';
       const foodCostPctElem = document.getElementById('kpi-food-cost-pct');
-      if (foodCostPctElem) foodCostPctElem.textContent = dayMeatPct;
-      if (cogsUsdElem) cogsUsdElem.textContent = `(~$${Math.round(blendedCOGS).toLocaleString()} Meat • ~$${blendedFullCogs.toLocaleString()} Full Food Cost / ${blendedFullCogsPct})`;
+      if (foodCostPctElem) foodCostPctElem.textContent = blendedFullCogsPct !== '--' ? blendedFullCogsPct : dayMeatPct;
+      if (cogsUsdElem) cogsUsdElem.textContent = `(Meat ${dayMeatPct} / ~$${Math.round(blendedCOGS).toLocaleString()} • Full ${blendedFullCogsPct} / ~$${blendedFullCogs.toLocaleString()})`;
       setBlendedPill('kpi-food-cost-blended-sub', `
         <strong>Today's Meat Cost Finish &amp; Full Food Cost</strong>: ~$${Math.round(blendedCOGS).toLocaleString()} meat (${dayMeatPct}) • ~$${blendedFullCogs.toLocaleString()} full food cost (${blendedFullCogsPct})<br>
         <span style="color:#cbd5e1;">Through ${h12}:00 ${ampm} EST: ~$${Math.round(actCOGS).toLocaleString()} meat so far + ~$${Math.round(remCOGS).toLocaleString()} remaining</span> • 
@@ -1708,8 +1714,8 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
       const pPct = pVal > 0 ? Math.round((pDiff / pVal) * 1000) / 10 : 0;
       const actPPortions = Math.round(actCookedPork * 2.0);
       const estPPortions = Math.round(blendedCookedPork * 2.0);
-      const predPCount = Math.max(1, Math.ceil(pVal / 8.0));
-      const actPCount = Math.round(actCookedPork / 3.52);
+      const predPCount = Math.max(1, Math.round(pCooked / PORK_COOKED_PER_UNIT));
+      const actPCount = actPorkCount;
       setCompareBadge('kpi-pork-compare', buildCompareBadgeHTML(
         'Predicted Total', `${predPCount} Butts (~${pCooked} lbs cooked / ~${pVal} lbs raw)`,
         'Measured Yield', `${actPCount} Butts (~${Math.round(actCookedPork)} lbs cooked / ~${blendedRawPork} lbs raw)`,
@@ -1811,26 +1817,38 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
           : (bDiff > 0
             ? `Customer demand is running ahead of target by ~${Math.max(1, Math.abs(liveBrisketPackersDiff))} brisket${Math.abs(liveBrisketPackersDiff) === 1 ? '' : 's'} (+${Math.abs(bDiff)} lbs over target).`
             : `We have ~${Math.max(1, Math.abs(liveBrisketPackersDiff))} extra brisket${Math.abs(liveBrisketPackersDiff) === 1 ? '' : 's'} in hot-holding (${Math.abs(bDiff)} lbs difference from target).`);
+        const isCompletedHistoricalDay = !blendedMetrics.isToday && remSales === 0 && actSalesSoFar > 0;
+        const firstBoxLabel = isCompletedHistoricalDay ? 'Model Predicted Total' : 'Actual POS to Date';
+        const firstBoxVal = isCompletedHistoricalDay ? `$${Math.round(bSum.forecastFullDay).toLocaleString()}` : `$${actSalesSoFar.toLocaleString()}`;
+        const secondBoxLabel = isCompletedHistoricalDay ? 'Actual POS Day Total' : 'Projected Day Total';
+        const secondBoxVal = isCompletedHistoricalDay ? `$${actSalesSoFar.toLocaleString()}` : `$${blendedTotalRev.toLocaleString()}`;
+        const thirdBoxLabel = isCompletedHistoricalDay ? 'Actual vs. Model' : 'Pace vs. Target';
+        const thirdBoxVal = isCompletedHistoricalDay ? `${revDiff >= 0 ? '+' : '-'}$${Math.abs(revDiff).toLocaleString()} (${revPct >= 0 ? '+' : ''}${revPct}%)` : `${pSign}${bSum.pacingPct}%`;
+        if (isCompletedHistoricalDay) {
+          statusTitle = Math.abs(revPct) <= 15 ? 'Completed Day — On Target' : (revPct > 15 ? 'Completed Day — Above Forecast' : 'Completed Day — Below Forecast');
+          evalPillElem.textContent = statusTitle;
+          narrative = `Completed service day: Actual POS closed at <strong>$${actSalesSoFar.toLocaleString()}</strong> across ${bSum.actualOrdersSoFar} orders vs Model forecast of <strong>$${Math.round(bSum.forecastFullDay).toLocaleString()}</strong> (${revDiff >= 0 ? '+' : '-'}$${Math.abs(revDiff).toLocaleString()} / ${revPct >= 0 ? '+' : ''}${revPct}%).`;
+        }
         evalBodyElem.innerHTML = `
           <div class="audit-plain-takeaway">
             <strong>Takeaway:</strong> ${liveTakeawayText}
           </div>
           <div class="model-eval-grid">
             <div class="model-eval-stat-box">
-              <span class="model-eval-stat-label">Actual POS to Date</span>
-              <span class="model-eval-stat-val" style="color:#f1c40f;">$${actSalesSoFar.toLocaleString()}</span>
+              <span class="model-eval-stat-label">${firstBoxLabel}</span>
+              <span class="model-eval-stat-val" style="color:#f1c40f;">${firstBoxVal}</span>
             </div>
             <div class="model-eval-stat-box">
-              <span class="model-eval-stat-label">Projected Day Total</span>
-              <span class="model-eval-stat-val" style="color:#38bdf8;">$${blendedTotalRev.toLocaleString()}</span>
+              <span class="model-eval-stat-label">${secondBoxLabel}</span>
+              <span class="model-eval-stat-val" style="color:#38bdf8;">${secondBoxVal}</span>
             </div>
             <div class="model-eval-stat-box">
-              <span class="model-eval-stat-label">Pace vs. Target</span>
-              <span class="model-eval-stat-val" style="color:${pColor};">${pSign}${bSum.pacingPct}%</span>
+              <span class="model-eval-stat-label">${thirdBoxLabel}</span>
+              <span class="model-eval-stat-val" style="color:${pColor};">${thirdBoxVal}</span>
             </div>
             <div class="model-eval-stat-box">
               <span class="model-eval-stat-label">Est. Meat &amp; Full Food Cost</span>
-              <span class="model-eval-stat-val" style="color:#f59e0b;">~$${Math.round(blendedCOGS).toLocaleString()} meat / ~$${blendedFullCogs.toLocaleString()} full (${blendedFullCogsPct})</span>
+              <span class="model-eval-stat-val" style="color:#f59e0b;">~$${Math.round(blendedCOGS).toLocaleString()} meat (${dayMeatPct}) / ~$${blendedFullCogs.toLocaleString()} full (${blendedFullCogsPct})</span>
             </div>
           </div>
           <div class="model-eval-narrative">
@@ -1841,8 +1859,6 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
     } else {
       clearAllBlendedPills();
 
-      const foodCostPctElem2 = document.getElementById('kpi-food-cost-pct');
-      if (foodCostPctElem2) foodCostPctElem2.textContent = (totalCogs > 0 && totalRev > 0) ? (totalCogs / totalRev * 100).toFixed(1) + '%' : '--';
       if (brisketElem) brisketElem.textContent = bVal;
       if (porkElem) porkElem.textContent = pVal;
       if (sausageElem) sausageElem.textContent = sausageBatches;
@@ -1870,11 +1886,17 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
 
       const fcDateKey = !isRangeSelected && matchedRecord ? matchedRecord.date : null;
       const fcDaily = (fcDateKey && window.BBQ_PAYLOADS?.full_cogs?.daily?.[fcDateKey]) || null;
-      const fcTotal = (fcDaily && Number(fcDaily.total_cogs) > 0)
+      const useFcDaily = !!(fcDaily && Number(fcDaily.total_cogs) > 0 && Number(fcDaily.gross_revenue) > 0);
+      const dispMeatCogs = useFcDaily ? Number(fcDaily.meat_cost || totalCogs) : Number(totalCogs);
+      const dispRevBase = useFcDaily ? Number(fcDaily.gross_revenue) : Number(totalRev);
+      const fcTotal = useFcDaily
         ? Number(fcDaily.total_cogs)
-        : (Number(totalCogs) + (Number(totalRev) * 0.0848));
-      const fcPct = totalRev > 0 ? (fcTotal / totalRev * 100).toFixed(1) + '%' : '--';
-      if (cogsUsdElem) cogsUsdElem.textContent = `(~$${Math.round(totalCogs).toLocaleString()} Est. Meat Cost • ~$${Math.round(fcTotal).toLocaleString()} Full Food Cost / ${fcPct})`;
+        : (dispMeatCogs + (dispRevBase * 0.0848));
+      const meatPct2 = dispRevBase > 0 ? (dispMeatCogs / dispRevBase * 100).toFixed(1) + '%' : '--';
+      const fcPct = dispRevBase > 0 ? (fcTotal / dispRevBase * 100).toFixed(1) + '%' : '--';
+      const foodCostPctElem2 = document.getElementById('kpi-food-cost-pct');
+      if (foodCostPctElem2) foodCostPctElem2.textContent = fcPct !== '--' ? fcPct : meatPct2;
+      if (cogsUsdElem) cogsUsdElem.textContent = `(Meat ${meatPct2} / ~$${Math.round(dispMeatCogs).toLocaleString()} • Full ${fcPct} / ~$${Math.round(fcTotal).toLocaleString()})`;
       if (typeof window.renderFullCogsCard === 'function') {
         window.renderFullCogsCard({
           isClosed: false,
@@ -2574,4 +2596,45 @@ async function renderPlotlyForecastingChart(daysCount = 14) {
   } catch (error) {
     console.error("Dashboard Rendering Error: ", error);
   }
+  if (typeof updateKpiRollupCompactBar === 'function') updateKpiRollupCompactBar();
 }
+
+function updateKpiRollupCompactBar() {
+  const bar = document.getElementById('kpi-rollup-compact-bar');
+  if (!bar) return;
+  const rev = document.getElementById('kpi-projected-revenue')?.textContent || '--';
+  const brk = document.getElementById('kpi-brisket-lbs')?.textContent || '0';
+  const prk = document.getElementById('kpi-pork-lbs')?.textContent || '0';
+  const fc = document.getElementById('kpi-food-cost-pct')?.textContent || '--';
+  bar.innerHTML = `<strong>Summary:</strong> Revenue <strong>${rev}</strong> &bull; Brisket <strong>${brk} lbs</strong> &bull; Pork <strong>${prk} lbs</strong> &bull; Full Food Cost <strong>${fc}</strong>`;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const btn = document.getElementById('btn-toggle-kpi-rollup');
+  const grid = document.getElementById('forecasting-kpi-grid-wrap');
+  const bar = document.getElementById('kpi-rollup-compact-bar');
+  const lbl = document.getElementById('kpi-rollup-btn-label');
+  if (!btn || !grid) return;
+
+  const applyState = (collapsed) => {
+    grid.style.display = collapsed ? 'none' : '';
+    if (bar) bar.style.display = collapsed ? 'block' : 'none';
+    btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+    if (lbl) lbl.textContent = collapsed ? 'Expand Cards ▼' : 'Roll Up Cards ▲';
+    if (collapsed) updateKpiRollupCompactBar();
+  };
+
+  try {
+    if (localStorage.getItem('yrb_kpi_rollup_collapsed') === '1') {
+      applyState(true);
+    }
+  } catch (e) {}
+
+  btn.addEventListener('click', () => {
+    const isNowCollapsed = grid.style.display !== 'none';
+    applyState(isNowCollapsed);
+    try {
+      localStorage.setItem('yrb_kpi_rollup_collapsed', isNowCollapsed ? '1' : '0');
+    } catch (e) {}
+  });
+});

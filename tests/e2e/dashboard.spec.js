@@ -210,36 +210,8 @@ test.describe('Dashboard Verification', () => {
     const satSummary = await daySummaryLocator.textContent();
     expect(satSummary.toLowerCase()).toContain('saturday');
 
-    // 3. 10 Watchlist Tips (Weather, Day Dynamics, Pit Line)
-    const tipCards = page.locator('#ten-tips-container .ten-tip-card');
-    await expect(tipCards).toHaveCount(10);
-
-    // Filter: Weather (should be 3)
-    await page.click('#btn-filter-tips-weather');
-    await page.waitForTimeout(200);
-    await expect(page.locator('#ten-tips-container .ten-tip-card')).toHaveCount(3);
-
-    // Filter: Day Dynamics (should be 3)
-    await page.click('#btn-filter-tips-day');
-    await page.waitForTimeout(200);
-    await expect(page.locator('#ten-tips-container .ten-tip-card')).toHaveCount(3);
-
-    // Filter: Pit Watchlist (should be 4)
-    await page.click('#btn-filter-tips-pit');
-    await page.waitForTimeout(200);
-    await expect(page.locator('#ten-tips-container .ten-tip-card')).toHaveCount(4);
-
-    // Filter: All (should be 10)
-    await page.click('#btn-filter-tips-all');
-    await page.waitForTimeout(200);
-    await expect(page.locator('#ten-tips-container .ten-tip-card')).toHaveCount(10);
-
-    // Collapse and Expand toggle test
-    const collapseBtn = page.locator('#btn-toggle-tips-collapse');
-    await collapseBtn.click();
-    await expect(page.locator('#ten-tips-container')).toHaveClass(/collapsed/);
-    await collapseBtn.click();
-    await expect(page.locator('#ten-tips-container')).not.toHaveClass(/collapsed/);
+    // 3. Generic 10 Watchlist Tips section is hidden in revamped Shop Reports
+    await expect(page.locator('#daily-ten-tips-section')).toBeHidden();
 
     // 4. ML Data Ground Truth Citations & Interactive Term Badges
     const evidenceLocator = page.locator('#daily-random-insight-evidence');
