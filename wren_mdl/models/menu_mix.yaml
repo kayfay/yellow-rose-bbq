@@ -1,0 +1,68 @@
+model: menu_mix
+description: "Category, item-level mix, and modifier breakdown from order_line_items, categories, and modifiers."
+source_tables:
+  - name: order_line_items
+    primary_key: line_item_id
+    columns:
+      - name: line_item_id
+        type: TEXT
+      - name: order_id
+        type: TEXT
+      - name: item_name
+        type: TEXT
+      - name: item_id
+        type: TEXT
+      - name: quantity
+        type: REAL
+      - name: price_cents
+        type: INTEGER
+      - name: price_usd
+        type: REAL
+      - name: created_time
+        type: INTEGER
+      - name: hour
+        type: INTEGER
+      - name: order_type
+        type: TEXT
+      - name: discount_name
+        type: TEXT
+      - name: modifications
+        type: TEXT
+  - name: categories
+    primary_key: id
+    columns:
+      - name: id
+        type: TEXT
+      - name: name
+        type: TEXT
+      - name: sortOrder
+        type: INTEGER
+      - name: deleted
+        type: INTEGER
+  - name: modifiers
+    primary_key: id
+    columns:
+      - name: id
+        type: TEXT
+      - name: name
+        type: TEXT
+      - name: price
+        type: INTEGER
+      - name: modifierGroup
+        type: TEXT
+      - name: deleted
+        type: INTEGER
+metrics:
+  - name: item_units_sold
+    description: "Total quantity sold per item_name."
+    expression: "SUM(COALESCE(order_line_items.quantity, 1))"
+  - name: item_gross_sales_usd
+    description: "Total line item price_usd per item_name."
+    expression: "SUM(COALESCE(order_line_items.price_usd, 0))"
+  - name: modifier_attachment_count
+    description: "Count of line items with non-empty modifications."
+    expression: "SUM(CASE WHEN order_line_items.modifications IS NOT NULL AND order_line_items.modifications != '' THEN 1 ELSE 0 END)"
+approved_joins:
+  - "orders INNER JOIN order_line_items ON orders.order_id = order_line_items.order_id"
+  - "order_line_items LEFT JOIN pos_items ON order_line_items.item_id = pos_items.item_id"
+  - "modifiers LEFT JOIN modifier_groups ON modifiers.modifierGroup = modifier_groups.id"

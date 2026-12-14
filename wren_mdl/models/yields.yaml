@@ -1,0 +1,35 @@
+model: yields
+description: "Floor Investigation v3 SSoT trim loss and cooked yield metrics for smokehouse proteins."
+proteins:
+  whole_packer_brisket:
+    trim_loss_pct: 30.0
+    post_trim_yield_pct: 40.0
+    cooked_lb_range: [6.0, 7.0]
+    avg_cooked_lb_per_packer: 8.0
+    trimmings_destination: "house_sausage"
+    clover_retail_usd_per_lb: 30.00
+  pork_boston_butt:
+    raw_lb: 5.0
+    usable_cooked_lb: 3.0
+    loss_pct: 30.0
+    net_yield_pct: 60.0
+    clover_retail_usd_per_lb: 20.00
+  turkey_breast_roast:
+    raw_lb: 4.5
+    cooked_lb: 3.5
+    net_yield_pct: 77.8
+    clover_retail_usd_per_lb: 21.00
+  pork_spareribs:
+    slab_raw_lb: 5.0
+    clean_bones_per_slab: [10, 12]
+  beef_dino_rib:
+    plate_wt_lb: 1.0
+    notes: "1 large bone chuck plate; no short ribs sold."
+  house_sausage_batch:
+    total_batch_lb: 60.0
+    casing_blowouts_range: [1, 3]
+    links_per_lb: 3.0
+    smoke_yield_pct: 85.0
+formulas:
+  raw_lb_required: "cooked_lb_needed / (net_yield_pct / 100.0)"
+  brisket_packers_required: "CEIL(cooked_brisket_lb_needed / avg_cooked_lb_per_packer) + 1"

@@ -1,0 +1,40 @@
+catalog: yellow_rose_bbq
+schema: pos_readonly
+timezone: America/New_York
+closed_days:
+  - Monday
+data_sources:
+  master_db:
+    path: data/clover_sales_master.db
+    mode: ro
+    uri_template: "file:{path}?mode=ro"
+  enriched_db:
+    path: clover_api/data/clover_sales.db
+    mode: ro
+    uri_template: "file:{path}?mode=ro"
+models:
+  - models/sales.yaml
+  - models/cogs_floor_v3.yaml
+  - models/yields.yaml
+  - models/menu_mix.yaml
+approved_relationships:
+  - name: orders_to_payments
+    from_model: orders
+    to_model: payments
+    join_type: ONE_TO_MANY
+    condition: "orders.order_id = payments.order_id"
+  - name: orders_to_line_items
+    from_model: orders
+    to_model: order_line_items
+    join_type: ONE_TO_MANY
+    condition: "orders.order_id = order_line_items.order_id"
+  - name: line_items_to_pos_items
+    from_model: order_line_items
+    to_model: pos_items
+    join_type: MANY_TO_ONE
+    condition: "order_line_items.item_id = pos_items.item_id"
+  - name: modifiers_to_modifier_groups
+    from_model: modifiers
+    to_model: modifier_groups
+    join_type: MANY_TO_ONE
+    condition: "modifiers.modifierGroup = modifier_groups.id"

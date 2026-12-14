@@ -1,0 +1,32 @@
+model: cogs_floor_v3
+description: "4-bucket COGS structure and Floor Investigation v3 operational baselines (no raw vendor invoice prices)."
+buckets:
+  - id: meat
+    label: "Est. Meat Cost"
+    description: "Smoked proteins (brisket, pork butt, turkey breast, spareribs, dino rib, house sausage)."
+  - id: sides_and_dry_goods
+    label: "Sides & Dry Goods"
+    description: "Sides (6 oz fill in 8 oz deli cup), buns, tortillas, rubs, spices, cream cheese."
+  - id: packaging_and_disposables
+    label: "Packaging & Disposables"
+    description: "Deli cups, clamshells, butcher paper, foil, sauce cups (1.5 oz on request only)."
+  - id: beverages_and_misc
+    label: "Beverages & Misc"
+    description: "Bottled/canned drinks, tea, ice, and miscellaneous consumables."
+floor_v3_baselines:
+  prep_margin_rule: "expected + 1 extra unit per meat (no 1.10x buffer stacking)"
+  closed_day: "Monday ($0)"
+  portions_oz:
+    brisket_sandwich: 6.5
+    pulled_pork_sandwich_actual: 7.75
+    pulled_pork_sandwich_target: 7.0
+    turkey_sandwich: 6.75
+    two_step_brisket: 6.0
+    two_step_sausage: 2.0
+    one_meat_plate_actual: 7.2
+    one_meat_plate_target: 6.0
+    two_meat_plate_each: 5.0
+    side_fill_oz: 6.0
+    rosebud_piece_oz: 7.0
+security_invariants:
+  - "Never embed raw US Foods wholesale prices or encrypted vendor invoice values in MDL or exports."

@@ -1,0 +1,51 @@
+model: sales
+description: "Daily net sales and order volume in America/New_York from orders and payments (read-only)."
+source_tables:
+  - name: orders
+    primary_key: order_id
+    columns:
+      - name: order_id
+        type: TEXT
+      - name: created_time
+        type: INTEGER
+        description: "Epoch milliseconds UTC; convert to America/New_York for business-day bucketing."
+      - name: total_cents
+        type: INTEGER
+      - name: total_usd
+        type: REAL
+      - name: state
+        type: TEXT
+  - name: payments
+    primary_key: payment_id
+    columns:
+      - name: payment_id
+        type: TEXT
+      - name: order_id
+        type: TEXT
+      - name: created_time
+        type: INTEGER
+      - name: amount_cents
+        type: INTEGER
+      - name: amount_usd
+        type: REAL
+      - name: tender_type
+        type: TEXT
+      - name: result
+        type: TEXT
+metrics:
+  - name: daily_net_sales_usd
+    description: "Total successful payment amount in USD grouped by America/New_York business date."
+    expression: "SUM(CASE WHEN payments.result = 'SUCCESS' THEN payments.amount_usd ELSE 0 END)"
+    grain: business_date_ny
+  - name: daily_order_volume
+    description: "Distinct count of paid orders per America/New_York business date."
+    expression: "COUNT(DISTINCT orders.order_id)"
+    grain: business_date_ny
+  - name: average_ticket_usd
+    description: "Average net sales per distinct order."
+    expression: "daily_net_sales_usd / NULLIF(daily_order_volume, 0)"
+approved_joins:
+  - "orders INNER JOIN payments ON orders.order_id = payments.order_id"
+invariants:
+  - "All date grouping uses America/New_York (never naive UTC)."
+  - "Monday is a closed day ($0 baseline)."
