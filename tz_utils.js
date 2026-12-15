@@ -456,9 +456,9 @@
         paceBaseline = Math.max(paceBaseline, typicalToHour + cutoffAvg * Math.max(0.25 - liveFrac, 0));
       }
     }
-    const pacingUsd = Math.round((actualSalesSoFar - paceBaseline) * 100) / 100;
-    const pacingPct = paceBaseline > 0 ? Math.round(((actualSalesSoFar - paceBaseline) / paceBaseline) * 1000) / 10 : 0;
-    const pacingRatio = paceBaseline > 0 ? (actualSalesSoFar / paceBaseline) : 1.0;
+    const pacingUsd = hasRealActuals ? Math.round((actualSalesSoFar - paceBaseline) * 100) / 100 : 0;
+    const pacingPct = (hasRealActuals && paceBaseline > 0) ? Math.round(((actualSalesSoFar - paceBaseline) / paceBaseline) * 1000) / 10 : 0;
+    const pacingRatio = (hasRealActuals && paceBaseline > 0) ? (actualSalesSoFar / paceBaseline) : 1.0;
     const meatPacingRatio = Math.min(2.5, Math.max(0.25, pacingRatio));
     const actualBrisketCooked = Math.round(forecastBrisketToHour * meatPacingRatio * 10) / 10;
     const actualPorkCooked = Math.round(forecastPorkToHour * meatPacingRatio * 10) / 10;

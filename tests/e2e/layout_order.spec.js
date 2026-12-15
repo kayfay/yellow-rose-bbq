@@ -29,7 +29,7 @@ test.describe('Forecasting layout & Shop Reports subtab', () => {
     await expect(reports).toBeVisible();
     await expect(page.locator('#subtab-view-predictive')).toBeHidden();
     await expect(reports.locator('#daily-sales-bridge-container')).toBeVisible();
-    await expect(reports.locator('#ten-tips-container')).toBeVisible();
+    await expect(reports.locator('#daily-ten-tips-section')).toBeHidden();
     await expect(reports.locator('#pitmaster-analytics-glossary')).toBeHidden();
     await expect(reports.locator('details summary', { hasText: 'Supplier Delivery' })).toBeVisible();
   });
