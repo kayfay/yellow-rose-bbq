@@ -146,10 +146,10 @@ function renderD3ForecastingChart(containerId, records, anomalies = [], selected
 
     const stackKeys = ['brisket_raw_lbs', 'pork_shoulder_raw_lbs', 'sausage_lbs', 'turkey_lbs', 'pork_ribs_lbs', 'beef_dino_ribs_lbs'];
 
-    // Executive BI High-Contrast Palette (Okabe-Ito Colorblind Safe)
+    // Operational-Dark WCAG 2.1 AA Audited Palette (from viz-design-engine)
     const colorScale = d3.scaleOrdinal()
         .domain(stackKeys)
-        .range(['#D55E00', '#E69F00', '#F0E442', '#56B4E9', '#CC79A7', '#009E73']);
+        .range(['#38BDF8', '#F59E0B', '#34D399', '#F472B6', '#FB923C', '#A78BFA']);
 
     const prettyNames = {
         'brisket_raw_lbs': 'Brisket (Raw lbs)',
@@ -189,29 +189,54 @@ function renderD3ForecastingChart(containerId, records, anomalies = [], selected
         .domain([0, maxMeat * 1.15])
         .range([height, 0]);
 
-    // Calibrated Gridlines
-    svg.append("g")
+    // Calibrated Gridlines (minimalist: no outer domain spine)
+    const gridG = svg.append("g")
         .attr("class", "grid")
         .style("stroke-dasharray", "3,3")
         .style("stroke-opacity", 0.14)
         .call(d3.axisLeft(y).ticks(5).tickSize(-width).tickFormat(""));
+    gridG.select(".domain").remove();
 
-    // X Axis
+    // X Axis — horizontal compact 2-line ticks (eliminates -35° rotation per viz-design-engine)
     const tickSkip = (isMobile && dates.length > 7) ? 2 : 1;
-    svg.append("g")
+    const xAxisG = svg.append("g")
         .attr("transform", `translate(0,${height})`)
-        .call(d3.axisBottom(x).tickValues(dates.filter((_, i) => i % tickSkip === 0)))
-        .selectAll("text")
-        .attr("transform", "translate(-8,8)rotate(-35)")
-        .style("text-anchor", "end")
-        .style("fill", "#94a3b8")
-        .style("font-size", isMobile ? "9px" : "11px")
-        .style("font-family", "JetBrains Mono, monospace");
+        .call(d3.axisBottom(x).tickValues(dates.filter((_, i) => i % tickSkip === 0)).tickSize(0));
+    xAxisG.select(".domain").attr("stroke", "#334155");
+    xAxisG.selectAll("text")
+        .text("")
+        .each(function(d) {
+            const m = String(d).match(/^(\d{4}-(\d{2}-\d{2}))\s*\(([^)]+)\)$/);
+            const textEl = d3.select(this);
+            if (m) {
+                textEl.append("tspan")
+                    .attr("x", 0)
+                    .attr("dy", "1.1em")
+                    .style("fill", "#e2e8f0")
+                    .style("font-weight", "600")
+                    .style("font-size", isMobile ? "9.5px" : "11px")
+                    .style("font-family", "Inter, sans-serif")
+                    .text(m[3]);
+                textEl.append("tspan")
+                    .attr("x", 0)
+                    .attr("dy", "1.25em")
+                    .style("fill", "#94a3b8")
+                    .style("font-size", isMobile ? "8.5px" : "10px")
+                    .style("font-family", "JetBrains Mono, monospace")
+                    .text(m[2].replace("-", "/"));
+            } else {
+                textEl.attr("dy", "1.2em")
+                    .style("fill", "#94a3b8")
+                    .style("font-size", isMobile ? "9px" : "10.5px")
+                    .text(String(d));
+            }
+        });
 
-    // Y Axis
-    svg.append("g")
-        .call(d3.axisLeft(y).ticks(5))
-        .selectAll("text")
+    // Y Axis — minimalist (no spine, no tick marks)
+    const yAxisG = svg.append("g")
+        .call(d3.axisLeft(y).ticks(5).tickSize(0).tickPadding(8));
+    yAxisG.select(".domain").remove();
+    yAxisG.selectAll("text")
         .style("fill", "#94a3b8")
         .style("font-size", isMobile ? "9px" : "11px")
         .style("font-family", "JetBrains Mono, monospace");
@@ -336,22 +361,35 @@ function renderD3ForecastingChart(containerId, records, anomalies = [], selected
                 `${lowObj.rec.day_name} (${Math.round(lowObj.total)} lbs)`,
                 `${nowObj.rec.day_name} (${Math.round(nowObj.total)} lbs)`
             );
-            if (isMobile) {
-                const px = x(`${peakObj.rec.date} (${peakObj.rec.day_name})`);
-                const _safe = typeof safeNum === 'function' ? safeNum : (v, fb = 0) => (Number.isFinite(Number(v)) ? Number(v) : fb);
-                if (px !== undefined && Number.isFinite(peakObj.total)) {
-                    svg.append("text")
-                        .attr("class", "d3-mobile-face-annotation")
-                        .attr("x", _safe(px + x.bandwidth() / 2, 0))
-                        .attr("y", Math.max(12, _safe(y(peakObj.total) - 6, 12)))
-                        .attr("text-anchor", "middle")
-                        .style("fill", "#fbbf24")
-                        .style("font-size", "10px")
-                        .style("font-weight", "700")
-                        .style("font-family", "JetBrains Mono, monospace")
-                        .text(`▲ ${Math.round(peakObj.total)}#`);
-                }
+            // Direct peak total callout (desktop + mobile) & closed-day markers
+            const px = x(`${peakObj.rec.date} (${peakObj.rec.day_name})`);
+            const _safe = typeof safeNum === 'function' ? safeNum : (v, fb = 0) => (Number.isFinite(Number(v)) ? Number(v) : fb);
+            if (px !== undefined && Number.isFinite(peakObj.total)) {
+                svg.append("text")
+                    .attr("class", "d3-mobile-face-annotation")
+                    .attr("x", _safe(px + x.bandwidth() / 2, 0))
+                    .attr("y", Math.max(12, _safe(y(peakObj.total) - 7, 12)))
+                    .attr("text-anchor", "middle")
+                    .style("fill", "#fbbf24")
+                    .style("font-size", isMobile ? "10px" : "11px")
+                    .style("font-weight", "700")
+                    .style("font-family", "JetBrains Mono, monospace")
+                    .text(`▲ ${Math.round(peakObj.total)} lbs`);
             }
+            formattedRecords.filter(r => r.is_closed || r.day_name === 'Mon').forEach(cr => {
+                const cx = x(`${cr.date} (${cr.day_name})`);
+                if (cx !== undefined) {
+                    svg.append("text")
+                        .attr("x", _safe(cx + x.bandwidth() / 2, 0))
+                        .attr("y", height - 6)
+                        .attr("text-anchor", "middle")
+                        .style("fill", "#64748b")
+                        .style("font-size", "9px")
+                        .style("font-weight", "600")
+                        .style("font-family", "Inter, sans-serif")
+                        .text("CLOSED");
+                }
+            });
         }
     } else {
         let key = selectedCat;
@@ -442,6 +480,28 @@ function renderD3ForecastingChart(containerId, records, anomalies = [], selected
         const openSingle = formattedRecords.filter(r => !r.is_closed && r.day_name !== 'Mon');
         const singlePool = openSingle.length > 0 ? openSingle : formattedRecords;
         if (singlePool.length > 0) {
+            const openMean = d3.mean(singlePool, r => Number(r[key]) || 0) || 0;
+            if (openMean > 0) {
+                const meanY = y(openMean);
+                svg.append("line")
+                    .attr("x1", 0)
+                    .attr("x2", width)
+                    .attr("y1", meanY)
+                    .attr("y2", meanY)
+                    .attr("stroke", "#F59E0B")
+                    .attr("stroke-width", 1.25)
+                    .attr("stroke-dasharray", "5,4")
+                    .attr("stroke-opacity", 0.75);
+                svg.append("text")
+                    .attr("x", width - 4)
+                    .attr("y", Math.max(12, meanY - 5))
+                    .attr("text-anchor", "end")
+                    .style("fill", "#F59E0B")
+                    .style("font-size", "10px")
+                    .style("font-weight", "600")
+                    .style("font-family", "JetBrains Mono, monospace")
+                    .text(`Open Avg: ${openMean.toFixed(1)} ${unitLabel}`);
+            }
             const peakRec = singlePool.reduce((a, b) => ((b[key] || 0) > (a[key] || 0) ? b : a), singlePool[0]);
             const lowRec = singlePool.reduce((a, b) => ((b[key] || 0) < (a[key] || 0) ? b : a), singlePool[0]);
             const nowRec = singlePool[0];
@@ -507,13 +567,23 @@ function renderD3GenericChart(containerId, traces, title, isBar = false, shift =
 
     container.innerHTML = '';
     const isMobile = isMobileViewport();
+    const dates = traces[0].x;
+    const palette = ['#38BDF8', '#F59E0B', '#34D399', '#F472B6', '#FB923C', '#A78BFA'];
+
+    // Detect mismatched scales across traces (viz-design-engine: dual-y-axis-mismatch rule)
+    const traceMaxes = traces.map(t => d3.max((t.y || []).filter(v => v != null && !isNaN(v))) || 10);
+    const minMax = Math.min(...traceMaxes);
+    const maxMax = Math.max(...traceMaxes);
+    const hasMismatchedScales = traces.length >= 2 && (maxMax / Math.max(minMax, 1e-6) > 2.5 || traces.length > 2);
 
     const margin = isMobile
-        ? { top: 34, right: 24, bottom: 56, left: 48 }
-        : { top: 40, right: 44, bottom: 60, left: 60 };
+        ? { top: 34, right: 20, bottom: 44, left: 48 }
+        : { top: 40, right: 28, bottom: 48, left: 60 };
     const containerRect = container.getBoundingClientRect();
     const width = Math.max((containerRect.width || (isMobile ? 340 : 800)) - margin.left - margin.right, 240);
-    const height = Math.max((containerRect.height || 300) - margin.top - margin.bottom, 180);
+    const panelH = hasMismatchedScales ? (isMobile ? 140 : 165) : Math.max((containerRect.height || 300) - margin.top - margin.bottom, 180);
+    const panelGap = 28;
+    const height = hasMismatchedScales ? (traces.length * panelH + (traces.length - 1) * panelGap) : panelH;
 
     const svgRoot = d3.select("#" + containerId)
         .append("svg")
@@ -526,47 +596,14 @@ function renderD3GenericChart(containerId, traces, title, isBar = false, shift =
     const svg = svgRoot.append("g")
         .attr("transform", `translate(${margin.left},${margin.top})`);
 
-    const dates = traces[0].x;
     const xBand = d3.scaleBand().domain(dates).range([0, width]).padding(0.22);
 
-    const yScales = [];
-    traces.forEach((trace, i) => {
-        const validY = (trace.y || []).filter(v => v != null && !isNaN(v));
-        const tMax = d3.max(validY) || 10;
-        const scale = d3.scaleLinear().domain([0, tMax * 1.15]).range([height, 0]);
-        yScales.push(scale);
-
-        if (i === 0) {
-            svg.append("g")
-                .attr("class", "grid")
-                .style("stroke-dasharray", "3,3")
-                .style("stroke-opacity", 0.14)
-                .call(d3.axisLeft(scale).ticks(5).tickSize(-width).tickFormat(""));
-            svg.append("g").call(d3.axisLeft(scale).ticks(5)).selectAll("text")
-                .style("fill", "#94a3b8")
-                .style("font-family", "JetBrains Mono, monospace");
-        } else if (i === 1) {
-            svg.append("g").attr("transform", `translate(${width},0)`).call(d3.axisRight(scale).ticks(5)).selectAll("text")
-                .style("fill", "#38bdf8")
-                .style("font-family", "JetBrains Mono, monospace");
-        }
-    });
-
-    svg.append("g")
-        .attr("transform", `translate(0,${height})`)
-        .call(d3.axisBottom(xBand))
-        .selectAll("text")
-        .attr("transform", "translate(-8,8)rotate(-35)")
-        .style("text-anchor", "end")
-        .style("fill", "#94a3b8")
-        .style("font-size", isMobile ? "9px" : "10px");
-
     svg.append("text")
-        .attr("x", (width / 2))
-        .attr("y", 0 - (margin.top / 2))
-        .attr("text-anchor", "middle")
-        .style("font-size", isMobile ? "12px" : "13px")
-        .style("font-weight", "600")
+        .attr("x", 0)
+        .attr("y", 0 - (margin.top / 2) + 2)
+        .attr("text-anchor", "start")
+        .style("font-size", isMobile ? "12px" : "13.5px")
+        .style("font-weight", "700")
         .style("fill", "#f8fafc")
         .style("font-family", "Inter, sans-serif")
         .text(title || "");
@@ -582,9 +619,103 @@ function renderD3GenericChart(containerId, traces, title, isBar = false, shift =
             .style("z-index", 1000);
     }
 
+    const sharedMax = d3.max(traceMaxes) || 10;
+    const xTickSkip = (isMobile && dates.length > 6) ? 2 : (dates.length > 10 ? 2 : 1);
+
+    if (hasMismatchedScales) {
+        // Vertically stacked linked small multiples (eliminates dual & hidden Y-axes)
+        traces.forEach((trace, i) => {
+            const topY = i * (panelH + panelGap);
+            const panelG = svg.append("g").attr("transform", `translate(0, ${topY})`);
+            const scale = d3.scaleLinear().domain([0, traceMaxes[i] * 1.15]).range([panelH, 0]);
+            const color = trace.marker?.color || trace.line?.color || palette[i % palette.length];
+            const fillColor = Array.isArray(color) ? color[0] : color;
+
+            panelG.append("text")
+                .attr("x", 0)
+                .attr("y", -6)
+                .style("fill", fillColor)
+                .style("font-size", "11px")
+                .style("font-weight", "600")
+                .style("font-family", "Inter, sans-serif")
+                .text(trace.name || `Series ${i + 1}`);
+
+            const pGrid = panelG.append("g")
+                .attr("class", "grid")
+                .style("stroke-dasharray", "3,3")
+                .style("stroke-opacity", 0.14)
+                .call(d3.axisLeft(scale).ticks(4).tickSize(-width).tickFormat(""));
+            pGrid.select(".domain").remove();
+
+            const pY = panelG.append("g").call(d3.axisLeft(scale).ticks(4).tickSize(0).tickPadding(8));
+            pY.select(".domain").remove();
+            pY.selectAll("text").style("fill", "#94a3b8").style("font-size", "10px").style("font-family", "JetBrains Mono, monospace");
+
+            if (trace.type === 'bar' || isBar) {
+                const rects = panelG.append("g")
+                    .selectAll("rect")
+                    .data(trace.x.map((d, j) => ({ x: d, y: Number(trace.y[j]) || 0, idx: j })))
+                    .join("rect")
+                    .attr("x", d => xBand(d.x) || 0)
+                    .attr("y", d => scale(d.y))
+                    .attr("width", xBand.bandwidth())
+                    .attr("height", d => Math.max(0, panelH - scale(d.y)))
+                    .attr("fill", d => Array.isArray(color) ? color[d.idx % color.length] : color)
+                    .attr("rx", 2);
+                if (!isMobile) {
+                    rects.on("mouseover", function(event, d) {
+                        tooltip.transition().duration(150).style("opacity", 1);
+                        tooltip.html(`<strong>${d3EscapeHTML(d.x)}</strong><br/>${d3EscapeHTML(trace.name || 'Value')}: <span style="font-family:JetBrains Mono,monospace;font-weight:700;">${d3EscapeHTML(d.y)}</span>`)
+                            .style("left", (event.pageX + 15) + "px").style("top", (event.pageY - 40) + "px");
+                    }).on("mouseout", () => tooltip.transition().duration(250).style("opacity", 0));
+                }
+            } else {
+                const line = d3.line()
+                    .defined(d => d.y != null && !isNaN(d.y))
+                    .x(d => (xBand(d.x) || 0) + xBand.bandwidth() / 2)
+                    .y(d => scale(d.y))
+                    .curve(d3.curveMonotoneX);
+                panelG.append("path")
+                    .datum(trace.x.map((d, j) => ({ x: d, y: trace.y[j] })))
+                    .attr("fill", "none")
+                    .attr("stroke", fillColor)
+                    .attr("stroke-width", 2.5)
+                    .attr("d", line);
+            }
+
+            if (i === traces.length - 1) {
+                const pX = panelG.append("g")
+                    .attr("transform", `translate(0,${panelH})`)
+                    .call(d3.axisBottom(xBand).tickValues(dates.filter((_, idx) => idx % xTickSkip === 0)).tickSize(0).tickPadding(8));
+                pX.select(".domain").attr("stroke", "#334155");
+                pX.selectAll("text").style("fill", "#94a3b8").style("font-size", isMobile ? "9px" : "10px").style("font-family", "JetBrains Mono, monospace");
+            }
+        });
+        return;
+    }
+
+    // Compatible scales: single shared zero-anchored Y-axis
+    const sharedY = d3.scaleLinear().domain([0, sharedMax * 1.15]).range([height, 0]);
+    const gGrid = svg.append("g")
+        .attr("class", "grid")
+        .style("stroke-dasharray", "3,3")
+        .style("stroke-opacity", 0.14)
+        .call(d3.axisLeft(sharedY).ticks(5).tickSize(-width).tickFormat(""));
+    gGrid.select(".domain").remove();
+
+    const gY = svg.append("g").call(d3.axisLeft(sharedY).ticks(5).tickSize(0).tickPadding(8));
+    gY.select(".domain").remove();
+    gY.selectAll("text").style("fill", "#94a3b8").style("font-family", "JetBrains Mono, monospace");
+
+    const gX = svg.append("g")
+        .attr("transform", `translate(0,${height})`)
+        .call(d3.axisBottom(xBand).tickValues(dates.filter((_, idx) => idx % xTickSkip === 0)).tickSize(0).tickPadding(8));
+    gX.select(".domain").attr("stroke", "#334155");
+    gX.selectAll("text").style("fill", "#94a3b8").style("font-size", isMobile ? "9px" : "10px");
+
     traces.forEach((trace, i) => {
-        const color = trace.marker?.color || trace.line?.color || ['#3b82f6', '#f59e0b', '#10b981', '#a855f7'][i % 4];
-        const traceY = yScales[i];
+        const color = trace.marker?.color || trace.line?.color || palette[i % palette.length];
+        const traceY = sharedY;
 
         if (trace.type === 'bar' || isBar) {
             const barTracesCount = traces.filter(t => t.type === 'bar' || isBar).length;
@@ -708,19 +839,30 @@ function renderD3Heatmap(containerId, trace, title, shift = 'all') {
     const x = d3.scaleBand().range([0, width]).domain(hours).padding(0.05);
     const y = d3.scaleBand().range([height, 0]).domain(days).padding(0.05);
 
-    svg.append("g")
+    const hTickSkip = (isMobile && hours.length > 8) ? 2 : 1;
+    const hmX = svg.append("g")
         .attr("transform", `translate(0, ${height})`)
-        .call(d3.axisBottom(x).tickFormat(d => formatHourAMPM(d, false)))
-        .selectAll("text")
+        .call(d3.axisBottom(x)
+            .tickValues(hours.filter((_, idx) => idx % hTickSkip === 0))
+            .tickSize(0)
+            .tickPadding(8)
+            .tickFormat(d => {
+                const h = parseInt(d, 10);
+                if (isNaN(h)) return d;
+                const ampm = (h % 24) >= 12 ? 'p' : 'a';
+                const h12 = h % 12 === 0 ? 12 : h % 12;
+                return `${h12}${ampm}`;
+            }));
+    hmX.select(".domain").remove();
+    hmX.selectAll("text")
         .style("fill", "#94a3b8")
         .style("font-family", "JetBrains Mono, monospace")
-        .style("font-size", isMobile ? "8.5px" : "10px")
-        .attr("transform", "translate(-4, 4) rotate(-35)")
-        .style("text-anchor", "end");
+        .style("font-size", isMobile ? "9px" : "10px");
 
-    svg.append("g")
-        .call(d3.axisLeft(y))
-        .selectAll("text")
+    const hmY = svg.append("g")
+        .call(d3.axisLeft(y).tickSize(0).tickPadding(8));
+    hmY.select(".domain").remove();
+    hmY.selectAll("text")
         .style("fill", "#cbd5e1")
         .style("font-family", "Inter, sans-serif")
         .style("font-size", isMobile ? "10px" : "11px");
