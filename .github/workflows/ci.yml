@@ -3,6 +3,11 @@ name: CI Verification
 on:
   push:
     branches: [ master, main ]
+    paths-ignore:
+      - "clover_api/analytics/**"
+      - "analytics/sync_status.json"
+      - "index.html"
+      - "WEBSITE_MENU.md"
   pull_request:
     branches: [ master, main ]
 
