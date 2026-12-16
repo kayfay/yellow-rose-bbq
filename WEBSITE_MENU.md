@@ -27,6 +27,7 @@ This document is automatically generated from live POS API metadata.
 | **Crispy Quesa Taco Pork** |  |
 | **Crispy Quesa Taco Turkey** |  |
 | **Dino Beef Rib** |  |
+| **Enchilada Plate** |  |
 | **Full Rack Pork Spare Ribs** |  |
 | **Guisada Plate** |  |
 | **Guisada Taco Plate** |  |
