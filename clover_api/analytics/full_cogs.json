@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T05:27:40.439368-05:00",
+  "generated_at": "2026-12-17T10:00:24.003694-05:00",
   "bom_version": "2.0.0",
   "target_bands": {
     "green_max_pct": 32.0,
@@ -260,6 +260,24 @@
       "total_cogs": 1013.32,
       "meat_cost_pct": 21.7,
       "cogs_pct": 30.2,
+      "pacing_band": "green",
+      "pacing_label": "Healthy Pacing (<32%)"
+    },
+    "2026-12-30": {
+      "date": "2026-12-30",
+      "day_name": "Wed",
+      "status": "ok",
+      "gross_revenue": 3499.26,
+      "meat_cost": 653.75,
+      "spices_rubs_cost": 34.63,
+      "bakery_cost": 51.95,
+      "sides_cost": 106.78,
+      "packaging_cost": 57.07,
+      "pit_consumables_cost": 46.18,
+      "non_meat_cost": 296.61,
+      "total_cogs": 950.36,
+      "meat_cost_pct": 18.7,
+      "cogs_pct": 27.2,
       "pacing_band": "green",
       "pacing_label": "Healthy Pacing (<32%)"
     }
