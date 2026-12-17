@@ -1,32 +1,19 @@
 {
-  "generated_at": "2026-12-17T15:30:20.898813-05:00",
+  "generated_at": "2026-12-17T16:00:23.575118-05:00",
   "summary_kpis": {
-    "projected_24h_revenue_usd": 3665.31,
-    "estimated_24h_cogs_usd": 951.77,
-    "estimated_food_cost_pct": 26.0,
+    "projected_24h_revenue_usd": 3642.15,
+    "estimated_24h_cogs_usd": 962.59,
+    "estimated_food_cost_pct": 26.4,
     "average_ticket_usd": 48.5,
     "recommended_staff": 4,
     "pitmaster_hours": 34.0,
     "peak_rush_window": "12:00 PM EST (Fri)",
-    "current_sales_velocity": "4.1 orders/hr",
+    "current_sales_velocity": "4.4 orders/hr",
     "pacing_status": "Normal Pacing",
-    "total_brisket_draw_lbs": 50.9,
-    "total_pork_draw_lbs": 14.5
+    "total_brisket_draw_lbs": 51.2,
+    "total_pork_draw_lbs": 14.4
   },
   "hourly_forecast": [
-    {
-      "timestamp": "2026-12-17T15:00:00",
-      "hour_display": "3:00 PM EST",
-      "day_name": "Thu",
-      "hour": 15,
-      "predicted_orders": 4.1,
-      "predicted_revenue": 206.8,
-      "estimated_cogs_usd": 49.76,
-      "brisket_cooked_lbs": 2.8,
-      "pork_cooked_lbs": 0.9,
-      "pacing_status": "Normal Pacing",
-      "is_peak": false
-    },
     {
       "timestamp": "2026-12-17T16:00:00",
       "hour_display": "4:00 PM EST",
@@ -325,11 +312,24 @@
       "pork_cooked_lbs": 1.3,
       "pacing_status": "Normal Pacing",
       "is_peak": true
+    },
+    {
+      "timestamp": "2026-12-18T15:00:00",
+      "hour_display": "3:00 PM EST",
+      "day_name": "Fri",
+      "hour": 15,
+      "predicted_orders": 5.3,
+      "predicted_revenue": 183.64,
+      "estimated_cogs_usd": 60.58,
+      "brisket_cooked_lbs": 3.1,
+      "pork_cooked_lbs": 0.8,
+      "pacing_status": "Normal Pacing",
+      "is_peak": false
     }
   ],
   "operational_directives": [
     "Peak Window: 12:00 PM EST (Fri) (~15.8 orders/hr).",
-    "24h Meat Draw: ~50.9 lbs cooked brisket & ~14.5 lbs pulled pork.",
+    "24h Meat Draw: ~51.2 lbs cooked brisket & ~14.4 lbs pulled pork.",
     "Rain / Humidity (>85%): Stage +20% takeout packaging as dine-in shifts to family packs.",
     "Smoker Pacing: Pull Batch 2 ribs by 4:00 PM for a 45-min rest before the 5:00 PM rush."
   ],
