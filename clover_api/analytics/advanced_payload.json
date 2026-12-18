@@ -52,10 +52,10 @@
     }
   ],
   "interaction_modeling": {
-    "normal": 4306.61,
-    "game_only": 3881.65,
-    "rain_only": 3014.63,
-    "game_and_rain": 12058.5
+    "normal": 4228.77,
+    "game_only": 4699.44,
+    "rain_only": 4702.8,
+    "game_and_rain": 2206.76
   },
   "order_type_segmentation": [
     {
@@ -519,7 +519,7 @@
     "impact_pct": 115.5
   },
   "payday_effect": {
-    "payday_avg_ticket": 44.69,
-    "normal_avg_ticket": 46.02
+    "payday_avg_ticket": 44.61,
+    "normal_avg_ticket": 45.51
   }
 }
