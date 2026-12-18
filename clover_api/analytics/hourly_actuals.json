@@ -1,6 +1,6 @@
 {
   "timezone": "America/New_York",
-  "generated_at": "2026-12-17T23:30:20.054535-05:00",
+  "generated_at": "2026-12-18T00:51:06.949605-05:00",
   "days": {
     "2026-08-23": {
       "buckets": [
@@ -12056,8 +12056,8 @@
         },
         {
           "hour": 16,
-          "sales_usd": 531.8,
-          "orders": 9
+          "sales_usd": 2262.3,
+          "orders": 10
         },
         {
           "hour": 17,
@@ -12095,8 +12095,8 @@
           "orders": 0
         }
       ],
-      "total_sales_usd": 3715.82,
-      "total_orders": 87
+      "total_sales_usd": 5446.32,
+      "total_orders": 88
     },
     "2026-12-09": {
       "buckets": [
@@ -12283,53 +12283,53 @@
         },
         {
           "hour": 11,
-          "sales_usd": 281.19,
-          "orders": 9
+          "sales_usd": 472.99,
+          "orders": 15
         },
         {
           "hour": 12,
-          "sales_usd": 0.0,
-          "orders": 0
+          "sales_usd": 442.35,
+          "orders": 8
         },
         {
           "hour": 13,
-          "sales_usd": 0.0,
-          "orders": 0
+          "sales_usd": 280.09,
+          "orders": 10
         },
         {
           "hour": 14,
-          "sales_usd": 0.0,
-          "orders": 0
+          "sales_usd": 40.52,
+          "orders": 2
         },
         {
           "hour": 15,
-          "sales_usd": 0.0,
-          "orders": 0
+          "sales_usd": 150.95,
+          "orders": 5
         },
         {
           "hour": 16,
-          "sales_usd": 0.0,
-          "orders": 0
+          "sales_usd": 255.78,
+          "orders": 8
         },
         {
           "hour": 17,
-          "sales_usd": 0.0,
-          "orders": 0
+          "sales_usd": 594.47,
+          "orders": 8
         },
         {
           "hour": 18,
-          "sales_usd": 0.0,
-          "orders": 0
+          "sales_usd": 643.25,
+          "orders": 16
         },
         {
           "hour": 19,
-          "sales_usd": 0.0,
-          "orders": 0
+          "sales_usd": 196.77,
+          "orders": 7
         },
         {
           "hour": 20,
-          "sales_usd": 0.0,
-          "orders": 0
+          "sales_usd": 281.55,
+          "orders": 6
         },
         {
           "hour": 21,
@@ -12347,8 +12347,8 @@
           "orders": 0
         }
       ],
-      "total_sales_usd": 336.02,
-      "total_orders": 10
+      "total_sales_usd": 3413.55,
+      "total_orders": 86
     },
     "2026-12-11": {
       "buckets": [
@@ -13205,13 +13205,13 @@
         },
         {
           "hour": 19,
-          "sales_usd": 118.81,
-          "orders": 4
+          "sales_usd": 340.83,
+          "orders": 11
         },
         {
           "hour": 20,
-          "sales_usd": 0.0,
-          "orders": 0
+          "sales_usd": 148.18,
+          "orders": 5
         },
         {
           "hour": 21,
@@ -13229,8 +13229,8 @@
           "orders": 0
         }
       ],
-      "total_sales_usd": 3372.82,
-      "total_orders": 78
+      "total_sales_usd": 3743.02,
+      "total_orders": 90
     }
   },
   "weekday_baseline": {
@@ -13308,7 +13308,7 @@
         5755.29,
         4009.26,
         2861.42,
-        2784.25,
+        4514.75,
         5116.12,
         6587.23,
         4136.02,
@@ -13334,7 +13334,7 @@
         171,
         94,
         77,
-        65,
+        66,
         126,
         165,
         92,
@@ -13413,16 +13413,16 @@
         258.81,
         579.21,
         472.75,
-        8511.81,
-        7420.52,
-        5377.24,
-        2250.05,
-        3517.94,
-        3028.02,
-        4405.41,
-        6987.76,
-        3484.83,
-        1822.95,
+        8703.61,
+        7862.87,
+        5657.33,
+        2290.57,
+        3668.89,
+        3283.8,
+        4999.88,
+        7631.01,
+        3903.62,
+        2252.68,
         0.0,
         0.0,
         0.0
@@ -13439,16 +13439,16 @@
         1,
         2,
         2,
-        203,
-        200,
-        146,
+        209,
+        208,
+        156,
+        77,
         75,
-        70,
-        73,
-        101,
-        148,
-        80,
-        35,
+        81,
+        109,
+        164,
+        94,
+        46,
         0,
         0,
         0
