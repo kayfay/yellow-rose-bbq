@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T13:30:20.688913-05:00",
+  "generated_at": "2026-12-19T14:00:18.846412-05:00",
   "total_alerts_detected": 6,
   "active_alert": {
     "alert_id": "qw-aov-2026-12-18-10",
@@ -38,18 +38,18 @@
       "event_type": "rush_acceleration",
       "severity": "surge",
       "severity_badge": "\ud83d\ude80 Rush Acceleration",
-      "headline": "Customer Rush Building (+74% More Orders Than Usual)",
-      "immediate_present_status": "The line is getting longer. Orders hit 20 tickets/hr (usual: 11.5), bringing in $1181.80/hr.",
+      "headline": "Customer Rush Building (+67% More Orders Than Usual)",
+      "immediate_present_status": "The line is getting longer. Orders hit 20 tickets/hr (usual: 12.0), bringing in $1181.80/hr.",
       "causal_explanation": "Peak lunch compression window coincided with favorable weather or regional foot traffic, so the counter line grew faster than on a typical day.",
       "recommended_pit_action": "Open secondary carving station; stage next rested briskets from warming cabinet (140\u00b0F); deploy dedicated expediter to box sides and bag orders.",
       "velocity_metrics": {
         "actual_sales": 1181.8,
-        "expected_sales": 555.68,
+        "expected_sales": 576.92,
         "actual_orders": 20,
-        "expected_orders": 11.5,
+        "expected_orders": 12,
         "aov": 59.09,
-        "baseline_aov": 48.44,
-        "z_score": 1.48
+        "baseline_aov": 48.08,
+        "z_score": 1.47
       },
       "terms": [
         "Rush Signal",
@@ -122,18 +122,18 @@
       "event_type": "ticket_spike",
       "severity": "surge",
       "severity_badge": "\ud83e\udd69 High-Ticket Surge",
-      "headline": "Large Group / Catering Ticket Spike (Average Ticket $50.43 vs $37.80 Usual)",
-      "immediate_present_status": "Counter ticket size jumped to $50.43/order (+33% above normal). Multiple high-density platters (King of the Hill $145, Bevo $79, Pitmaster $54) or bulk meat pounds are clearing the cutting block.",
+      "headline": "Large Group / Catering Ticket Spike (Average Ticket $50.43 vs $37.10 Usual)",
+      "immediate_present_status": "Counter ticket size jumped to $50.43/order (+36% above normal). Multiple high-density platters (King of the Hill $145, Bevo $79, Pitmaster $54) or bulk meat pounds are clearing the cutting block.",
       "causal_explanation": "Large office/family group orders concentrated in the 12:00 PM EST window. While ticket volume (15 orders) is steady, meat poundage per transaction has doubled, pulling multiple briskets from holding.",
       "recommended_pit_action": "Carve whole briskets to order rather than pre-slicing to preserve moisture; alert the prep cook to replenish bulk pint containers of potato salad and mac & cheese.",
       "velocity_metrics": {
         "actual_sales": 756.5,
-        "expected_sales": 491.43,
+        "expected_sales": 463.78,
         "actual_orders": 15,
-        "expected_orders": 13,
+        "expected_orders": 12.5,
         "aov": 50.43,
-        "baseline_aov": 37.8,
-        "z_score": 0.87
+        "baseline_aov": 37.1,
+        "z_score": 0.89
       },
       "terms": [
         "Average Ticket",
