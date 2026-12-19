@@ -42,17 +42,17 @@
     },
     {
       "pair": "Brisket + Mac & Cheese",
-      "count": 94,
-      "confidence": 21.3
+      "count": 95,
+      "confidence": 21.4
     },
     {
       "pair": "Brisket + Turkey",
-      "count": 94,
-      "confidence": 44.1
+      "count": 95,
+      "confidence": 44.4
     }
   ],
   "interaction_modeling": {
-    "normal": 4269.39,
+    "normal": 4202.68,
     "game_only": 4713.45,
     "rain_only": 4418.99,
     "game_and_rain": 2206.76
@@ -66,9 +66,9 @@
     },
     {
       "order_type": "In-store Pickup",
-      "order_count": 354,
-      "total_revenue": 19887.14,
-      "avg_ticket": 56.1783615819209
+      "order_count": 355,
+      "total_revenue": 20020.44,
+      "avg_ticket": 56.395605633802816
     },
     {
       "order_type": "To-Go",
@@ -520,6 +520,6 @@
   },
   "payday_effect": {
     "payday_avg_ticket": 45.5,
-    "normal_avg_ticket": 46.16
+    "normal_avg_ticket": 46.18
   }
 }
