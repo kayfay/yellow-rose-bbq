@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T10:30:18-05:00",
+  "generated_at": "2026-12-19T11:00:19-05:00",
   "timezone": "America/New_York",
   "today_date": "2026-12-19",
   "active_service_brief": {
@@ -69,7 +69,7 @@
       "typical_pork_raw_lbs": 27.4,
       "typical_ribs_racks": 6,
       "typical_sausage_lbs": 20.0,
-      "typical_turkey_cooked_lbs": 10.2
+      "typical_turkey_cooked_lbs": 10.3
     },
     "Fri": {
       "typical_sales_usd": 4967.45,
@@ -177,7 +177,7 @@
       11.4,
       9.6,
       9.6,
-      10.9,
+      11.0,
       14.8,
       16.8
     ]
@@ -773,13 +773,13 @@
       "expected_sales_usd": 3499,
       "typical_day_sales_usd": 3223,
       "sales_diff_usd": 276,
-      "estimated_meat_cost_usd": 672,
-      "left_after_meat_cost_usd": 2827,
+      "estimated_meat_cost_usd": 671,
+      "left_after_meat_cost_usd": 2828,
       "meat_cost_pct": 19.2,
       "leftover_pct": 80.8,
       "primary_driver": "",
       "peak_rush_window": "12:00 PM \u2013 1:30 PM Midweek Lunch Rush",
-      "the_insight": "Wednesday sales ($3,499) are tracking 8.6% ($276) above a typical Wednesday ($3,223). That leaves ~$2,827 for the shop after ~$672 in estimated meat cost.",
+      "the_insight": "Wednesday sales ($3,499) are tracking 8.6% ($276) above a typical Wednesday ($3,223). That leaves ~$2,828 for the shop after ~$671 in estimated meat cost.",
       "the_action": "Prep 6 Briskets, 2 Pork Butts, 7 racks of spare ribs, 4 Turkey Breasts, and 47 Sausage Links (~1 batch); stage sliced brisket on the cutting block 30 minutes before the 12:00 PM \u2013 1:30 PM Midweek Lunch Rush.",
       "sales_bridge": {
         "typical_day_label": "Typical Wednesday",
@@ -789,8 +789,8 @@
         "weather_event_delta_label": "Weather & Local Crowd",
         "weather_event_delta_usd": 105,
         "expected_sales_usd": 3499,
-        "estimated_meat_cost_usd": 672,
-        "left_after_meat_cost_usd": 2827
+        "estimated_meat_cost_usd": 671,
+        "left_after_meat_cost_usd": 2828
       }
     },
     "2026-12-31": {
