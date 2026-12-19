@@ -5,7 +5,7 @@
     "wind": "mph"
   },
   "current": {
-    "timestamp_et": "2026-12-19T08:05:59.946134-05:00",
+    "timestamp_et": "2026-12-19T10:00:10.771022-05:00",
     "temp_f": null,
     "precip_in": 0.0,
     "wind_mph": 0.0,
@@ -75,7 +75,7 @@
           58.1
         ],
         "y": [
-          1063.18,
+          8596.62,
           4754.56,
           3428.56,
           3050.97,
@@ -134,7 +134,7 @@
           133.3
         ],
         "text": [
-          "<b>Saturday, 2026-09-19</b><br>Revenue: $1,063.18<br>Weather: 87.98\u00b0F, 0.0mm rain<br><br><i>Insight: Ideal patio weather.<br>Maximize walk-in capacity and patio service.</i>",
+          "<b>Saturday, 2026-09-19</b><br>Revenue: $8,596.62<br>Weather: 87.98\u00b0F, 0.0mm rain<br><br><i>Insight: Ideal patio weather.<br>Maximize walk-in capacity and patio service.</i>",
           "<b>Sunday, 2026-09-20</b><br>Revenue: $4,754.56<br>Weather: 85.46000000000001\u00b0F, 0.8mm rain<br><br><i>Insight: Ideal patio weather.<br>Maximize walk-in capacity and patio service.</i>",
           "<b>Tuesday, 2026-09-22</b><br>Revenue: $3,428.56<br>Weather: 88.34\u00b0F, 0.0mm rain<br><br><i>Insight: Ideal patio weather.<br>Maximize walk-in capacity and patio service.</i>",
           "<b>Wednesday, 2026-09-23</b><br>Revenue: $3,050.97<br>Weather: 84.2\u00b0F, 0.4mm rain<br><br><i>Insight: Ideal patio weather.<br>Maximize walk-in capacity and patio service.</i>",
@@ -562,8 +562,8 @@
           "xref": "paper",
           "x0": 0,
           "x1": 1,
-          "y0": 4548.872786885245,
-          "y1": 4548.872786885245,
+          "y0": 4653.491698113207,
+          "y1": 4653.491698113207,
           "line": {
             "color": "#94a3b8",
             "width": 2,
@@ -575,8 +575,8 @@
         {
           "xref": "paper",
           "x": 0.02,
-          "y": 4848.872786885245,
-          "text": "Baseline Target ($4,549)",
+          "y": 4953.491698113207,
+          "text": "Baseline Target ($4,653)",
           "showarrow": false,
           "font": {
             "color": "#94a3b8",
@@ -591,12 +591,12 @@
     "min_sample_size": 5,
     "rain_sample_n": 16,
     "heat_sample_n": 0,
-    "normal_avg_usd": 4548.87,
-    "rain_avg_usd": 4334.66,
-    "rain_drop_pct": -4.7,
-    "heat_avg_usd": 3963.84,
+    "normal_avg_usd": 4653.49,
+    "rain_avg_usd": 4409.15,
+    "rain_drop_pct": -5.3,
+    "heat_avg_usd": 4042.85,
     "heat_drop_pct": 0.0,
-    "rain_coef": -1.66,
-    "temp_coef": 9.45
+    "rain_coef": -3.56,
+    "temp_coef": 28.73
   }
 }
